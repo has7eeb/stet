@@ -1,0 +1,30 @@
+{
+ "measured_at": "2026-12-22T23:01+00:00",
+ "questions": "practice",
+ "shown_now": {
+  "questions": 40,
+  "quotes shown": 120,
+  "quotes not found word for word": 0,
+  "right words in a sentence shown": "26 of 36"
+ },
+ "checker": {
+  "right drafts kept": "82 of 82",
+  "wrong drafts removed": "374 of 374",
+  "by kind": {
+   "gap: the sentence says the opposite of its quote": "0 of 38",
+   "right: exact words": "38 of 38",
+   "right: number written as a word": "6 of 6",
+   "right: other quotation marks, dashes and spacing": "38 of 38",
+   "wrong: a verdict added": "38 of 38",
+   "wrong: a word added to the quote": "37 of 37",
+   "wrong: a word left out of the quote": "37 of 37",
+   "wrong: another passage named": "38 of 38",
+   "wrong: no quote": "38 of 38",
+   "wrong: number changed in the quote": "36 of 36",
+   "wrong: number changed in the sentence only": "36 of 36",
+   "wrong: passage number that does not exist": "38 of 38",
+   "wrong: quote from a document this person cannot read": "38 of 38",
+   "wrong: two parts joined as one quote": "38 of 38"
+  }
+ }
+}

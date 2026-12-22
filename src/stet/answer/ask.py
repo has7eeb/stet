@@ -156,7 +156,7 @@ class Ask:
         elif reply and reply.draft:
             answer = self._checked(answer, reply.draft, question)
         if not answer.lines:
-            answer.closest = self._closest(question, sources[:4])
+            answer.closest = self._closest(question, sources[:3])
         answer.milliseconds = round((datetime.now(UTC) - started).total_seconds() * 1000)
         return answer
 
@@ -215,4 +215,6 @@ class Ask:
         for i, (n, _, _) in enumerate(spans):
             if n not in best or scores[i] > scores[best[n]]:
                 best[n] = i
-        return [Quote(source=n, start=spans[i][1], end=spans[i][2]) for n, i in sorted(best.items())]
+        # What applies today comes first, then the order of the search
+        order = sorted(best, key=lambda n: (ORDER.index(sources[n].status) > 1, n))
+        return [Quote(source=n, start=spans[best[n]][1], end=spans[best[n]][2]) for n in order]

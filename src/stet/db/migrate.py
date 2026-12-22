@@ -13,6 +13,13 @@ def migrate(owner_url: str, app_password: str | None = None) -> list[str]:
     """Bring the database up to date. Returns the names of the files that were applied."""
     applied = []
     with psycopg.connect(owner_url) as conn:
+        free = conn.execute(
+            "SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user"
+        ).fetchone()
+        if not (free and free[0]):
+            raise RuntimeError(
+                "The owner's login needs BYPASSRLS. Without it the access rules also stop the loader."
+            )
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('stet-migrate'))")
         conn.execute(
             "CREATE TABLE IF NOT EXISTS public.stet_migrations"

@@ -22,10 +22,8 @@ dependencies = [
 # Reading files and preparing documents happens on a developer's machine, not on the live server.
 ingest = ["beautifulsoup4>=4.14", "pypdfium2>=5.16", "python-docx>=1.2", "pyyaml>=6", "reportlab>=4.4", "tzdata"]
 dev = [
-    "bm25s>=0.3",
     "huggingface-hub>=2.8",
     "pyright>=1.1.414",
-    "pystemmer>=3.2.1",
     "pytest>=9.2",
     "ruff>=0.17",
 ]

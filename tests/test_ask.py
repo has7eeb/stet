@@ -84,6 +84,22 @@ def test_without_the_model_the_person_still_gets_passages(ask, problem):
     )
 
 
+def test_the_closest_sentences_start_with_versions_that_apply_today(ask, owner):
+    versions = [
+        Version(label="old", valid_to=date(2025, 1, 1), blocks=[Block(text="ladder ladder limit 9 metres")]),
+        Version(label="new", valid_from=date(2025, 1, 2), blocks=[Block(text="ladder limit 4 metres")]),
+    ]
+    load(
+        owner,
+        "bids",
+        [Document(key="h", title="H", source="files", access_group="everyone", versions=versions)],
+        Fake().passages,
+        "fake",
+    )
+    answer = ask("ladder limit")
+    assert [answer.sources[q.source].version for q in answer.closest] == ["new", "old"]
+
+
 def test_with_no_model_at_all_it_still_works(ask):
     assert ask(INVOICE).why == "switched off"
 

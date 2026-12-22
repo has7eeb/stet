@@ -1,0 +1,21 @@
+"""Lets a measurement ask more questions than one visitor may ask in a day. Works on a local database only."""
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+
+from psycopg import Connection
+
+
+@contextmanager
+def without_daily_limit(owner: Connection) -> Iterator[None]:
+    if owner.info.host not in ("localhost", "127.0.0.1"):
+        raise SystemExit("This changes the daily limit while it works, so it only runs on a local database.")
+    limits = owner.execute("SELECT visitor_questions, day_questions FROM stet.limits").fetchone()
+    last = owner.execute("SELECT coalesce(max(id), 0) FROM stet.questions").fetchone()
+    try:
+        # The limits on money stay as they are
+        owner.execute("UPDATE stet.limits SET visitor_questions = 100000, day_questions = 100000")
+        yield
+    finally:
+        owner.execute("UPDATE stet.limits SET visitor_questions = %s, day_questions = %s", limits)
+        owner.execute("DELETE FROM stet.questions WHERE id > %s", last)

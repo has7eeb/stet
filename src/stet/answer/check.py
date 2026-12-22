@@ -4,6 +4,7 @@ A sentence is kept only when all of these hold:
 1. It has a quote, and every quote is in the passage it names, word for word.
 2. Every number in it is also in one of its quotes, in the title of the document, or in the question.
 3. It gives no verdict, such as "you comply", unless a quote uses that word.
+4. It has no "not" or "never" unless a quote has one too.
 
 This proves that the words exist. It does not prove that the sentence reads them correctly, so the page
 always shows the quote next to the sentence.
@@ -44,6 +45,13 @@ SPELLED = re.compile(
 )
 VERDICT = re.compile(
     r"\b(compl(?:y|ies|ied|iant|iance)|noncompliant|breach|illegal|unlawful|lawful|eligible|ineligible|pass|fail)",
+    re.I,
+)
+
+# "No later than" and similar words set a limit, they do not deny anything
+DENIAL = re.compile(
+    r"\b(?:not|never|cannot|none|nobody|nothing|neither|nor|without|no(?! (?:later|longer|more|less|fewer|earlier) than))\b"
+    r"|n['’]t\b",
     re.I,
 )
 
@@ -116,6 +124,9 @@ def check(draft: Draft, sources: list[tuple[str, str]], question: str) -> Checke
             reason = "number not in the quote"
         elif verdicts(statement.text) - verdicts(proof):
             reason = "verdict not in the quote"
+        # shortcut: a "not" that the sentence leaves out is not caught, add a second reader model in Phase 3
+        elif DENIAL.search(statement.text) and not DENIAL.search(proof):
+            reason = "a 'not' that is not in the quote"
         else:
             result.kept.append(Kept(statement.text.strip(), good))
             continue

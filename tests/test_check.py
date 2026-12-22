@@ -119,3 +119,26 @@ def test_a_verdict_in_the_words_of_the_source_is_kept():
     body = "A supplier that fails this test will fail the stage."
     d = draft("A supplier that misses the limit will fail the stage.", (1, "will fail the stage"))
     assert check(d, [("Rules", body)], "?").kept
+
+
+@pytest.mark.parametrize(
+    "opposite",
+    [
+        "The limit is not an average of 45 days.",
+        "Suppliers never need an average of 45 days.",
+        "It isn't an average of 45 days.",
+        "Nobody has to show an average of 45 days.",
+    ],
+)
+def test_a_not_that_no_quote_has_is_removed(opposite):
+    assert reasons(draft(opposite, (2, "an average of 45 days"))) == ["a 'not' that is not in the quote"]
+
+
+def test_a_not_from_the_source_is_kept():
+    body = "Until then we do not have a valid certificate."
+    d = draft("There is no valid certificate yet.", (1, "we do not have a valid certificate"))
+    assert check(d, [("Email", body)], "?").kept
+
+
+def test_no_later_than_is_a_limit_and_not_a_denial():
+    assert not reasons(draft("Pay no later than an average of 45 days.", (2, "an average of 45 days")))

@@ -10,7 +10,6 @@ import sys
 from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
-from statistics import median
 
 import psycopg
 from psycopg import Connection
@@ -18,14 +17,30 @@ from psycopg_pool import ConnectionPool
 
 from stet.db.session import user_session
 from stet.evaluate.questions import Question, QuestionError, read_questions, resolve
-from stet.evaluate.scores import first_right, share, spread
+from stet.evaluate.scores import changes, first_right, mean_reciprocal, percentile, share, spread
 from stet.models.local import Embedder, Reranker
-from stet.search.find import Search, by_meaning, by_words
+from stet.search.find import Search, by_meaning, by_words, check_model, details
 from stet.search.merge import merge
 from stet.settings import settings
 
 ROOT = Path(__file__).resolve().parents[3]
-METHODS = ("words only", "meaning only", "both merged", "both merged, then reranked")
+METHODS = (
+    "BM25",
+    "semantic",
+    "hybrid",
+    "BM25, reranked",
+    "semantic, reranked",
+    "hybrid, reranked",
+)
+STET = METHODS[-1]
+# What each part adds, as a step from one method to the next
+STEPS = {
+    "add BM25 to semantic": ("semantic", "hybrid"),
+    "add semantic to BM25": ("BM25", "hybrid"),
+    "add the reranker to hybrid": ("hybrid", STET),
+    "add BM25 when the reranker is on": ("semantic, reranked", STET),
+    "add semantic when the reranker is on": ("BM25, reranked", STET),
+}
 
 
 def answer_key(owner: psycopg.Connection, questions: list[Question]) -> dict[str, list[set[int]]]:
@@ -62,24 +77,36 @@ def measure(name: str) -> dict:
         psycopg.connect(urls.owner_url.get_secret_value()) as owner,
         ConnectionPool[Connection](urls.app_url.get_secret_value(), min_size=1, max_size=2) as pool,
     ):
+        check_model(owner, embedder.name)
         people = dict(owner.execute("SELECT key, id FROM stet.users").fetchall())
         workspaces = dict(owner.execute("SELECT key, id FROM stet.workspaces").fetchall())
         group_of = dict(owner.execute("SELECT id, access_group_id FROM stet.passages").fetchall())
         key = answer_key(owner, questions)
-        places, everything, versions, times, rows, leaks = defaultdict(list), [], [], [], [], 0
+        places, everything, versions, rows, leaks = defaultdict(list), [], [], [], 0
+        times: dict[str, list[int]] = defaultdict(list)
+        # The first question also loads pages of the database into memory, so it is asked once and not counted
+        with user_session(pool, user_id=people[questions[0].who], workspace_id=workspaces["bids"]) as conn:
+            search(conn, "warm up")
         for q in questions:
             with user_session(pool, user_id=people[q.who], workspace_id=workspaces[q.workspace]) as conn:
                 words, meaning = by_words(conn, q.ask, 50), by_meaning(conn, embedder.question(q.ask), 50)
                 found = search(conn, q.ask, keep=50)
+                hits = details(conn, list({*words, *meaning}))
             order = [h.passage_id for h in found.kept]
-            times.append(sum(found.milliseconds.values()))
+            for part, ms in {**found.milliseconds, "total": sum(found.milliseconds.values())}.items():
+                times[part].append(ms)
+            scores = reranker.score(q.ask, [f"{h.context}\n{h.body}" for h in hits])
+            score = {h.passage_id: float(s) for h, s in zip(hits, scores, strict=True)}
+            alone = [sorted(ids, key=lambda p: -score[p]) for ids in (words, meaning)]
             leaks += len({group_of[p] for p in {*words, *meaning, *order}} - readable(owner, q.who))
             if not q.right:
                 continue
             right = set().union(*key[q.id])
-            for method, result in zip(METHODS, (words, meaning, merge([words, meaning]), order), strict=True):
+            for method, result in zip(
+                METHODS, (words, meaning, merge([words, meaning]), *alone, order), strict=True
+            ):
                 places[method].append(first_right(result, right))
-            place = places[METHODS[-1]][-1]
+            place = places[STET][-1]
             everything.append(all(first_right(order[:10], part) for part in key[q.id]))
             if q.kind == "version":
                 documents = {h.document for h in found.kept if h.passage_id in right}
@@ -87,7 +114,7 @@ def measure(name: str) -> dict:
                 versions.append(bool(first and first.passage_id in right))
             rows.append({"id": q.id, "kind": q.kind, "place": place})
     total = len(rows)
-    in_ten = sum(p is not None and p <= 10 for p in places[METHODS[-1]])
+    in_ten = sum(p is not None and p <= 10 for p in places[STET])
     return {
         "questions": name,
         "answerable": total,
@@ -95,12 +122,17 @@ def measure(name: str) -> dict:
         "right_passage_within": {
             m: {str(n): round(share(places[m], n), 3) for n in (1, 3, 5, 8, 10, 50)} for m in METHODS
         },
+        "mean_reciprocal_rank": {m: round(mean_reciprocal(places[m]), 3) for m in METHODS},
+        "questions_changed_in_10": {s: changes(places[a], places[b]) for s, (a, b) in STEPS.items()},
         "within_10_range": [round(x, 3) for x in spread(in_ten, total)],
         "all_evidence_within_10": round(sum(everything) / total, 3),
         "right_version_first": f"{sum(versions)} of {len(versions)}",
         "hidden_passages_seen": leaks,
         "passages_searched": len(group_of),
-        "milliseconds": {"median": median(times), "slowest": max(times)},
+        "milliseconds": {
+            part: {"median": percentile(t, 0.5), "95th percentile": percentile(t, 0.95), "slowest": max(t)}
+            for part, t in times.items()
+        },
         "models": [embedder.name, reranker.name],
         "missed_in_10": [r for r in rows if r["place"] is None or r["place"] > 10],
         "places": rows,

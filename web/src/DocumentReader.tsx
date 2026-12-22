@@ -1,0 +1,105 @@
+import { useEffect, useRef, useState } from "react";
+import { getDocument, type Reader } from "./api";
+import type { DocumentText } from "./types";
+import { standing } from "./words";
+
+export interface Place {
+  document: string;
+  version: string;
+  place: number;
+  words: string;
+}
+
+/** The document itself, opened at the quote. */
+export function DocumentReader({ reader, place, close }: { reader: Reader; place: Place; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const spot = useRef<HTMLElement>(null);
+  const [doc, setDoc] = useState<DocumentText | null>(null);
+  const [label, setLabel] = useState(place.version);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    dialog.current?.showModal();
+    const loading = new AbortController();
+    getDocument(reader, place.document, loading.signal)
+      .then(setDoc)
+      .catch((e: Error) => !loading.signal.aborted && setError(e.message));
+    return () => loading.abort();
+  }, [reader, place]);
+
+  useEffect(() => spot.current?.scrollIntoView({ block: "center" }), [doc, label]);
+
+  const version = doc?.versions.find((v) => v.label === label);
+  return (
+    <dialog ref={dialog} onClose={close} onClick={(e) => e.target === dialog.current && dialog.current?.close()}>
+      <div className="reader">
+        <div className="bar">
+          <h2>{doc?.title ?? "Opening the document"}</h2>
+          <button type="button" onClick={() => dialog.current?.close()}>
+            Close
+          </button>
+        </div>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        {doc && version && (
+          <>
+            <div className="facts">
+              {doc.versions.length > 1 ? (
+                <label>
+                  Version{" "}
+                  <select value={label} onChange={(e) => setLabel(e.target.value)}>
+                    {doc.versions.map((v) => (
+                      <option key={v.label} value={v.label}>
+                        {v.label}: {v.status}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <span>{version.label}</span>
+              )}
+              <span>{standing(version)}</span>
+              <span>{doc.source_name}</span>
+              {doc.owner && <span>Owner: {doc.owner}</span>}
+              {version.publisher_note && <span>Listed under: {version.publisher_note}</span>}
+              {doc.synthetic && <span>Invented for this demonstration</span>}
+              {doc.url?.startsWith("https://") && (
+                <a href={doc.url} target="_blank" rel="noreferrer">
+                  Open the original page
+                </a>
+              )}
+              {doc.licence && <span>{doc.licence}</span>}
+            </div>
+            <div className="text">
+              {version.passages.map((p, i) => {
+                const here = label === place.version && p.place === place.place;
+                const at = here ? p.text.indexOf(place.words) : -1;
+                return (
+                  <section key={p.place} className={here ? "here" : undefined}>
+                    {p.heading && p.heading !== version.passages[i - 1]?.heading && <h3>{p.heading}</h3>}
+                    <p>
+                      {at < 0 ? (
+                        p.text
+                      ) : (
+                        <>
+                          {p.text.slice(0, at)}
+                          <mark ref={spot} className="st">
+                            {place.words}
+                          </mark>
+                          {p.text.slice(at + place.words.length)}
+                        </>
+                      )}
+                    </p>
+                  </section>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </div>
+    </dialog>
+  );
+}

@@ -3,8 +3,6 @@
 Both run on the processor with ONNX Runtime, so there is no charge for each question and no text leaves the server.
 """
 
-import json
-import math
 import os
 from collections.abc import Sequence
 from pathlib import Path
@@ -16,9 +14,10 @@ from tokenizers import Padding, Tokenizer, Truncation
 
 MODELS = Path(os.environ.get("STET_MODELS", Path(__file__).resolve().parents[3] / "models"))
 Floats = NDArray[np.float32]
-# Some models expect a fixed sentence in front of a question. The granite model does not.
+# The loader and the live server must use the same model, so the name is written once
+EMBEDDING_MODEL = "bge-small"
+# This model was trained with a fixed sentence in front of each question, and none in front of a passage
 QUESTION_PREFIX = {"bge-small": "Represent this sentence for searching relevant passages: "}
-erf = np.vectorize(math.erf, otypes=[np.float32])
 
 
 class _Model:
@@ -67,7 +66,7 @@ class Embedder(_Model):
 
     size = 384
 
-    def __init__(self, name: str = "granite-small", max_tokens: int = 512) -> None:
+    def __init__(self, name: str = EMBEDDING_MODEL, max_tokens: int = 512) -> None:
         super().__init__(name, max_tokens)
 
     def passages(self, texts: list[str]) -> Floats:
@@ -80,39 +79,14 @@ class Embedder(_Model):
         return self.passages([QUESTION_PREFIX.get(self.name, "") + text])[0]
 
 
-def _read_weights(path: Path) -> dict[str, Floats]:
-    """The safetensors format: the length of a JSON header, the header, then the raw numbers."""
-    data = path.read_bytes()
-    start = 8 + int.from_bytes(data[:8], "little")
-    header = json.loads(data[8:start])
-    header.pop("__metadata__", None)
-    return {
-        name: np.frombuffer(
-            data[start + t["data_offsets"][0] : start + t["data_offsets"][1]], dtype=np.float32
-        ).reshape(t["shape"])
-        for name, t in header.items()
-    }
-
-
 class Reranker(_Model):
     """Reads the question and a passage together and scores how well the passage answers it.
 
     More accurate than comparing vectors, but far slower. It only sees the best passages from the first search.
     """
 
-    def __init__(self, name: str = "ettin-32m", max_tokens: int = 512) -> None:
+    def __init__(self, name: str = "minilm-l6", max_tokens: int = 512) -> None:
         super().__init__(name, max_tokens)
-        parts = [MODELS / name / p / "model.safetensors" for p in ("2_Dense", "3_LayerNorm", "4_Dense")]
-        self._head = [_read_weights(p) for p in parts] if parts[0].exists() else None
 
     def score(self, question: str, passages: list[str]) -> Floats:
-        pairs = [(question, p) for p in passages]
-        if self._head is None:
-            return self._run(pairs, 1)[:, 0]
-        # The published ONNX file stops before the last three small layers, so they are applied here.
-        dense, norm, final = self._head
-        x = self._run(pairs, 384) @ dense["linear.weight"].T
-        x = 0.5 * x * (1 + erf(x / math.sqrt(2)))
-        x = (x - x.mean(axis=1, keepdims=True)) / np.sqrt(x.var(axis=1, keepdims=True) + 1e-5)
-        x = x * norm["norm.weight"] + norm["norm.bias"]
-        return (x @ final["linear.weight"].T + final["linear.bias"])[:, 0].astype(np.float32)
+        return self._run([(question, p) for p in passages], 1)[:, 0]

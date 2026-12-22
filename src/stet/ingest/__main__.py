@@ -1,8 +1,8 @@
 """Command line for preparing a database.
 
 python -m stet.ingest migrate
-python -m stet.ingest setup data/halvenstow/workspaces.yaml
-python -m stet.ingest load bids cache/halvenstow/bids data/public/bids.jsonl.gz
+python -m stet.ingest setup path/to/workspaces.yaml
+python -m stet.ingest load <workspace> <folder or file> ...
 """
 
 import gzip
@@ -20,14 +20,14 @@ from stet.db.migrate import migrate
 from stet.ingest.folder import read_folder
 from stet.ingest.load import load, setup_workspaces
 from stet.ingest.model import Document
-from stet.models.local import Embedder, Floats
+from stet.models.local import EMBEDDING_MODEL, Embedder, Floats
 from stet.settings import settings
 
 
 class CachedEmbedder:
     """Keeps vectors on disk, because making thousands of them takes minutes and the text rarely changes."""
 
-    def __init__(self, name: str = "granite-small", folder: Path = Path("cache/embeddings")) -> None:
+    def __init__(self, name: str = EMBEDDING_MODEL, folder: Path = Path("cache/embeddings")) -> None:
         self.model, self._path = Embedder(name), folder / f"{name}.npz"
         self._known: dict[str, Floats] = {}
         if self._path.exists():

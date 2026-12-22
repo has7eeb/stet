@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!scripts/download_models.py
+!scripts/models.sha256
+!web
+web/node_modules
+web/dist
+**/__pycache__

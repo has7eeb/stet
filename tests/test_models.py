@@ -5,9 +5,7 @@ from stet.models.local import MODELS, Embedder, Reranker
 
 pytestmark = [
     pytest.mark.models,
-    pytest.mark.skipif(
-        not (MODELS / "granite-small").exists(), reason="run scripts/download_models.py first"
-    ),
+    pytest.mark.skipif(not (MODELS / "bge-small").exists(), reason="run scripts/download_models.py first"),
 ]
 QUESTION = "How quickly do we pay our suppliers?"
 RIGHT = "Our standard terms are 60 days from receipt of a valid invoice."
@@ -30,7 +28,7 @@ def test_the_order_and_size_of_a_batch_do_not_change_a_vector(embedder):
     texts = [RIGHT, WRONG * 40, QUESTION, WRONG]
     together = embedder.passages(texts)
     alone = np.vstack([embedder.passages([t]) for t in texts])
-    assert (together * alone).sum(axis=1).min() > 0.98
+    assert (together * alone).sum(axis=1).min() > 0.9999
 
 
 def test_a_related_passage_is_closer_than_an_unrelated_one(embedder):
@@ -45,15 +43,13 @@ def test_the_reranker_puts_the_right_passage_first():
 
 
 def test_the_reranker_gives_the_scores_its_authors_published():
-    """The last layers are rebuilt by hand, so check them against the example in the model's own documentation."""
+    """The example in the model's own documentation."""
     passages = [
-        "Venus is often called Earth's twin because of its similar size and proximity.",
-        "Mars, known for its reddish appearance, is often referred to as the Red Planet.",
-        "Jupiter, the largest planet in our solar system, has a prominent red spot.",
-        "Saturn, famous for its rings, is sometimes mistaken for the Red Planet.",
+        "Berlin had a population of 3,520,031 registered inhabitants in an area of 891.82 square kilometers.",
+        "Berlin is well known for its museums.",
     ]
-    scores = Reranker().score("Which planet is known as the Red Planet?", passages)
-    assert scores == pytest.approx([6.21875, 10.8125, 8.5625, 9.875], abs=0.1)
+    scores = Reranker().score("How many people live in Berlin?", passages)
+    assert scores == pytest.approx([8.607138, -4.320078], abs=0.01)
 
 
 def test_markers_inside_a_document_are_plain_words(embedder):

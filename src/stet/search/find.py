@@ -56,14 +56,27 @@ class Found:
     milliseconds: dict[str, int] = field(default_factory=dict)
 
 
-# Any of the words may match, because a person rarely uses exactly the words of the document.
+# BM25, the usual formula for ranking by words, with its usual settings: k1 = 1.2 and b = 0.75.
+# A rare word counts for more than a common one, a repeated word counts a little more each time, and a long passage
+# gets no advantage from its length. Length here is the number of different words. PostgreSQL's own ranking has no idea which words are rare, and in our tests it
+# found the right passage half as often (docs/evaluation.md). Rarity is counted among the passages this person can
+# read, so the order of the results says nothing about hidden ones. docs/bm25.md explains it with an example.
 WORDS_SQL = """
 WITH asked AS (
-  SELECT string_agg(quote_literal(lexeme), ' | ')::tsquery AS query FROM unnest(to_tsvector('english', %(question)s))
+  SELECT lexeme, quote_literal(lexeme)::tsquery AS query FROM unnest(to_tsvector('english', %(question)s))
+), found AS (
+  SELECT asked.lexeme, p.id, length(p.words) AS size,
+         (SELECT cardinality(w.positions) FROM unnest(p.words) w WHERE w.lexeme = asked.lexeme) AS times
+  FROM asked JOIN stet.passages p ON p.words @@ asked.query
+), readable AS (
+  SELECT count(*)::float8 AS passages, avg(length(words))::float8 AS size FROM stet.passages
+), rarity AS (
+  SELECT lexeme, ln(1 + (max(passages) - count(*) + 0.5) / (count(*) + 0.5)) AS weight FROM found, readable GROUP BY lexeme
 )
-SELECT p.id FROM stet.passages p, asked
-WHERE p.words @@ asked.query
-ORDER BY ts_rank_cd(p.words, asked.query, 1) DESC, p.id LIMIT %(limit)s
+SELECT found.id FROM found JOIN rarity USING (lexeme), readable
+GROUP BY found.id
+ORDER BY sum(weight * times * 2.2 / (times + 1.2 * (0.25 + 0.75 * found.size / readable.size))) DESC, found.id
+LIMIT %(limit)s
 """
 # Compares the question with every readable passage. At this size that takes a few milliseconds and misses nothing.
 # shortcut: no vector index, add one above about 50,000 passages (docs/decisions/0004-exact-vector-search.md)
@@ -94,6 +107,19 @@ def details(conn: Connection, passages: list[int]) -> list[Hit]:
     with conn.cursor(row_factory=class_row(Hit)) as cursor:
         rows = {hit.passage_id: hit for hit in cursor.execute(DETAILS_SQL, (passages,))}
     return [rows[p] for p in passages if p in rows]
+
+
+class WrongModel(Exception):
+    pass
+
+
+def check_model(conn: Connection, name: str) -> None:
+    """Without this, a search by meaning would quietly return nonsense after a change of model."""
+    row = conn.execute("SELECT stet.embedding_models()").fetchone()
+    if row and set(row[0]) - {name}:
+        raise WrongModel(
+            f"The database holds vectors from {', '.join(row[0])}. This server uses {name}. Load again."
+        )
 
 
 class Search:

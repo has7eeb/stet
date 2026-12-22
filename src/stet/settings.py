@@ -13,6 +13,10 @@ class Settings(BaseSettings):
     owner_url: SecretStr | None = None
     # The live server's login. It can read only what the row rules allow.
     app_url: SecretStr | None = None
+    # Without this key no paid model is ever called. It is never read from any other place, so nobody pays by accident.
+    anthropic_key: SecretStr | None = None
+    # How many servers stand between the visitor and this one. Cloud Run is one. It decides which address is believed.
+    proxies: int = 0
 
 
 @lru_cache

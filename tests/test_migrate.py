@@ -23,3 +23,14 @@ def test_an_applied_file_that_was_edited_later_is_an_error(owner_url):
             conn.execute(
                 "UPDATE public.stet_migrations SET sha256 = %s WHERE name = '001_core.sql'", (before,)
             )
+
+
+def test_an_owner_that_the_access_rules_would_stop_is_told_so(owner_url):
+    """Such an owner would load documents and then see none of them."""
+    with psycopg.connect(owner_url, autocommit=True) as conn:
+        conn.execute("CREATE ROLE stet_weak LOGIN PASSWORD 'local-weak-only'")
+        try:
+            with pytest.raises(RuntimeError, match="BYPASSRLS"):
+                module.migrate(owner_url.replace("stet_owner:local-owner-only", "stet_weak:local-weak-only"))
+        finally:
+            conn.execute("DROP ROLE stet_weak")

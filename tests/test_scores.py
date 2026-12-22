@@ -2,7 +2,7 @@
 
 import pytest
 
-from stet.evaluate.scores import first_right, share, spread
+from stet.evaluate.scores import changes, first_right, mean_reciprocal, percentile, share, spread
 
 
 def test_position_of_the_first_right_passage():
@@ -29,3 +29,19 @@ def test_spread_matches_the_published_wilson_example():
     # 8 right out of 10 at 95%: Wilson's interval is 0.490 to 0.943.
     low, high = spread(8, 10)
     assert (round(low, 3), round(high, 3)) == (0.490, 0.943)
+
+
+def test_mean_reciprocal_rewards_a_high_place():
+    # First place gives 1, second gives 1/2, and beyond the tenth or not found gives 0
+    assert mean_reciprocal([1, 2, 11, None], within=10) == pytest.approx((1 + 0.5) / 4)
+
+
+def test_changes_counts_what_a_step_fixed_and_what_it_broke():
+    before, after = [None, 12, 3, 4, None], [2, 9, 3, 40, None]
+    assert changes(before, after, within=10) == {"fixed": 2, "broke": 1}
+
+
+def test_percentile_is_a_time_that_really_happened():
+    assert percentile([10, 20, 30, 40], 0.5) == 20
+    assert percentile(list(range(1, 101)), 0.95) == 95
+    assert percentile([7], 0.95) == 7

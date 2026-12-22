@@ -12,6 +12,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
+from typing import Literal
 
 from stet.ingest.model import Block, Document, Version
 from stet.ingest.readers import read_html, read_pdf
@@ -23,7 +24,10 @@ GOVUK = "https://www.gov.uk"
 TENDERS = "https://www.find-tender.service.gov.uk"
 
 # What the publisher's own list headings mean. A heading that is not here gives no status.
-STATUS = {"Out of date procurement policy notes": "out of date", "Procurement Act 2023 PPNs": "current"}
+STATUS: dict[str, Literal["current", "out of date"]] = {
+    "Out of date procurement policy notes": "out of date",
+    "Procurement Act 2023 PPNs": "current",
+}
 STAFF_GUIDES = [
     "holiday-entitlement-rights",
     "employers-sick-pay",
