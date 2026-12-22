@@ -1,4 +1,5 @@
 """The most important tests in the project: the database itself must refuse hidden rows."""
+
 import psycopg
 import pytest
 
@@ -65,7 +66,9 @@ def test_a_passage_cannot_be_given_a_wider_group_than_its_document(world):
 
 def test_a_document_without_a_group_is_refused(world):
     with pytest.raises(psycopg.errors.NotNullViolation):
-        world.execute("INSERT INTO stet.documents (workspace_id, source_id, key, title) VALUES (1, 1, 'x', 'x')")
+        world.execute(
+            "INSERT INTO stet.documents (workspace_id, source_id, key, title) VALUES (1, 1, 'x', 'x')"
+        )
 
 
 @pytest.mark.parametrize(
@@ -79,13 +82,44 @@ def test_a_document_without_a_group_is_refused(world):
     ],
 )
 def test_the_app_login_cannot_change_access(pool, world, sql):
-    with pytest.raises(psycopg.errors.InsufficientPrivilege), user_session(pool, user_id=1, workspace_id=1) as conn:
+    with (
+        pytest.raises(psycopg.errors.InsufficientPrivilege),
+        user_session(pool, user_id=1, workspace_id=1) as conn,
+    ):
         conn.execute(sql)
 
 
 def test_the_app_login_cannot_skip_row_rules(owner):
-    row = owner.execute("SELECT rolsuper, rolbypassrls, rolcreaterole FROM pg_roles WHERE rolname = 'stet_app'").fetchone()
+    row = owner.execute(
+        "SELECT rolsuper, rolbypassrls, rolcreaterole FROM pg_roles WHERE rolname = 'stet_app'"
+    ).fetchone()
     assert row == (False, False, False)
+
+
+def test_every_table_the_app_can_read_has_forced_row_rules(owner):
+    """Found by review: names of people and workspaces were readable by anyone. Covers tables added later too."""
+    rows = owner.execute(
+        """SELECT c.relname, c.relrowsecurity AND c.relforcerowsecurity FROM pg_class c
+           WHERE c.relnamespace = 'stet'::regnamespace AND c.relkind IN ('r', 'v', 'm', 'p')
+             AND has_table_privilege('stet_app', c.oid, 'SELECT')"""
+    ).fetchall()
+    assert len(rows) >= 7
+    assert [name for name, forced in rows if not forced] == []
+
+
+def test_people_are_hidden_except_yourself_and_demo_accounts(pool, world):
+    world.execute("UPDATE stet.users SET is_demo = (key = 'marcus')")
+    with pool.connection() as conn:
+        assert {r[0] for r in conn.execute("SELECT key FROM stet.users")} == {"marcus"}
+    with user_session(pool, user_id=1, workspace_id=1) as conn:
+        assert {r[0] for r in conn.execute("SELECT key FROM stet.users")} == {"priya", "marcus"}
+
+
+def test_a_workspace_is_hidden_from_people_outside_it(pool, world):
+    with user_session(pool, user_id=1, workspace_id=1) as conn:
+        assert {r[0] for r in conn.execute("SELECT key FROM stet.workspaces")} == {"bids"}
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        assert {r[0] for r in conn.execute("SELECT key FROM stet.workspaces")} == {"bids", "hr"}
 
 
 def test_every_table_with_an_access_group_has_forced_row_rules(owner):

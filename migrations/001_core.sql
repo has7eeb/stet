@@ -18,7 +18,9 @@ CREATE TABLE stet.users (
   id           int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   key          text NOT NULL UNIQUE,
   display_name text NOT NULL,
-  role_label   text NOT NULL
+  role_label   text NOT NULL,
+  -- Demo accounts can be listed and chosen without signing in. Never set this for a real person.
+  is_demo      boolean NOT NULL DEFAULT false
 );
 
 CREATE TABLE stet.access_groups (
@@ -141,6 +143,22 @@ BEGIN
   END LOOP;
 END $$;
 
+ALTER TABLE stet.users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE stet.users FORCE ROW LEVEL SECURITY;
+CREATE POLICY self_or_demo ON stet.users FOR SELECT TO stet_app
+  USING (is_demo OR id = stet.current_user_id());
+
+ALTER TABLE stet.access_groups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE stet.access_groups FORCE ROW LEVEL SECURITY;
+CREATE POLICY own_groups ON stet.access_groups FOR SELECT TO stet_app
+  USING (id = ANY ((SELECT stet.readable_groups())::int[]));
+
+-- A person can see that a workspace exists only when they belong to a group in it.
+ALTER TABLE stet.workspaces ENABLE ROW LEVEL SECURITY;
+ALTER TABLE stet.workspaces FORCE ROW LEVEL SECURITY;
+CREATE POLICY member_of ON stet.workspaces FOR SELECT TO stet_app
+  USING (EXISTS (SELECT 1 FROM stet.access_groups g WHERE g.workspace_id = workspaces.id));
+
 -- A source is listed only when the person can open at least one document in it.
 ALTER TABLE stet.sources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE stet.sources FORCE ROW LEVEL SECURITY;
@@ -149,5 +167,5 @@ CREATE POLICY has_readable_document ON stet.sources FOR SELECT TO stet_app
          AND EXISTS (SELECT 1 FROM stet.documents d WHERE d.source_id = sources.id));
 
 GRANT USAGE ON SCHEMA stet TO stet_app;
-GRANT SELECT ON stet.workspaces, stet.users, stet.memberships, stet.sources,
+GRANT SELECT ON stet.workspaces, stet.users, stet.access_groups, stet.memberships, stet.sources,
   stet.documents, stet.document_versions, stet.passages TO stet_app;

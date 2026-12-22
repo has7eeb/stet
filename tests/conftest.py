@@ -1,4 +1,5 @@
 """A fresh database for each test run, with two workspaces and a few people."""
+
 import os
 
 import psycopg

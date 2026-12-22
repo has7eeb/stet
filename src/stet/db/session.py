@@ -1,4 +1,5 @@
 """The only way the live application reads documents: as one person, in one workspace, for one transaction."""
+
 from collections.abc import Iterator
 from contextlib import contextmanager
 
