@@ -1,4 +1,7 @@
-"""Puts documents into the database. The list given for a source is complete: anything missing from it is removed."""
+"""Puts documents into the database.
+
+The list given is the complete content of a workspace. A document that is no longer in the list is removed.
+"""
 
 import hashlib
 from collections import Counter
@@ -55,9 +58,8 @@ def load(
             if d.source not in sources:
                 raise LoadError(f"{d.key}: this workspace has no source called {d.source}")
 
-        touched = [sources[s] for s in {d.source for d in documents}]
         rows = conn.execute(
-            "SELECT key, content_sha256 FROM stet.documents WHERE source_id = ANY(%s)", (touched,)
+            "SELECT key, content_sha256 FROM stet.documents WHERE workspace_id = %s", here
         ).fetchall()
         stored, report = dict(rows), Report()
         prints = {
@@ -114,7 +116,7 @@ def load(
             ) as copy:
                 for row, vector in zip(waiting, vectors, strict=True):
                     copy.write_row((*row, as_text(vector)))
-        conn.execute("UPDATE stet.sources SET last_checked_at = now() WHERE id = ANY(%s)", (touched,))
+        conn.execute("UPDATE stet.sources SET last_checked_at = now() WHERE workspace_id = %s", here)
         report.passages = len(waiting)
     return report
 
@@ -151,6 +153,7 @@ def setup_workspaces(conn: Connection, config: dict) -> None:
                     " SET name = excluded.name, kind = excluded.kind, authority = excluded.authority",
                     (workspace_id, s, about["name"], about["kind"], about["authority"]),
                 )
+        conn.execute("DELETE FROM stet.users WHERE NOT key = ANY(%s)", (list(config["people"]),))
         for key, person in config["people"].items():
             if unknown := [g for g in person["groups"] if g not in groups]:
                 raise LoadError(f"{key}: there is no access group called {', '.join(unknown)}")

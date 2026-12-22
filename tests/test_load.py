@@ -56,6 +56,22 @@ def test_a_document_missing_from_its_source_is_removed(pool, world):
     assert texts(pool) == {"one"}
 
 
+def test_a_source_that_became_empty_is_emptied_here_too(pool, world):
+    """Found by review: the load used to look only at sources that still had documents."""
+    world.execute(
+        "INSERT INTO stet.sources (workspace_id, key, name, kind, authority) VALUES (1, 'wiki', 'Wiki', 'wiki', 4)"
+    )
+    run(world, doc("a", "one"), doc("b", "two", source="wiki"))
+    assert run(world, doc("a", "one")).removed == 1
+    assert texts(pool) == {"one"}
+
+
+def test_loading_one_workspace_leaves_the_other_alone(pool, world):
+    run(world, doc())
+    with user_session(pool, user_id=2, workspace_id=2) as conn:
+        assert conn.execute("SELECT count(*) FROM stet.passages").fetchone()[0] == 1
+
+
 def test_an_unknown_access_group_stops_the_whole_load(pool, world):
     run(world, doc("a", "one"))
     with pytest.raises(LoadError, match="nobody"):
@@ -101,6 +117,12 @@ def test_workspaces_can_be_set_up_twice_and_removed_access_is_removed(world):
     changed = CONFIG | {"people": {"ann": {"name": "Ann", "role": "Boss", "groups": ["all"]}}}
     setup_workspaces(world, changed)
     assert member_of(world) == {"all"}
+
+
+def test_a_person_removed_from_the_file_is_removed(world):
+    setup_workspaces(world, CONFIG)
+    setup_workspaces(world, CONFIG | {"people": {}})
+    assert world.execute("SELECT count(*) FROM stet.users").fetchone()[0] == 0
 
 
 def test_a_person_in_an_unknown_group_is_refused(world):

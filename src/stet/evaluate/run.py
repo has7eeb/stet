@@ -13,6 +13,7 @@ from pathlib import Path
 from statistics import median
 
 import psycopg
+from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
 from stet.db.session import user_session
@@ -59,7 +60,7 @@ def measure(name: str) -> dict:
     search = Search(embedder, reranker)
     with (
         psycopg.connect(urls.owner_url.get_secret_value()) as owner,
-        ConnectionPool(urls.app_url.get_secret_value(), min_size=1, max_size=2) as pool,
+        ConnectionPool[Connection](urls.app_url.get_secret_value(), min_size=1, max_size=2) as pool,
     ):
         people = dict(owner.execute("SELECT key, id FROM stet.users").fetchall())
         workspaces = dict(owner.execute("SELECT key, id FROM stet.workspaces").fetchall())
@@ -110,7 +111,7 @@ def main(name: str, *rest: str) -> None:
     result = measure(name)
     commit = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT, check=False
-    )  # noqa: S607
+    )
     result = {
         "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
         "commit": commit.stdout.strip(),
