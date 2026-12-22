@@ -31,6 +31,7 @@ class Hit:
     version: str
     heading: str
     page: int | None
+    ordinal: int
     body: str
     context: str
     source: str
@@ -68,7 +69,7 @@ ORDER BY ts_rank_cd(p.words, asked.query, 1) DESC, p.id LIMIT %(limit)s
 # shortcut: no vector index, add one above about 50,000 passages (docs/decisions/0004-exact-vector-search.md)
 MEANING_SQL = "SELECT id FROM stet.passages ORDER BY embedding <=> %s::vector, id LIMIT %s"
 DETAILS_SQL = """
-SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.body, p.context,
+SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.ordinal, p.body, p.context,
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
        v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note
 FROM stet.passages p
