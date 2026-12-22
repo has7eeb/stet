@@ -1,0 +1,23 @@
+# secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+# web
+node_modules/
+web/dist/
+# downloaded models, caches and local work
+/models/
+/cache/
+/.superpowers/
+*.log
+.DS_Store
+Thumbs.db
