@@ -1,0 +1,1836 @@
+{
+ "fetched_on": "2026-12-22",
+ "licence": "Open Government Licence v3.0",
+ "changes_made": "Page furniture removed. Email addresses and phone numbers removed.",
+ "documents": [
+  {
+   "key": "govuk-procurement/ppn-001-sme-and-vcse-procurement-spend-targets",
+   "title": "PPN 001: SME and VCSE procurement spend targets",
+   "url": "https://www.gov.uk/government/publications/ppn-001-sme-and-vcse-procurement-spend-targets",
+   "sha256": "f1a511ad23e7a91eee44d5aecea113f68e310a5c03668c54402d861e01cfebb9"
+  },
+  {
+   "key": "govuk-procurement/ppn-002-taking-account-of-social-value-in-the-award-of-contracts",
+   "title": "PPN 002: Taking account of social value in the award of contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-002-taking-account-of-social-value-in-the-award-of-contracts",
+   "sha256": "40d7d588290f91fa465d980bdeff5bda3cee4cd62f4a4c97eb9dd75c67c509a8"
+  },
+  {
+   "key": "govuk-procurement/ppn-003-the-public-services-social-value-act-2012",
+   "title": "PPN 003: The Public Services (Social Value) Act 2012",
+   "url": "https://www.gov.uk/government/publications/ppn-003-the-public-services-social-value-act-2012",
+   "sha256": "c8484f89806f2c881ee0dbc99523334053e85dc20e801ea530a5821530621fab"
+  },
+  {
+   "key": "govuk-procurement/ppn-004-open-book-contract-management",
+   "title": "PPN 004: Open Book Contract Management",
+   "url": "https://www.gov.uk/government/publications/ppn-004-open-book-contract-management",
+   "sha256": "6dcb20d33071ce9014f9f0225a4f95b9787e4fcce2735ec8959a8de0667c1032"
+  },
+  {
+   "key": "govuk-procurement/ppn-005-reserving-below-threshold-procurements",
+   "title": "PPN 005: Reserving below threshold procurements",
+   "url": "https://www.gov.uk/government/publications/ppn-005-reserving-below-threshold-procurements",
+   "sha256": "cc18dbf47a14d764d03b429ea86df540e697df11a42aa040a100b3da0e4bc522"
+  },
+  {
+   "key": "govuk-procurement/ppn-006-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts",
+   "title": "PPN 006: Taking account of Carbon Reduction Plans in the procurement of major government contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-006-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts",
+   "sha256": "f7c5a00fd869ff7ca6ce692344bb212785ad86725c777a59730fe1b64f5028d5"
+  },
+  {
+   "key": "govuk-procurement/ppn-007-contracts-with-russia-and-belarus",
+   "title": "PPN 007: Contracts with Russia and Belarus",
+   "url": "https://www.gov.uk/government/publications/ppn-007-contracts-with-russia-and-belarus",
+   "sha256": "d25553c369358520f9e6dfcec622292247b9ad25b808e6435245c6b5c22d57c0"
+  },
+  {
+   "key": "govuk-procurement/ppn-008-armed-forces-covenant",
+   "title": "PPN 008: Armed Forces Covenant",
+   "url": "https://www.gov.uk/government/publications/ppn-008-armed-forces-covenant",
+   "sha256": "b1f0a6d4e9db5378d2c952c32245ff420408e888783cbd89dfd7a2ba4a0b73da"
+  },
+  {
+   "key": "govuk-procurement/ppn-009-tackling-modern-slavery-in-government-supply-chains",
+   "title": "PPN 009: Tackling modern slavery in government supply chains",
+   "url": "https://www.gov.uk/government/publications/ppn-009-tackling-modern-slavery-in-government-supply-chains",
+   "sha256": "7815c35e8a773dd0a953937a35d065c5b105f6701e4a6ffb7c71e9f4cbe6064f"
+  },
+  {
+   "key": "govuk-procurement/ppn-011-the-commercial-playbooks",
+   "title": "PPN 011: The Commercial Playbooks",
+   "url": "https://www.gov.uk/government/publications/ppn-011-the-commercial-playbooks",
+   "sha256": "95401b8c75718e8dd6cda36f19717bc8a6d501808045500f40da869bb72bbd85"
+  },
+  {
+   "key": "govuk-procurement/ppn-012-security-classifications-policy",
+   "title": "PPN 012: Security Classifications Policy",
+   "url": "https://www.gov.uk/government/publications/ppn-012-security-classifications-policy",
+   "sha256": "dd4fa3af3098f93b81e0cd4122c4bcd45e428f4f837d50bd42126c272b2cefd9"
+  },
+  {
+   "key": "govuk-procurement/ppn-013-using-standard-contracts",
+   "title": "PPN 013: Using standard contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-013-using-standard-contracts",
+   "sha256": "2a683b6a4bb872acf9e9344ddb6b20eab2e1c58080d7d3ae1e6ac6ed0537946d"
+  },
+  {
+   "key": "govuk-procurement/ppn-014-cyber-essentials-scheme",
+   "title": "PPN 014: Cyber essentials scheme",
+   "url": "https://www.gov.uk/government/publications/ppn-014-cyber-essentials-scheme",
+   "sha256": "db0d57ffbb24b68dfb6052b8e174a5946008ef51c6acc2882123f97dfdb288da"
+  },
+  {
+   "key": "govuk-procurement/ppn-016-carbon-reduction-contract-schedule",
+   "title": "PPN 016: Carbon Reduction Contract Schedule",
+   "url": "https://www.gov.uk/government/publications/ppn-016-carbon-reduction-contract-schedule",
+   "sha256": "33e37910ac6a4be393fad64c2ce345e016027af32a1013494b9c9e7d314a9241"
+  },
+  {
+   "key": "govuk-procurement/ppn-017-improving-transparency-of-ai-use-in-procurement",
+   "title": "PPN 017: Improving transparency of AI use in procurement",
+   "url": "https://www.gov.uk/government/publications/ppn-017-improving-transparency-of-ai-use-in-procurement",
+   "sha256": "cd9c0be33dc2e47e97cc4f29c2f2f81ee6d93af9f350b890ce8b8010e0b27c64"
+  },
+  {
+   "key": "govuk-procurement/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts",
+   "title": "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts",
+   "sha256": "c8a604696ef4d7152826e4586cfab4227c01f7da867dc61df92ecb79a0e6ba2a"
+  },
+  {
+   "key": "govuk-procurement/ppn-019-requirements-to-publish-on-contracts-finder",
+   "title": "PPN 019: Requirements to publish on Contracts Finder",
+   "url": "https://www.gov.uk/government/publications/ppn-019-requirements-to-publish-on-contracts-finder",
+   "sha256": "015b4723235acad8286cbf17c39f9dce5e78a3546fb376f9317980036730ef3b"
+  },
+  {
+   "key": "govuk-procurement/ppn-020-guidance-on-data-protection-legislation",
+   "title": "PPN 020: Guidance on data protection legislation",
+   "url": "https://www.gov.uk/government/publications/ppn-020-guidance-on-data-protection-legislation",
+   "sha256": "4035f17c4ee4894366f5b075eb26b3e233be0bdd52aa23ebd18b982c7a31af48"
+  },
+  {
+   "key": "govuk-procurement/ppn-021-payment-spot-checks-in-public-sub-contracts",
+   "title": "PPN 021: Payment Spot Checks in Public Sub-Contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-021-payment-spot-checks-in-public-sub-contracts",
+   "sha256": "c1d82b6e278cfd49ad2421fc6917d519f3a0f02e01eba44f4b8dfb1a33392e61"
+  },
+  {
+   "key": "govuk-procurement/ppn-022-procuring-steel-in-government-contracts",
+   "title": "PPN 022: Procuring steel in government contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-022-procuring-steel-in-government-contracts",
+   "sha256": "1c90cb54d89231e86d376836c4e7835d879bf535db282964d4b664312e620910"
+  },
+  {
+   "key": "govuk-procurement/ppn-023-2026-threshold-amounts",
+   "title": "PPN 023: 2026 Threshold Amounts",
+   "url": "https://www.gov.uk/government/publications/ppn-023-2026-threshold-amounts",
+   "sha256": "d44786b5cf5bd84b86445019435755dd7c290a19837102b025447a58f0e824fc"
+  },
+  {
+   "key": "govuk-procurement/ppn-024-the-public-interest-test-and-insourcing-strategy",
+   "title": "PPN 024: The Public Interest Test and Insourcing Strategy",
+   "url": "https://www.gov.uk/government/publications/ppn-024-the-public-interest-test-and-insourcing-strategy",
+   "sha256": "60d8808289aed7947d2fd0d710820096472473fa078656fe05712d22c0f80b36"
+  },
+  {
+   "key": "govuk-procurement/ppn-025-protecting-the-uks-national-security-through-public-procurement",
+   "title": "PPN 025: Protecting the UK’s national security through public procurement",
+   "url": "https://www.gov.uk/government/publications/ppn-025-protecting-the-uks-national-security-through-public-procurement",
+   "sha256": "c63167986481bc4a5dba1875914b3f1602248cdfe17badef1f2b8ff44540d5cb"
+  },
+  {
+   "key": "govuk-procurement/ppn-026-the-social-value-model",
+   "title": "PPN 026: The social value model",
+   "url": "https://www.gov.uk/government/publications/ppn-026-the-social-value-model",
+   "sha256": "a1f412574cd51bcee57e039b1a8307034b07a5d9f9e543ecd5511619fb2fb04e"
+  },
+  {
+   "key": "govuk-procurement/ppn-0324-standard-selection-questionnaire-sq",
+   "title": "PPN 03/24: Standard Selection Questionnaire (SQ)",
+   "url": "https://www.gov.uk/government/publications/ppn-0324-standard-selection-questionnaire-sq",
+   "sha256": "f2ade1050a80255990116bedee55e788994601639ab900581bb9617b88904a0b"
+  },
+  {
+   "key": "govuk-procurement/ppn-0224-improving-transparency-of-ai-use-in-procurement",
+   "title": "PPN 02/24 Improving Transparency of AI use in Procurement",
+   "url": "https://www.gov.uk/government/publications/ppn-0224-improving-transparency-of-ai-use-in-procurement",
+   "sha256": "8c3170e27b67d0e23728a8e1668ffcc45715d721e488cbfebc6d51afa6badda2"
+  },
+  {
+   "key": "govuk-procurement/ppn-0124-carbon-reduction-contract-schedule",
+   "title": "PPN 01/24 Carbon Reduction Contract Schedule",
+   "url": "https://www.gov.uk/government/publications/ppn-0124-carbon-reduction-contract-schedule",
+   "sha256": "ee5d3c3d94f06c3087549c8a53fb919ff710cbb851d75e82814b60daf48ab37b"
+  },
+  {
+   "key": "govuk-procurement/ppn-1223-north-macedonia-accession-to-the-agreement-on-government-procurement-cpv-code-amendments",
+   "title": "PPN 12/23: North Macedonia Accession to the Agreement on Government Procurement & CPV Code Amendments",
+   "url": "https://www.gov.uk/government/publications/ppn-1223-north-macedonia-accession-to-the-agreement-on-government-procurement-cpv-code-amendments",
+   "sha256": "cafa1bd2c9ec85a4e786509d1834ff15ba6cb9026bf2169af64c5c40a28f2f4c"
+  },
+  {
+   "key": "govuk-procurement/ppn-1123-new-thresholds",
+   "title": "PPN 11/23: New Thresholds",
+   "url": "https://www.gov.uk/government/publications/ppn-1123-new-thresholds",
+   "sha256": "eb3027bd0c21bd4d8a1358065fc0084affd75313ae82164b1f0a1ea5f5e7662a"
+  },
+  {
+   "key": "govuk-procurement/ppn-1023-taking-account-of-a-bidders-approach-to-payment-in-the-procurement-of-major-contracts",
+   "title": "PPN 10/23: Taking account of a bidder’s approach to payment in the procurement of major contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-1023-taking-account-of-a-bidders-approach-to-payment-in-the-procurement-of-major-contracts",
+   "sha256": "8a431fe3e64746db4a4f018eedbec79d699f443f8d45afc993dd27750acba8e9"
+  },
+  {
+   "key": "govuk-procurement/ppn-0923-updates-to-the-cyber-essentials-scheme",
+   "title": "PPN 09/23: Updates to the Cyber Essentials Scheme",
+   "url": "https://www.gov.uk/government/publications/ppn-0923-updates-to-the-cyber-essentials-scheme",
+   "sha256": "d5a6ce68d5ab7704d242fe2843825dd07bd339d46d13a119f50a16f05b4cc2f6"
+  },
+  {
+   "key": "govuk-procurement/ppn-0823-using-standard-contacts",
+   "title": "PPN 08/23: Using Standard Contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-0823-using-standard-contacts",
+   "sha256": "ec7287785710b7b50b264217dc8d351e21feacdb4dca37ef1bb5eaac21f78531"
+  },
+  {
+   "key": "govuk-procurement/ppn-0723-security-classifications-policy",
+   "title": "PPN 07/23: Security Classifications Policy",
+   "url": "https://www.gov.uk/government/publications/ppn-0723-security-classifications-policy",
+   "sha256": "cf9af1aeb956cc36e598ab2092f490615d0210be057171962b07062629787cdb"
+  },
+  {
+   "key": "govuk-procurement/ppn-0623-the-commercial-playbooks",
+   "title": "PPN 06/23 The Commercial Playbooks",
+   "url": "https://www.gov.uk/government/publications/ppn-0623-the-commercial-playbooks",
+   "sha256": "45cb51ec3bfad94907144bce3e236919bd357c192b8b62cb1367d29e077bd6ef"
+  },
+  {
+   "key": "govuk-procurement/ppn-0523-implementing-new-free-trade-agreements",
+   "title": "PPN 05/23: Implementing new Free Trade Agreements",
+   "url": "https://www.gov.uk/government/publications/ppn-0523-implementing-new-free-trade-agreements",
+   "sha256": "f8b1bc628ce5864b3181d9437a1504c2024e806d3d9f783789f50bfc2ef9aab1"
+  },
+  {
+   "key": "govuk-procurement/ppn-0423-procuring-steel-in-government-contracts",
+   "title": "PPN 04/23: Procuring Steel in Government Contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-0423-procuring-steel-in-government-contracts",
+   "sha256": "b30af21291aa6501c5220d0ce4fd3817130fa61af63cc266a07dae5bb1616b8e"
+  },
+  {
+   "key": "govuk-procurement/ppn-0223-tackling-modern-slavery-in-government-supply-chains",
+   "title": "PPN 02/23: Tackling Modern Slavery in Government Supply Chains",
+   "url": "https://www.gov.uk/government/publications/ppn-0223-tackling-modern-slavery-in-government-supply-chains",
+   "sha256": "bbd63e2db3242ac961deba18c3dd92a128919c5c75db0f1c32e0a430c038ac37"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0122-contracts-with-suppliers-from-russia-and-belarus",
+   "title": "Procurement Policy Note 01/22: contracts with suppliers from Russia and Belarus",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0122-contracts-with-suppliers-from-russia-and-belarus",
+   "sha256": "c460b28370ce379a42a1a52a38d2e3139000e90ac1adbc71cdbbe27b4eab47bd"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0921-thresholds-and-inclusion-of-vat",
+   "title": "Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0921-thresholds-and-inclusion-of-vat",
+   "sha256": "be7db5f6472992ffec8e5f3823807ba804d5a00b2399318c43d5b376ee14cbfd"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0421-applying-exclusions-in-public-procurement-managing-conflicts-of-interest-and-whistleblowing",
+   "title": "Procurement Policy Note 04/21: Applying Exclusions in Public Procurement, Managing Conflicts of Interest and Whistleblowing",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0421-applying-exclusions-in-public-procurement-managing-conflicts-of-interest-and-whistleblowing",
+   "sha256": "4f60f54270d1fe1eaabb040f8dd0f1554dd5a4f9c5ef375284b1814553e5840b"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0621-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts",
+   "title": "Procurement Policy Note 06/21: Taking account of Carbon Reduction Plans in the procurement of major government contracts",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0621-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts",
+   "sha256": "8da9559e119bdf6cce29968052a85ca5d8a4e60599f71574e57a6f1db092eaac"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0221-the-wto-gpa-and-the-uk-eu-tca",
+   "title": "Procurement Policy Note 02/21: The WTO GPA and the UK-EU TCA",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0221-the-wto-gpa-and-the-uk-eu-tca",
+   "sha256": "177cc376eab546aa4c0617b051d2fb3af9266e6cafe91194e9682ae623c2a28b"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0121-procurement-in-an-emergency",
+   "title": "Procurement Policy Note 01/21: Procurement in an Emergency",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0121-procurement-in-an-emergency",
+   "sha256": "debf93fe88100370ac68f9b0f7bba07b7975a703193133b71bc68fa94536fd18"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1120-reserving-below-threshold-procurements",
+   "title": "Procurement Policy Note 11/20: Reserving below threshold procurements",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1120-reserving-below-threshold-procurements",
+   "sha256": "dc050ff681221208c282a72a643c7e59ee67f0738c102ba811eb4db7cbeeeb79"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0820-introduction-of-find-a-tender",
+   "title": "Procurement Policy Note 08/20 - Introduction of Find a Tender",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0820-introduction-of-find-a-tender",
+   "sha256": "516fcd17d0e2aa91fd31d4af2f731b838fc1a910139222c93bec37c61376ffe8"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0620-taking-account-of-social-value-in-the-award-of-central-government-contracts",
+   "title": "Procurement Policy Note 06/20 – taking account of social value in the award of central government contracts",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0620-taking-account-of-social-value-in-the-award-of-central-government-contracts",
+   "sha256": "621317abee1a0cff07f361192d8b10419908b70b87972517e983d014433f42e5"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0319-the-public-procurement-electronic-invoices-etc-regulations",
+   "title": "Procurement Policy Note 03/19: The Public Procurement (Electronic Invoices etc.) Regulations",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0319-the-public-procurement-electronic-invoices-etc-regulations",
+   "sha256": "647f23926aa9f388681435ee5706b0dcb8803ed151e6021623407aa059ed4b14"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0616-armed-forces-covenant",
+   "title": "Procurement policy note 06/16: Armed Forces Covenant",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0616-armed-forces-covenant",
+   "sha256": "c16ac1fcfeebf69bb16876a678c2f60483e5f020a2970cc0747f6c3ffc77d92f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0516-open-book-contact-management",
+   "title": "Procurement policy note 05/16: Open book contract management",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0516-open-book-contact-management",
+   "sha256": "da5b3d3ff6e256d02f6fae82548e9dce244b7c1ecf4c3a9ce9466d5c3f0fb409"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0316-publication-of-payment-performance-statistics",
+   "title": "Procurement policy note 03/16: publication of payment performance statistics",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0316-publication-of-payment-performance-statistics",
+   "sha256": "04ed4d865893312d6727269ef314d65d0f11135e1cc16a3e305f578585e2e177"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0216-utilities-contracts-regulations-2016-and-concession-contracts-regulations-2016",
+   "title": "Procurement policy note 02/16: Utilities Contracts Regulations 2016 and Concession Contracts Regulations 2016",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0216-utilities-contracts-regulations-2016-and-concession-contracts-regulations-2016",
+   "sha256": "a79594a133f826e70c15b0bdb47e7c587a32ebdd95f7b5181db01337f1dde15a"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0116-complying-with-international-obligations",
+   "title": "Procurement Policy Note 01/16: complying with international obligations",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0116-complying-with-international-obligations",
+   "sha256": "edc8b2c014d75ec5218a9d2bc2e9aa0b0ba76be22ef793a6c2e55af34a71aa82"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1215-availability-of-procurement-procedures-decision-tree",
+   "title": "Procurement Policy Note 12/15: Availability of Procurement Procedures (Decision Tree)",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1215-availability-of-procurement-procedures-decision-tree",
+   "sha256": "420808b95c8ed44c1530b1b0c94d8de4ec316b812c7d864148079467f2ca49cf"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1115-unstructured-electronic-invoices",
+   "title": "Procurement policy note 11/15: unstructured electronic invoices",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1115-unstructured-electronic-invoices",
+   "sha256": "1a87a6f24ec7d17ec2bb435212c4451f7b5523467f6491ad0ce6fc00b3ac7ac7"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0915-assisting-with-procurement-investigations",
+   "title": "Procurement policy note 09/15: assisting with procurement investigations",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0915-assisting-with-procurement-investigations",
+   "sha256": "f3f8c51c41df6171a6235658839dbc036184e8559b98cc70fc50f46c5413892f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0815-tax-arrangements-of-appointees",
+   "title": "Procurement Policy Note 08/15: tax arrangements of appointees",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0815-tax-arrangements-of-appointees",
+   "sha256": "c1e058e59f2d007b6ff5b28d1a8134c5e78e0880511b74fe32d0b6f461a93313"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0515-prompt-payment-and-performance-reporting",
+   "title": "Procurement Policy Note 05/15: prompt payment and performance reporting",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0515-prompt-payment-and-performance-reporting",
+   "sha256": "ca67e5a9025fa10b3a15f6c694b9c3e16bbbe3251ddc904f4becaba1b72cfbf1"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0415-taking-account-of-suppliers-past-performance",
+   "title": "Procurement Policy Note 04/15: taking account of suppliers’ past performance",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0415-taking-account-of-suppliers-past-performance",
+   "sha256": "a3d39d2eda7b61345564cc3404422b18e57fb5e53332dd2c953d9e45edcdd684"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0315-reforms-to-make-public-procurement-more-accessible-to-smes",
+   "title": "Procurement Policy Note 03/15: reforms to make public procurement more accessible to SMEs",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0315-reforms-to-make-public-procurement-more-accessible-to-smes",
+   "sha256": "220e729ae29fd2d03cd8459765fe916595ff23a9a23a18760541febb69c668a6"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0215-public-contracts-regulations-2015",
+   "title": "Procurement Policy Note 02/15: Public Contracts Regulations 2015",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0215-public-contracts-regulations-2015",
+   "sha256": "423188bde95bfafe61a4adc6c33ee5b858bc565e96962039430d20a2d1a5c6dd"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1014-the-plan-for-public-procurement-of-food-and-catering",
+   "title": "Procurement Policy Note 10/14: the plan for public procurement of food and catering",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1014-the-plan-for-public-procurement-of-food-and-catering",
+   "sha256": "f7fcdc47db50d1213bfeb95ef6ea8a235c266222e93962c07c19d67219e96f81"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0914-cyber-essentials-scheme-certification",
+   "title": "Procurement Policy Note 09/14: Cyber Essentials scheme certification",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0914-cyber-essentials-scheme-certification",
+   "sha256": "f4dfe566cd203eeca4d227da2769a441480da44dc31d2807234a705bca0010dd"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0314-promoting-tax-compliance",
+   "title": "Procurement policy note 03/14: promoting tax compliance",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0314-promoting-tax-compliance",
+   "sha256": "0d95a3fc07720ac48ab67b4073ba043569ef07d7a70667c1fb994281a299ba3f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-01-13-public-sector-equality-duty",
+   "title": "Procurement policy note 01/13: public sector equality duty",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-01-13-public-sector-equality-duty",
+   "sha256": "f6bd8e824e46ab6164ba56bdf11d924395bc31f34d5e6ef764f88505a236649e"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-10-12-the-public-services-social-value-act-2012",
+   "title": "Procurement policy note 10/12: The Public Services (Social Value) Act 2012",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-10-12-the-public-services-social-value-act-2012",
+   "sha256": "ecfe961b60d7dc998fc7fe2c2ec5d599e7d5286e2b66da210da7d9bb9b7cdc98"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1114-references-and-public-procurement",
+   "title": "Procurement Policy Note 11/14: references and public procurement",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1114-references-and-public-procurement",
+   "sha256": "656f850e8798b1ab574af6447d93818a9eacf69c34b44c1cec9fc50a48694a70"
+  },
+  {
+   "key": "govuk-procurement/ppn-010-procuring-steel-in-government-contracts",
+   "title": "PPN 010: Procuring steel in government contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-010-procuring-steel-in-government-contracts",
+   "sha256": "47f6f23df60803fc147c5299eed61d7578f31a0ac3dcf784f0ef6f26f5c272f5"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0218-changes-to-data-protection-legislation-general-data-protection-regulation",
+   "title": "Procurement Policy Note 02/18: Changes to Data Protection Legislation & General Data Protection Regulation",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0218-changes-to-data-protection-legislation-general-data-protection-regulation",
+   "sha256": "a29d1b61843a2e492922ae5787d12364552a27a91c2b91223581eafe2c9d2a2b"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0317",
+   "title": "Procurement Policy Note 03/17: Changes to Data Protection Legislation & General Data Protection Regulation",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0317",
+   "sha256": "5f3f5ad9b54d9587242c9bff26685a2ecaf35ec95aefa5df52d8b52841150fd9"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1615-procuring-steel-in-major-projects",
+   "title": "Procurement Policy Note 16/15: procuring steel in major projects",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1615-procuring-steel-in-major-projects",
+   "sha256": "be661cfbc11f5f5f09eceaadfd93bdbff9d8d135038032e537440e22c9e3b9b9"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1315-increasing-the-transparency-of-contract-information",
+   "title": "Procurement Policy Note 13/15: increasing the transparency of contract information",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1315-increasing-the-transparency-of-contract-information",
+   "sha256": "777df0f6a276e1fb4f3e04e23a8ae0c25b13917c165b556d598e94414bd3a98e"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0613-promoting-tax-compliance",
+   "title": "Procurement policy note 06/13: promoting tax compliance",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0613-promoting-tax-compliance",
+   "sha256": "52178b39b8e47a4f3488769602c0ddc3076fac8b9c07c5ba3c7de5ba202bf97d"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-03-13-measures-to-promote-tax-compliance",
+   "title": "Procurement policy note 04/13: measures to promote tax compliance",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-03-13-measures-to-promote-tax-compliance",
+   "sha256": "eab7d69613e059dc134dadd36b4e6e11ae3d15475e8f650f663afa41bc64e17c"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-09-12-taking-account-of-bidders-past-performance",
+   "title": "Procurement policy note 09/12: taking account of bidders' past performance",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-09-12-taking-account-of-bidders-past-performance",
+   "sha256": "e28d23b655a648e206e54670bee2e4ffe6e996ccea3b36853cc98e7c3f50aee3"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-07-12-tax-arrangements-of-public-appointees",
+   "title": "Procurement policy note 07/12: tax arrangements of public appointees",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-07-12-tax-arrangements-of-public-appointees",
+   "sha256": "8207b2313137601e8ef764dac96cf71730fcc71000fffb260bc8626c5615560f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-01-12-use-of-pre-qualification-questionnaires",
+   "title": "Procurement policy note 01/12: use of pre-qualification questionnaires",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-01-12-use-of-pre-qualification-questionnaires",
+   "sha256": "c46738ab064cf003009a7e0b0cebc97a3de410b174fd57e6db21bf6a0d566335"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-09-11-open-standards-when-specifying-it-requirements",
+   "title": "Procurement policy note 09/11: open standards when specifying IT requirements",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-09-11-open-standards-when-specifying-it-requirements",
+   "sha256": "7b9cb85da40e24d9fbfeb2b89b611f496518b34ce31d55d46fad22eb80fb38bc"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0418-taking-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts",
+   "title": "Procurement Policy Note 04/18: Taking account of a supplier’s approach to payment in the procurement of major contracts",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0418-taking-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts",
+   "sha256": "81aba87d2b9e1a5c337c6d8a51ee1a97d4a3d1ee4ec4a7dd490b79c381987848"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-4-11-modernising-the-public-procurement-rules-and-implementing-the-defence-and-security-directive",
+   "title": "Procurement policy note 4/11: modernising the public procurement rules and implementing the defence and security directive",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-4-11-modernising-the-public-procurement-rules-and-implementing-the-defence-and-security-directive",
+   "sha256": "d1c33035bdbf01ac292a4d0db457000993f2730f158356e14ea5c4deefc0b926"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-05-11-further-measures-to-promote-small-business-procurement",
+   "title": "Procurement policy note 05/11: further measures to promote small business procurement",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-05-11-further-measures-to-promote-small-business-procurement",
+   "sha256": "f922b29e8e59c66d5b306acbfeddf2d51425c98138153183a927d4254b041ea1"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-update",
+   "title": "Procurement policy update: April 2011",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-update",
+   "sha256": "cda6087c04490832e1fc7674378e2c4d09dcbb2b6191f949a115cbc9a6f7be9f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-04-11-eu-statistics-on-public-procurement-annual-return-for-calendar-year-2010",
+   "title": "Procurement policy note 04/11: EU statistics on public procurement, annual return for calendar year 2010",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-04-11-eu-statistics-on-public-procurement-annual-return-for-calendar-year-2010",
+   "sha256": "b966f3d4b0450b1be4046587bcd793240699b04469b9b1b6c592ce360b016dc7"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-05-11-modernising-the-public-procurement-rules",
+   "title": "Procurement policy note 05/11: modernising the public procurement rules",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-05-11-modernising-the-public-procurement-rules",
+   "sha256": "590e8185921381fa1b37a182fbe1fc4523b127f80b3babbd7284a0017591a142"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-06-11-amendments-to-the-procurement-regulations-including-uniplex",
+   "title": "Procurement policy note 06/11: amendments to the procurement regulations, including 'Uniplex'",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-06-11-amendments-to-the-procurement-regulations-including-uniplex",
+   "sha256": "f19710dbaa4a77aae17c1a6fad8630c1afa47612033177c94a0052d5a57caa5c"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-8-11-procurement-of-open-source",
+   "title": "Procurement policy note 8/11: procurement of open source IT",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-8-11-procurement-of-open-source",
+   "sha256": "8ede080768535f078327b3254e2f9b3e208b801ab00b6e74b548e1a5f4aa2723"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-10-11-new-threshold-levels-for-2012-and-changes-in-the-use-of-the-accelerated-restricted-procedure",
+   "title": "Procurement policy note 10/11: new threshold levels for 2012 and changes in the use of the accelerated restricted procedure",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-10-11-new-threshold-levels-for-2012-and-changes-in-the-use-of-the-accelerated-restricted-procedure",
+   "sha256": "327a57362ad9a10ee2b97f9e47211d24d8f5f81e5dde21c9fb5bafc2588c0184"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-11-11-legislative-proposals-for-the-revised-procurement-directives-and-new-directive-on-concessions",
+   "title": "Procurement policy note 11/11: legislative proposals for the revised procurement directives and new directive on concessions",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-11-11-legislative-proposals-for-the-revised-procurement-directives-and-new-directive-on-concessions",
+   "sha256": "8e9841c4c38e582ba651a69b2517a4b17b7ec5985b3b073f2ed25edc8c1da31f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-02-12-guidance-on-ict-contracts-that-exceed-100m",
+   "title": "Procurement policy note 02/12: guidance on ICT contracts that exceed £100m",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-02-12-guidance-on-ict-contracts-that-exceed-100m",
+   "sha256": "1f8951f1c87c97693b8ad672bdc0eaa6f39944b3e38b3d7a4c4a23b5968e386e"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-03-12-european-legislative-proposal-on-third-country-access-to-the-eu-public-procurement-market",
+   "title": "Procurement policy note 03/12: European legislative proposal on third country access to the EU public procurement market",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-03-12-european-legislative-proposal-on-third-country-access-to-the-eu-public-procurement-market",
+   "sha256": "825d04937932d20a5b19414c48e4fdcd13e8f42b55493c343008ac4eb290b511"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-04-12-procurement-supporting-growth-supporting-material-for-departments",
+   "title": "Procurement policy note 04/12: procurement supporting growth, supporting material for departments",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-04-12-procurement-supporting-growth-supporting-material-for-departments",
+   "sha256": "f1477faf5cca2413902344687e341fcea7e079bcc2f17d450f1d4253ba925bb7"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-notes-05-12-and-06-12-annual-eu-statistical-data-collection-for-year-2011",
+   "title": "Procurement policy notes 05/12 and 06/12 - annual EU statistical data collection for 2011",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-notes-05-12-and-06-12-annual-eu-statistical-data-collection-for-year-2011",
+   "sha256": "9c671f2d7353595456565855f4ae3b7faeeb4ef5a5c83fbf5f241f399893b7ba"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-08-12-update-on-modernisation-of-the-european-union-procurement-rules",
+   "title": "Procurement policy note 08/12: update on modernisation of the European Union procurement rules",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-08-12-update-on-modernisation-of-the-european-union-procurement-rules",
+   "sha256": "372d452e69321e0cb5f88ad6208bd813cddefc2a2123cefc5fd6408e497245c0"
+  },
+  {
+   "key": "govuk-procurement/promoting-tax-compliance-and-procurement-procurement-policy-information-note",
+   "title": "Procurement policy note 03/13: promoting tax compliance and procurement",
+   "url": "https://www.gov.uk/government/publications/promoting-tax-compliance-and-procurement-procurement-policy-information-note",
+   "sha256": "7b9712bc385dc99b8936e830eb94110d316867f8d60d9ec0971784c2e9152750"
+  },
+  {
+   "key": "govuk-procurement/procurement-for-growth",
+   "title": "Procurement for growth",
+   "url": "https://www.gov.uk/government/publications/procurement-for-growth",
+   "sha256": "3a52fe37fce38583fb95c762c51119b2f8f862c5da341ccb4969779938e00931"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0513-modernising-eu-procurement-rules",
+   "title": "Procurement policy note 05/13: modernising EU procurement rules",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0513-modernising-eu-procurement-rules",
+   "sha256": "8ee7585c5102af6e3b92bc32572faaa95cc2905c5b55c392fd3077cb5ae51f55"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0713-eu-statistics-on-public-procurement-annual-return-for-calendar-year-2012",
+   "title": "Procurement policy note 07/13: EU statistics on public procurement annual return for calendar year 2012",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0713-eu-statistics-on-public-procurement-annual-return-for-calendar-year-2012",
+   "sha256": "9b159cd4f988d5feca515ebbb1ab8d28a3c12194178082e046303baec2373113"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0813-eu-statistics-on-utilities-sector-procurement-annual-return-for-calendar-year-2012",
+   "title": "Procurement policy note 08/13: EU statistics on utilities sector procurement annual return for calendar year 2012",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0813-eu-statistics-on-utilities-sector-procurement-annual-return-for-calendar-year-2012",
+   "sha256": "60be110f7cf0a1e45f24db99aafd1d96fa541c2288f4f91327bc69d2afabbce3"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1013-new-threshold-levels-for-2014",
+   "title": "Procurement policy note 10/13: new threshold levels for 2014",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1013-new-threshold-levels-for-2014",
+   "sha256": "f03801039683f5b9977365a283e28ae8df637102fa73cecbb079cf23743772cf"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0414-model-services-contract",
+   "title": "Procurement Policy Note 04/14: model services contract",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0414-model-services-contract",
+   "sha256": "07fd7059cb78c814ecb7f3317ca8baf38294c5479880b9737afe93a8d8f7dff8"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0614-short-form-terms-and-conditions",
+   "title": "Procurement Policy Note 06/14: short form terms and conditions",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0614-short-form-terms-and-conditions",
+   "sha256": "38042419e0732c3560b79020efd7f142591835d9c39964e6e75b3139838b695a"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0615-sustainable-skills-development-through-major-projects",
+   "title": "Procurement Policy Note 06/15: sustainable skills development through major projects",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0615-sustainable-skills-development-through-major-projects",
+   "sha256": "29cdc2c80fc7d17d261eaa3caada63359e380615dc927ca93a5b325c318aa1b8"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0715-open-standards-for-technology",
+   "title": "Procurement Policy Note 07/15: open standards for technology",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0715-open-standards-for-technology",
+   "sha256": "2bb1c90f22494b0da718c1938d0207ca949f81369dc02853893ba821cdb9c69f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1015-annual-statistical-returns-on-public-procurement-contracts-awarded-2013-and-2014",
+   "title": "Procurement policy note 10/15: annual statistical returns on public procurement contracts awarded 2013 and 2014",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1015-annual-statistical-returns-on-public-procurement-contracts-awarded-2013-and-2014",
+   "sha256": "62fa7840246059e9e3e552c50d282e81b2058d35fa8730058b283a36c9afa083"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1515-statistics-on-utilities-procurement-contracts-awarded-in-2013-and-2014",
+   "title": "Procurement Policy Note 15/15: statistics on utilities procurement contracts awarded in 2013 and 2014",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1515-statistics-on-utilities-procurement-contracts-awarded-in-2013-and-2014",
+   "sha256": "289d130b11acb779690dfb5c3b0800b89b46bc2ea30b3c7aba6c52b52889d1e9"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1715-standard-eu-forms-and-notices-for-public-procurement",
+   "title": "Procurement Policy Note 17/15: Standard EU forms and notices for public procurement",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1715-standard-eu-forms-and-notices-for-public-procurement",
+   "sha256": "aa6146fb17d31813f70f1e5516e198a6beef15480f40dde8005640751b3a286e"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1815-new-threshold-levels-2016",
+   "title": "Procurement Policy Note 18/15: New Threshold Levels 2016",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1815-new-threshold-levels-2016",
+   "sha256": "2fd520bf128f77d54de00bef480a5c7dabc52e2dedf4f93c52ff1834f29d531c"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-ppn-0416-concession-contracts-threshold",
+   "title": "Procurement policy note (PPN) 04/16: Concession contracts threshold",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-ppn-0416-concession-contracts-threshold",
+   "sha256": "d49b68536367ee6d5e313c1097ca50bcc6ca94c59c346b46b215ae8f1001740a"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1016-onerous-practices-in-procurement-and-contracting",
+   "title": "Procurement policy note 10/16: onerous practices in procurement and contracting",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1016-onerous-practices-in-procurement-and-contracting",
+   "sha256": "ed9a078bfcad3f905ebd4037cd22aa81b3f4ffc8ca6d16ca6a54073cc826e81d"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0417-new-threshold-levels-2018",
+   "title": "Procurement Policy Note 04/17: New Threshold Levels 2018",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0417-new-threshold-levels-2018",
+   "sha256": "aa0617a14c20c734c00bde4930800a609e021c8375342432cb2ecbfc3fd01569"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0318-electronic-invoicing-in-public-procurement",
+   "title": "Procurement Policy Note 03/18: Electronic invoicing in public procurement",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0318-electronic-invoicing-in-public-procurement",
+   "sha256": "3b00a93e67b85cae42de43bc06501bfafee62e9f60d430648f7193320deb8a93"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0219-preparing-for-the-uk-leaving-the-eu",
+   "title": "Procurement Policy Note 02/19: Preparing for the UK Leaving the EU",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0219-preparing-for-the-uk-leaving-the-eu",
+   "sha256": "ba86d110b49fae1e35f741b0bd1242a543761dd78ae1ceae7ab08b76e96cbc85"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-new-thresholds-2020",
+   "title": "Procurement Policy Note 06/19: New Thresholds 2020",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-new-thresholds-2020",
+   "sha256": "da1beaa22a07e651a5ab04935075d5842cf087978da4b7d073c431c56f24b1bb"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0120-responding-to-covid-19",
+   "title": "Procurement Policy Note 01/20: Responding to COVID-19",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0120-responding-to-covid-19",
+   "sha256": "e399eb42ca5829ca87e355c6c0867abb2c6a0b011a06efc5f3a9bb9d698b24da"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0220-supplier-relief-due-to-covid-19",
+   "title": "Procurement Policy Note 02/20: supplier relief due to coronavirus (COVID-19)",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0220-supplier-relief-due-to-covid-19",
+   "sha256": "e1556bc72510c39cc49302794fb54b5a72dc6b7f6063267c493a8c56a3ece638"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0320-use-of-procurement-cards-coronavirus",
+   "title": "Procurement Policy Note 03/20: Use of procurement cards - COVID-19",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0320-use-of-procurement-cards-coronavirus",
+   "sha256": "f0441f845e328ac8a59da8caaa371cf391a40758627b71ad3cddad8487d30cc9"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0420-recovery-and-transition-from-covid-19",
+   "title": "Procurement Policy Note 04/20: Recovery and Transition from COVID-19",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0420-recovery-and-transition-from-covid-19",
+   "sha256": "2698694501ed2d00ecc8948f34f7e54f007173f4ee1bbec588c95c765a808bf2"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0720-taking-account-of-a-bidders-approach-to-payment-in-the-procurement-of-major-government-contracts",
+   "title": "Procurement Policy Note 07/20 - Taking account of a bidder's approach to payment in the procurement of major government contracts",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0720-taking-account-of-a-bidders-approach-to-payment-in-the-procurement-of-major-government-contracts",
+   "sha256": "b3f880c4b1a6d829fd78b0a4e09fe1c632bda5c89c5b239ac80d6dedf3a71b8f"
+  },
+  {
+   "key": "govuk-procurement/ppn-0921-requirements-to-publish-on-contracts-finder",
+   "title": "PPN 09/21: Requirements to publish on Contracts Finder",
+   "url": "https://www.gov.uk/government/publications/ppn-0921-requirements-to-publish-on-contracts-finder",
+   "sha256": "fe1974f7fdd01fb1201275d9d45720ea2fd2358f4231672372c139f6bbcdf936"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-02-11-published-guidance-on-implementing-requirements-for-greater-transparency",
+   "title": "Procurement policy note 02/11: published guidance on implementing requirements for greater transparency",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-02-11-published-guidance-on-implementing-requirements-for-greater-transparency",
+   "sha256": "83b043cc3014f8a6adfc9a34cbc2ceb51398bf4d4b5ccc933d84cedb5989c2f8"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-07-11-updates-to-guidance-on-transparency-in-procurement-and-contracting",
+   "title": "Procurement policy note 07/11: updates to guidance on transparency in procurement and contracting",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-07-11-updates-to-guidance-on-transparency-in-procurement-and-contracting",
+   "sha256": "0e7df6db97876506e822d8820f3c150e5762486c42087a16d142d3a055354316"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0716-legal-requirement-to-publish-on-contracts-finder",
+   "title": "Procurement Policy Note 07/16: Legal requirement to publish on Contracts Finder",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0716-legal-requirement-to-publish-on-contracts-finder",
+   "sha256": "38aa98c3fa76de32cabe9888c8c1b059425e9ce081669db12c17cf590aa828ba"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0217-promoting-greater-transparency",
+   "title": "Procurement Policy Note 02/17: Promoting Greater Transparency",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0217-promoting-greater-transparency",
+   "sha256": "2a094071832e7a1af8032f721126caacfe6bed04f90f362aed1a3619a7560eb2"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0721-update-to-legal-and-policy-requirements-to-publish-procurement-information-on-contracts-finder",
+   "title": "Procurement Policy Note 07/21: Update to Legal and Policy requirements to publish procurement information on Contracts Finder",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0721-update-to-legal-and-policy-requirements-to-publish-procurement-information-on-contracts-finder",
+   "sha256": "803356c763b558d13769af230e6632619e33a55776ea07daec3921a4a86090f2"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0519-tackling-modern-slavery-in-government-supply-chains",
+   "title": "Procurement Policy Note 05/19: Tackling Modern Slavery in Government Supply Chains",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0519-tackling-modern-slavery-in-government-supply-chains",
+   "sha256": "1521e27fc486082b3403b685fca964af6f90dc3319e4660fb93f549b1295a37f"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0119-applying-exclusions-in-public-procurement-managing-conflicts-of-interest-and-whistleblowing",
+   "title": "Procurement Policy Note 01/19: Applying Exclusions in Public Procurement, Managing Conflicts of Interest and Whistleblowing",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0119-applying-exclusions-in-public-procurement-managing-conflicts-of-interest-and-whistleblowing",
+   "sha256": "006c7f9453338111debfe71bedd191173b645c95098f16b8f7ec0aa7672bd3d3"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-816-standard-selection-questionnaire-sq-template",
+   "title": "Procurement policy note 8/16: Standard Selection Questionnaire (SQ) template",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-816-standard-selection-questionnaire-sq-template",
+   "sha256": "ebcda1063962cb58c2fa5da138c96969e468248e9ab4a1431ff3dc711116c7a1"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-1116-procuring-steel-in-major-projects-revised-guidance",
+   "title": "Procurement policy note 11/16: procuring steel in major projects - revised guidance",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-1116-procuring-steel-in-major-projects-revised-guidance",
+   "sha256": "cfe893139ec0429a3f67738e2aa57e9436008ebc50460663b286bdb09a63c288"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0916-procuring-for-growth-balanced-scorecard",
+   "title": "Procurement Policy Note 09/16: Procuring for Growth Balanced Scorecard",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0916-procuring-for-growth-balanced-scorecard",
+   "sha256": "851222b3e156acab43b68ececed75314d36ffc5f7efe2c4fe640b852e67c3c6a"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0222-the-consultancy-playbook-v11",
+   "title": "Procurement Policy Note 02/22 – The Consultancy Playbook v1.1",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0222-the-consultancy-playbook-v11",
+   "sha256": "36f020f973c28e8a0b529c657d1ca7c1eb1070682517b5df5c42f0e7d164cbd3"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0321-the-sourcing-and-consultancy-playbooks",
+   "title": "Procurement Policy Note 03/21: The Sourcing and Consultancy Playbooks",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0321-the-sourcing-and-consultancy-playbooks",
+   "sha256": "3e1fc9ac825a32f0d07c18d943b727d45dbdeafe724304ab38c0b82583325591"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0920-the-construction-playbook",
+   "title": "Procurement Policy Note 09/20: The Construction Playbook",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0920-the-construction-playbook",
+   "sha256": "ad45f6c67a57ae5ac4e3d285d50f44334366b64054738bff91fdc7fe8f13fddc"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0520-the-outsourcing-playbook-v20",
+   "title": "Procurement Policy Note 05/20: The Outsourcing Playbook V2.0",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0520-the-outsourcing-playbook-v20",
+   "sha256": "5bcd2794b2a6096ca1e4de4c8bc2994297bb27917b4e4e32fefd163bf44a4a1f"
+  },
+  {
+   "key": "govuk-procurement/ppn-0323-standard-selection-questionnaire-sq",
+   "title": "PPN 03/23: Standard Selection Questionnaire (SQ)",
+   "url": "https://www.gov.uk/government/publications/ppn-0323-standard-selection-questionnaire-sq",
+   "sha256": "a3ca4f2383b1315fbed555cfc1818ae85a630f63620e189b7c75f8c2cab55460"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0821",
+   "title": "Procurement Policy Note 08/21 - Taking account of a bidder's approach to payment in the procurement of major government contracts",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0821",
+   "sha256": "3a81fd86c8502401e51ab7977d976729af87fcbd10d5f9eadb3ca0d9180f5b67"
+  },
+  {
+   "key": "govuk-procurement/ppn-0123-requirements-to-publish-on-contracts-finder",
+   "title": "PPN 01/23: Requirements to publish on Contracts Finder",
+   "url": "https://www.gov.uk/government/publications/ppn-0123-requirements-to-publish-on-contracts-finder",
+   "sha256": "19f13f6156146ec0d106cb87bc8fc60128c3c7e64b10a85f93e4e0a8c7dec75a"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0118-supply-chain-visibility",
+   "title": "Procurement Policy Note 01/18: Supply Chain Visibility",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0118-supply-chain-visibility",
+   "sha256": "79f0a2d060208e33e8f6be9bf3263a451e95997addf4e2eb8f93ce7110433bea"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0117-update-to-transparency-principles",
+   "title": "Procurement Policy Note 01/17: Update to Transparency Principles",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0117-update-to-transparency-principles",
+   "sha256": "000a30ebf071186f0a8a21b03caad5e4fab17650a7ab47ea50ceab2afdf8bd42"
+  },
+  {
+   "key": "govuk-procurement/ppn-0322-updated-guidance-on-data-protection-legislation",
+   "title": "PPN 03/22 – Updated guidance on data protection legislation",
+   "url": "https://www.gov.uk/government/publications/ppn-0322-updated-guidance-on-data-protection-legislation",
+   "sha256": "c0a3bc9ddca9ded01766da8d562231ad74315ab4d7b741a24f40b5d35ec49ae9"
+  },
+  {
+   "key": "govuk-procurement/procurement-policy-note-0115-implementing-energy-efficiency-directive-article-6-further-information",
+   "title": "Procurement Policy Note 01/15: implementing Energy Efficiency Directive article 6: further information",
+   "url": "https://www.gov.uk/government/publications/procurement-policy-note-0115-implementing-energy-efficiency-directive-article-6-further-information",
+   "sha256": "302e50e2c07012de727dd50bb7a948c5449244d7c380ff90d907e27d8005a675"
+  },
+  {
+   "key": "govuk-procurement/ppn-015-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts",
+   "title": "PPN 015: How to take account of a supplier's approach to payment in the procurement of major contracts",
+   "url": "https://www.gov.uk/government/publications/ppn-015-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts",
+   "sha256": "23ba7d2183f89eabf3ee8355d7722a6d7bcea12e20cf8d324ba3ee5314c5b469"
+  },
+  {
+   "key": "govuk-procurement/guidance-transitional-and-saving-arrangements-html",
+   "title": "Guidance: transitional and saving arrangements (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-transitional-and-saving-arrangements-html",
+   "sha256": "6c12fafc6dc126009c1ec3f90efdac9362efbe164ce14ce0753875cfe4cf13e8"
+  },
+  {
+   "key": "govuk-procurement/guidance-contracting-authority-definition-html",
+   "title": "Guidance: Contracting Authority definition (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-contracting-authority-definition-html",
+   "sha256": "9a7f1eaf2f002aabbd636a5151c841e0b624b397cd0ea843d34c3416fe4ff04f"
+  },
+  {
+   "key": "govuk-procurement/guidance-covered-procurement-definition-html",
+   "title": "Guidance: Covered Procurement definition (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-covered-procurement-definition-html",
+   "sha256": "2c92ac2628e5083cbb3b95feab48916135336db554d953d1ba7f263894e54f40"
+  },
+  {
+   "key": "govuk-procurement/guidance-exempted-contracts-html--2",
+   "title": "Guidance: Exempted Contracts (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-exempted-contracts-html--2",
+   "sha256": "0ec5a8fe484bd109fdaf4068487e34a423152a64ddb22a6f23ad482cac784ca7"
+  },
+  {
+   "key": "govuk-procurement/guidance-national-procurement-policy-statement-html",
+   "title": "Guidance: National Procurement Policy Statement (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-national-procurement-policy-statement-html",
+   "sha256": "2f54efa3bc8d7898c759db02f3e068e59ee811a1ebaef76ad6c3982f1c777b25"
+  },
+  {
+   "key": "govuk-procurement/guidance-pipeline-notice-html",
+   "title": "Guidance: Pipeline Notice (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-pipeline-notice-html",
+   "sha256": "64412b95553ca70e2574f8b37ba38bd90a77498b1a5ccb6cc176e9118ee76c48"
+  },
+  {
+   "key": "govuk-procurement/guidance-utilities-contracts-html",
+   "title": "Guidance - Utilities Contracts (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-utilities-contracts-html",
+   "sha256": "57c2bdd5cf46d27fb58d5c233710ceec95953cf3792cffca300fa8a2ac216dac"
+  },
+  {
+   "key": "govuk-procurement/guidance-defence-and-security-contracts-html",
+   "title": "Guidance - Defence and Security Contracts (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-defence-and-security-contracts-html",
+   "sha256": "6da0463e78e9c18e3774935f627a38238ffdfc91298184bd030b81442c4e27e3"
+  },
+  {
+   "key": "govuk-procurement/guidance-concession-contracts-html",
+   "title": "Guidance - Concession Contracts (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-concession-contracts-html",
+   "sha256": "ba746df9a855ff35fa93b91b332991e06441798ce1450b5d2861a6e8f9962543"
+  },
+  {
+   "key": "govuk-procurement/guidance-light-touch-contracts-html",
+   "title": "Guidance - Light Touch Contracts (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-light-touch-contracts-html",
+   "sha256": "5c266a35868c02c13e24f4477d903aeab156428d95707e58f3ea27bb2430b16f"
+  },
+  {
+   "key": "govuk-procurement/guidance-reserving-contracts-for-supported-employment-providers-html",
+   "title": "Guidance - Reserving Contracts for Supported Employment Providers (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-reserving-contracts-for-supported-employment-providers-html",
+   "sha256": "19d4e4f2e71387e4c04dc9cf17ed48d2b80e5f7b07be4a7f7d0e04a3b3997413"
+  },
+  {
+   "key": "govuk-procurement/guidance-devolved-contracting-authorities-html",
+   "title": "Guidance: Devolved Contracting Authorities (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-devolved-contracting-authorities-html",
+   "sha256": "4031a9e6cce1e2fe3570fd72295f8d96adc740a2f50e309fee06a8dfffadb19b"
+  },
+  {
+   "key": "govuk-procurement/guidance-covered-procurement-objectives-html",
+   "title": "Guidance: Covered Procurement Objectives (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-plan-phase/guidance-covered-procurement-objectives-html",
+   "sha256": "ec59517b23e7edf573f4163ac658f236d599c5a709967703dc46e21e3e906245"
+  },
+  {
+   "key": "govuk-procurement/guidance-valuation-of-contracts-html",
+   "title": "Guidance: Valuation of Contracts (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-valuation-of-contracts-html",
+   "sha256": "47baf53af6b19ba1afefaadc19cae7c8947c87b3cc0b80aed4b3c89a996620f9"
+  },
+  {
+   "key": "govuk-procurement/guidance-thresholds-html",
+   "title": "Guidance: Thresholds (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-thresholds-html",
+   "sha256": "fef61d947a845773f2705070a7ce6052439d763ce24830262d22c62aacd79e58"
+  },
+  {
+   "key": "govuk-procurement/guidance-mixed-procurement-html",
+   "title": "Guidance: Mixed Procurement (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-mixed-procurement-html",
+   "sha256": "71b2ce2c6f629df34cf4630a932913b38934c70767913e2a3ac63421dec9b640"
+  },
+  {
+   "key": "govuk-procurement/guidance-planned-procurement-notice-html",
+   "title": "Guidance: Planned Procurement Notice (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-planned-procurement-notice-html",
+   "sha256": "5d73a07eb8246a6fe76579d379005a42b3b879555df7cff40cc5b80d5a8240d2"
+  },
+  {
+   "key": "govuk-procurement/guidance-preliminary-market-engagement-html",
+   "title": "Guidance: Preliminary Market Engagement (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-preliminary-market-engagement-html",
+   "sha256": "c2264d5c35603e40560eb8bf490f7629897a917f722b5fb1f721e091580de95f"
+  },
+  {
+   "key": "govuk-procurement/guidance-technical-specifications-html",
+   "title": "Guidance: Technical Specifications (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-technical-specifications-html",
+   "sha256": "fa1c8285e9829f0205095b08de4c8501bf3c12134987b90883d0f84cb874120b"
+  },
+  {
+   "key": "govuk-procurement/direct-award-html",
+   "title": "Guidance: Direct Award (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/direct-award-html",
+   "sha256": "a8e8ead4dacd3e16f09ee41ce1cd21cf550e69edf3b6f2c877301da5696e303c"
+  },
+  {
+   "key": "govuk-procurement/competitive-tendering-procedures-html",
+   "title": "Guidance: Competitive Tendering Procedures (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/competitive-tendering-procedures-html",
+   "sha256": "9a07e7c30a7ea81e6e436b49198ec3b1c0c673c4d99b15dcdeff1c459d1ffe3f"
+  },
+  {
+   "key": "govuk-procurement/guidance-below-threshold-contracts-html",
+   "title": "Guidance: Below-Threshold Contracts (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-below-threshold-contracts-html",
+   "sha256": "0f6078b07591725d7a84721ebcffb3822e7a7950825b1926b95b97b1666ddd8b"
+  },
+  {
+   "key": "govuk-procurement/guidance-frameworks-html",
+   "title": "Guidance: Frameworks (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-frameworks-html",
+   "sha256": "a7b04d263bdf3ebc1e79f0423c48166c836988246f015a1d921776d84f27eb85"
+  },
+  {
+   "key": "govuk-procurement/guidance-dynamic-markets-html",
+   "title": "Guidance: Dynamic Markets (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-dynamic-markets-html",
+   "sha256": "27874b5c58fb3ecd5fb05bcb157b42b9987c10324148f2288bccc6c3b3594b31"
+  },
+  {
+   "key": "govuk-procurement/guidance-lots-html",
+   "title": "Guidance: Lots (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-lots-html",
+   "sha256": "c3bf25838a05318c5211aa9ac3d78cdea44eec10c38b0c97129aa9fa1129b4fc"
+  },
+  {
+   "key": "govuk-procurement/guidance-treaty-state-suppliers-html",
+   "title": "Guidance: Treaty State Suppliers (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-treaty-state-suppliers-html",
+   "sha256": "64ef46a3c8a9ca39a92e0e213b0c6d66c98bd52fb590290929ee38ba30021e5e"
+  },
+  {
+   "key": "govuk-procurement/guidance-conflicts-of-interest-html",
+   "title": "Guidance: Conflicts of Interest (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-define-phase/guidance-conflicts-of-interest-html",
+   "sha256": "6b95c3a92d4dd0e05355076e858b1b19a9649a87893ee7f41342d47ac10d9b6b"
+  },
+  {
+   "key": "govuk-procurement/modifying-a-competitive-procurement-html",
+   "title": "Guidance: Modifying a Competitive Procurement (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/modifying-a-competitive-procurement-html",
+   "sha256": "8fc332a12bf4fc7d0c850add640a36fadf570db6bebcef527d9107a66fc187de"
+  },
+  {
+   "key": "govuk-procurement/time-periods-html",
+   "title": "Guidance: Time Periods (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/time-periods-html",
+   "sha256": "d7a60fe959b8329026ae4fbe185d6ab9b9d171df57a373e0956fad93b3f3354f"
+  },
+  {
+   "key": "govuk-procurement/assessing-competitive-tenders-html",
+   "title": "Guidance: Assessing Competitive Tenders (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/assessing-competitive-tenders-html",
+   "sha256": "2267a1909c71135e6b0cc32a179f822c704ef383567e4a23b9f4a768a9c122c1"
+  },
+  {
+   "key": "govuk-procurement/guidance-conditions-of-participation-html",
+   "title": "Guidance: Conditions of Participation (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-conditions-of-participation-html",
+   "sha256": "5e4653bd53880b1abda5dcbfa3143c804d0322d005181d64649e74f392e5d3d2"
+  },
+  {
+   "key": "govuk-procurement/guidance-procurement-termination-notices-html",
+   "title": "Guidance: Procurement Termination Notices (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-procurement-termination-notices-html",
+   "sha256": "9e3042919a65e0a8b7ae4ace5dde016f51799a3d7d30143f899e9244e3518a5d"
+  },
+  {
+   "key": "govuk-procurement/guidance-exclusions-html",
+   "title": "Guidance: Exclusions (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-exclusions-html",
+   "sha256": "917331dd7f003b254252fe27871f41d97c0f10ec3ed7efae9daf013e5b4efb81"
+  },
+  {
+   "key": "govuk-procurement/guidance-debarment-html",
+   "title": "Guidance: Debarment (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-debarment-html",
+   "sha256": "78cf0ffc232dd9803b3c9d6cb8685887f4de3b698c66167e3a94d64e61570354"
+  },
+  {
+   "key": "govuk-procurement/guidance-remedies-html",
+   "title": "Guidance: Remedies (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-remedies-html",
+   "sha256": "1be56481bbc087e541e8eaa4d85a6f18227c943f84117dd763a02f712756647f"
+  },
+  {
+   "key": "govuk-procurement/guidance-assessment-summaries-html",
+   "title": "Guidance: Assessment Summaries (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-assessment-summaries-html",
+   "sha256": "5523cb206a2362a92ac3fc595ab02a2b3cb782f22e9d200aa34313a34ab45dc4"
+  },
+  {
+   "key": "govuk-procurement/guidance-contract-award-notices-and-standstill-html",
+   "title": "Guidance: Contract Award Notices and Standstill (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-contract-award-notices-and-standstill-html",
+   "sha256": "08520412ae396c1c55b2ca73f51bdade461f478c41d01f8711cdeaf4771f191a"
+  },
+  {
+   "key": "govuk-procurement/guidance-procurement-oversight-html",
+   "title": "Guidance: Procurement Oversight (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-procurement-oversight-html",
+   "sha256": "d901a980233f23e3203e7327c637af066a71f05f876b48dda5d0627764d05265"
+  },
+  {
+   "key": "govuk-procurement/guidance-contract-details-notices-html",
+   "title": "Guidance: Contract Details Notices (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-contract-details-notices-html",
+   "sha256": "4f3c97a7c82677aed50d2d20b0d3e9b1b2f805d9ffe23262cd06c318ea861e18"
+  },
+  {
+   "key": "govuk-procurement/guidance-electronic-communications-html",
+   "title": "Guidance: Electronic Communications (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-electronic-communications-html",
+   "sha256": "1ed02d40657cc23bcb2b546de73ce347679c35241541487590464383347be888"
+  },
+  {
+   "key": "govuk-procurement/guidance-central-digital-platform-and-publication-of-information-html",
+   "title": "Guidance: Central Digital Platform and Publication of Information (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-central-digital-platform-and-publication-of-information-html",
+   "sha256": "d3ececf261b653c7bbd72310eeb07e47f6bd0662e3e00a3820e41f4495409a6f"
+  },
+  {
+   "key": "govuk-procurement/guidance-exclusions-annex-2-national-security-grounds-html",
+   "title": "Guidance: Excluding Suppliers and Terminating Contracts on National Security Grounds (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/guidance-exclusions-annex-2-national-security-grounds-html",
+   "sha256": "de302880b25962118bd8b515efb43af73e6ef2fb70e6d6424ed44e22a781475b"
+  },
+  {
+   "key": "govuk-procurement/national-security-in-procurement-policy-background-and-threats-html",
+   "title": "National Security in Procurement: Policy Background and Threats (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-procure-phase/national-security-in-procurement-policy-background-and-threats-html",
+   "sha256": "cbf72f2f373a2cdf98adf5cba8d85b5923012d759b7c6bbd475134eefe8cc876"
+  },
+  {
+   "key": "govuk-procurement/guidance-contract-termination-html",
+   "title": "Guidance: Contract Termination (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-contract-termination-html",
+   "sha256": "b96a0223e56edfacf8e63187ee00874e96cf63e22b4ceb2ce168325978dc2387"
+  },
+  {
+   "key": "govuk-procurement/guidance-key-performance-indicators-html",
+   "title": "Guidance: Key Performance Indicators (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-key-performance-indicators-html",
+   "sha256": "48cdf12b72b0094ce743e0aedbee8fe94f39d7faa9d64511c864619ec12b7934"
+  },
+  {
+   "key": "govuk-procurement/guidance-contract-performance-notices-html",
+   "title": "Guidance: Contract Performance Notices (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-contract-performance-notices-html",
+   "sha256": "aa67991f731f7f8f94c784e4aab7138741c5b6e99aec4be67cd28262054cf938"
+  },
+  {
+   "key": "govuk-procurement/guidance-contract-modifications-html",
+   "title": "Guidance: Contract Modifications (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-contract-modifications-html",
+   "sha256": "9807b830f9eb64fe1d8c14c93882ca772056a71b809ce7cf5995f58f4cbb91d3"
+  },
+  {
+   "key": "govuk-procurement/guidance-electronic-invoicing-and-payment-html",
+   "title": "Guidance: Electronic Invoicing and Payment (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-electronic-invoicing-and-payment-html",
+   "sha256": "5e9263564de52a351f13caabc4f9e1896b4d66393a226e06803110d572018733"
+  },
+  {
+   "key": "govuk-procurement/guidance-payments-compliance-notices-html",
+   "title": "Guidance: Payments Compliance Notices (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-payments-compliance-notices-html",
+   "sha256": "2d6bdabb25a6cd118c1264b46ecdeb793ffa9e45bc6bc3047ada67835613a168"
+  },
+  {
+   "key": "govuk-procurement/guidance-contract-payment-information-html",
+   "title": "Guidance - Contract Payment Information (HTML)",
+   "url": "https://www.gov.uk/government/publications/procurement-act-2023-guidance-documents-manage-phase/guidance-contract-payment-information-html",
+   "sha256": "3a1a2a383d441e077dd0a7b26432068b0a4e3de162c4d063a4ceb81bb4f19c9b"
+  },
+  {
+   "key": "govuk-employment/holiday-entitlement-rights",
+   "title": "Holiday entitlement",
+   "url": "https://www.gov.uk/holiday-entitlement-rights",
+   "sha256": "549cfe58128f850bdaf6d1b9254fd116bb5507db999adcd478030365a1412eac"
+  },
+  {
+   "key": "govuk-employment/employers-sick-pay",
+   "title": "Statutory Sick Pay (SSP): employer guide",
+   "url": "https://www.gov.uk/employers-sick-pay",
+   "sha256": "a2fd9fb4f3e7dfdaf95fc25e8631432c7e41cf25b70c14cf9d1a5e0ffddd20a0"
+  },
+  {
+   "key": "govuk-employment/maternity-pay-leave",
+   "title": "Maternity pay and leave",
+   "url": "https://www.gov.uk/maternity-pay-leave",
+   "sha256": "8733545052d586a0217f4ba2c110e6890e3bfac49aaf358fefbab6576c67fc5b"
+  },
+  {
+   "key": "govuk-employment/flexible-working",
+   "title": "Flexible working",
+   "url": "https://www.gov.uk/flexible-working",
+   "sha256": "6f32612a11cb7d5beb86c41a816d87ceba0993a8faa64385ed2873f85ffde629"
+  },
+  {
+   "key": "govuk-employment/national-minimum-wage-rates",
+   "title": "National Minimum Wage and National Living Wage rates",
+   "url": "https://www.gov.uk/national-minimum-wage-rates",
+   "sha256": "dc86042703b3e2a68a2b8bb9b5959374d7bc4b92b9d1319574d94293963cd1de"
+  },
+  {
+   "key": "govuk-employment/redundancy-your-rights",
+   "title": "Redundancy: your rights",
+   "url": "https://www.gov.uk/redundancy-your-rights",
+   "sha256": "289b191914280398c4ea5274dd112ea11622310fbe67289271df610201c36bb6"
+  },
+  {
+   "key": "govuk-employment/dismissal",
+   "title": "Dismissal: your rights",
+   "url": "https://www.gov.uk/dismissal",
+   "sha256": "e0462b8d1ffd644632158f3db8534a28c7c2054d2f2bb5b30a8a3f6636dd77ce"
+  },
+  {
+   "key": "govuk-employment/employers-paternity-pay-leave",
+   "title": "Statutory Paternity Pay and Leave: employer guide",
+   "url": "https://www.gov.uk/employers-paternity-pay-leave",
+   "sha256": "1e406bdc10acb0daeca1390db8281806f8f19beff39c2d3cf68ca046527db4c3"
+  },
+  {
+   "key": "govuk-employment/raise-grievance-at-work",
+   "title": "Raise a grievance at work",
+   "url": "https://www.gov.uk/raise-grievance-at-work",
+   "sha256": "224338adc72c27e2cf645b7fb66f28a012133558ff10589f485defa6c8103f9c"
+  },
+  {
+   "key": "govuk-employment/parental-leave",
+   "title": "Unpaid parental leave",
+   "url": "https://www.gov.uk/parental-leave",
+   "sha256": "167b6a5dc88f449e1f61b02f19b6b69ad2390c64fc8704f3856be87e7afcf178"
+  },
+  {
+   "key": "govuk-employment/employers-maternity-pay-leave",
+   "title": "Statutory Maternity Pay and Leave: employer guide",
+   "url": "https://www.gov.uk/employers-maternity-pay-leave",
+   "sha256": "02f9b5bda9016618e980800419e12605979ee566f287f6ad885b65d3f5a38aad"
+  },
+  {
+   "key": "govuk-employment/maximum-weekly-working-hours",
+   "title": "Maximum weekly working hours",
+   "url": "https://www.gov.uk/maximum-weekly-working-hours",
+   "sha256": "a4b1bde9e758d9cbc7dfafc96d5a6237a9fc361a2fd23b40103ae08255cea29f"
+  },
+  {
+   "key": "govuk-employment/statutory-sick-pay",
+   "title": "Statutory Sick Pay (SSP)",
+   "url": "https://www.gov.uk/statutory-sick-pay",
+   "sha256": "c97e7c54b93982fc9dbcd0b4e9d81e79b49a63bfc9c60320ee458a80e2e1bdeb"
+  },
+  {
+   "key": "govuk-employment/rest-breaks-work",
+   "title": "Rest breaks at work",
+   "url": "https://www.gov.uk/rest-breaks-work",
+   "sha256": "4afc795967427f789bc338ea5b76229fd19e01b8c372707de28d5fa1bbbffa84"
+  },
+  {
+   "key": "govuk-employment/dismiss-staff",
+   "title": "Dismissing staff",
+   "url": "https://www.gov.uk/dismiss-staff",
+   "sha256": "632c901eaf1b6fcd7dec1b3297263aed95f0d3ab930cc16e0b983535e9391b1f"
+  },
+  {
+   "key": "govuk-employment/disciplinary-procedures-and-action-at-work",
+   "title": "Disciplinary procedures and action against you at work",
+   "url": "https://www.gov.uk/disciplinary-procedures-and-action-at-work",
+   "sha256": "169da132091fbf7552db731ec96839354618c1adf4b7f170af8073b9a0d56476"
+  },
+  {
+   "key": "govuk-employment/carers-leave",
+   "title": "Unpaid carer’s leave",
+   "url": "https://www.gov.uk/carers-leave",
+   "sha256": "570195dabb51d17edc5122e2920e31e74a34e8d4dafbe439d052dd330bf07004"
+  },
+  {
+   "key": "govuk-employment/workplace-pensions",
+   "title": "Workplace pensions",
+   "url": "https://www.gov.uk/workplace-pensions",
+   "sha256": "691ca448ebc9034be26386e92996b4cc33cc961138fed246dc1c11039d8e8c0e"
+  },
+  {
+   "key": "govuk-employment/time-off-for-dependants",
+   "title": "Time off for family and dependants",
+   "url": "https://www.gov.uk/time-off-for-dependants",
+   "sha256": "dd4e2f75eeefaf83e78011fab9118526fda846376c848db99bac8755b50437f6"
+  },
+  {
+   "key": "govuk-employment/handing-in-your-notice",
+   "title": "Handing in your notice",
+   "url": "https://www.gov.uk/handing-in-your-notice",
+   "sha256": "110b0a7b3a2755d81917b6a134d540b34e70bf3f6fa01aea97a638cda23a8fce"
+  },
+  {
+   "key": "find-a-tender/079604-2026",
+   "title": "ACE Contract Cleaning Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/079604-2026",
+   "sha256": "a7845405ec199fdf7fe288d6f612d58ffca614be896dcbbffc890a9115ff7ff9"
+  },
+  {
+   "key": "find-a-tender/067922-2026",
+   "title": "George Hotel, Stranraer – Operator Opportunity",
+   "url": "https://www.find-tender.service.gov.uk/Notice/067922-2026",
+   "sha256": "cb60196e55be234390b9db32b390711dce9229ff99f04bcd4a911e5ac694d18f"
+  },
+  {
+   "key": "find-a-tender/085639-2026",
+   "title": "Window Cleaning Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/085639-2026",
+   "sha256": "51ce08fccf10b7cd7181e19af8e781e3a3a2562af96893b82f8c78d882ef4ffd"
+  },
+  {
+   "key": "find-a-tender/099325-2026",
+   "title": "Accommodation Only Services for People Experiencing Homelessness - Private Rented Sector Accommodation",
+   "url": "https://www.find-tender.service.gov.uk/Notice/099325-2026",
+   "sha256": "fca5395f608893385290a38bfbdf47dd5cabef1749afadad1cf345c0c8666bf5"
+  },
+  {
+   "key": "find-a-tender/074377-2026",
+   "title": "Trend BEMS Comprehensive Maintenance, Replacement and Upgrade Works",
+   "url": "https://www.find-tender.service.gov.uk/Notice/074377-2026",
+   "sha256": "099e833754468827ed87568a50f2f89ad1593375c0a76e9d0adfcff35ad4e8bf"
+  },
+  {
+   "key": "find-a-tender/063275-2026",
+   "title": "Statutory Maintenance and Reactive Repairs of Powered Pedestrian Access Doors (including Reactive Repairs to Door Entry and Access Control Systems)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/063275-2026",
+   "sha256": "853419d9ea5cd10a335263cfec9347adc94a3556c62f0be86416d993cbf4a65a"
+  },
+  {
+   "key": "find-a-tender/065315-2026",
+   "title": "Inverness Town House Catering",
+   "url": "https://www.find-tender.service.gov.uk/Notice/065315-2026",
+   "sha256": "c1489d6cdbd00015f72a4f73f4311f0a5979e135e8c7ec56b8b6fded00135396"
+  },
+  {
+   "key": "find-a-tender/065780-2026",
+   "title": "Provision of Cleaning Services at Brodick Ferry Terminal",
+   "url": "https://www.find-tender.service.gov.uk/Notice/065780-2026",
+   "sha256": "d1bc7b23a3fe83ba263bbc60bcca58b242253adb8d0a5a91b13016ec2c59fc6a"
+  },
+  {
+   "key": "find-a-tender/066782-2026",
+   "title": "Framework Agreement for the Provision of Pest Control Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/066782-2026",
+   "sha256": "5c96ff1f4a535bb481c395a5ac99a4723c6da130effd97dca315844a7e5b68b1"
+  },
+  {
+   "key": "find-a-tender/066951-2026",
+   "title": "ITT Provision of Security Services for Orkney Harbour Authority",
+   "url": "https://www.find-tender.service.gov.uk/Notice/066951-2026",
+   "sha256": "2f3a5673785afd9fcfe3c328b88762d93815e290640fadb910a86ac4c2671b81"
+  },
+  {
+   "key": "find-a-tender/071895-2026",
+   "title": "Four Year Contract for Gutter Cleaning, Roof Inspections and Roof Safety System Testing Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/071895-2026",
+   "sha256": "878e55fca8d54bc436519e2a8a8cceb22e726ae9348db4ad05957738c1dddf22"
+  },
+  {
+   "key": "find-a-tender/095513-2026",
+   "title": "The Provision of Specialist Cleaning, Clearance and Disposal Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/095513-2026",
+   "sha256": "8c2a3e07cbf5ec465fea7e6c851398f269ff0a9644c2f2292cb5232d6928c954"
+  },
+  {
+   "key": "find-a-tender/110101-2026",
+   "title": "Hard Facilities Management",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110101-2026",
+   "sha256": "49ae7c598492d705da3f9b76e5a802f815cb305cd516d9b4ee8cea025794fce8"
+  },
+  {
+   "key": "find-a-tender/075206-2026",
+   "title": "GCC006633CPU - Provision of Courier Services for the Delivery of Prepared Meals and Related Sundry Products",
+   "url": "https://www.find-tender.service.gov.uk/Notice/075206-2026",
+   "sha256": "fd712d5e1b36ba48f130653cde38aaa74273c606ea34b107caac5f14172efa80"
+  },
+  {
+   "key": "find-a-tender/080010-2026",
+   "title": "For the Rough Sleeping Outreach and Navigator Procurement",
+   "url": "https://www.find-tender.service.gov.uk/Notice/080010-2026",
+   "sha256": "9fb44604986f79fc498c21674242540fe91f6fd9276b0a6a06d68ea32d0872c0"
+  },
+  {
+   "key": "find-a-tender/076330-2026",
+   "title": "PQQ for Lease of Pressure Washer Equipment",
+   "url": "https://www.find-tender.service.gov.uk/Notice/076330-2026",
+   "sha256": "45036be790b0c0a74dee72c024b9c9fd343c4415df610960cd229c8f348fd528"
+  },
+  {
+   "key": "find-a-tender/076808-2026",
+   "title": "Home Group Communal Cleaning (Scotland Only)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/076808-2026",
+   "sha256": "b31ea79826c1847f9ef742004d23bdd45566f1b73629eb9587fefdb87f29cffe"
+  },
+  {
+   "key": "find-a-tender/109366-2026",
+   "title": "Provision of Security and physical guarding services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/109366-2026",
+   "sha256": "3876685709f779766dc6a8e0f44e297293dde040cd53ef52f7e7107f04123033"
+  },
+  {
+   "key": "find-a-tender/079728-2026",
+   "title": "Winter Maintenance Services at University Hospital Wishaw",
+   "url": "https://www.find-tender.service.gov.uk/Notice/079728-2026",
+   "sha256": "53179cd4865281e7529a0be27f86e50adca89141876f1512b102de1bad9b69a5"
+  },
+  {
+   "key": "find-a-tender/079730-2026",
+   "title": "Winter Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/079730-2026",
+   "sha256": "76c0e412dbcea13e79756b8d2c644656c458dec4bd4f1072fafbc4d54b12f4f9"
+  },
+  {
+   "key": "find-a-tender/080746-2026",
+   "title": "Ad-Hoc Pest Control Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/080746-2026",
+   "sha256": "c0769db6a9170c4dd2a81c11ca6fa0c2541eaa379e8cbd9b6e21fc631be3d32c"
+  },
+  {
+   "key": "find-a-tender/103750-2026",
+   "title": "Provision of Pest Control & Associated Services (2027-31)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/103750-2026",
+   "sha256": "b6ce4f1da945a54a21bc6e9695b219d7a81fdbfda93105492110cdf8de452b04"
+  },
+  {
+   "key": "find-a-tender/081248-2026",
+   "title": "Roofing Maintenance and repairs",
+   "url": "https://www.find-tender.service.gov.uk/Notice/081248-2026",
+   "sha256": "b4f24e2f63e95b5fd91065e0b57a3c8bb3106915d55ce33b1a2cce29f4e85052"
+  },
+  {
+   "key": "find-a-tender/106517-2026",
+   "title": "Grounds Maintenance Services: 2027-2031",
+   "url": "https://www.find-tender.service.gov.uk/Notice/106517-2026",
+   "sha256": "866c6f050f77b4a026277c489b4e5b453cb143c8441d6297a187ca4777af445f"
+  },
+  {
+   "key": "find-a-tender/082419-2026",
+   "title": "Office Cleaning Services (Glasgow & Edinburgh)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/082419-2026",
+   "sha256": "7e5fcf8f17881722d5f364ab71577784c80c8b594e5f605cf42cc83ef2c1d8cc"
+  },
+  {
+   "key": "find-a-tender/090818-2026",
+   "title": "Abertay Housing Association - Landscape Maintenance 2027 - 2030",
+   "url": "https://www.find-tender.service.gov.uk/Notice/090818-2026",
+   "sha256": "bb8b64c23b2ed76c540a0928ddee7cac55cb6cb1b120a86135b1d135f9162b71"
+  },
+  {
+   "key": "find-a-tender/091005-2026",
+   "title": "Provision of Cleaning and Associated Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/091005-2026",
+   "sha256": "575a47a5ba3a77115746c9295e026ad237fe318c94c3b1ca4df68248a124d3f0"
+  },
+  {
+   "key": "find-a-tender/091811-2026",
+   "title": "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens",
+   "url": "https://www.find-tender.service.gov.uk/Notice/091811-2026",
+   "sha256": "9028f976a92f678486a487533aef29e5d776912f92b3da09f68f7589ba5a6d39"
+  },
+  {
+   "key": "find-a-tender/092822-2026",
+   "title": "Cleaning Services Framework",
+   "url": "https://www.find-tender.service.gov.uk/Notice/092822-2026",
+   "sha256": "81ee438c28828ad30132b2595466206e944b19d9c4fbd2e3b79ea775e6246b0d"
+  },
+  {
+   "key": "find-a-tender/093103-2026",
+   "title": "Molendinar Park HA Common Area Cleaning 2027",
+   "url": "https://www.find-tender.service.gov.uk/Notice/093103-2026",
+   "sha256": "0cad3499359df20b5ea8aac8fd89403b7272968789e5d3eaa9d4be133b79fa27"
+  },
+  {
+   "key": "find-a-tender/096166-2026",
+   "title": "Cadder Housing Association - Director of Operations (Consultancy Services)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/096166-2026",
+   "sha256": "58487c94a8e5fdcc28ab7b08825fd1b1d349e66c2b6a4158e41d9f646a153c95"
+  },
+  {
+   "key": "find-a-tender/096175-2026",
+   "title": "Cadder Housing Association - Director of Operations (Consultancy Services)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/096175-2026",
+   "sha256": "c257180ba75e8c5d6d106f11b3a7824f286f47f0a3ef537903d5901ac1da509b"
+  },
+  {
+   "key": "find-a-tender/096987-2026",
+   "title": "Colne Town Council - Grounds Maintenance",
+   "url": "https://www.find-tender.service.gov.uk/Notice/096987-2026",
+   "sha256": "b34f0c60cd4b76876380871fdfa520f5cec8680cd97b9dd2c509af4246174fac"
+  },
+  {
+   "key": "find-a-tender/097650-2026",
+   "title": "PKC13471 CDT Equipment and LEV Extraction Systems – Servicing, Planned, Preventative and Reactive Maintenance",
+   "url": "https://www.find-tender.service.gov.uk/Notice/097650-2026",
+   "sha256": "a7fdbf4a90a50473dd0e3eda746b5f890f88ea7f9f6fa4deca29972a2c7fb4ec"
+  },
+  {
+   "key": "find-a-tender/097721-2026",
+   "title": "Molendinar+Reidvale HAs Landscape Maintenance Framework 2027",
+   "url": "https://www.find-tender.service.gov.uk/Notice/097721-2026",
+   "sha256": "020cbfd1993b3bed73b1406e40df350e43d8f926f014c8faf323cb956fa13b3b"
+  },
+  {
+   "key": "find-a-tender/097723-2026",
+   "title": "Ground Maintenance Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/097723-2026",
+   "sha256": "c9ef82404688779257a1fef18128a41eb2209f5f5d7500028d459e5e60c1cfd6"
+  },
+  {
+   "key": "find-a-tender/098127-2026",
+   "title": "CVG Close & Cleaning Contract 2027 - 2029",
+   "url": "https://www.find-tender.service.gov.uk/Notice/098127-2026",
+   "sha256": "c2133813c0ff75a44ca9429b3fd862d1fc347db0d7f39107f7e6da1ca75a7f0d"
+  },
+  {
+   "key": "find-a-tender/098934-2026",
+   "title": "Three Year Contract for Gutter Cleaning and Roof Inspection Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/098934-2026",
+   "sha256": "1ffd877a19b0d71e5711830fcc22296eac40e88150a84efae1bebb5228742cdf"
+  },
+  {
+   "key": "find-a-tender/099461-2026",
+   "title": "Walton Community Council Community Asset Security",
+   "url": "https://www.find-tender.service.gov.uk/Notice/099461-2026",
+   "sha256": "3b3e5d4829ce808d94570c9158807b26f765b7d3a8c60912aeb688d58b6867d6"
+  },
+  {
+   "key": "find-a-tender/101028-2026",
+   "title": "Calvay Housing Association - Landscape Maintenance 2027 - 2030",
+   "url": "https://www.find-tender.service.gov.uk/Notice/101028-2026",
+   "sha256": "3c48758f02c05bca9130b6ebd00cb61e4fe41bff7bc515b85035778e9207836c"
+  },
+  {
+   "key": "find-a-tender/103247-2026",
+   "title": "Glen Oaks Housing Association - Common Close Cleaning Contract 2027-2030",
+   "url": "https://www.find-tender.service.gov.uk/Notice/103247-2026",
+   "sha256": "f89b766b60ad5e99bcd399cc4e8e131058b848c3f651f9481d385cbec536ac44"
+  },
+  {
+   "key": "find-a-tender/103830-2026",
+   "title": "Provision of Window Cleaning Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/103830-2026",
+   "sha256": "1e09726e63fd4e6889622fe607eb208a90a0d2b6115213cb5a473df1f578bcb2"
+  },
+  {
+   "key": "find-a-tender/106031-2026",
+   "title": "Provision of Grounds Maintenance and Winter Gritting Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/106031-2026",
+   "sha256": "8b8917f55a0a844843bd950bccf307420ee269bb6a22e6304e5229e251902654"
+  },
+  {
+   "key": "find-a-tender/106971-2026",
+   "title": "Clyde Valley Group - Contract for Roof Repairs and Minor Works",
+   "url": "https://www.find-tender.service.gov.uk/Notice/106971-2026",
+   "sha256": "efc55e95c27c0d1ca4039d97a7ff9865682303ff11e45774e85b64be66da864d"
+  },
+  {
+   "key": "find-a-tender/107400-2026",
+   "title": "NHSDG Estates & Property Grounds Maintenance",
+   "url": "https://www.find-tender.service.gov.uk/Notice/107400-2026",
+   "sha256": "5e0ae75f34397171435ea5dbe52776e19cd9d0f8900ab9709afa1753b2b82872"
+  },
+  {
+   "key": "find-a-tender/107409-2026",
+   "title": "NHSDG Estates & Property Grounds Maintenance",
+   "url": "https://www.find-tender.service.gov.uk/Notice/107409-2026",
+   "sha256": "f872cf354d451860187439b3186b12083b5240dfc46459c339556970a98fe343"
+  },
+  {
+   "key": "find-a-tender/107545-2026",
+   "title": "NHSDG Estates & Property - Term Joinery Contractor",
+   "url": "https://www.find-tender.service.gov.uk/Notice/107545-2026",
+   "sha256": "7e280f709599edeed89386d558c79d3fe079ac44f07e6925b5707ec46752850c"
+  },
+  {
+   "key": "find-a-tender/108677-2026",
+   "title": "Landscape Maintenance and Common Close Cleaning Services Contract 2027-2029",
+   "url": "https://www.find-tender.service.gov.uk/Notice/108677-2026",
+   "sha256": "719eec4916512f618ee561ae1ff2a8d57aed64ec0a624d118e41528bc2a41cd3"
+  },
+  {
+   "key": "find-a-tender/109313-2026",
+   "title": "Hanging Basket Watering Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/109313-2026",
+   "sha256": "e08df27bdc94d104ce56d8ca6603da2003c16934884dffe6dcaccc33225970e6"
+  },
+  {
+   "key": "find-a-tender/110216-2026",
+   "title": "PS/26/172 - Kilmarnock Bus Station Cleaning",
+   "url": "https://www.find-tender.service.gov.uk/Notice/110216-2026",
+   "sha256": "c43a7c209000feb70d43db63911c565d96cb874e580742fd783d9fc30cd9661c"
+  },
+  {
+   "key": "find-a-tender/112984-2026",
+   "title": "Visitor and Events Catering Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/112984-2026",
+   "sha256": "38d8541d1e37a770299631bf8dac8d913ace0189d809b6ec36f53ed9d3bce9fb"
+  },
+  {
+   "key": "find-a-tender/115205-2026",
+   "title": "Security Guarding Services",
+   "url": "https://www.find-tender.service.gov.uk/Notice/115205-2026",
+   "sha256": "28127ab22bc2358830376d9085530d1364af3761aaf8101bbbb9256b50b37bd5"
+  },
+  {
+   "key": "find-a-tender/118335-2026",
+   "title": "Grounds Maintenance (Grass Cutting, Pruning, Weed Control)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118335-2026",
+   "sha256": "38ec56dc2c714e21711bb6d0c89c6734970492111fb252a661983f220e7f6f02"
+  },
+  {
+   "key": "find-a-tender/118336-2026",
+   "title": "Grounds Maintenance (Grass Cutting, Pruning, Weed Control)",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118336-2026",
+   "sha256": "d8a378f6e3d1d8629c6a1e665e9d441b75861168cdf0049435fc4ac14ecc7328"
+  },
+  {
+   "key": "find-a-tender/118625-2026",
+   "title": "NHSDG Estates & Property - Term Plumbing Contractor",
+   "url": "https://www.find-tender.service.gov.uk/Notice/118625-2026",
+   "sha256": "3fc372363131f25eacffa4b78c354acecb104b549c91e1f6b9529758c721b1dd"
+  }
+ ],
+ "files_not_read": {
+  "/government/publications/ppn-001-sme-and-vcse-procurement-spend-targets": [
+   "https://assets.publishing.service.gov.uk/media/67ae095f2c594609b38acd89/2025-02-12_PPN_001_SME_and_VCSE_procurement_spend_targets.pdf",
+   "https://assets.publishing.service.gov.uk/media/67acb850e400ae62338324e7/2025-02-12_PPN_001_SME_and_VCSE_procurement_spend_targets_Guidance_.pdf"
+  ],
+  "/government/publications/ppn-002-taking-account-of-social-value-in-the-award-of-contracts": [
+   "https://assets.publishing.service.gov.uk/media/67b4bf7b3e77ca8b737d385b/2025-02-08_PPN_002_Taking_account_of_social_value_in__the_award_of_central_government_contracts.docx__1.pdf",
+   "https://assets.publishing.service.gov.uk/media/67ae1529e270ceae39f9e1a0/2025-02-11_PPN_002_The_social_value_model.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/67c8206b2ecc810ad1fc656b/2025-02-08_PPN_002_Guide_to_using_the_social_value_model.docx__3_.pdf"
+  ],
+  "/government/publications/ppn-003-the-public-services-social-value-act-2012": [
+   "https://assets.publishing.service.gov.uk/media/67b460a14e79a175a4c2fdd7/PPN_003_The_Public_Services__Social_Value__Act_2012.pdf"
+  ],
+  "/government/publications/ppn-004-open-book-contract-management": [
+   "https://assets.publishing.service.gov.uk/media/67b32ca04a80c6718b55be21/PPN_004_Open_Book_Contract_Management.pdf",
+   "https://assets.publishing.service.gov.uk/media/67b480483e77ca8b737d37be/Open_book_contract_management_guidance.pdf"
+  ],
+  "/government/publications/ppn-005-reserving-below-threshold-procurements": [
+   "https://assets.publishing.service.gov.uk/media/67af55e96e6c8d18118ace31/PPN_005_Reserving_below_threshold.pdf",
+   "https://assets.publishing.service.gov.uk/media/67af5f3e6e6c8d18118ace43/PPN_005_Guide_to_reserving_below_threshold.pdf"
+  ],
+  "/government/publications/ppn-006-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts": [
+   "https://assets.publishing.service.gov.uk/media/68833e162b6fd60b7c16104d/2025-02-04_PPN_006_Taking_account_of_Carbon_Reduction_Plans.docx__1_.pdf",
+   "https://assets.publishing.service.gov.uk/media/67b716f078dd6cacb71c6a87/2025-02-05_PPN_006_Guidance_on_taking_account_of_carbon_reduction_plans_-_adopting_and_applying_conditions_of_participation.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/67b334c67c070e71525f5818/PPN_006_Technical_standard_for_Completion_of_Carbon_Reduction_Plans.pdf",
+   "https://assets.publishing.service.gov.uk/media/6800e3930b24153af1e7c700/2025-04-16_PPN_006_Carbon_Reduction_Plan_Template.odt"
+  ],
+  "/government/publications/ppn-007-contracts-with-russia-and-belarus": [
+   "https://assets.publishing.service.gov.uk/media/67b339684a80c6718b55be29/PPN_007_Contracts_with_suppliers_from_Russia_and_Belarus.pdf",
+   "https://assets.publishing.service.gov.uk/media/67af6a24e270ceae39f9e270/PPN_007_Contracts_with_suppliers_from_Russia_and_Belarus_FAQs.pdf"
+  ],
+  "/government/publications/ppn-008-armed-forces-covenant": [
+   "https://assets.publishing.service.gov.uk/media/67af6b89a1d2c59f9ba29bcc/PPN_008_Armed_Forces_Covenant.pdf"
+  ],
+  "/government/publications/ppn-009-tackling-modern-slavery-in-government-supply-chains": [
+   "https://assets.publishing.service.gov.uk/media/67fe34f9ed87b816085466c6/2025-04-11_PPN_009_Tackling_Modern_Slavery_in_Supply_Chains_.pdf",
+   "https://assets.publishing.service.gov.uk/media/67fe409e393a986ec5cf8d53/2025-04-11_PPN_009_Guidance_on_tackling_modern_slavery.pdf",
+   "https://assets.publishing.service.gov.uk/media/68ee0cdfa8398380cb4ad013/Anti-Slavery_Risk_Tiering_Tool__Final_Oct_2025.xlsx"
+  ],
+  "/government/publications/ppn-011-the-commercial-playbooks": [
+   "https://assets.publishing.service.gov.uk/media/67af73472c594609b38ace52/PPN_011_The_Commercial_Playbooks.pdf"
+  ],
+  "/government/publications/ppn-012-security-classifications-policy": [
+   "https://assets.publishing.service.gov.uk/media/67af7521a75f02dffca29bd5/PPN_012_Security_Classifications_Policy.pdf"
+  ],
+  "/government/publications/ppn-013-using-standard-contracts": [
+   "https://assets.publishing.service.gov.uk/media/680b515e56bc2cfe7f7f5b52/PPN_013_Using_standard_contracts.pdf"
+  ],
+  "/government/publications/ppn-014-cyber-essentials-scheme": [
+   "https://assets.publishing.service.gov.uk/media/67af78c8a75f02dffca29bd8/PPN_014_Cyber_essentials_scheme.pdf"
+  ],
+  "/government/publications/ppn-016-carbon-reduction-contract-schedule": [
+   "https://assets.publishing.service.gov.uk/media/67b318487c070e71525f5800/PPN_016_Carbon_reduction_contract_schedule.pdf",
+   "https://assets.publishing.service.gov.uk/media/67b5b8c7d15c152ea555bf8a/2025-02-04_PPN_016_Carbon_reduction_contract_schedule_and_guidance.docx__1_.pdf"
+  ],
+  "/government/publications/ppn-017-improving-transparency-of-ai-use-in-procurement": [
+   "https://assets.publishing.service.gov.uk/media/67af7ba0e270ceae39f9e279/PPN_017_Improving_transparency_of_AI_use_in_procurement.pdf"
+  ],
+  "/government/publications/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts": [
+   "https://assets.publishing.service.gov.uk/media/6749a8b06f60e77679723a6c/2024-10-23_PPN_018_Taking_account_of_a_bidders_approach_to_payment_in_the_procurement_of_major_contracts.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/67ff8cd44f66a92e2854677a/2024-10-23_PPN_018_Guidance_on_how_to_take_account_of_a_supplier_s_approach_to_payment_in_the_procurement_of_major_contracts.pdf"
+  ],
+  "/government/publications/ppn-019-requirements-to-publish-on-contracts-finder": [
+   "https://assets.publishing.service.gov.uk/media/67ea9b5f070b3238cf7f2794/2025-3-06_PPN_Procurement_Policy_Note___update_to_legal_requirements_to_publish_procurement__information_on_Contracts_Finder_final_.pdf",
+   "https://assets.publishing.service.gov.uk/media/67ea9b74f0edd954a99fe96a/2025-03-06_Guidance_on_transparency_requirements_for_publishing_on_Contracts_Finder_-_legislative_requirements_-_Final_.pdf"
+  ],
+  "/government/publications/ppn-020-guidance-on-data-protection-legislation": [
+   "https://assets.publishing.service.gov.uk/media/6809f0708c1316be7978e7cc/PPN_020_Gudiance_on_data_protection_legislation.pdf"
+  ],
+  "/government/publications/ppn-021-payment-spot-checks-in-public-sub-contracts": [
+   "https://assets.publishing.service.gov.uk/media/690dfce6896fad804b050f9a/2025-04-16_PPN_021_Payment_spot_checks_in_public_sub-contracts.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/68e64a0949e17d00a56fff08/2025-10-07_PPN_021_Updated_guidance_on_how_to_conduct_a_payment_spot_check_under_a_public_sub-contract.pdf",
+   "https://assets.publishing.service.gov.uk/media/68e64d54c487360cc70ca254/2025-03-13_PPN_021_Payment_Spot_Checks_Outcomes__single_upload_.odt",
+   "https://assets.publishing.service.gov.uk/media/68e64d7adadf7616351e4f47/2025-09-26_PPN_021_Payment_Spot_Checks_Outcomes__bulk_upload_.ods"
+  ],
+  "/government/publications/ppn-022-procuring-steel-in-government-contracts": [
+   "https://assets.publishing.service.gov.uk/media/6a55052d9e9c95844ae64e25/2026-07-13_PPN_022_Procuring_Steel_in_Government_Contracts.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/6a55091a2467584757371e97/2026-07-13_-_PPN_022_Guidance_on_Procuring_Steel_in_Government_Contracts.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/6a5508cec3d64d94cacab8f1/2026-07-13_-_PPN_022_FAQ_on_Procuring_Steel_in_Government_Contracts.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/685abe6572588f4188620770/2025-06-24_-_PPN_022_Product_and_Origin_Data_-_Example_contract_clause.pdf",
+   "https://assets.publishing.service.gov.uk/media/685abe71454906840a44d633/2025-06-24_-_PPN_022_UK_Steel_s_Digital_Catalogue_-_Example_contract_clause.pdf",
+   "https://assets.publishing.service.gov.uk/media/685abea141d77db4f68eb15d/2025-06-24_-_PPN_022_Actuals_Data_Template.xlsx",
+   "https://assets.publishing.service.gov.uk/media/685ac62a72588f4188620779/2025-06-24_-_PPN_022_Actuals_Data_Template.ods"
+  ],
+  "/government/publications/ppn-023-2026-threshold-amounts": [
+   "https://assets.publishing.service.gov.uk/media/6929c25eb3b9afff34e96238/2025-11-14_PPN_023_2026_Threshold_amounts.pdf"
+  ],
+  "/government/publications/ppn-024-the-public-interest-test-and-insourcing-strategy": [
+   "https://assets.publishing.service.gov.uk/media/6b229298963d6bb841d0c93c/2026-12-17_-_PPN_024_Public_Interest_Test_and_Insourcing_Strategy_PPN.pdf",
+   "https://assets.publishing.service.gov.uk/media/6b229ebc963d6bb841d0c951/2026-12-17_Insourcing_and_the_Public_Interest_Test_Guidance_Note.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/6af19f852bbfd6e00e470e10/Public_Interest_Test_Template_v1.0.xlsx"
+  ],
+  "/government/publications/ppn-025-protecting-the-uks-national-security-through-public-procurement": [
+   "https://assets.publishing.service.gov.uk/media/6a44ce4dfa72f76532a4e48a/2026-06-29_-_PPN_025_-_Protecting_the_UK_s_national_security_through_public_procurement.pdf",
+   "https://assets.publishing.service.gov.uk/media/6a44ce56167a99cf0018da07/2026-06-29_-_PPN_025_-_Protecting_the_UK_s_national_security_through_public_procurement_-_Guidance_v1.31.pdf"
+  ],
+  "/government/publications/ppn-026-the-social-value-model": [
+   "https://assets.publishing.service.gov.uk/media/6ae1ea86bdb574cf1c9b3f10/2026-10-28_PPN_026_The_Social_Value_Model_guidance.pdf",
+   "https://assets.publishing.service.gov.uk/media/6a727128332792bd88ece51b/PPN_026_The_Social_Value_Model.pdf"
+  ],
+  "/government/publications/ppn-0324-standard-selection-questionnaire-sq": [
+   "https://assets.publishing.service.gov.uk/media/6603fef791a320001182b066/PPN_03_24_Standard_Selection_Questionnaire_2024_Update.pdf"
+  ],
+  "/government/publications/ppn-0224-improving-transparency-of-ai-use-in-procurement": [
+   "https://assets.publishing.service.gov.uk/media/66019771a6c0f7bb15ef9252/PPN_02_24_Improving_Transparency_of_AI_use_in_Procurement.pdf"
+  ],
+  "/government/publications/ppn-0124-carbon-reduction-contract-schedule": [
+   "https://assets.publishing.service.gov.uk/media/65f80672af6a0daea190d501/2023-12-01_Carbon_clauses_PPN_01_24.pdf",
+   "https://assets.publishing.service.gov.uk/media/65f80b818112257381579f49/2024-02-15_Carbon_Reduction_Schedule.pdf",
+   "https://assets.publishing.service.gov.uk/media/65f80b4450397e72ccc755a6/2024-02-15-Carbon-Reduction-Schedule.odt",
+   "https://assets.publishing.service.gov.uk/media/661cf7fc08c3be25cfbd3d8b/2023-11-15_Carbon_Schedule_Guidance_updated.pdf"
+  ],
+  "/government/publications/ppn-1223-north-macedonia-accession-to-the-agreement-on-government-procurement-cpv-code-amendments": [
+   "https://assets.publishing.service.gov.uk/media/657c67ca83ba380013e1b635/PPN-12_23-North-Macedonia-Accession-to-the-Agreement-on-Government-Procurement-and-CPV-Code-Amendments.pdf"
+  ],
+  "/government/publications/ppn-1123-new-thresholds": [
+   "https://assets.publishing.service.gov.uk/media/657c4b101c0c2a000d18ce2a/PPN-11_23-New-Thresholds.pdf"
+  ],
+  "/government/publications/ppn-1023-taking-account-of-a-bidders-approach-to-payment-in-the-procurement-of-major-contracts": [
+   "https://assets.publishing.service.gov.uk/media/655c9cddd03a8d001207fdc2/2023-11-21_PPN_10_23_Taking_account_of_a_bidders_approach_to_payment_in_the_procurement_of_major_contracts_PDF.pdf",
+   "https://assets.publishing.service.gov.uk/media/6800f38e90d0846c19e287f1/2023-11-21_PPN_1023_Guidance.pdf"
+  ],
+  "/government/publications/ppn-0923-updates-to-the-cyber-essentials-scheme": [
+   "https://assets.publishing.service.gov.uk/media/652d2b6ad86b1b000d3a4fbe/2023-10-11_Updated_PPN_09_23_Cyber_Essentials_eg.pdf"
+  ],
+  "/government/publications/ppn-0823-using-standard-contacts": [
+   "https://assets.publishing.service.gov.uk/media/64c8ffa119f562000df3c200/PPN_08_23_Using_Standard_Contracts_-_Final_Version__1_.pdf"
+  ],
+  "/government/publications/ppn-0723-security-classifications-policy": [
+   "https://assets.publishing.service.gov.uk/media/649ea509bb13dc000cb2e3cd/Procurement_Policy_Note_-_Government_Security_Classifications_Policy.pdf"
+  ],
+  "/government/publications/ppn-0623-the-commercial-playbooks": [
+   "https://assets.publishing.service.gov.uk/media/64905c015f7bb7000c7fad21/PPN_06_23_The_Commercial_Playbooks.pdf"
+  ],
+  "/government/publications/ppn-0523-implementing-new-free-trade-agreements": [
+   "https://assets.publishing.service.gov.uk/media/6463a34fe140700013b6e03c/Procurement_Policy_Note___Changes_to_Public_Procurement_Obligations_Arising_from_the_New_Australia_and_New_Zealand_Free_Trade_Agreements.pdf"
+  ],
+  "/government/publications/ppn-0423-procuring-steel-in-government-contracts": [
+   "https://assets.publishing.service.gov.uk/media/642d566dddf8ad000cac0e28/2023.03.22-PPN-04_23-Procuring-Steel-in-Government-Contracts-Final.docx-Google-Docs.pdf",
+   "https://assets.publishing.service.gov.uk/media/642d56907de82b000c31369f/2023.03.22-PPN-04_23-Guidance-on-Procuring-Steel-in-Government-Contracts-Final.docx-Google-Docs.pdf",
+   "https://assets.publishing.service.gov.uk/media/642d56b47de82b000c3136a1/2023.03.22-PPN-04_23-FAQ-on-Procuring-Steel-in-Government-Contracts-Final-Google-Docs.pdf",
+   "https://assets.publishing.service.gov.uk/media/642d56d7fbe620000c17dd03/2023.03.22-PPN-04_23-Example-Contract-Clause-Final-Google-Docs.pdf",
+   "https://assets.publishing.service.gov.uk/media/642d5707ddf8ad000cac0e2a/2023.03.22-PPN-04_23-Actuals-Data-Template-Final.xlsx"
+  ],
+  "/government/publications/ppn-0223-tackling-modern-slavery-in-government-supply-chains": [
+   "https://assets.publishing.service.gov.uk/media/63e4dbf8e90e07626a89a28d/PPN-02_23-Tackling-Modern-Slavery-in-Government-Supply-Chains-.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/65fac64eaa9b76001dfbdb93/PPN_0223_-_Tackling_Modern_Slavery_in_Government_Supply_Chains_-_Guidance.pdf",
+   "https://assets.publishing.service.gov.uk/media/63e4ddee8fa8f5050a4178b8/PPN_02_23_-_Tackling_Modern_Slavery_in_Government_Supply_Chains_-_Quick_Reference_Guide_.pdf"
+  ],
+  "/government/publications/procurement-policy-note-0122-contracts-with-suppliers-from-russia-and-belarus": [
+   "https://assets.publishing.service.gov.uk/media/62f22f60e90e077f79081f2f/Procurement-Policy-Note-01_22-Contracts-with-suppliers-from-Russia-and-Belarus-LG-Update-Aug-22.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/62f22f928fa8f50f1336744f/Procurement-Policy-Note-01_22-Frequently-Asked-Questions-FAQs-Aug-22.docx.pdf"
+  ],
+  "/government/publications/procurement-policy-note-0421-applying-exclusions-in-public-procurement-managing-conflicts-of-interest-and-whistleblowing": [
+   "https://assets.publishing.service.gov.uk/media/611e52e8d3bf7f63a54f6003/Annex-A_Conflicts-of-Interest-Declaration-Form.docx"
+  ],
+  "/government/publications/procurement-policy-note-0621-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts": [
+   "https://assets.publishing.service.gov.uk/media/62066d5ae90e077f7dec749e/PPN-0621-Taking-account-of-Carbon-Reduction-Plans-Jan22__1_.pdf",
+   "https://assets.publishing.service.gov.uk/media/6426d80ffbe620000c17da61/Guidance-on-adopting-and-applying-PPN-06_21-_-Selection-Criteria-April-23.pdf",
+   "https://assets.publishing.service.gov.uk/media/60ba4d208fa8f57ce980b5b7/PPN_0621_Technical_standard_for_the_Completion_of_Carbon_Reduction_Plans__2_.pdf",
+   "https://assets.publishing.service.gov.uk/media/62012b4f8fa8f538956b5b9a/PPN-0621-Carbon-Reduction-Plan-Template-Jan22.odt"
+  ],
+  "/government/publications/procurement-policy-note-1020-public-procurement-after-the-transition-period-ends-on-31-december-2020": [
+   "https://assets.publishing.service.gov.uk/media/5fdb7f8fd3bf7f3a3590db03/PPN_10_20_Public_Procurement_After_the_Transition_Period.docx",
+   "https://assets.publishing.service.gov.uk/media/5fdb7f98d3bf7f3a2ecdb7cd/FAQs_for_PPN_10_20_Public_Procurement_After_the_Transition_Period.docx"
+  ],
+  "/government/publications/procurement-policy-note-0314-promoting-tax-compliance": [
+   "https://assets.publishing.service.gov.uk/media/5a7ce24840f0b65b3de0bbcb/PPN_0314_Measures_to_Promote_Tax_Compliance_Feb.pdf"
+  ],
+  "/government/publications/ppn-010-procuring-steel-in-government-contracts": [
+   "https://assets.publishing.service.gov.uk/media/67af6de1a75f02dffca29bd0/PPN_010_Procuring_steel_in_government_contracts.pdf",
+   "https://assets.publishing.service.gov.uk/media/67af7167e270ceae39f9e276/PPN_010_Revised_guidance_on_procuring_steel_in_government_contracts.pdf",
+   "https://assets.publishing.service.gov.uk/media/67af7255a1d2c59f9ba29bd2/PPN_010_FAQs_on_Procuring_steel_in_government_contracts.pdf",
+   "https://assets.publishing.service.gov.uk/media/680f7656172df773f0305ee5/PPN_010_Example_contract_clause.pdf",
+   "https://assets.publishing.service.gov.uk/media/680f790b56bc2cfe7f7f5c34/PPN_010_Actuals_data_template__1_.xlsx"
+  ],
+  "/government/publications/procurement-policy-note-0218-changes-to-data-protection-legislation-general-data-protection-regulation": [
+   "https://assets.publishing.service.gov.uk/media/5b068f48ed915d6971299c1f/GDPR_PPN_02-18__May_Release__Final1.docx"
+  ],
+  "/government/publications/procurement-policy-note-05-11-further-measures-to-promote-small-business-procurement": [
+   "https://assets.publishing.service.gov.uk/media/5a799f99e5274a684690ae7d/transparency-procurement-contracting-department-progress.csv"
+  ],
+  "/government/publications/procurement-policy-note-04-11-eu-statistics-on-public-procurement-annual-return-for-calendar-year-2010": [
+   "https://assets.publishing.service.gov.uk/media/5a79b449e5274a684690b7e4/Public_20Procurement_20Annual_20EU_20Statistical_20Return_20Form_202011_0.xls",
+   "https://assets.publishing.service.gov.uk/media/5a796b5ded915d0422068458/Utilities_20Sector_20Procurement_20EU_20Statistical_20Return_20Form_202011_0.xls"
+  ],
+  "/government/publications/procurement-policy-notes-05-12-and-06-12-annual-eu-statistical-data-collection-for-year-2011": [
+   "https://assets.publishing.service.gov.uk/media/5a79a49ae5274a3864fd88c9/Public-Procurement-and-DSPCR-Annual-EU-Statistical-Return-Form-for-2011.xls",
+   "https://assets.publishing.service.gov.uk/media/5a78f67ee5274a2acd18b25f/Utilities-Sector-Procurement-EU-Statistical-Return-Form-for-2011.xls"
+  ],
+  "/government/publications/procurement-policy-note-0120-responding-to-covid-19": [
+   "https://assets.publishing.service.gov.uk/media/5e722dc9e90e070ac855c42e/PPN_01-20_-_Responding_to_COVID19.v5__1_.pdf"
+  ],
+  "/government/publications/procurement-policy-note-0220-supplier-relief-due-to-covid-19": [
+   "https://assets.publishing.service.gov.uk/media/5e74cd1886650c296cea1521/PPN_02_20_Supplier_Relief_due_to_Covid19.pdf",
+   "https://assets.publishing.service.gov.uk/media/5e844cb3d3bf7f134714634d/PPN02_20_Model_Interim_Payment_Terms_v1.pdf",
+   "https://assets.publishing.service.gov.uk/media/5ee9e5e686650c03f9574846/Procurement-Policy-Note-02_20-Contingent-Workers-Impacted-by-COVID-19.pdf",
+   "https://assets.publishing.service.gov.uk/media/5e997cc486650c031f757035/PPN_02_20_FAQs_09_04_20.pdf",
+   "https://assets.publishing.service.gov.uk/media/5ec3d9bfe90e071e30d0985a/PPN-02_20-Additional-guidance-FAQs-and-model-terms-for-construction.pdf"
+  ],
+  "/government/publications/procurement-policy-note-816-standard-selection-questionnaire-sq-template": [
+   "https://assets.publishing.service.gov.uk/media/5a81b607e5274a2e87dbf19f/PPN816StandardSQTemplatev3.odt",
+   "https://assets.publishing.service.gov.uk/media/5a8180f740f0b62305b8f4ed/PPN_8_16_StandardSQ_Template_v3.docx",
+   "https://assets.publishing.service.gov.uk/media/5a80217ce5274a2e8ab4e5c7/FrequentlyAskedQuestions_on_SQ_Feb17.docx"
+  ],
+  "/government/publications/procurement-policy-note-0916-procuring-for-growth-balanced-scorecard": [
+   "https://assets.publishing.service.gov.uk/media/5a804d41e5274a2e87db907e/Balanced_Scorecard_-_Annex_C_Scorecard_Assessment.xlsx"
+  ],
+  "/government/publications/procurement-policy-note-0222-the-consultancy-playbook-v11": [
+   "https://assets.publishing.service.gov.uk/media/632af7998fa8f53caf9d6891/Procurement-Policy-Note-02_22-The_Consultancy_Playbook_V1.1__2_.odt"
+  ],
+  "/government/publications/ppn-0323-standard-selection-questionnaire-sq": [
+   "https://assets.publishing.service.gov.uk/media/643553b989f19f00133cfb04/PPN_03_23_-_Standard_Selection_Questionnaire__SQ__.docx.odt",
+   "https://assets.publishing.service.gov.uk/media/643553e6cc9980000cb89337/Procurement_Policy_Note_03_23_-_Standard_Selection_Questionnaire.docx"
+  ],
+  "/government/publications/procurement-policy-note-0821": [
+   "https://assets.publishing.service.gov.uk/media/61714fc4d3bf7f55fe946cfd/PPN_0821_FOR_PUBLICATION_Final.pdf",
+   "https://assets.publishing.service.gov.uk/media/616049bee90e07197d8fb72a/Guidance-on-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts-FOR-PUBLICATION.pdf",
+   "https://assets.publishing.service.gov.uk/media/61604a2ad3bf7f5601cf2f9e/FAQs-PPN-0821-FOR-PUBLICATION.pdf"
+  ],
+  "/government/publications/ppn-0123-requirements-to-publish-on-contracts-finder": [
+   "https://assets.publishing.service.gov.uk/media/63c531ecd3bf7f58008fbb44/2023-01-04-Procurement-Policy-Note-_-update-to-legal-and-policy-requirements-to-publish-procurement-information-on-Contracts-Finder.pdf",
+   "https://assets.publishing.service.gov.uk/media/63c6845ee90e074ede1f3599/2023-01-04_Guidance_on_transparency_requirements_for_publishing_on_Contracts_Finder-_v0.2_HG.pdf"
+  ],
+  "/government/publications/procurement-policy-note-0118-supply-chain-visibility": [
+   "https://assets.publishing.service.gov.uk/media/5f6da767e90e077515ae35ed/18.04.10_SME_measures_PPN_118_Annex_C_-_Departmental_Contract_SME_Data_CollectionTemplate_.ods"
+  ],
+  "/government/publications/procurement-policy-note-0117-update-to-transparency-principles": [
+   "https://assets.publishing.service.gov.uk/media/60d49514d3bf7f7c2f6d7b06/PPN_01_17_-_Update_to_Transparency_Principles_v1.1.pdf",
+   "https://assets.publishing.service.gov.uk/media/64240bf32fa8480013ec0e60/2023-03-27_Transparency_Principles_-final.pdf"
+  ],
+  "/government/publications/ppn-0322-updated-guidance-on-data-protection-legislation": [
+   "https://assets.publishing.service.gov.uk/media/63876b7be90e07656583bf59/Procurement-Policy-Note-03_22-Updated-Guidance-on-Data-Protection-Legislation.docx.odt"
+  ],
+  "/government/publications/ppn-015-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts": [
+   "https://assets.publishing.service.gov.uk/media/6749b1dc2ac8a6da30723a6d/2024-09-13_PPN_015_Taking_account_of_a_bidders_approach_to_payment_in_the_procurement_of_major_contracts.docx.pdf",
+   "https://assets.publishing.service.gov.uk/media/67ff8c79712bf73dea13550d/2024-09-13_PPN_015_Guidance_on_how_to_take_account_of_a_supplier_s_approach_to_payment_in_the_procurement_of_major_contracts.pdf"
+  ]
+ }
+}

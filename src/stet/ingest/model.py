@@ -1,6 +1,7 @@
 """What every reader produces, whatever kind of file it read."""
 
 from datetime import date
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -23,7 +24,9 @@ class Version(Strict):
     file_changed_on: date | None = None
     valid_from: date | None = None
     valid_to: date | None = None
-    publisher_status: str | None = None
+    # What the publisher says about it, and the heading it is listed under. Not a judgement made by Stet.
+    publisher_status: Literal["current", "out of date", "draft"] | None = None
+    publisher_note: str | None = None
     blocks: list[Block] = Field(min_length=1)
 
 

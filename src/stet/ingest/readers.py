@@ -13,6 +13,7 @@ from statistics import median
 import docx
 import pypdfium2 as pdfium
 from bs4 import BeautifulSoup, Tag
+from bs4.element import NavigableString
 from docx.table import Table
 
 from stet.ingest.model import Block, Version
@@ -61,7 +62,9 @@ def _rows(rows: list[list[str]]) -> list[str]:
 
 def read_html(html: str) -> list[Block]:
     soup = BeautifulSoup(html, "html.parser")
-    for junk in soup.select("script, style, sup a.footnote, sup a[role=doc-noteref], a[role=doc-backlink]"):
+    for junk in soup.select(
+        "script, style, template, [hidden], sup a.footnote, sup a[role=doc-noteref], a[role=doc-backlink]"
+    ):
         junk.decompose()
     headings, blocks = _Headings(), []
 
@@ -71,8 +74,10 @@ def read_html(html: str) -> list[Block]:
 
     def walk(node: Tag) -> None:
         for child in node.children:
-            if not isinstance(child, Tag):
+            if type(child) is NavigableString:  # not its subclasses, such as comments, which no reader sees
                 add(str(child))
+            elif not isinstance(child, Tag):
+                continue
             elif child.name in WEB_HEADINGS:
                 headings.add(WEB_HEADINGS[child.name], _tidy(child.get_text()))
             elif child.name == "table":

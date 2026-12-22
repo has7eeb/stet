@@ -81,8 +81,9 @@ CREATE TABLE stet.document_versions (
   file_changed_on date,
   valid_from      date,
   valid_to        date,
-  -- What the publisher itself says about the document, for example "out of date" or "draft".
-  publisher_status text,
+  -- What the publisher itself says about the document, and the heading it is listed under.
+  publisher_status text CHECK (publisher_status IN ('current', 'out of date', 'draft')),
+  publisher_note   text,
   content_sha256  text NOT NULL,
   UNIQUE (document_id, label),
   UNIQUE (id, workspace_id, access_group_id),

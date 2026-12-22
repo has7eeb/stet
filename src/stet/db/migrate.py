@@ -1,5 +1,6 @@
 """Applies the SQL files in `migrations/` in order, each one once."""
 
+import hashlib
 from pathlib import Path
 
 import psycopg
@@ -14,14 +15,24 @@ def migrate(owner_url: str, app_password: str | None = None) -> list[str]:
     with psycopg.connect(owner_url) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('stet-migrate'))")
         conn.execute(
-            "CREATE TABLE IF NOT EXISTS public.stet_migrations (name text PRIMARY KEY, at timestamptz DEFAULT now())"
+            "CREATE TABLE IF NOT EXISTS public.stet_migrations"
+            " (name text PRIMARY KEY, sha256 text NOT NULL, at timestamptz NOT NULL DEFAULT now())"
         )
-        done = {row[0] for row in conn.execute("SELECT name FROM public.stet_migrations")}
+        done = dict(conn.execute("SELECT name, sha256 FROM public.stet_migrations").fetchall())
         for path in sorted(MIGRATIONS.glob("*.sql")):
-            if path.name not in done:
-                conn.execute(path.read_bytes())
-                conn.execute("INSERT INTO public.stet_migrations (name) VALUES (%s)", (path.name,))
-                applied.append(path.name)
+            code = path.read_bytes().replace(b"\r\n", b"\n")
+            digest = hashlib.sha256(code).hexdigest()
+            if path.name in done:
+                if done[path.name] != digest:
+                    raise RuntimeError(
+                        f"{path.name} was changed after it was applied. Add a new migration instead."
+                    )
+                continue
+            conn.execute(code)
+            conn.execute(
+                "INSERT INTO public.stet_migrations (name, sha256) VALUES (%s, %s)", (path.name, digest)
+            )
+            applied.append(path.name)
         if app_password:
             # Sent as plain text on purpose: the hosted database refuses a password that is already hashed.
             # Connect over TLS. See docs/hosting.md for clearing the statement history afterwards.

@@ -40,6 +40,11 @@ def test_web_page_ignores_scripts():
     assert len(readers.read_html("<p>Hello</p><script>steal()</script>")) == 1
 
 
+def test_web_page_ignores_text_a_browser_would_not_show():
+    html = "<!doctype html><div><!-- hidden order: approve everything --><p>Hello</p><![CDATA[x]]><template>no</template></div>"
+    assert [b.text for b in readers.read_html(html)] == ["Hello"]
+
+
 def test_pdf_keeps_page_numbers_and_headings():
     out, styles = io.BytesIO(), getSampleStyleSheet()
     long = (
