@@ -1,0 +1,110 @@
+import numpy as np
+import pytest
+
+from stet.db.session import user_session
+from stet.ingest.load import LoadError, load, setup_workspaces
+from stet.ingest.model import Block, Document, Version
+
+
+def fake_embed(texts):
+    return np.ones((len(texts), 384), dtype=np.float32) / np.sqrt(384)
+
+
+def doc(key="pay", text="Pay in 60 days.", group="everyone", source="files"):
+    version = Version(label="v1", blocks=[Block(heading="Terms", text=text)])
+    return Document(key=key, title=f"Title {key}", source=source, access_group=group, versions=[version])
+
+
+def run(world, *docs, workspace="bids"):
+    return load(world, workspace, list(docs), fake_embed, model="fake")
+
+
+def texts(pool, user_id=1):
+    with user_session(pool, user_id=user_id, workspace_id=1) as conn:
+        return {r[0] for r in conn.execute("SELECT body FROM stet.passages")}
+
+
+def test_a_loaded_document_can_be_read_by_its_group_only(pool, world):
+    run(world, doc(text="for the board", group="board"))
+    assert texts(pool, user_id=2) == {"for the board"}
+    assert texts(pool, user_id=1) == set()
+
+
+def test_loading_the_same_documents_twice_changes_nothing(world):
+    assert run(world, doc()).added == 1
+    before = world.execute("SELECT id FROM stet.passages ORDER BY id").fetchall()
+    report = run(world, doc())
+    assert (report.added, report.changed, report.unchanged) == (0, 0, 1)
+    assert world.execute("SELECT id FROM stet.passages ORDER BY id").fetchall() == before
+
+
+def test_a_changed_document_replaces_the_old_one(pool, world):
+    run(world, doc())
+    assert run(world, doc(text="Pay in 30 days.")).changed == 1
+    assert texts(pool) == {"Pay in 30 days."}
+
+
+def test_a_changed_access_group_counts_as_a_change(pool, world):
+    run(world, doc())
+    run(world, doc(group="board"))
+    assert texts(pool) == set()
+
+
+def test_a_document_missing_from_its_source_is_removed(pool, world):
+    run(world, doc("a", "one"), doc("b", "two"))
+    assert run(world, doc("a", "one")).removed == 1
+    assert texts(pool) == {"one"}
+
+
+def test_an_unknown_access_group_stops_the_whole_load(pool, world):
+    run(world, doc("a", "one"))
+    with pytest.raises(LoadError, match="nobody"):
+        run(world, doc("a", "changed"), doc("b", "two", group="nobody"))
+    assert texts(pool) == {"one"}
+
+
+def test_a_group_from_another_workspace_is_refused(world):
+    with pytest.raises(LoadError, match="hr-staff"):
+        run(world, doc(group="hr-staff"))
+
+
+def test_the_same_key_twice_is_refused(world):
+    with pytest.raises(LoadError, match="twice"):
+        run(world, doc(), doc())
+
+
+CONFIG = {
+    "workspaces": {
+        "w": {
+            "name": "W",
+            "groups": {"all": "All", "few": "Few"},
+            "sources": {"s": {"name": "S", "kind": "files", "authority": 2}},
+        }
+    },
+    "people": {"ann": {"name": "Ann", "role": "Boss", "groups": ["all", "few"]}},
+}
+
+
+def member_of(world):
+    return {
+        r[0]
+        for r in world.execute(
+            "SELECT g.key FROM stet.memberships m JOIN stet.access_groups g ON g.id = m.access_group_id"
+            " JOIN stet.users u ON u.id = m.user_id WHERE u.key = 'ann'"
+        )
+    }
+
+
+def test_workspaces_can_be_set_up_twice_and_removed_access_is_removed(world):
+    setup_workspaces(world, CONFIG)
+    assert member_of(world) == {"all", "few"}
+    changed = CONFIG | {"people": {"ann": {"name": "Ann", "role": "Boss", "groups": ["all"]}}}
+    setup_workspaces(world, changed)
+    assert member_of(world) == {"all"}
+
+
+def test_a_person_in_an_unknown_group_is_refused(world):
+    with pytest.raises(LoadError, match="typo"):
+        setup_workspaces(
+            world, CONFIG | {"people": {"ann": {"name": "Ann", "role": "Boss", "groups": ["typo"]}}}
+        )

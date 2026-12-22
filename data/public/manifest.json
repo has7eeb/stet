@@ -1147,121 +1147,121 @@
    "key": "govuk-employment/holiday-entitlement-rights",
    "title": "Holiday entitlement",
    "url": "https://www.gov.uk/holiday-entitlement-rights",
-   "sha256": "549cfe58128f850bdaf6d1b9254fd116bb5507db999adcd478030365a1412eac"
+   "sha256": "a95a8160223de8d0cbb9ac85bedf31b305761833c958f4a8002dc685854040ae"
   },
   {
    "key": "govuk-employment/employers-sick-pay",
    "title": "Statutory Sick Pay (SSP): employer guide",
    "url": "https://www.gov.uk/employers-sick-pay",
-   "sha256": "a2fd9fb4f3e7dfdaf95fc25e8631432c7e41cf25b70c14cf9d1a5e0ffddd20a0"
+   "sha256": "b51634650cf004c9f4acce2c1db67ed09d5a398aa39d4213f9cc1fd8cf79a7e3"
   },
   {
    "key": "govuk-employment/maternity-pay-leave",
    "title": "Maternity pay and leave",
    "url": "https://www.gov.uk/maternity-pay-leave",
-   "sha256": "8733545052d586a0217f4ba2c110e6890e3bfac49aaf358fefbab6576c67fc5b"
+   "sha256": "62dc182d681ee2a1d11aa1032e94dc65feb48519f4f0f810eb83cccfad3a4466"
   },
   {
    "key": "govuk-employment/flexible-working",
    "title": "Flexible working",
    "url": "https://www.gov.uk/flexible-working",
-   "sha256": "6f32612a11cb7d5beb86c41a816d87ceba0993a8faa64385ed2873f85ffde629"
+   "sha256": "13d6aaace2fbd58a0d22386c455db1ce2c7ef916a035fdbfd4a0ee4e3dd1d6ad"
   },
   {
    "key": "govuk-employment/national-minimum-wage-rates",
    "title": "National Minimum Wage and National Living Wage rates",
    "url": "https://www.gov.uk/national-minimum-wage-rates",
-   "sha256": "dc86042703b3e2a68a2b8bb9b5959374d7bc4b92b9d1319574d94293963cd1de"
+   "sha256": "4701cc5d2e2c2675fb2010e521b182aed81ebd4b6a63f9d002803ebd69a30552"
   },
   {
    "key": "govuk-employment/redundancy-your-rights",
    "title": "Redundancy: your rights",
    "url": "https://www.gov.uk/redundancy-your-rights",
-   "sha256": "289b191914280398c4ea5274dd112ea11622310fbe67289271df610201c36bb6"
+   "sha256": "7904a74c58287475fbca063771277d6936ecc501b38bee9603a9a0d3977ac7d3"
   },
   {
    "key": "govuk-employment/dismissal",
    "title": "Dismissal: your rights",
    "url": "https://www.gov.uk/dismissal",
-   "sha256": "e0462b8d1ffd644632158f3db8534a28c7c2054d2f2bb5b30a8a3f6636dd77ce"
+   "sha256": "b7f9da0530df8541feea3f2e6b9780d1abdbf7207442ae28dafbab16fe38d4cf"
   },
   {
    "key": "govuk-employment/employers-paternity-pay-leave",
    "title": "Statutory Paternity Pay and Leave: employer guide",
    "url": "https://www.gov.uk/employers-paternity-pay-leave",
-   "sha256": "1e406bdc10acb0daeca1390db8281806f8f19beff39c2d3cf68ca046527db4c3"
+   "sha256": "3f249cbbd12d2fc69f2bbaba4ea6d494504b58173758e3b94980be9c555b63de"
   },
   {
    "key": "govuk-employment/raise-grievance-at-work",
    "title": "Raise a grievance at work",
    "url": "https://www.gov.uk/raise-grievance-at-work",
-   "sha256": "224338adc72c27e2cf645b7fb66f28a012133558ff10589f485defa6c8103f9c"
+   "sha256": "50c5ddd6f69144ea613c5aaadbadb76c5da8025bf4ed27b2a485a0cf050c1034"
   },
   {
    "key": "govuk-employment/parental-leave",
    "title": "Unpaid parental leave",
    "url": "https://www.gov.uk/parental-leave",
-   "sha256": "167b6a5dc88f449e1f61b02f19b6b69ad2390c64fc8704f3856be87e7afcf178"
+   "sha256": "df34d68a5965005d3fc57246f611dfc0ff8caef6261984174119a91440ba5483"
   },
   {
    "key": "govuk-employment/employers-maternity-pay-leave",
    "title": "Statutory Maternity Pay and Leave: employer guide",
    "url": "https://www.gov.uk/employers-maternity-pay-leave",
-   "sha256": "02f9b5bda9016618e980800419e12605979ee566f287f6ad885b65d3f5a38aad"
+   "sha256": "1b922a7fcb559ae2aa6134a397d9b00c5b955005b7aa23865ddb97ca8a5046ab"
   },
   {
    "key": "govuk-employment/maximum-weekly-working-hours",
    "title": "Maximum weekly working hours",
    "url": "https://www.gov.uk/maximum-weekly-working-hours",
-   "sha256": "a4b1bde9e758d9cbc7dfafc96d5a6237a9fc361a2fd23b40103ae08255cea29f"
+   "sha256": "a4bc6f780e58e20daf5be4a92fe4d971d000bf90f648638c784cfb19e6900531"
   },
   {
    "key": "govuk-employment/statutory-sick-pay",
    "title": "Statutory Sick Pay (SSP)",
    "url": "https://www.gov.uk/statutory-sick-pay",
-   "sha256": "c97e7c54b93982fc9dbcd0b4e9d81e79b49a63bfc9c60320ee458a80e2e1bdeb"
+   "sha256": "258d4c3998e4ee2c6726f3436c2e2499058119266d85ee5245830a2a99aff1e8"
   },
   {
    "key": "govuk-employment/rest-breaks-work",
    "title": "Rest breaks at work",
    "url": "https://www.gov.uk/rest-breaks-work",
-   "sha256": "4afc795967427f789bc338ea5b76229fd19e01b8c372707de28d5fa1bbbffa84"
+   "sha256": "14da14dbca362883698647d5ef7b63c73372e398920f7729f7c18f5add3a720d"
   },
   {
    "key": "govuk-employment/dismiss-staff",
    "title": "Dismissing staff",
    "url": "https://www.gov.uk/dismiss-staff",
-   "sha256": "632c901eaf1b6fcd7dec1b3297263aed95f0d3ab930cc16e0b983535e9391b1f"
+   "sha256": "ea1ca530b6d47c65463500386169ecd2f58e408344b144842bd1645189654b7c"
   },
   {
    "key": "govuk-employment/disciplinary-procedures-and-action-at-work",
    "title": "Disciplinary procedures and action against you at work",
    "url": "https://www.gov.uk/disciplinary-procedures-and-action-at-work",
-   "sha256": "169da132091fbf7552db731ec96839354618c1adf4b7f170af8073b9a0d56476"
+   "sha256": "fe736bc035109d3cceac163d6611f3d1793a91264e0da6cc39261526c219ac64"
   },
   {
    "key": "govuk-employment/carers-leave",
    "title": "Unpaid carer’s leave",
    "url": "https://www.gov.uk/carers-leave",
-   "sha256": "570195dabb51d17edc5122e2920e31e74a34e8d4dafbe439d052dd330bf07004"
+   "sha256": "004ca369d6fe9254b79558cd0ade5a8c9018f1ab8410dd14b2f335448785ad87"
   },
   {
    "key": "govuk-employment/workplace-pensions",
    "title": "Workplace pensions",
    "url": "https://www.gov.uk/workplace-pensions",
-   "sha256": "691ca448ebc9034be26386e92996b4cc33cc961138fed246dc1c11039d8e8c0e"
+   "sha256": "db2ecac3d5893f8a959b17265673cb2dbddead3e9059ed1f5b5559949f5fca02"
   },
   {
    "key": "govuk-employment/time-off-for-dependants",
    "title": "Time off for family and dependants",
    "url": "https://www.gov.uk/time-off-for-dependants",
-   "sha256": "dd4e2f75eeefaf83e78011fab9118526fda846376c848db99bac8755b50437f6"
+   "sha256": "95763641dddccd760f44526a1352f20cca592cf15f2d2fd081044707def59a4e"
   },
   {
    "key": "govuk-employment/handing-in-your-notice",
    "title": "Handing in your notice",
    "url": "https://www.gov.uk/handing-in-your-notice",
-   "sha256": "110b0a7b3a2755d81917b6a134d540b34e70bf3f6fa01aea97a638cda23a8fce"
+   "sha256": "dc3962e0a6d1b722a018d309a0c761309a673a0e5a712b67bdefd1861f4c9310"
   },
   {
    "key": "find-a-tender/079604-2026",

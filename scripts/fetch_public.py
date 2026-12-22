@@ -1,4 +1,4 @@
-"""Downloads the public documents and saves them as one compact snapshot.
+"""Downloads the public documents and saves them as a compact snapshot for each workspace.
 
 All of it is published under the Open Government Licence v3.0. Run it again to refresh the snapshot:
     uv run python scripts/fetch_public.py
@@ -132,7 +132,7 @@ def document(source: str, path: str, title: str, version: Version) -> Document:
         key=f"{source}/{path.rstrip('/').rsplit('/', 1)[-1]}",
         title=tidy(title),
         source=source,
-        access_group="everyone",
+        access_group="hr-everyone" if source == "govuk-employment" else "everyone",
         owner="GOV.UK" if source != "find-a-tender" else "Find a Tender",
         url=path if path.startswith("http") else GOVUK + path,
         licence=LICENCE,
@@ -260,8 +260,15 @@ def main() -> None:
     lines = [
         json.dumps(clean(d.model_dump(mode="json", exclude_none=True)), ensure_ascii=False) for d in docs
     ]
-    with (OUT / "documents.jsonl.gz").open("wb") as f, gzip.GzipFile(fileobj=f, mode="wb", mtime=0) as z:
-        z.write("\n".join(lines).encode())
+    for workspace, wanted_here in (("bids", False), ("hr", True)):
+        chosen = [
+            x for d, x in zip(docs, lines, strict=True) if (d.source == "govuk-employment") == wanted_here
+        ]
+        with (
+            (OUT / f"{workspace}.jsonl.gz").open("wb") as f,
+            gzip.GzipFile(fileobj=f, mode="wb", mtime=0) as z,
+        ):
+            z.write("\n".join(chosen).encode())
     manifest = {
         "fetched_on": datetime.now(UTC).date().isoformat(),
         "licence": LICENCE,

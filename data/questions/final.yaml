@@ -1,0 +1,42 @@
+# The headline results come from these questions. They were written before the search was tuned.
+# Do not use them to choose settings. If a question is wrong, correct it and say so in docs/evaluation.md.
+- {id: F01, who: priya, kind: version, ask: "How many days do we take to pay an ordinary supplier invoice under the policy in force now?", right: ["supplier-payment-policy | Version 3 | Our standard terms are 60 days from receipt of a valid invoice"]}
+- {id: F02, who: priya, kind: version, ask: "What share of invoices has to be paid within 60 days to pass the payment question?", right: ["govuk-procurement/ppn-018* | | at least 95% of invoices within 60 days"]}
+- {id: F03, who: priya, kind: scope, ask: "Which payment rule covers the museum roofs framework?", right: ["museum-roofs-summary | | PPN 10/23 applies"]}
+- {id: F04, who: marcus, kind: fact, ask: "How many invoices did we pay within 60 days between July and December 2025?", right: ["payment-performance-2025-h2 | | paid within 60 days: 88%"]}
+- {id: F05, who: helen, kind: fact, ask: "Can we tell the buyer that we already meet the 45-day limit?", right: ["legal-court-estates | | not evidence of past performance"]}
+- {id: F06, who: priya, kind: conflict, ask: "What is the approval limit for a Bid Manager?", right: ["approvals-policy | Version 2 | up to £250,000", "chat-bids-october | | The approval limit is £500,000 now"]}
+- {id: F07, who: jo, kind: version, ask: "What is the most I can spend on a hotel in London?", right: ["travel-and-expenses-policy | Version 2 | £165 a night in London"]}
+- {id: F08, who: jo, kind: version, ask: "How long do I have to send in my expenses?", right: ["travel-and-expenses-policy | Version 2 | within 30 days of the trip"]}
+- {id: F09, who: jo, kind: version, ask: "How many characters does my password need?", right: ["information-security-policy | Version 7 | at least 14 characters"]}
+- {id: F10, who: priya, kind: fact, ask: "What is the yearly value of the court estates contract?", right: ["court-estates-summary | | £6.2 million a year including VAT", "email-court-value | | is now £6.2 million a year"]}
+- {id: F11, who: priya, kind: scope, ask: "How fast do we have to reach an urgent repair at Eastgate College on a school day?", right: ["eastgate-college-contract | | attend within 2 hours"]}
+- {id: F12, who: priya, kind: scope, ask: "How soon are subcontractors paid for work at Harbour Offices?", right: ["harbour-offices-contract | | pays its subcontractors within 30 days"]}
+- {id: F13, who: priya, kind: fact, ask: "When is our cyber security assessment booked?", right: ["email-cyber-renewal | | booked for 19 January 2027"]}
+- {id: F14, who: priya, kind: version, ask: "How many supplier audits did we do in the latest year?", right: ["modern-slavery-statement-2026 | | 26 supplier audits"]}
+- {id: F15, who: priya, kind: fact, ask: "What is our professional indemnity limit this year?", right: ["insurance-certificate-2026 | | £2 million in total"]}
+- {id: F16, who: priya, kind: conflict, ask: "How much public liability cover do subcontractors need according to the playbook and the policy?", right: ["bid-playbook-insurance | | public liability cover of £5 million", "subcontractor-policy | Version 3 | at least £10 million"]}
+- {id: F17, who: priya, kind: near copy, ask: "How many urgent calls did Riverside Hospital have in June 2026?", right: ["site-report-riverside-2026-06 | | urgent calls in June 2026"]}
+- {id: F18, who: priya, kind: near copy, ask: "What are the payment terms for Caldrow Roofing?", right: ["supplier-caldrow-roofing | | Payment terms"]}
+- {id: F19, who: priya, kind: near copy, ask: "What did Northfield Airport say about us in the April to June review?", right: ["review-northfield-7 | | What the customer said"]}
+- {id: F20, who: marcus, kind: fact, ask: "What happens to the Doncaster depot if we lose the rail bid?", right: ["board-minutes-october | | close the Doncaster depot in June 2027", "budget-2026 | | Doncaster depot if the rail bid is lost"]}
+- {id: F21, who: helen, kind: version, ask: "Did we buy Pennine Window Cleaning?", right: ["board-minutes-december | | decided not to buy Pennine Window Cleaning"]}
+- {id: F22, who: jo, kind: paraphrase, ask: "Who do I phone if a workmate ends up in A&E?", right: ["health-and-safety-policy | Version 6 | Call the duty safety manager at once if someone is taken to hospital"]}
+- {id: F23, who: jo, kind: paraphrase, ask: "May I take the van to the beach on Sunday?", right: ["vehicle-policy | | You may not use it at weekends without written approval"]}
+- {id: F24, who: jo, kind: paraphrase, ask: "A bidder has offered me football tickets. Is that all right?", right: ["gifts-and-hospitality-policy | | Never accept a gift of any value from a company that is bidding"]}
+- {id: F25, who: jo, kind: public, ask: "What dates does PPN 015 cover?", right: ["govuk-procurement/ppn-018* | | between 24 February 2025 and 30 September 2025"]}
+- {id: F26, who: jo, kind: public, ask: "Within how many years can similar works be awarded directly after the first competitive contract?", right: ["govuk-procurement/direct-award-html | | within 5 years of the original"]}
+- {id: F27, who: jo, kind: public, ask: "What does wholly or mainly mean for a devolved authority?", right: ["govuk-procurement/guidance-devolved-contracting* | | meaning 50% or more"]}
+- {id: F28, who: jo, kind: public, ask: "How long can a supplier be excluded for grave professional misconduct under the 2015 regulations?", right: ["govuk-procurement/procurement-policy-note-0421* | | for a period of 3 years", "govuk-procurement/procurement-policy-note-0119* | | 3 years"]}
+- {id: F29, who: jo, kind: public, ask: "What price rise can a hidden cartel cause?", right: ["govuk-procurement/procurement-policy-note-0119* | | raise prices by 30% or more", "govuk-procurement/procurement-policy-note-0421* | | raise prices by 30% or more"]}
+- {id: F30, who: jo, kind: public, ask: "During the pandemic note, how much could a contract price increase when a contract was changed for unforeseen events?", right: ["govuk-procurement/procurement-policy-note-0120* | | does not exceed 50% of the value of the original contract"]}
+- {id: F31, who: jo, in: hr, kind: conflict, ask: "How long must I work here before I can claim unfair dismissal?", right: ["dismissal-guide | | two years of service", "govuk-employment/dismiss* | | 2 years"]}
+- {id: F32, who: jo, in: hr, kind: fact, ask: "Can I ask to change my hours on my first day?", right: ["flexible-working-policy | | from your first day", "govuk-employment/flexible-working | | from their first day"]}
+- {id: F33, who: jo, in: hr, kind: fact, ask: "How many unused holiday days can I take into next year?", right: ["holiday-policy | | carry over up to five days"]}
+- {id: F34, who: grace, in: hr, kind: fact, ask: "How many people are at risk if Doncaster closes?", right: ["restructure-note | | 46 people would be at risk"]}
+- {id: F35, who: jo, in: hr, kind: public, ask: "How much leave can a carer take in a year?", right: ["govuk-employment/carers-leave | | one week of leave every 12 months"]}
+- {id: F36, who: jo, in: hr, kind: public, ask: "How much redundancy pay is free of tax?", right: ["govuk-employment/redundancy-your-rights | | under £30,000 is not taxable"]}
+- {id: F37, who: priya, kind: no evidence, ask: "Has the board approved anything about paying suppliers sooner?", right: []}
+- {id: F38, who: jo, kind: no evidence, ask: "How many urgent repairs did Harbour Offices have in October 2026?", right: []}
+- {id: F39, who: priya, kind: no evidence, ask: "What is our gender pay gap?", right: []}
+- {id: F40, who: jo, in: hr, kind: no evidence, ask: "What does a head of department earn here?", right: []}

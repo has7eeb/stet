@@ -73,8 +73,8 @@ def world(owner):
             (workspace, workspace, group, f"doc-{doc}", f"Title {doc}"),
         )
         owner.execute(
-            "INSERT INTO stet.document_versions (document_id, workspace_id, access_group_id, label, content_sha256)"
-            " VALUES (%s, %s, %s, 'v1', 'x')",
+            "INSERT INTO stet.document_versions (document_id, workspace_id, access_group_id, label)"
+            " VALUES (%s, %s, %s, 'v1')",
             (doc, workspace, group),
         )
         owner.execute(

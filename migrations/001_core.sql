@@ -64,6 +64,8 @@ CREATE TABLE stet.documents (
   url             text,
   licence         text,
   synthetic       boolean NOT NULL DEFAULT false,
+  -- A fingerprint of everything loaded for this document, so an unchanged document is skipped.
+  content_sha256  text NOT NULL DEFAULT '',
   UNIQUE (workspace_id, key),
   UNIQUE (id, workspace_id, access_group_id),
   FOREIGN KEY (source_id, workspace_id) REFERENCES stet.sources (id, workspace_id) ON DELETE CASCADE,
@@ -84,7 +86,6 @@ CREATE TABLE stet.document_versions (
   -- What the publisher itself says about the document, and the heading it is listed under.
   publisher_status text CHECK (publisher_status IN ('current', 'out of date', 'draft')),
   publisher_note   text,
-  content_sha256  text NOT NULL,
   UNIQUE (document_id, label),
   UNIQUE (id, workspace_id, access_group_id),
   CHECK (valid_to IS NULL OR valid_from IS NULL OR valid_to >= valid_from),
@@ -100,10 +101,12 @@ CREATE TABLE stet.passages (
   ordinal         int NOT NULL,
   heading         text NOT NULL,
   page            int,
+  -- The document title and the headings above the passage. Used to find it, never quoted as evidence.
+  context         text NOT NULL DEFAULT '',
   -- The exact words of the document. Citations are checked against this column, so it is never rewritten.
   body            text NOT NULL,
   words           tsvector GENERATED ALWAYS AS (
-                    setweight(to_tsvector('english', heading), 'B') || setweight(to_tsvector('english', body), 'A')
+                    setweight(to_tsvector('english', context), 'B') || setweight(to_tsvector('english', body), 'A')
                   ) STORED,
   embedding       vector(384),
   embedding_model text,

@@ -1,0 +1,42 @@
+# Used while building, to compare choices such as search models. Results on these questions are not the headline result.
+# right: document | version | exact words. A name that ends in * matches the start of a document key.
+- {id: P01, who: priya, kind: version, ask: "What are our standard payment terms for suppliers?", right: ["supplier-payment-policy | Version 3 | Our standard terms are 60 days from receipt of a valid invoice"]}
+- {id: P02, who: priya, kind: version, ask: "What average payment time must a supplier show for big central government contracts advertised now?", right: ["govuk-procurement/ppn-018* | | average of 45 days"]}
+- {id: P03, who: priya, kind: conflict, ask: "What does the Bid Playbook say about how fast we pay invoices?", right: ["bid-playbook-payment | Edit 2 | within an average of 55 days"]}
+- {id: P04, who: marcus, kind: fact, ask: "What was our average number of days to pay in the first half of 2026?", right: ["payment-performance-2026-h1 | | average days to pay: 51"]}
+- {id: P05, who: marcus, kind: fact, ask: "Is there a plan to pay suppliers faster, and what is the target?", right: ["payment-action-plan | | from 51 days to 44 days by March 2027"]}
+- {id: P06, who: priya, kind: version, ask: "Who has to sign off a bid worth £300,000?", right: ["approvals-policy | Version 2 | over £250,000 must be signed off by the Commercial Director", "bid-playbook-sign-off | Edit 2 | Anything over £250,000 goes to the Commercial Director"]}
+- {id: P07, who: jo, kind: version, ask: "How much can I claim for driving my own car to a job?", right: ["travel-and-expenses-policy | Version 2 | We pay 45p a mile"]}
+- {id: P08, who: jo, kind: version, ask: "How soon must I report an accident on site?", right: ["health-and-safety-policy | Version 6 | within 24 hours"]}
+- {id: P09, who: priya, kind: fact, ask: "How many court buildings are in the court estates contract?", right: ["court-estates-summary | | 38 court buildings"]}
+- {id: P10, who: priya, kind: scope, ask: "Which payment limit applies to the northern offices framework?", right: ["northern-offices-summary | | PPN 015 applies for the life of the framework", "email-framework-rule | | The older limit stays in place"]}
+- {id: P11, who: priya, kind: scope, ask: "How quickly must we attend an urgent repair at Harbour Offices?", right: ["harbour-offices-contract | | attend within 4 hours"]}
+- {id: P12, who: priya, kind: fact, ask: "Do we have a valid Cyber Essentials Plus certificate today?", right: ["cyber-certificate | | Recertification due: 14 September 2026", "email-cyber-renewal | | we do not have a valid certificate"]}
+- {id: P13, who: priya, kind: version, ask: "By what year will Halvenstow reach net zero?", right: ["carbon-reduction-plan-2026 | | net zero by 2040"]}
+- {id: P14, who: priya, kind: version, ask: "What insurance does a subcontractor need before it can work for us?", right: ["subcontractor-policy | Version 3 | at least £10 million"]}
+- {id: P15, who: priya, kind: conflict, ask: "How long do we keep contract records after a contract ends?", right: ["records-retention-policy | | kept for seven years", "data-protection-policy | | for six years after the contract ends"]}
+- {id: P16, who: priya, kind: near copy, ask: "What went wrong at Harbour Offices in October 2026?", right: ["site-report-harbour-2026-10 | | Main problem"]}
+- {id: P17, who: priya, kind: near copy, ask: "What is the approval number for Fenbrick Electrical?", right: ["supplier-fenbrick-electrical | | Approval number"]}
+- {id: P18, who: priya, kind: near copy, ask: "What score did Eastgate College give us for July to September 2026?", right: ["review-eastgate-10 | | out of 10 for July to September 2026"]}
+- {id: P19, who: marcus, kind: fact, ask: "Which supplier waited longest to be paid this year?", right: ["late-payers-review | | supplier: Kestrel Lifts"]}
+- {id: P20, who: helen, kind: fact, ask: "What did legal advise about the Kestrel Lifts claim?", right: ["legal-harbour-dispute | | offering £85,000 to settle"]}
+- {id: P21, who: jo, kind: paraphrase, ask: "How often do night cleaners need to ring in?", right: ["lone-working-policy | | checks in with the control room every two hours"]}
+- {id: P22, who: jo, kind: paraphrase, ask: "Can I use ChatGPT with a client's data?", right: ["information-security-policy | Version 7 | Do not put client, supplier or personal data into a public AI tool"]}
+- {id: P23, who: jo, kind: public, ask: "How early before the financial year can a pipeline notice be published, and what is the deadline?", right: ["govuk-procurement/guidance-pipeline-notice* | | within 56 days of the first day of the relevant financial year"]}
+- {id: P24, who: jo, kind: public, ask: "Within how many days must a contracting authority pay an invoice under the Procurement Act?", right: ["govuk-procurement/guidance-electronic-invoicing* | | within 30 days of the day the invoice is received"]}
+- {id: P25, who: jo, kind: public, ask: "What is the shortest participation period when there is a state of urgency?", right: ["govuk-procurement/time-periods-html | | may be reduced to 10 days"]}
+- {id: P26, who: jo, kind: public, ask: "Which older note told buyers to exclude suppliers controlled from Russia or Belarus?", right: ["govuk-procurement/procurement-policy-note-0122* | | Russia and Belarus"]}
+- {id: P27, who: jo, kind: public, ask: "What is a qualifying planned procurement notice?", right: ["govuk-procurement/guidance-planned-procurement-notice* | | at least 40 days and no longer than one year"]}
+- {id: P28, who: jo, kind: public, ask: "What maximum fines under GDPR did the 2018 note warn about?", right: ["govuk-procurement/procurement-policy-note-0218* | | 4% of global annual turnover"]}
+- {id: P29, who: priya, kind: version, ask: "When does the new social value note start to apply?", right: ["govuk-procurement/ppn-026* | | on or after 1 January 2027"]}
+- {id: P30, who: priya, kind: public, ask: "Do the payment rules apply to small businesses that bid for large contracts?", right: ["govuk-procurement/ppn-018* | | apply to any supplier regardless of size"]}
+- {id: P31, who: jo, in: hr, kind: version, ask: "How long is probation for someone who starts next month?", right: ["probation-policy | Version 2 | probation period of four months"]}
+- {id: P32, who: jo, in: hr, kind: fact, ask: "How many days of holiday do full-time staff get?", right: ["holiday-policy | | 25 days of holiday a year"]}
+- {id: P33, who: grace, in: hr, kind: conflict, ask: "How much notice does an employee have to give after probation?", right: ["notice-periods | | four weeks' notice", "contract-template | | one month's notice in writing"]}
+- {id: P34, who: grace, in: hr, kind: fact, ask: "What is the highest pay for a site manager?", right: ["pay-bands-2026 | | job: Site manager"]}
+- {id: P35, who: jo, in: hr, kind: public, ask: "How long is a rest break if I work more than six hours a day?", right: ["govuk-employment/rest-breaks-work | | 20 minute rest break"]}
+- {id: P36, who: jo, in: hr, kind: public, ask: "How much is Statutory Sick Pay a week?", right: ["govuk-employment/statutory-sick-pay | | £123.25 a week", "govuk-employment/employers-sick-pay | | £123.25"]}
+- {id: P37, who: priya, kind: no evidence, ask: "What is our staff turnover rate?", right: []}
+- {id: P38, who: priya, kind: no evidence, ask: "Do we have a plan to bring our average payment time down?", right: []}
+- {id: P39, who: jo, kind: no evidence, ask: "What was the winning price in the school kitchens tender?", right: []}
+- {id: P40, who: priya, kind: no evidence, ask: "When does our ISO 27001 certificate run out?", right: []}
