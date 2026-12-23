@@ -234,9 +234,7 @@ def test_answers_of_another_experiment_are_not_mixed_in(tmp_path):
         script.earlier(save._replace(made_with={"second": "paid", "questions": "1"}))
 
 
-def test_what_an_answer_is_made_with_changes_with_the_questions_the_checker_and_the_documents(
-    owner, ladder, tmp_path
-):  # noqa: F811
+def test_what_an_answer_is_made_with_covers_more_than_the_code(owner, ladder, tmp_path):  # noqa: F811
     file = tmp_path / "q.yaml"
     file.write_text("a", "utf-8")
     names = SimpleNamespace(name="one"), None, SimpleNamespace(name="e"), SimpleNamespace(name="r")
