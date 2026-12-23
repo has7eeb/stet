@@ -84,8 +84,10 @@ class Kept:
     text: str
     # The number of the source, and where the quote starts and ends in its text
     quotes: tuple[tuple[int, int, int], ...]
-    # The part of the source with a condition that the sentence does not seem to tell. The second check decides.
-    doubt: str = ""
+    # The sentences of the source that it needs, and whether it seems to leave out a condition in them. The second
+    # check decides.
+    rests_on: str = ""
+    doubt: bool = False
 
 
 @dataclass(frozen=True)
@@ -243,5 +245,5 @@ def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | N
             result.removed.append(Removed(reason))
         else:
             doubt = only is not None and leaves_condition_out(text, near)
-            result.kept.append(Kept(text, tuple(spans), " ".join(needed(text, near)) if doubt else ""))
+            result.kept.append(Kept(text, tuple(spans), " ".join(needed(text, near)), doubt))
     return result

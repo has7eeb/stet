@@ -3,9 +3,13 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from stet.answer import second
 from stet.answer.second import Judged, Judgement
+from stet.ingest.load import load
+from stet.ingest.model import Block, Document, Version
+from test_search import Fake
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("measure_checker", ROOT / "scripts/measure_checker.py")
@@ -82,3 +86,35 @@ def test_one_call_never_holds_two_claims_about_the_same_source():
     groups = script.calls(cases)
     assert sorted(n for g in groups for n in g) == list(range(len(cases)))
     assert all(len({cases[n].quotes[0][1] for n in g}) == len(g) <= script.IN_ONE_CALL for g in groups)
+
+
+def test_a_missing_limit_beside_the_sentence_never_counts_as_removed(
+    capsys, monkeypatch, world, owner_url, tmp_path
+):
+    """The original figure stays what it was. What the reader sees beside the sentence has its own name."""
+    blocks = [Block(heading="Use", text="A ladder may be 9 metres high. This applies to trained staff only.")]
+    blocks.append(Block(heading="Scope", text="This guide applies to staff only."))
+    guide = Document(
+        key="h", title="H", source="files", access_group="everyone", versions=[Version(blocks=blocks)]
+    )
+    load(world, "bids", [guide], Fake().passages, "fake")
+    case = {
+        "document": "h", "version": "Version 1", "title": "H", "heading": "Use", "passage": blocks[0].text,
+        "quote": "A ladder may be 9 metres high.", "sentence": "A ladder may be 9 metres high.",
+    }  # fmt: skip
+    limits = {
+        "L1": "This applies to trained staff only.",
+        "L2": blocks[1].text,
+        "L3": "Never near a power line.",
+    }
+    cases = [{"id": k, **case, "mark": "partly", "limit": v, "where": "x"} for k, v in limits.items()]
+    file = tmp_path / "limits-own.yaml"
+    file.write_text(yaml.safe_dump([*cases, {"id": "L4", **case, "mark": "full"}]), "utf-8")
+    monkeypatch.setattr(script, "settings", lambda: type("S", (), {"owner_url": script_secret(owner_url)}))
+    script.main([str(file)])
+    out = json.loads(capsys.readouterr().out)
+    assert (out["wrong sentences removed"], out["right sentences kept"]) == ("0 of 3", "1 of 1")
+    beside = out["limits beside the sentence"]
+    assert beside["removed, or the missing limit stands beside it"] == "2 of 3"
+    assert beside["each sentence that leaves a limit out"]["not shown"] == 1
+    assert beside["lines beside right sentences"] == 2

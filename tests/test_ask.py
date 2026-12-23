@@ -17,11 +17,10 @@ class Model:
 
     name = "pretend"
 
-    def __init__(self, *statements, covers="all", problem=None):
+    def __init__(self, *statements, covers="all", problem=None, left_open=""):
         items = [{"text": t, "quotes": [{"passage": p, "words": w}]} for t, p, w in statements]
-        self.reply = Reply(
-            None if problem else Draft.model_validate({"covers": covers, "statements": items}), problem
-        )
+        draft = {"covers": covers, "left_open": left_open, "statements": items}
+        self.reply = Reply(None if problem else Draft.model_validate(draft), problem)
         self.prompts = []
 
     def write(self, question_id, instructions, prompt, shape, bounds=None):
@@ -268,6 +267,25 @@ def test_a_partial_draft_is_never_called_a_full_answer(ask):
 
 
 @pytest.mark.parametrize(
+    ("said", "shown", "state"),
+    [
+        ("who  Signs them", "who signs them", "answered in part"),
+        ("", "", "answered"),
+        # Only the reader's own words are repeated, so a document cannot speak here and nothing hidden is named
+        ("the board approved a plan", "", "answered"),
+        ("igns the", "", "answered"),
+    ],
+)
+def test_it_says_which_words_of_the_question_stay_open(ask, said, shown, state):
+    answer = ask("invoice terms, and who signs them?", Model(GOOD, left_open=said))
+    assert (answer.left_open, answer.state) == (shown, state)
+
+
+def test_nothing_is_called_open_when_there_is_no_answer_at_all(ask):
+    assert ask(INVOICE, Model(covers="none", left_open="terms")).left_open == ""
+
+
+@pytest.mark.parametrize(
     ("covers", "texts"), [("all", []), ("part", []), ("none", ["Invoices are paid."]), ("all", ["  "])]
 )
 def test_a_draft_that_contradicts_itself_is_refused(covers, texts):
@@ -289,3 +307,43 @@ def test_an_item_of_a_list_is_shown_with_the_line_above_the_list(ask, owner):
     answer = ask("ladder")
     quote = next(q for q in answer.closest if answer.sources[q.source].document == "h")
     assert quote.lead == "You must not:"
+
+
+LADDERS = Version(
+    blocks=[
+        Block(
+            heading="Ladders > Use",
+            text="A ladder ladder may be 9 metres high. Near power lines the limit is 4 metres.",
+        ),
+        Block(heading="Ladders > Use", text="This applies to trained staff only."),
+        Block(heading="Ladders > Scope", text="This guide applies to staff only."),
+    ]
+)
+HIGH = ("A ladder may be 9 metres high.", 1, "A ladder ladder may be 9 metres high")
+
+
+def limits(line):
+    return [(limit.heading, limit.text) for limit in line.limits]
+
+
+def test_the_lines_that_limit_a_sentence_are_shown_with_it_word_for_word(ask, owner):
+    ladders(owner, LADDERS)
+    answer = ask("ladder", Model(HIGH))
+    [line] = answer.lines
+    assert limits(line) == [
+        ("", "This applies to trained staff only."),
+        ("Ladders > Scope", "This guide applies to staff only."),
+    ]
+    assert {answer.sources[limit.source].document for limit in line.limits} == {"h"}
+    # Nothing is removed because of it, so a false limit in a document cannot push a sentence out
+    assert (answer.state, answer.removed) == ("answered", {})
+
+
+def test_a_limit_is_shown_once_and_not_when_the_answer_tells_or_quotes_it(ask, owner):
+    ladders(owner, LADDERS)
+    again = ("Ladders may be 9 metres high.", 1, "A ladder ladder may be 9 metres high")
+    first, second = ask("ladder", Model(HIGH, again)).lines
+    assert (len(first.limits), second.limits) == (2, [])
+    scope = ("This applies to trained staff only.", 1, "This applies to trained staff only.")
+    first, second = ask("ladder height", Model(HIGH, scope)).lines
+    assert limits(first) == [("Ladders > Scope", "This guide applies to staff only.")]

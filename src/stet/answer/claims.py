@@ -87,8 +87,9 @@ NEEDED = re.compile(r"\b(?:needs?|ha(?:s|ve)) to\b|\bmust\b", re.I)
 SIZES = {"thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
 LONGER = {"week": (7, "day"), "year": (12, "month"), "hour": (60, "minute")}
 HALF = re.compile(rf"\b(\d+|{'|'.join(UNITS)}) and a half\b", re.I)
+# "Under 18 may not" is no date, so May needs its capital letter
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
-_MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+_MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|(?-i:May|MAY)|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
 WHOLE_DATE = re.compile(
     r"\b(?P<y>\d{4})-(?P<m>\d\d)-(?P<d>\d\d)\b"
     rf"|\b(?P<day>\d{{1,2}})(?:st|nd|rd|th)? (?:of )?(?P<month>{_MONTH})\b,?(?: (?P<year>\d{{4}}))?"

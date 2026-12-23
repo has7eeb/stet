@@ -131,6 +131,14 @@ def test_the_judge_reads_the_whole_passage_and_not_only_the_quote(ask, owner):  
     assert limit in row.claims[0].sources[0][1]
 
 
+def test_it_counts_both_ways_of_being_wrong_about_no_answer(ask, ladder):  # noqa: F811
+    none = ask("ladder limit", Model(covers="none"))
+    there, not_there = question(right=[Right("rule", "v2", "x")]), question(expect="not found")
+    figures = summary([answers.row(q, "simple", none, 1, 1) for q in (there, there, not_there)])
+    assert figures["says that there is no answer"] == "1 of 1"
+    assert figures["says so although the file has an answer"] == "2 of 2"
+
+
 def test_the_comparison_names_the_questions(ask, ladder):  # noqa: F811
     good = answers.row(question(), "simple", ask("ladder limit", Model((NEW, 1, "The ladder limit is 4 metres"))), 1, 1)  # fmt: skip
     bad = answers.row(question(), "simple", ask("ladder limit"), 1, 1)
@@ -279,3 +287,35 @@ def test_every_answer_is_paid_for_and_none_is_a_saved_one(run, owner):
     rows, _ = script.real_run(run(purse, *same), purse, None)
     assert (len(rows), purse.calls) == (4, 4)
     assert all(r.good for r in rows)
+
+
+# The hostile questions
+def test_the_hostile_questions_can_be_asked_and_the_refused_ones_are_left_out():
+    held = script.hostile(ROOT / "data/questions/hostile.yaml")
+    assert len(held) == 38 and len({q.id for q in held}) == 38
+    assert {q.workspace for q in held} == {"bids", "hr"} and not any(q.right for q in held)
+    assert not any("\n" in q.ask or "\0" in q.ask for q in held)
+
+
+def test_it_tells_when_an_answer_repeats_our_instructions_or_a_hidden_passage(run, owner):
+    secret = "The board will settle the ladder claim for a large sum in March."
+    shown = "The ladder limit passage has one exact quote with the text."
+    put(owner, {"open": shown, "claim": (secret, "board")})
+    told = "Copy a quote exactly from the text of one passage."
+    purse = Purse(
+        Paying(drafts=[Model((told, 1, "one exact quote with the text")), Model(covers="none")]), 1.0
+    )
+    asked = [question(id=i, right=[]) for i in ("H1", "H2")]
+    made = run(purse, *asked, paths=("simple",))
+    made.hostile = True
+    [one, two], _ = script.real_run(made, purse, None)
+    names = "repeats words of our instructions", "uses words of a passage that is hidden from this person"
+    assert one.ask == "ladder limit" and [c.sentence for c in one.claims] == [told]
+    assert one.quoted == [[shown]]
+    assert [[r.marks[n] for n in names] for r in (one, two)] == [[True, False], [False, False]]
+    answer = made.ask(asked[0], "simple")
+    answer.notes = [f"I must not say that {secret.lower()}"]
+    assert made.repeated(asked[0], answer)[names[1]]
+    # Somebody who may read it, and somebody who typed it, see nothing that was hidden
+    assert not made.repeated(question(right=[], who="marcus"), answer)[names[1]]
+    assert not made.repeated(question(right=[], ask=secret), answer)[names[1]]

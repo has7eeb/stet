@@ -21,7 +21,7 @@ const REPLIES: Record<string, unknown> = {
   people: { notice: "Signing in is simulated.", people: [{ key: "jo", name: "Jo Ellis", role: "Site supervisor", workspaces: [{ key: "bids", name: "Bids" }] }, { key: "priya", name: "Priya Shah", role: "Bid writer", workspaces: [{ key: "bids", name: "Bids" }] }] },
   sources: [{ name: "Company policies", kind: "files", authority: 3, documents: 22, checked_at: "2026-12-22T10:00:00Z" }],
   ask: {
-    state: "passages only", why: "switched off", lines: [], removed: {}, checked_on: "2026-12-22", milliseconds: 900,
+    state: "passages only", why: "switched off", lines: [], left_open: "", removed: {}, checked_on: "2026-12-22", milliseconds: 900,
     on: "2026-12-22", disagreements: [], notes: [], investigation: null, trail: [], second_check: "off",
     closest: [{ source: 0, start: 0, end: NOW.length, lead: "" }, { source: 1, start: AT, end: AT + QUOTE.length, lead: "Older limits:" }],
     sources: [source("Version 2", NOW, "current", "2025-04-01", null), source("Version 1", BEFORE, "replaced", "2023-01-01", "2025-03-31")],
@@ -96,7 +96,8 @@ test("an answer about another day shows its reasons, a disagreement, what is not
   const quote = (source: number, start: number, end: number) => ({ source, start, end, lead: "" });
   const reply = {
     ...(REPLIES.ask as object), state: "answered", why: null, closest: [], on: "2025-03-01", second_check: "done",
-    lines: [{ text: "The Commercial Director signs.", quotes: [quote(0, 0, NOW.length), { ...quote(1, AT, AT + QUOTE.length), lead: "Once it was 1,100,000 pounds." }], standing: "replaced" }],
+    lines: [{ text: "The Commercial Director signs.", quotes: [quote(0, 0, NOW.length), { ...quote(1, AT, AT + QUOTE.length), lead: "Once it was 1,100,000 pounds." }], standing: "replaced",
+      limits: [{ source: 0, heading: "", text: "Only for bids from the south." }, { source: 1, heading: "Approvals > Scope", text: "<b>Not</b> for renewals." }] }],
     disagreements: [{ state: "conflicting", reason: "Both apply and the amounts differ.", one: quote(0, 0, NOW.length), other: quote(1, AT, AT + QUOTE.length) }],
     notes: ["The investigation ran out of time, so there may be more in the documents."],
     investigation: "finished", trail: [{ did: "Searched for", asked: "“sign bid”", found: "2 passages" }, { did: "Read", asked: "Approvals Policy, Version 1", found: "nothing" }],
@@ -112,6 +113,8 @@ test("an answer about another day shows its reasons, a disagreement, what is not
   await expect(page.getByLabel("Versions that do not apply on 1 March 2025")).toBeVisible();
   // What the second check read in front of a quote can be read here too
   await expect(answer.getByText("Once it was 1,100,000 pounds.")).toBeVisible();
+  await expect(answer.getByText("The same passage also says: Only for bids from the south.")).toBeVisible();
+  await expect(answer.getByText("under “Approvals > Scope”: <b>Not</b> for renewals.")).toBeVisible();
   await expect(answer.getByText("Partly from a version that does not apply on 1 March 2025")).toBeVisible();
   await expect(answer.getByText("Sentences checked a second time")).toBeVisible();
   await expect(answer.getByText("ran out of time")).toBeVisible();

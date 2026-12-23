@@ -5,6 +5,7 @@ export interface Answer {
   why: "switched off" | "limit" | "unavailable" | "unusable" | "not checked" | "nothing passed the check" | null;
   on: string;
   lines: Line[];
+  left_open: string;
   closest: Quote[];
   sources: Source[];
   disagreements: Disagreement[];
@@ -41,10 +42,17 @@ export interface Done {
   found: string;
 }
 
+export interface Limit {
+  source: number;
+  heading: string;
+  text: string;
+}
+
 export interface Line {
   text: string;
   quotes: Quote[];
   standing: "current" | "replaced" | "not yet in force" | "draft" | "unknown";
+  limits: Limit[];
 }
 
 export interface PassageText {
