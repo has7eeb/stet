@@ -1,6 +1,6 @@
 import pytest
 
-from stet.answer.sentences import before, in_context, in_full, sentences, whole_sentence
+from stet.answer.sentences import before, in_context, in_full, more_than_one, sentences, whole_sentence
 
 
 def cut(body):
@@ -61,3 +61,16 @@ def test_a_new_line_above_a_list_counts_and_so_does_a_paragraph_inside_it():
     body = "You must:\n- sign it.\nYou must not:\n- run.\nStaff may ask for help.\n- walk."
     assert before(body, body.index("- run")) == "You must: - sign it. You must not:"
     assert in_full(body, body.index("- walk"), len(body)) == "- walk."
+
+
+@pytest.mark.parametrize(
+    ("text", "several"),
+    [
+        ("b. where it is urgent, the period may be 10 days.", False),
+        ("3. where it is urgent, the period may be 10 days.", False),
+        ("Pay now. where it is urgent, the period may be 10 days.", True),
+        ("Choose b. where it is urgent, the period may be 10 days.", True),
+    ],
+)
+def test_the_letter_of_a_list_item_is_no_sentence_of_its_own(text, several):
+    assert more_than_one(text) == several

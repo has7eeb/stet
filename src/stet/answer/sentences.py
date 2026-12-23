@@ -40,6 +40,8 @@ def sentences(body: str) -> list[tuple[int, int]]:
 
 def more_than_one(text: str) -> bool:
     """Stricter than `sentences`, for a text that a model wrote: a small letter after a full stop hides nothing."""
+    # "b. where it is urgent" starts with the letter of a list item
+    text = re.sub(r"^\s*(?:[a-z]|\d{1,2})[.]\s+(?=[a-z])", "", text)
     hidden = re.finditer(r"(\S+)[.!?]\s+(?=[a-z])", text)
     return len(sentences(text)) > 1 or any(m[1].lower().lstrip("(") not in _SHORT for m in hidden)
 
