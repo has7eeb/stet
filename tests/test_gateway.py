@@ -6,9 +6,10 @@ import anthropic
 import httpx2
 import pytest
 from psycopg_pool import ConnectionPool
+from pydantic import Field
 
 from stet.answer.draft import Draft
-from stet.answer.gateway import MAX_OUTPUT_TOKENS, Claude, cost
+from stet.answer.gateway import FORMAT_TOKENS, MAX_OUTPUT_TOKENS, Bounds, Claude, cost, most, sent_schema
 
 GOOD = {
     "covers": "all",
@@ -16,11 +17,11 @@ GOOD = {
 }
 
 
-def reply(text, stop="end_turn", status=200):
+def reply(text, stop="end_turn", status=200, tokens_in=3000):
     body = {
         "id": "msg_1", "type": "message", "role": "assistant", "model": "claude-haiku-5-5",
         "content": [{"type": "thinking", "thinking": "", "signature": "s"}, {"type": "text", "text": text}],
-        "stop_reason": stop, "stop_sequence": None, "usage": {"input_tokens": 3000, "output_tokens": 400},
+        "stop_reason": stop, "stop_sequence": None, "usage": {"input_tokens": tokens_in, "output_tokens": 400},
     }  # fmt: skip
     if status != 200:
         body = {"type": "error", "error": {"type": "overloaded_error", "message": "busy"}}
@@ -29,13 +30,13 @@ def reply(text, stop="end_turn", status=200):
 
 @pytest.fixture
 def ask(owner, app_url):
-    owner.execute("TRUNCATE stet.questions RESTART IDENTITY")
+    owner.execute("TRUNCATE stet.questions, stet.calls RESTART IDENTITY")
     owner.execute("UPDATE stet.limits SET month_micros = 4000000, day_micros = 300000")
     calls = []
 
-    def run(answer, prompt="{}"):
+    def run(answer, prompt="{}", *bounds):
         def network(request):
-            calls.append(json.loads(request.content))
+            calls.append(json.loads(request.content) | {"timeout": request.extensions["timeout"]["read"]})
             if isinstance(answer, Exception):
                 raise answer
             return answer
@@ -47,14 +48,20 @@ def ask(owner, app_url):
         with ConnectionPool(app_url, min_size=1, max_size=1) as pool:
             with pool.connection() as conn:
                 question = conn.execute("SELECT stet.start_question('a')").fetchone()[0]
-            return Claude(client, pool).write(question, "Rules", prompt, Draft)
+            return Claude(client, pool).write(question, "Rules", prompt, Draft, *bounds)
 
     run.calls = calls
     return run
 
 
 def recorded(owner):
-    return owner.execute("SELECT calls, input_tokens, output_tokens, micros FROM stet.questions").fetchone()
+    return owner.execute(
+        "SELECT count(*), sum(input_tokens), sum(output_tokens), sum(coalesce(cost, reserved)) FROM stet.calls"
+    ).fetchone()
+
+
+# "Rules" and "{}" are 7 bytes. The schema that is sent and 2,000 tokens for the words around it come on top.
+FULL = cost("claude-haiku-5-5", 7 + len(json.dumps(sent_schema(Draft)).encode()) + 2000, 2000)
 
 
 def test_the_price_is_worked_out_by_hand():
@@ -92,8 +99,7 @@ def test_a_busy_service_is_tried_once_and_costs_nothing(ask, owner):
 def test_after_a_timeout_the_full_amount_stays_counted(ask, owner):
     assert ask(httpx2.ReadTimeout("slow")).problem == "unavailable"
     assert len(ask.calls) == 1
-    # 7 bytes and 2,000 tokens for the format, then 2,000 tokens of output: 201 + 1,000
-    assert recorded(owner)[3] == 1201
+    assert recorded(owner)[3] == FULL
 
 
 @pytest.mark.parametrize(
@@ -106,16 +112,58 @@ def test_a_reply_that_is_cut_off_refused_or_badly_formed_is_not_used_but_is_paid
     assert recorded(owner)[3] == 500
 
 
-def test_the_most_a_call_can_cost_is_never_below_the_real_cost():
-    prompt = "x" * 40_000
-    most = cost("claude-haiku-5-5", len(prompt) + 2000, MAX_OUTPUT_TOKENS)
-    assert most >= cost("claude-haiku-5-5", len(prompt), MAX_OUTPUT_TOKENS)
+def test_the_most_that_a_call_can_cost_counts_every_byte_that_is_sent(ask):
+    """A token is at least one byte. A longer schema must raise the amount too, not only a longer prompt."""
+
+    class Long(Draft):
+        more: str = Field(description="x" * 3000)
+
+    ask(reply(json.dumps(GOOD)))
+    [sent] = ask.calls
+    parts = (
+        sent["system"],
+        sent["messages"][0]["content"],
+        json.dumps(sent["output_config"]["format"]["schema"]),
+    )
+    size = sum(len(part.encode()) for part in parts)
+    assert most("claude-haiku-5-5", "Rules", "{}", Draft) == cost(
+        "claude-haiku-5-5", size + FORMAT_TOKENS, 2000
+    )
+    assert (
+        most("claude-haiku-5-5", "Rules", "{}", Long) >= most("claude-haiku-5-5", "Rules", "{}", Draft) + 300
+    )
+
+
+def test_a_cost_above_the_amount_set_aside_is_recorded_in_full_and_reported(ask, owner, caplog):
+    ask(reply(json.dumps(GOOD), tokens_in=50_000))
+    assert recorded(owner)[3] == 5200
+    assert "more than was set aside" in caplog.text
+
+
+def test_one_call_can_be_given_less_room_and_less_time(ask, owner):
+    given = ask(reply(json.dumps(GOOD)), "{}", Bounds(tokens=300, seconds=4))
+    assert given.micros == 500
+    [sent] = ask.calls
+    assert (sent["max_tokens"], sent["timeout"]) == (300, 4)
+
+
+def test_money_for_a_later_call_is_kept_back(ask, owner):
+    owner.execute("UPDATE stet.limits SET question_micros = 12000")
+    assert ask(reply(json.dumps(GOOD)), "{}", Bounds(leave=12_000 - FULL + 1)).problem == "limit"
+    assert ask.calls == []
+    assert ask(reply(json.dumps(GOOD)), "{}", Bounds(leave=12_000 - FULL)).draft
+
+
+def test_after_an_unclear_end_the_reply_names_the_full_amount(ask):
+    """A program that counts for itself must count what the database counts."""
+    assert ask(httpx2.ReadTimeout("slow")).micros == FULL
+    assert ask(reply("", status=529)).micros == 0
 
 
 @pytest.mark.parametrize("status", [500, 504])
 def test_an_error_after_the_work_may_have_started_keeps_the_full_amount(ask, owner, status):
     assert ask(reply("", status=status)).problem == "unavailable"
-    assert recorded(owner)[3] == 1201
+    assert recorded(owner)[3] == FULL
 
 
 def test_a_reply_that_the_database_cannot_store_is_not_used(ask):
