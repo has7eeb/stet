@@ -15,7 +15,7 @@ TODAY = date(2026, 12, 22)
 
 @pytest.fixture
 def client(pool, owner, searchable):  # noqa: F811
-    owner.execute("TRUNCATE stet.questions, stet.answers RESTART IDENTITY")
+    owner.execute("TRUNCATE stet.questions, stet.calls, stet.answers RESTART IDENTITY")
     owner.execute("UPDATE stet.limits SET visitor_questions = 20, day_questions = 200")
     owner.execute("UPDATE stet.users SET is_demo = key <> 'admin'")
     fake = Fake()
@@ -158,7 +158,7 @@ def test_one_home_with_many_version_6_addresses_counts_once():
 
 
 def test_the_same_visitor_keeps_the_same_code_after_a_restart(pool, owner, searchable):  # noqa: F811
-    owner.execute("TRUNCATE stet.questions")
+    owner.execute("TRUNCATE stet.questions, stet.calls")
     owner.execute("UPDATE stet.users SET is_demo = true WHERE key = 'priya'")
     fake = Fake()
     for _ in range(2):

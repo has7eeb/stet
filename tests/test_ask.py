@@ -31,7 +31,7 @@ class Model:
 
 @pytest.fixture
 def ask(pool, owner, searchable):  # noqa: F811
-    owner.execute("TRUNCATE stet.questions, stet.answers RESTART IDENTITY")
+    owner.execute("TRUNCATE stet.questions, stet.calls, stet.answers RESTART IDENTITY")
     owner.execute("UPDATE stet.limits SET visitor_questions = 20, day_questions = 200")
     fake = Fake()
 
@@ -255,7 +255,7 @@ def test_the_database_is_free_while_the_models_work(pool, owner, searchable):  #
             with pool.connection(timeout=1):
                 return super().score(question, passages)
 
-    owner.execute("TRUNCATE stet.questions")
+    owner.execute("TRUNCATE stet.questions, stet.calls")
     slow = Slow()
     assert Ask(pool, Search(slow, slow), slow)(INVOICE, user_id=1, workspace_id=1, visitor="a").closest
 
