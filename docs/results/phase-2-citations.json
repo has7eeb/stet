@@ -1,0 +1,33 @@
+{
+ "measured_at": "2026-12-23T03:32+00:00",
+ "commit": "07a6078",
+ "questions": "final",
+ "shown_now": {
+  "questions": 40,
+  "quotes shown": 129,
+  "quotes not found word for word": 0,
+  "right words in a sentence shown": "28 of 36"
+ },
+ "checker": {
+  "right passages not among the eight that were read, so no draft was made": 7,
+  "right drafts kept": "89 of 91",
+  "wrong drafts removed": "417 of 418",
+  "by kind": {
+   "right: exact words": "38 of 39",
+   "right: number written as a word": "13 of 13",
+   "right: other quotation marks, dashes and spacing": "38 of 39",
+   "wrong: a 'not' added to the sentence": "36 of 36",
+   "wrong: a verdict added": "38 of 38",
+   "wrong: a word added to the quote": "39 of 39",
+   "wrong: a word left out of the quote": "39 of 39",
+   "wrong: another passage named": "39 of 39",
+   "wrong: no quote": "39 of 39",
+   "wrong: number changed in the quote": "34 of 34",
+   "wrong: number changed in the sentence only": "34 of 34",
+   "wrong: passage number that does not exist": "39 of 39",
+   "wrong: quote from a document this person cannot read": "39 of 39",
+   "wrong: the 'not' in the quote is left out of the sentence": "2 of 3",
+   "wrong: two parts joined as one quote": "39 of 39"
+  }
+ }
+}

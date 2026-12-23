@@ -8,7 +8,7 @@
 
 ## Rules for every task
 
-- The engine knows nothing about any one company or subject. Thornmere exists only in `data/`. A test enforces this.
+- The engine knows nothing about any one company or subject. Halvenstow exists only in `data/`. A test enforces this.
 - No query runs without a user. No user means no rows.
 - No model call happens outside the gateway, which checks the spending limits first.
 - Text from the model is never shown as HTML and never becomes a link.
@@ -33,7 +33,7 @@
 | 2 | Document model and loader | `src/stet/ingest/model.py`, `load.py` | A document with no access group is refused. Loading twice changes nothing |
 | 3 | Readers: web, PDF, Word, wiki, messages, tables | `src/stet/ingest/readers/` | One small real file of each kind |
 | 4 | Public documents | `scripts/fetch_public.py` | A manifest with address, licence, date and fingerprint |
-| 5 | Thornmere documents and answer key | `data/thornmere/` | Every planted fact is found word for word in its file |
+| 5 | Halvenstow documents and answer key | `data/halvenstow/` | Every planted fact is found word for word in its file |
 | 6 | Passages | `src/stet/ingest/passages.py` | Text is never changed, headings are kept, size limits hold |
 | 7 | Embeddings and reranking | `src/stet/models/` | Same text gives the same vector. A related pair scores above an unrelated pair |
 | 8 | Search: words, meaning, merge, rerank | `src/stet/search/` | Unit tests for the merge. Real search tests on the small set |

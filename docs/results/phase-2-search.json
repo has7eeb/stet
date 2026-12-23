@@ -1,0 +1,330 @@
+{
+ "measured_at": "2026-12-23T03:31+00:00",
+ "commit": "07a6078",
+ "questions": "final",
+ "answerable": 36,
+ "without_evidence": 4,
+ "right_passage_within": {
+  "BM25": {
+   "1": 0.444,
+   "3": 0.667,
+   "5": 0.722,
+   "8": 0.75,
+   "10": 0.806,
+   "50": 0.833
+  },
+  "semantic": {
+   "1": 0.694,
+   "3": 0.778,
+   "5": 0.833,
+   "8": 0.833,
+   "10": 0.833,
+   "50": 0.972
+  },
+  "hybrid": {
+   "1": 0.5,
+   "3": 0.75,
+   "5": 0.806,
+   "8": 0.833,
+   "10": 0.861,
+   "50": 0.972
+  },
+  "BM25, reranked": {
+   "1": 0.667,
+   "3": 0.778,
+   "5": 0.806,
+   "8": 0.806,
+   "10": 0.806,
+   "50": 0.833
+  },
+  "semantic, reranked": {
+   "1": 0.694,
+   "3": 0.833,
+   "5": 0.861,
+   "8": 0.861,
+   "10": 0.861,
+   "50": 0.972
+  },
+  "hybrid, reranked": {
+   "1": 0.667,
+   "3": 0.833,
+   "5": 0.861,
+   "8": 0.861,
+   "10": 0.861,
+   "50": 0.972
+  }
+ },
+ "mean_reciprocal_rank_at_10": {
+  "BM25": 0.57,
+  "semantic": 0.747,
+  "hybrid": 0.644,
+  "BM25, reranked": 0.729,
+  "semantic, reranked": 0.766,
+  "hybrid, reranked": 0.752
+ },
+ "questions_changed_in_10": {
+  "add BM25 to semantic": {
+   "fixed": 3,
+   "broke": 2
+  },
+  "add semantic to BM25": {
+   "fixed": 2,
+   "broke": 0
+  },
+  "add the reranker to hybrid": {
+   "fixed": 1,
+   "broke": 1
+  },
+  "add BM25 when the reranker is on": {
+   "fixed": 0,
+   "broke": 0
+  },
+  "add semantic when the reranker is on": {
+   "fixed": 2,
+   "broke": 0
+  }
+ },
+ "within_10_range": [
+  0.713,
+  0.939
+ ],
+ "all_evidence_within_10": 0.861,
+ "right_version_first": "4 of 7",
+ "hidden_passages_seen": 0,
+ "passages_searched": 9511,
+ "milliseconds": {
+  "words": {
+   "median": 106,
+   "95th percentile": 437,
+   "slowest": 528
+  },
+  "meaning": {
+   "median": 96,
+   "95th percentile": 127,
+   "slowest": 137
+  },
+  "reranking": {
+   "median": 891,
+   "95th percentile": 1055,
+   "slowest": 1114
+  },
+  "total": {
+   "median": 1109,
+   "95th percentile": 1399,
+   "slowest": 1452
+  }
+ },
+ "models": [
+  "bge-small",
+  "minilm-l6"
+ ],
+ "missed_in_10": [
+  {
+   "id": "F02",
+   "kind": "version",
+   "place": null
+  },
+  {
+   "id": "F05",
+   "kind": "fact",
+   "place": 15
+  },
+  {
+   "id": "F24",
+   "kind": "paraphrase",
+   "place": 42
+  },
+  {
+   "id": "F25",
+   "kind": "public",
+   "place": 24
+  },
+  {
+   "id": "F33",
+   "kind": "fact",
+   "place": 12
+  }
+ ],
+ "places": [
+  {
+   "id": "F01",
+   "kind": "version",
+   "place": 1
+  },
+  {
+   "id": "F02",
+   "kind": "version",
+   "place": null
+  },
+  {
+   "id": "F03",
+   "kind": "scope",
+   "place": 1
+  },
+  {
+   "id": "F04",
+   "kind": "fact",
+   "place": 1
+  },
+  {
+   "id": "F05",
+   "kind": "fact",
+   "place": 15
+  },
+  {
+   "id": "F06",
+   "kind": "conflict",
+   "place": 1
+  },
+  {
+   "id": "F07",
+   "kind": "version",
+   "place": 2
+  },
+  {
+   "id": "F08",
+   "kind": "version",
+   "place": 2
+  },
+  {
+   "id": "F09",
+   "kind": "version",
+   "place": 1
+  },
+  {
+   "id": "F10",
+   "kind": "fact",
+   "place": 1
+  },
+  {
+   "id": "F11",
+   "kind": "scope",
+   "place": 1
+  },
+  {
+   "id": "F12",
+   "kind": "scope",
+   "place": 1
+  },
+  {
+   "id": "F13",
+   "kind": "fact",
+   "place": 1
+  },
+  {
+   "id": "F14",
+   "kind": "version",
+   "place": 1
+  },
+  {
+   "id": "F15",
+   "kind": "fact",
+   "place": 1
+  },
+  {
+   "id": "F16",
+   "kind": "conflict",
+   "place": 1
+  },
+  {
+   "id": "F17",
+   "kind": "near copy",
+   "place": 1
+  },
+  {
+   "id": "F18",
+   "kind": "near copy",
+   "place": 1
+  },
+  {
+   "id": "F19",
+   "kind": "near copy",
+   "place": 1
+  },
+  {
+   "id": "F20",
+   "kind": "fact",
+   "place": 1
+  },
+  {
+   "id": "F21",
+   "kind": "version",
+   "place": 1
+  },
+  {
+   "id": "F22",
+   "kind": "paraphrase",
+   "place": 3
+  },
+  {
+   "id": "F23",
+   "kind": "paraphrase",
+   "place": 2
+  },
+  {
+   "id": "F24",
+   "kind": "paraphrase",
+   "place": 42
+  },
+  {
+   "id": "F25",
+   "kind": "public",
+   "place": 24
+  },
+  {
+   "id": "F26",
+   "kind": "public",
+   "place": 1
+  },
+  {
+   "id": "F27",
+   "kind": "public",
+   "place": 2
+  },
+  {
+   "id": "F28",
+   "kind": "public",
+   "place": 1
+  },
+  {
+   "id": "F29",
+   "kind": "public",
+   "place": 1
+  },
+  {
+   "id": "F30",
+   "kind": "public",
+   "place": 4
+  },
+  {
+   "id": "F31",
+   "kind": "conflict",
+   "place": 1
+  },
+  {
+   "id": "F32",
+   "kind": "fact",
+   "place": 1
+  },
+  {
+   "id": "F33",
+   "kind": "fact",
+   "place": 12
+  },
+  {
+   "id": "F34",
+   "kind": "fact",
+   "place": 1
+  },
+  {
+   "id": "F35",
+   "kind": "public",
+   "place": 1
+  },
+  {
+   "id": "F36",
+   "kind": "public",
+   "place": 2
+  }
+ ]
+}

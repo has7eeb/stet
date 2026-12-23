@@ -1,0 +1,38 @@
+# Halvenstow is an invented company. The people are invented too, and signing in is simulated.
+workspaces:
+  bids:
+    name: Bids and contracts
+    groups:
+      everyone: Everyone
+      staff: Bid team, Finance and Legal
+      board: Finance and Legal
+      finance-only: Finance
+      legal-only: Legal
+      administration: Administrators
+    # Authority runs from 1, the strongest, to 5, the weakest.
+    sources:
+      govuk-procurement: {name: Government buying policy, kind: web, authority: 1}
+      find-a-tender: {name: Government tender notices, kind: api, authority: 2}
+      company-policies: {name: Company policies, kind: files, authority: 3}
+      board-papers: {name: Board and legal papers, kind: files, authority: 3}
+      finance-records: {name: Finance records, kind: database, authority: 3}
+      bid-files: {name: Bid and contract files, kind: files, authority: 4}
+      bid-playbook: {name: Bid Playbook, kind: wiki, authority: 4}
+      staff-wiki: {name: Staff wiki, kind: wiki, authority: 5}
+      site-records: {name: Site and supplier records, kind: files, authority: 4}
+  hr:
+    name: People and HR
+    groups:
+      hr-everyone: Everyone
+      hr-only: HR
+    sources:
+      govuk-employment: {name: Government employment guides, kind: web, authority: 1}
+      hr-policies: {name: HR policies, kind: files, authority: 3}
+      hr-private: {name: Private HR files, kind: files, authority: 3}
+people:
+  priya: {name: Priya Nair, role: Bid team, demo: true, groups: [everyone, staff, hr-everyone]}
+  jo: {name: Jo Ellis, role: Site supervisor, demo: true, groups: [everyone, hr-everyone]}
+  marcus: {name: Marcus Webb, role: Finance, demo: true, groups: [everyone, staff, board, finance-only, hr-everyone]}
+  helen: {name: Helen Marsh, role: Legal, demo: true, groups: [everyone, staff, board, legal-only, hr-everyone]}
+  grace: {name: Grace Lin, role: HR, demo: true, groups: [everyone, hr-everyone, hr-only]}
+  alex: {name: Alex Reid, role: Administrator, demo: true, groups: [administration]}

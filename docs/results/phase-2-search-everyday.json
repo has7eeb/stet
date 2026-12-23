@@ -1,0 +1,195 @@
+{
+ "measured_at": "2026-12-23T03:12+00:00",
+ "commit": "7d9694e",
+ "questions": "everyday",
+ "answerable": 10,
+ "without_evidence": 0,
+ "right_passage_within": {
+  "BM25": {
+   "1": 0.1,
+   "3": 0.2,
+   "5": 0.3,
+   "8": 0.3,
+   "10": 0.3,
+   "50": 0.4
+  },
+  "semantic": {
+   "1": 0.5,
+   "3": 0.6,
+   "5": 0.6,
+   "8": 0.6,
+   "10": 0.6,
+   "50": 0.7
+  },
+  "hybrid": {
+   "1": 0.3,
+   "3": 0.4,
+   "5": 0.4,
+   "8": 0.4,
+   "10": 0.4,
+   "50": 0.7
+  },
+  "BM25, reranked": {
+   "1": 0.4,
+   "3": 0.4,
+   "5": 0.4,
+   "8": 0.4,
+   "10": 0.4,
+   "50": 0.4
+  },
+  "semantic, reranked": {
+   "1": 0.4,
+   "3": 0.6,
+   "5": 0.6,
+   "8": 0.6,
+   "10": 0.6,
+   "50": 0.7
+  },
+  "hybrid, reranked": {
+   "1": 0.4,
+   "3": 0.6,
+   "5": 0.6,
+   "8": 0.6,
+   "10": 0.6,
+   "50": 0.7
+  }
+ },
+ "mean_reciprocal_rank_at_10": {
+  "BM25": 0.158,
+  "semantic": 0.533,
+  "hybrid": 0.35,
+  "BM25, reranked": 0.4,
+  "semantic, reranked": 0.5,
+  "hybrid, reranked": 0.5
+ },
+ "questions_changed_in_10": {
+  "add BM25 to semantic": {
+   "fixed": 0,
+   "broke": 2
+  },
+  "add semantic to BM25": {
+   "fixed": 1,
+   "broke": 0
+  },
+  "add the reranker to hybrid": {
+   "fixed": 2,
+   "broke": 0
+  },
+  "add BM25 when the reranker is on": {
+   "fixed": 0,
+   "broke": 0
+  },
+  "add semantic when the reranker is on": {
+   "fixed": 2,
+   "broke": 0
+  }
+ },
+ "within_10_range": [
+  0.313,
+  0.832
+ ],
+ "all_evidence_within_10": 0.6,
+ "right_version_first": "0 of 0",
+ "hidden_passages_seen": 0,
+ "passages_searched": 9511,
+ "milliseconds": {
+  "words": {
+   "median": 140,
+   "95th percentile": 439,
+   "slowest": 439
+  },
+  "meaning": {
+   "median": 103,
+   "95th percentile": 155,
+   "slowest": 155
+  },
+  "reranking": {
+   "median": 839,
+   "95th percentile": 954,
+   "slowest": 954
+  },
+  "total": {
+   "median": 1144,
+   "95th percentile": 1325,
+   "slowest": 1325
+  }
+ },
+ "models": [
+  "bge-small",
+  "minilm-l6"
+ ],
+ "missed_in_10": [
+  {
+   "id": "E02",
+   "kind": "everyday",
+   "place": null
+  },
+  {
+   "id": "E05",
+   "kind": "everyday",
+   "place": null
+  },
+  {
+   "id": "E08",
+   "kind": "everyday",
+   "place": 28
+  },
+  {
+   "id": "E10",
+   "kind": "everyday",
+   "place": null
+  }
+ ],
+ "places": [
+  {
+   "id": "E01",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "E02",
+   "kind": "everyday",
+   "place": null
+  },
+  {
+   "id": "E03",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "E04",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "E05",
+   "kind": "everyday",
+   "place": null
+  },
+  {
+   "id": "E06",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "E07",
+   "kind": "everyday",
+   "place": 2
+  },
+  {
+   "id": "E08",
+   "kind": "everyday",
+   "place": 28
+  },
+  {
+   "id": "E09",
+   "kind": "everyday",
+   "place": 2
+  },
+  {
+   "id": "E10",
+   "kind": "everyday",
+   "place": null
+  }
+ ]
+}

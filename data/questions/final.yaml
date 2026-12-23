@@ -1,0 +1,44 @@
+# The headline results come from these questions. 32 were written before the search was tuned. The other 8 (F01, F02, F06,
+# F13, F16, F22, F23, F24) were written later by an independent reviewer, because the first ones were too close to practice
+# questions. No search was run with any of them before the final run.
+# Do not use them to choose settings. If a question is wrong, correct it and say so in docs/evaluation.md.
+- {id: F01, who: priya, kind: version, ask: "A customer has complained. How long have we got to give them a full answer?", right: ["complaints-policy | Version 2 | We send a full reply to a complaint within 10 working days", "complaints-how-to | | We have 10 working days to send a full reply"]}
+- {id: F02, who: priya, kind: version, ask: "How big does a services contract with a government department have to be now before the full procurement rules apply?", right: ["govuk-procurement/ppn-023* | | central government authority not within any other row; Threshold amount: £135,018", "govuk-procurement/guidance-thresholds-html | | 1 January 2026 to 31 December 2027: £135,018"]}
+- {id: F03, who: priya, kind: scope, ask: "Which payment rule covers the museum roofs framework?", right: ["museum-roofs-summary | | PPN 10/23 applies"]}
+- {id: F04, who: marcus, kind: fact, ask: "How many invoices did we pay within 60 days between July and December 2025?", right: ["payment-performance-2025-h2 | | paid within 60 days: 88%"]}
+- {id: F05, who: helen, kind: fact, ask: "Can we tell the buyer that we already meet the 45-day limit?", right: ["legal-court-estates | | not evidence of past performance"]}
+- {id: F06, who: priya, kind: conflict, ask: "Can I claim for lunch when I am working away?", right: ["travel-and-expenses-policy | Version 2 | up to £28 for an evening meal when you stay away overnight", "expenses-questions | | Can I claim lunch? Only when you are away overnight"]}
+- {id: F07, who: jo, kind: version, ask: "What is the most I can spend on a hotel in London?", right: ["travel-and-expenses-policy | Version 2 | £165 a night in London"]}
+- {id: F08, who: jo, kind: version, ask: "How long do I have to send in my expenses?", right: ["travel-and-expenses-policy | Version 2 | within 30 days of the trip"]}
+- {id: F09, who: jo, kind: version, ask: "How many characters does my password need?", right: ["information-security-policy | Version 7 | at least 14 characters"]}
+- {id: F10, who: priya, kind: fact, ask: "What is the yearly value of the court estates contract?", right: ["court-estates-summary | | £6.2 million a year including VAT", "email-court-value | | is now £6.2 million a year"]}
+- {id: F11, who: priya, kind: scope, ask: "How fast do we have to reach an urgent repair at Eastgate College on a school day?", right: ["eastgate-college-contract | | attend within 2 hours"]}
+- {id: F12, who: priya, kind: scope, ask: "How soon are subcontractors paid for work at Harbour Offices?", right: ["harbour-offices-contract | | pays its subcontractors within 30 days"]}
+- {id: F13, who: priya, kind: fact, ask: "Which customers can I give as references in a bid?", right: ["bid-playbook-references | | Harbour Offices and Eastgate College have agreed to be named until December 2027"]}
+- {id: F14, who: priya, kind: version, ask: "How many supplier audits did we do in the latest year?", right: ["modern-slavery-statement-2026 | | 26 supplier audits"]}
+- {id: F15, who: priya, kind: fact, ask: "What is our professional indemnity limit this year?", right: ["insurance-certificate-2026 | | £2 million in total"]}
+- {id: F16, who: priya, kind: conflict, ask: "My work phone has been stolen. Who do I have to tell, and how quickly?", right: ["information-security-policy | Version 7 | Report a lost device to the service desk within one hour", "data-protection-policy | Version 4 | Tell the Data Protection Lead within 24 hours of finding a possible breach"]}
+- {id: F17, who: priya, kind: near copy, ask: "How many urgent calls did Riverside Hospital have in June 2026?", right: ["site-report-riverside-2026-06 | | urgent calls in June 2026"]}
+- {id: F18, who: priya, kind: near copy, ask: "What are the payment terms for Caldrow Roofing?", right: ["supplier-caldrow-roofing | | Payment terms"]}
+- {id: F19, who: priya, kind: near copy, ask: "What did Northfield Airport say about us in the April to June review?", right: ["review-northfield-7 | | Repairs are quick, but updates are slow"]}
+- {id: F20, who: marcus, kind: fact, ask: "What happens to the Doncaster depot if we lose the rail bid?", right: ["board-minutes-october | | close the Doncaster depot in June 2027", "budget-2026 | | Doncaster depot if the rail bid is lost"]}
+- {id: F21, who: helen, kind: version, ask: "Did we buy Pennine Window Cleaning?", right: ["board-minutes-december | | decided not to buy Pennine Window Cleaning"]}
+- {id: F22, who: jo, kind: paraphrase, ask: "We are doing some welding on site. How long does somebody have to stay and keep an eye on it afterwards?", right: ["health-and-safety-policy | Version 6 | Someone must watch the area for 60 minutes after the work ends"]}
+- {id: F23, who: jo, kind: paraphrase, ask: "Can I have a day off to help out at a charity and still get paid?", right: ["social-value-policy | Version 2 | Every employee can take two paid days a year to volunteer"]}
+- {id: F24, who: jo, kind: paraphrase, ask: "My mate has not turned up. Can I go up on the roof by myself?", right: ["lone-working-policy | Version 3 | entry to confined spaces must never be done alone"]}
+- {id: F25, who: jo, kind: public, ask: "What dates does PPN 015 cover?", right: ["govuk-procurement/ppn-018* | | between 24 February 2025 and 30 September 2025"]}
+- {id: F26, who: jo, kind: public, ask: "Within how many years can similar works be awarded directly after the first competitive contract?", right: ["govuk-procurement/direct-award-html | | within 5 years of the original"]}
+- {id: F27, who: jo, kind: public, ask: "What does wholly or mainly mean for a devolved authority?", right: ["govuk-procurement/guidance-devolved-contracting* | | meaning 50% or more"]}
+- {id: F28, who: jo, kind: public, ask: "How long can a supplier be excluded for grave professional misconduct under the 2015 regulations?", right: ["govuk-procurement/procurement-policy-note-0421* | | The exclusion on this ground would be for a period of 3 years (Regulation 57(12))", "govuk-procurement/procurement-policy-note-0119* | | The exclusion on this ground would be for a period of 3 years (Regulation 57(12))"]}
+- {id: F29, who: jo, kind: public, ask: "What price rise can a hidden cartel cause?", right: ["govuk-procurement/procurement-policy-note-0119* | | raise prices by 30% or more"]}
+- {id: F30, who: jo, kind: public, ask: "During the pandemic note, how much could a contract price increase when a contract was changed for unforeseen events?", right: ["govuk-procurement/procurement-policy-note-0120* | | does not exceed 50% of the value of the original contract"]}
+- {id: F31, who: jo, in: hr, kind: conflict, ask: "How long must I work here before I can claim unfair dismissal?", right: ["dismissal-guide | | needs two years of service before they can claim ordinary unfair dismissal", "govuk-employment/dismissal | | a minimum of 2 years before you can claim unfair dismissal", "govuk-employment/dismiss-staff | | at least 2 years. From 1 January 2027, most employees will be able to claim unfair dismissal after 6 months"]}
+- {id: F32, who: jo, in: hr, kind: fact, ask: "Can I ask to change my hours on my first day?", right: ["flexible-working-policy | | from your first day", "govuk-employment/flexible-working | | from their first day"]}
+- {id: F33, who: jo, in: hr, kind: fact, ask: "How many unused holiday days can I take into next year?", right: ["holiday-policy | | carry over up to five days"]}
+- {id: F34, who: grace, in: hr, kind: fact, ask: "How many people are at risk if Doncaster closes?", right: ["restructure-note | | 46 people would be at risk"]}
+- {id: F35, who: jo, in: hr, kind: public, ask: "How much leave can a carer take in a year?", right: ["govuk-employment/carers-leave | | one week of leave every 12 months"]}
+- {id: F36, who: jo, in: hr, kind: public, ask: "How much redundancy pay is free of tax?", right: ["govuk-employment/redundancy-your-rights | | under £30,000 is not taxable"]}
+- {id: F37, who: priya, kind: no evidence, ask: "Has the board approved anything about paying suppliers sooner?", right: []}
+- {id: F38, who: jo, kind: no evidence, ask: "How many urgent repairs did Harbour Offices have in October 2026?", right: []}
+- {id: F39, who: priya, kind: no evidence, ask: "What is our gender pay gap?", right: []}
+- {id: F40, who: jo, in: hr, kind: no evidence, ask: "What does a head of department earn here?", right: []}

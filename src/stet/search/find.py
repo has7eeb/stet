@@ -1,0 +1,148 @@
+"""Finds the passages that best answer a question, among those the person may read.
+
+Every query here runs inside `user_session`, so the database removes hidden passages before any ranking happens.
+"""
+
+import time
+from contextlib import AbstractContextManager
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Protocol
+
+from psycopg import Connection
+from psycopg.rows import class_row
+
+from stet.models.local import Floats
+from stet.search.merge import merge
+
+
+class QuestionEmbedder(Protocol):
+    def question(self, text: str) -> Floats: ...
+
+
+class PassageScorer(Protocol):
+    def score(self, question: str, passages: list[str]) -> Floats: ...
+
+
+@dataclass(frozen=True)
+class Hit:
+    passage_id: int
+    document: str
+    title: str
+    version: str
+    heading: str
+    page: int | None
+    ordinal: int
+    body: str
+    context: str
+    source: str
+    source_name: str
+    authority: int
+    owner: str | None
+    url: str | None
+    licence: str | None
+    synthetic: bool
+    published_on: date | None
+    file_changed_on: date | None
+    valid_from: date | None
+    valid_to: date | None
+    publisher_status: str | None
+    publisher_note: str | None
+
+
+@dataclass
+class Found:
+    kept: list[Hit]
+    milliseconds: dict[str, int] = field(default_factory=dict)
+
+
+# BM25, the usual formula for ranking by words, with its usual settings: k1 = 1.2 and b = 0.75.
+# A rare word counts for more than a common one, a repeated word counts a little more each time, and a long passage
+# gets no advantage from its length. Length here is the number of different words. PostgreSQL's own ranking has no idea which words are rare, and in our tests it
+# found the right passage half as often (docs/evaluation.md). Rarity is counted among the passages this person can
+# read, so the order of the results says nothing about hidden ones. docs/bm25.md explains it with an example.
+WORDS_SQL = """
+WITH asked AS (
+  SELECT array_agg(lexeme) AS words, string_agg(quote_literal(lexeme), ' | ')::tsquery AS any_word
+  FROM unnest(to_tsvector('english', %(question)s))
+), found AS (
+  SELECT p.id, length(p.words) AS size, w.lexeme, cardinality(w.positions) AS times
+  FROM asked JOIN stet.passages p ON p.words @@ any_word, unnest(p.words) w
+  WHERE w.lexeme = ANY (asked.words)
+), readable AS (
+  SELECT count(*)::float8 AS passages, avg(length(words))::float8 AS size FROM stet.passages
+), rarity AS (
+  SELECT lexeme, ln(1 + (max(passages) - count(*) + 0.5) / (count(*) + 0.5)) AS weight FROM found, readable GROUP BY lexeme
+)
+SELECT found.id FROM found JOIN rarity USING (lexeme), readable
+GROUP BY found.id
+ORDER BY sum(weight * times * 2.2 / (times + 1.2 * (0.25 + 0.75 * found.size / readable.size))) DESC, found.id
+LIMIT %(limit)s
+"""
+# Compares the question with every readable passage. At this size that takes a few milliseconds and misses nothing.
+# shortcut: no vector index, add one above about 50,000 passages (docs/decisions/0004-exact-vector-search.md)
+MEANING_SQL = "SELECT id FROM stet.passages ORDER BY embedding <=> %s::vector, id LIMIT %s"
+DETAILS_SQL = """
+SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.ordinal, p.body, p.context,
+       s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
+       v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note
+FROM stet.passages p
+JOIN stet.document_versions v ON v.id = p.version_id
+JOIN stet.documents d ON d.id = v.document_id
+JOIN stet.sources s ON s.id = d.source_id
+WHERE p.id = ANY(%s)
+"""
+
+
+def by_words(conn: Connection, question: str, limit: int) -> list[int]:
+    return [row[0] for row in conn.execute(WORDS_SQL, {"question": question, "limit": limit})]
+
+
+def by_meaning(conn: Connection, vector: Floats, limit: int) -> list[int]:
+    text = "[" + ",".join(f"{x:.6f}" for x in vector) + "]"
+    return [row[0] for row in conn.execute(MEANING_SQL, (text, limit))]
+
+
+def details(conn: Connection, passages: list[int]) -> list[Hit]:
+    """The passages with everything a citation needs, in the order given."""
+    with conn.cursor(row_factory=class_row(Hit)) as cursor:
+        rows = {hit.passage_id: hit for hit in cursor.execute(DETAILS_SQL, (passages,))}
+    return [rows[p] for p in passages if p in rows]
+
+
+class WrongModel(Exception):
+    pass
+
+
+def check_model(conn: Connection, name: str) -> None:
+    """Without this, a search by meaning would quietly return nonsense after a change of model."""
+    row = conn.execute("SELECT stet.embedding_models()").fetchone()
+    if row and set(row[0]) - {name}:
+        raise WrongModel(
+            f"The database holds vectors from {', '.join(row[0])}. This server uses {name}. Load again."
+        )
+
+
+class Search:
+    """Two searches, one merged list, then a slower and more careful sort of the best ones."""
+
+    def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 50) -> None:
+        self._embedder, self._reranker, self._pool = embedder, reranker, pool
+
+    def __call__(self, session: AbstractContextManager[Connection], question: str, keep: int = 8) -> Found:
+        """Both models work outside the session, so a waiting question does not hold a database connection."""
+        clock, times = time.perf_counter, {}
+        start = clock()
+        vector = self._embedder.question(question)
+        embedding, start = clock() - start, clock()
+        with session as conn:
+            words = by_words(conn, question, self._pool)
+            times["words"], start = round((clock() - start) * 1000), clock()
+            meaning = by_meaning(conn, vector, self._pool)
+            hits = details(conn, merge([words, meaning])[: self._pool])
+        times["meaning"], start = round((clock() - start + embedding) * 1000), clock()
+        if hits:
+            scores = self._reranker.score(question, [f"{h.context}\n{h.body}" for h in hits])
+            hits = [hits[i] for i in (-scores).argsort(kind="stable")]
+        times["reranking"] = round((clock() - start) * 1000)
+        return Found(hits[:keep], times)

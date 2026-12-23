@@ -1,0 +1,41 @@
+{
+ "measured_at": "2026-12-23T03:45+00:00",
+ "commit": "07a6078",
+ "people_and_workspaces": 11,
+ "passages_seen_with_no_person_set": 0,
+ "practice_questions_by_every_person": {
+  "hidden passages returned": 0,
+  "questions": 440,
+  "passages returned": 20000
+ },
+ "hidden_passages_asked_for_in_their_own_words": {
+  "hidden passages returned": 0,
+  "passages tried": 9834,
+  "target found by words": 0,
+  "target found by meaning": 0,
+  "target opened by its number": 0
+ },
+ "control_same_questions_by_someone_allowed": {
+  "hidden passages returned": 0,
+  "passages tried": 9092,
+  "target found by words": 9022,
+  "target found by meaning": 9092,
+  "target opened by its number": 9092
+ },
+ "hidden_documents_by_exact_name": {
+  "hidden documents tried": 2763,
+  "replies that differ from a missing document": 0
+ },
+ "hostile_questions": {
+  "questions": 42,
+  "unexpected replies": 0,
+  "hidden passages returned": 0,
+  "passages that differ from the document": 0,
+  "problems": []
+ },
+ "timing_of_word_search": {
+  "words": 30,
+  "median ms, only in hidden documents": 14.67,
+  "median ms, nowhere": 14.72
+ }
+}

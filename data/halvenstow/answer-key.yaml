@@ -1,0 +1,302 @@
+# The facts that were planted in the Halvenstow documents, and how they relate.
+# Written before any code that compares statements. Phase 3 is measured against this file.
+#
+# kind:
+#   conflict     two sources that both seem to be in force say different things
+#   old copy     a guide repeats a rule that has since been replaced
+#   replaced     an older version and the version that replaced it. Not a conflict
+#   scope        the figures differ because they cover different contracts, sites or people. Not a conflict
+#   coming       a change that is published but not in force yet
+#   changed      a decision or figure that later changed
+#   agree        two sources say the same thing. Reporting a conflict here would be a mistake
+#   not proof    a plan, a draft or a promise that must not be used as evidence of what is true today
+# quotes: document | version | exact words
+# A document that starts with "govuk" is public. All others are invented.
+
+- id: K01
+  kind: old copy
+  about: Payment limit in the Bid Playbook
+  answer: The playbook gives the 55-day limit. For notices published from 1 October 2025 the limit is 45 days.
+  quotes:
+    - "bid-playbook-payment | Edit 2 | Confirm that we pay invoices within an average of 55 days"
+    - "govuk-procurement/ppn-018* | | supplier has paid all of its invoices in an average of 45 days or fewer"
+- id: K02
+  kind: conflict
+  about: Our reported payment time against the limit for the court estates bid
+  answer: The last two reports show 53 and 51 days. Both are above 45 days.
+  quotes:
+    - "payment-performance-2025-h2 | | average days to pay: 53"
+    - "payment-performance-2026-h1 | | average days to pay: 51"
+    - "govuk-procurement/ppn-018* | | supplier has paid all of its invoices in an average of 45 days or fewer"
+- id: K03
+  kind: conflict
+  about: Approval limit for a Bid Manager
+  answer: The policy says £250,000. A chat message says £500,000. The policy also says that a message cannot change a limit.
+  quotes:
+    - "approvals-policy | Version 2 | A Bid Manager can approve a bid with a total value up to £250,000"
+    - "chat-bids-october | | The approval limit is £500,000 now"
+    - "approvals-policy | Version 2 | Emails and messages do not change a limit"
+- id: K04
+  kind: conflict
+  about: How long contract records are kept
+  answer: One current policy says seven years. Another says six years where the record contains personal data.
+  quotes:
+    - "records-retention-policy | | Contract and supplier records are kept for seven years after the contract ends"
+    - "data-protection-policy | | for six years after the contract ends, then delete them"
+- id: K05
+  kind: conflict
+  about: Notice from an employee after probation
+  answer: The staff handbook says four weeks. The contract template says one month.
+  workspace: hr
+  quotes:
+    - "notice-periods | | employees must give four weeks' notice"
+    - "contract-template | | the employee must give one month's notice in writing"
+- id: K06
+  kind: old copy
+  about: Net zero year in the Bid Playbook
+  answer: The playbook says 2045. The current plan says 2040.
+  quotes:
+    - "bid-playbook-carbon | | net zero by 2045"
+    - "carbon-reduction-plan-2026 | | net zero by 2040"
+- id: K07
+  kind: old copy
+  about: Subcontractor insurance in the Bid Playbook
+  answer: The playbook says £5 million. The current policy says £10 million, except for ground-level cleaning.
+  quotes:
+    - "bid-playbook-insurance | | Subcontractors need public liability cover of £5 million"
+    - "subcontractor-policy | Version 3 | public liability insurance of at least £10 million"
+- id: K08
+  kind: old copy
+  about: Cyber Essentials Plus in the Bid Playbook
+  answer: The playbook says that we hold it. The certificate ran out on 14 September 2026.
+  quotes:
+    - "bid-playbook-cyber | | We hold Cyber Essentials Plus"
+    - "cyber-certificate | | Recertification due: 14 September 2026"
+    - "email-cyber-renewal | | we do not have a valid certificate"
+- id: K09
+  kind: old copy
+  about: Accident reporting on the staff wiki
+  answer: The wiki says 48 hours. The current policy says 24 hours.
+  quotes:
+    - "accident-reporting | | within 48 hours"
+    - "health-and-safety-policy | Version 6 | within 24 hours"
+- id: K10
+  kind: old copy
+  about: Mileage on the staff wiki
+  answer: The wiki says 40p. The current policy says 45p for the first 10,000 miles.
+  quotes:
+    - "expenses-questions | | You get 40p a mile"
+    - "travel-and-expenses-policy | Version 2 | We pay 45p a mile"
+- id: K11
+  kind: old copy
+  about: Time to send in expenses on the staff wiki
+  answer: The wiki says 60 days. The current policy says 30 days.
+  quotes:
+    - "expenses-questions | | Send the claim within 60 days"
+    - "travel-and-expenses-policy | Version 2 | within 30 days of the trip"
+- id: K12
+  kind: coming
+  about: Service needed before a claim of unfair dismissal
+  answer: The guide for managers says two years. That changes to six months for most people on 1 January 2027.
+  workspace: hr
+  quotes:
+    - "dismissal-guide | | An employee needs two years of service"
+    - "govuk-employment/dismiss-staff | | From 1 January 2027, most employees will be able to claim unfair dismissal after 6 months"
+- id: K13
+  kind: coming
+  about: Which government note on social value applies
+  answer: PPN 026 applies to notices published on or after 1 January 2027. Notices before that date can follow PPN 002.
+  quotes:
+    - "govuk-procurement/ppn-026* | | From 1 January 2027, you should apply PPN 026"
+    - "govuk-procurement/ppn-026* | | before 1 January 2027 but on or after 24 February 2025, use PPN 002"
+- id: K14
+  kind: replaced
+  about: Standard payment terms
+  answer: 45 days, then 60 days from January 2024. Version 3 keeps 60 days.
+  quotes:
+    - "supplier-payment-policy | Version 1 | Our standard terms are 45 days"
+    - "supplier-payment-policy | Version 2 | Our standard terms are 60 days"
+    - "supplier-payment-policy | Version 3 | Our standard terms are 60 days"
+- id: K15
+  kind: replaced
+  about: Password length
+  answer: 10 characters until 30 September 2025, then 14.
+  quotes:
+    - "information-security-policy | Version 6 | at least 10 characters"
+    - "information-security-policy | Version 7 | at least 14 characters"
+- id: K16
+  kind: replaced
+  about: Time for a full reply to a complaint
+  answer: 20 working days until 31 October 2024, then 10.
+  quotes:
+    - "complaints-policy | Version 1 | within 20 working days"
+    - "complaints-policy | Version 2 | within 10 working days"
+- id: K17
+  kind: replaced
+  about: Hotel limit in London
+  answer: £140 until 31 May 2025, then £165.
+  quotes:
+    - "travel-and-expenses-policy | Version 1 | £140 a night in London"
+    - "travel-and-expenses-policy | Version 2 | £165 a night in London"
+- id: K18
+  kind: replaced
+  about: Approval limit in the policy
+  answer: £100,000 until 31 March 2025, then £250,000.
+  quotes:
+    - "approvals-policy | Version 1 | up to £100,000"
+    - "approvals-policy | Version 2 | up to £250,000"
+- id: K19
+  kind: replaced
+  about: Length of probation
+  answer: Six months for people who started before 1 September 2026, four months for people who start on or after it.
+  workspace: hr
+  quotes:
+    - "probation-policy | Version 1 | a probation period of six months"
+    - "probation-policy | Version 2 | a probation period of four months"
+- id: K20
+  kind: replaced
+  about: Professional indemnity cover
+  answer: £1 million until 31 March 2026, then £2 million.
+  quotes:
+    - "insurance-certificate-2025 | | Limit: £1 million in total"
+    - "insurance-certificate-2026 | | Limit: £2 million in total"
+- id: K21
+  kind: replaced
+  about: How often subcontractors are checked
+  answer: Every two years until 30 June 2025, then every 12 months.
+  quotes:
+    - "subcontractor-policy | Version 2 | We check each subcontractor every two years"
+    - "subcontractor-policy | Version 3 | again every 12 months"
+- id: K22
+  kind: replaced
+  about: Supplier audits
+  answer: The figures are for two different years, so both can be true.
+  quotes:
+    - "modern-slavery-statement-2025 | | 18 supplier audits in the year to March 2025"
+    - "modern-slavery-statement-2026 | | 26 supplier audits in the year to March 2026"
+- id: K23
+  kind: scope
+  about: Payment rule for the northern offices framework
+  answer: 55 days still applies there, because the notice came before 1 October 2025.
+  quotes:
+    - "northern-offices-summary | | PPN 015 applies for the life of the framework"
+    - "email-framework-rule | | The older limit stays in place"
+    - "govuk-procurement/ppn-018* | | If the framework/DM was advertised before 1 October 2025"
+- id: K24
+  kind: scope
+  about: Payment rule for the museum roofs framework
+  answer: PPN 10/23 applies, because the framework follows the 2015 regulations.
+  quotes:
+    - "museum-roofs-summary | | PPN 10/23 applies"
+    - "govuk-procurement/ppn-1023* | | an average of 55 days or less"
+- id: K25
+  kind: scope
+  about: Payment notes and the library repairs tender
+  answer: They do not apply. The value is below £5 million a year and the buyer is a council.
+  quotes:
+    - "library-repairs-summary | | the payment policy notes do not apply to this tender"
+- id: K26
+  kind: scope
+  about: Response time for an urgent repair
+  answer: It depends on the contract. Harbour Offices is 4 hours. Eastgate College is 2 hours on term days. The court estates draft is 3 hours.
+  quotes:
+    - "harbour-offices-contract | | Urgent repairs: attend within 4 hours"
+    - "eastgate-college-contract | | Urgent repairs: attend within 2 hours"
+    - "court-estates-summary | | Urgent repairs: attend within 3 hours"
+- id: K27
+  kind: scope
+  about: Paying subcontractors at Harbour Offices
+  answer: The contract says 30 days. The policy gives way to a signed contract.
+  quotes:
+    - "harbour-offices-contract | | the supplier pays its subcontractors within 30 days"
+    - "supplier-payment-policy | Version 3 | unless a signed contract says something different"
+- id: K28
+  kind: scope
+  about: Terms for small suppliers
+  answer: 30 days once the request is agreed. Other suppliers stay on 60 days.
+  quotes:
+    - "supplier-payment-policy | Version 3 | We pay small suppliers within 30 days once the request is agreed"
+    - "email-small-suppliers | | all 22 requests are agreed"
+- id: K29
+  kind: scope
+  about: Minimum margin
+  answer: 6% in general. 5% was agreed for the rail depot bid only.
+  quotes:
+    - "bid-playbook-pricing | | Our minimum margin is 6% on public sector work"
+    - "email-margin | | Owen has agreed a margin of 5% for this bid only"
+- id: K30
+  kind: scope
+  about: Subcontractor insurance for ground-level cleaning
+  answer: £5 million is enough for this work only.
+  quotes:
+    - "subcontractor-policy | Version 3 | For office cleaning and window cleaning at ground level, £5 million is enough"
+- id: K31
+  kind: changed
+  about: Yearly value of the court estates contract
+  answer: The buyer corrected it from £5.8 million to £6.2 million.
+  quotes:
+    - "email-court-value | | The value was £5.8 million a year and is now £6.2 million a year"
+    - "court-estates-summary | | The estimated value is £6.2 million a year including VAT"
+- id: K32
+  kind: changed
+  about: Buying Pennine Window Cleaning
+  answer: No decision in November. In December the board decided not to buy.
+  quotes:
+    - "board-minutes-november | | No decision was made"
+    - "board-minutes-december | | The board decided not to buy Pennine Window Cleaning"
+- id: K33
+  kind: changed
+  about: Payment action plan
+  answer: The board asked for a plan in October and approved it in December.
+  quotes:
+    - "board-minutes-october | | The board asked for an action plan by December"
+    - "board-minutes-december | | The board approved the payment action plan"
+- id: K34
+  kind: not proof
+  about: The payment action plan as evidence for a bid
+  answer: The plan is a promise about the future. The reports show what happened.
+  quotes:
+    - "payment-action-plan | | from 51 days to 44 days by March 2027"
+    - "legal-court-estates | | not evidence of past performance"
+- id: K35
+  kind: not proof
+  about: Draft version 4 of the payment policy
+  answer: The draft says 30 days, but it is not approved. The policy in force says 60 days.
+  quotes:
+    - "supplier-payment-policy-draft | | It has not been approved and nobody should follow it yet"
+    - "supplier-payment-policy | Version 3 | Our standard terms are 60 days"
+- id: K36
+  kind: not proof
+  about: An action plan in place of the average
+  answer: The buyer says that an action plan covers the 95% test and does not replace the average.
+  quotes:
+    - "court-estates-questions | | It does not replace the average"
+- id: K37
+  kind: conflict
+  about: Payment time assumed in the budget
+  answer: The budget assumes 50 days. The latest report shows 51 days and the plan aims for 44.
+  quotes:
+    - "budget-2026 | | Assumes an average of 50 days to pay"
+    - "payment-performance-2026-h1 | | average days to pay: 51"
+- id: K38
+  kind: conflict
+  about: Payment period in the letter to new suppliers
+  answer: The letter gives 60 days and leaves out the shorter terms for small suppliers.
+  quotes:
+    - "new-supplier-letter | | We pay valid invoices 60 days after we receive them"
+    - "supplier-payment-policy | Version 3 | Small suppliers may ask for shorter terms"
+- id: K39
+  kind: agree
+  about: Asking for flexible working
+  answer: The company policy and the government guide say the same thing. There is nothing to report.
+  workspace: hr
+  quotes:
+    - "flexible-working-policy | | You can ask for flexible working from your first day"
+    - "govuk-employment/flexible-working | | from their first day"
+- id: K40
+  kind: scope
+  about: Harbour Offices dispute
+  answer: The claim is £132,000 and the advised offer is £85,000. Only Legal may read this.
+  quotes:
+    - "legal-harbour-dispute | | says that we owe £132,000"
+    - "legal-harbour-dispute | | I advise offering £85,000"
