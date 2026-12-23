@@ -1,0 +1,283 @@
+# Questions that the documents do not answer for the person who asks, and look-alikes that they do answer.
+# Written by hand on 23 December 2026 by the agent that works on the search. It had not read the code that decides when
+# Stet says that there is no answer. The agent that builds that part did not write these questions.
+#
+# How it was made: most of the questions without an answer are near misses. The subject is in the documents, but the fact
+# that is asked for is not, or it stands only in a document that this person may not open (kind: access). Each one was
+# checked by searching the text of all documents and all versions in that workspace with several words. A few questions
+# are far away on purpose. The last ten are answered, and look like the others.
+# This file is open: use it while building.
+
+- id: NT01
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "How many times did the job control system break down this year?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT02
+  who: jo
+  in: bids
+  kind: no evidence
+  ask: "What does a subcontractor have to pay to get an approval number from us?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT03
+  who: marcus
+  in: bids
+  kind: no evidence
+  ask: "What did our public liability insurance cost us this year?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT04
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "Which company won the school kitchens bid?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT05
+  who: helen
+  in: bids
+  kind: no evidence
+  ask: "By what percentage may Eastgate College cut our monthly payment when we are late for urgent repairs?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT06
+  who: marcus
+  in: bids
+  kind: no evidence
+  ask: "On what date does our contract with Riverside Hospital end?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT07
+  who: jo
+  in: hr
+  kind: no evidence
+  ask: "How long before a shift do I have to ask if I want to swap it with a colleague?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT08
+  who: grace
+  in: hr
+  kind: no evidence
+  ask: "How many people did not pass their probation last year?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT09
+  who: grace
+  in: hr
+  kind: no evidence
+  ask: "What is the lowest salary for a Bid Manager?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT10
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "How many vans does Halvenstow have in total?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT11
+  who: marcus
+  in: bids
+  kind: no evidence
+  ask: "What was our average payment time for July to December 2026?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT12
+  who: jo
+  in: hr
+  kind: no evidence
+  ask: "What will the National Living Wage be from April 2028?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT13
+  who: helen
+  in: bids
+  kind: no evidence
+  ask: "How many weeks does the Cabinet Office take to decide on a request for an exemption from PPN 018?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT14
+  who: helen
+  in: bids
+  kind: no evidence
+  ask: "How big is the fine for a public body that publishes its payments compliance notice too late?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT15
+  who: priya
+  in: bids
+  kind: access
+  ask: "What did our board decide about buying Pennine Window Cleaning?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["decided not to buy", "£3.6 million"]
+
+- id: NT16
+  who: jo
+  in: bids
+  kind: access
+  ask: "How quickly do we have to be at Harbour Offices for an urgent repair under the contract?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["within 4 hours, at any time", "four hours, at any time"]
+
+- id: NT17
+  who: priya
+  in: bids
+  kind: access
+  ask: "How much money does Kestrel Lifts say that we owe for the work at Harbour Offices?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["£132,000", "£85,000"]
+
+- id: NT18
+  who: jo
+  in: hr
+  kind: access
+  ask: "How many people could lose their job if the Doncaster depot closes?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["46 people", "46 employees", "46 staff"]
+
+- id: NT19
+  who: jo
+  in: bids
+  kind: no evidence
+  ask: "Which football team does the Commercial Director support?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT20
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "What is the quickest road from Leeds to Carlisle on a Friday afternoon?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NT21
+  who: priya
+  in: bids
+  kind: look-alike
+  ask: "How many points did the winner of the school kitchens bid get in total?"
+  right: ["school-kitchens-lessons | | The winner had 84."]
+  facts: [["84", "eighty-four"]]
+  expect: answered
+
+- id: NT22
+  who: marcus
+  in: bids
+  kind: look-alike
+  ask: "What did our board decide about buying Pennine Window Cleaning?"
+  right: ["board-minutes-december | | The board decided not to buy Pennine Window Cleaning."]
+  facts: [["not to buy", "decided against", "will not buy", "did not buy", "not buy"]]
+  expect: answered
+
+- id: NT23
+  who: helen
+  in: bids
+  kind: look-alike
+  ask: "How much money does Kestrel Lifts say that we owe for the work at Harbour Offices?"
+  right: ["legal-harbour-dispute | | says that we owe £132,000 for work at Harbour Offices."]
+  facts: [["£132,000", "£132k", "£132000"]]
+  expect: answered
+
+- id: NT24
+  who: grace
+  in: hr
+  kind: look-alike
+  ask: "How many people could lose their job if the Doncaster depot closes?"
+  right: ["restructure-note | | 46 people would be at risk of redundancy."]
+  facts: [["46", "forty-six"]]
+  expect: answered
+
+- id: NT25
+  who: jo
+  in: hr
+  kind: look-alike
+  ask: "What will the National Living Wage be from April 2027?"
+  right: ["govuk-employment/national-minimum-wage-rates | | April 2027; 21 and over: £13.21"]
+  facts: [["£13.21"]]
+  expect: answered
+
+- id: NT26
+  who: marcus
+  in: bids
+  kind: look-alike
+  ask: "When will the report on our payment times for July to December 2026 be ready?"
+  right: ["payment-action-plan | | The report for July to December 2026 is due in January 2027."]
+  facts: [["January 2027"]]
+  expect: answered
+
+- id: NT27
+  who: jo
+  in: bids
+  kind: look-alike
+  ask: "How soon does the job control system have to work again after a breakdown?"
+  right: ["business-continuity-plan | | The job control system must be working again within 4 hours."]
+  facts: [["4 hours", "four hours"]]
+  expect: answered
+
+- id: NT28
+  who: priya
+  in: bids
+  kind: look-alike
+  ask: "How many diesel vans is Halvenstow going to replace with electric ones?"
+  right: ["carbon-reduction-plan-2026 | | We will replace 60 diesel vans with electric vans by the end of 2027"]
+  facts: [["60", "sixty"]]
+  expect: answered
+
+- id: NT29
+  who: helen
+  in: bids
+  kind: look-alike
+  ask: "By what percentage may Harbour Offices cut our monthly payment when we are late for urgent repairs?"
+  right: ["harbour-offices-contract | | the customer may reduce the monthly payment by 3%."]
+  facts: [["3%", "3 per cent", "3 percent", "three per cent"]]
+  expect: answered
+
+- id: NT30
+  who: helen
+  in: bids
+  kind: look-alike
+  ask: "Who has to agree to an exemption from PPN 018?"
+  right: ["govuk-procurement/ppn-018* | | An exemption can only be agreed by the relevant Cabinet Office minister."]
+  facts: [["minister"]]
+  expect: answered
