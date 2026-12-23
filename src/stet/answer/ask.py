@@ -86,7 +86,8 @@ class Answer(BaseModel):
     disagreements: list[Disagreement] = []
     # What is not known about this answer, in fixed sentences
     notes: list[str] = []
-    # The steps of the investigation, when there was one
+    # How the investigation ended, when there was one, and its steps. It can end before the first step.
+    investigation: Ended | None = None
     trail: list[Done] = []
     removed: dict[str, int] = {}
     # Whether a second checker read the sentences that passed the rules
@@ -210,6 +211,7 @@ class Ask:
                 except psycopg.Error:
                     # The first answer is ready, so a fault while looking further must not take it away
                     log.exception("an investigation stopped")
+                    answer.investigation = "stopped"
                     answer.notes.append(ENDED["stopped"])
             # Everything is read once more, because a document can move or change while the model works. A sentence
             # about one document can name another one, so the same passages are not enough.
@@ -277,6 +279,7 @@ class Ask:
         ):
             evidence = wider
             best.sources, best.disagreements = wider.sources, _known(best, wider)
+        best.investigation = found.ended
         if note := ENDED[found.ended]:
             best.notes.append(note)
         return evidence, best, outcome

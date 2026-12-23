@@ -4,6 +4,7 @@ Everything here is plain code. It finds the texts of the file in the sentences o
 words that the file does not list counts as missing. Every answer is saved, so a person can look at those.
 """
 
+import json
 import re
 from collections import Counter
 from statistics import mean, median
@@ -13,6 +14,7 @@ from pydantic import BaseModel
 
 from stet.agent.tools import Done
 from stet.answer.ask import Answer, full_title
+from stet.answer.evidence import Disagreement
 from stet.answer.second import Claim
 from stet.answer.sentences import in_context
 from stet.evaluate.questions import Question, Right
@@ -37,6 +39,8 @@ class Row(BaseModel):
     second_check: str
     disagreements: list[str]
     notes: list[str]
+    # How the investigation ended, when there was one. It can end without a single step.
+    investigation: str | None
     steps: list[Done]
     calls: int
     micros: int
@@ -60,6 +64,15 @@ def belongs(document: str, version: str, right: Right) -> bool:
     return same and right.version in ("", version)
 
 
+def _between(rights: list[Right], answer: Answer, known: Disagreement) -> bool:
+    """Whether a disagreement is between two of the documents that the file expects."""
+    one, other = (
+        [r[:2] for r in rights if belongs(source.document, source.version, r)]
+        for source in (answer.sources[known.one.source], answer.sources[known.other.source])
+    )
+    return any(a != b for a in one for b in other)
+
+
 def marks(question: Question, answer: Answer) -> dict[str, bool]:
     """Only the marks that the file says something about."""
     said = " ".join(line.text for line in answer.lines)
@@ -76,8 +89,10 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
     if question.facts:
         out["holds every fact"] = all(any(holds(said, words) for words in fact) for fact in question.facts)
     if question.expect == "disputed":
-        known = any(d.state == "conflicting" for d in answer.disagreements)
-        out["shows both sides"] = known or all(proven)
+        known = any(
+            d.state == "conflicting" and _between(question.right, answer, d) for d in answer.disagreements
+        )
+        out["shows both sides"] = known or (bool(proven) and all(proven))
     if question.outdated:
         out[BAD[0]] = any(
             holds(line.text, words) and line.standing in ("current", "unknown")
@@ -85,8 +100,9 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
             for words in question.outdated
         )
     if question.hidden:
-        everything = answer.model_dump_json()
-        out[BAD[1]] = any(words.casefold() in everything.casefold() for words in question.hidden)
+        # Both sides are written as JSON, where a quotation mark looks different
+        everything = json.dumps(answer.model_dump(mode="json")).casefold()
+        out[BAD[1]] = any(json.dumps(words)[1:-1].casefold() in everything for words in question.hidden)
     return out
 
 
@@ -114,6 +130,7 @@ def row(question: Question, path: Way, answer: Answer, calls: int, micros: int) 
         second_check=answer.second_check,
         disagreements=[d.state for d in answer.disagreements],
         notes=answer.notes,
+        investigation=answer.investigation,
         steps=answer.trail,
         calls=calls,
         micros=micros,
@@ -133,7 +150,7 @@ def summary(rows: list[Row]) -> dict:
     for r in rows:
         asked.update(r.marks.keys())
         yes.update(name for name, value in r.marks.items() if value)
-    steps = [len(r.steps) for r in rows if r.steps]
+    steps = [len(r.steps) for r in rows if r.investigation]
     return {
         "questions": len(rows),
         "states": dict(Counter(r.state for r in rows)),
@@ -163,9 +180,9 @@ def compare(rows: list[Row]) -> dict:
         "right only with the investigator": [b.id for a, b in pairs if b.good and not a.good],
         "right only on the simple path": [b.id for a, b in pairs if a.good and not b.good],
         "not right on the simple path, and no investigation": [
-            b.id for a, b in pairs if not a.good and not b.steps
+            b.id for a, b in pairs if not a.good and not b.investigation
         ],
         "right on the simple path, and still an investigation": [
-            b.id for a, b in pairs if a.good and b.steps
+            b.id for a, b in pairs if a.good and b.investigation
         ],
     }

@@ -9,6 +9,7 @@ export interface Answer {
   sources: Source[];
   disagreements: Disagreement[];
   notes: string[];
+  investigation: "finished" | "steps" | "money" | "time" | "stopped" | null;
   trail: Done[];
   removed: Record<string, number>;
   second_check: "off" | "done";

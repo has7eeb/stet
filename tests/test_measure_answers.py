@@ -11,13 +11,13 @@ import pytest
 from stet.answer.ask import Ask
 from stet.answer.second import Claim
 from stet.evaluate import answers
-from stet.evaluate.answers import Row, compare, holds
+from stet.evaluate.answers import Row, compare, holds, summary
 from stet.evaluate.questions import Question, Right
 from stet.evaluate.spend import Purse
 from stet.search.find import Search
 from test_ask import Model
-from test_evidence import NEW, OLD, TODAY, ask, ladder  # noqa: F401
-from test_investigate import Agent
+from test_evidence import NEW, OLD, TODAY, ask, finding, ladder, put  # noqa: F401
+from test_investigate import Agent, step
 from test_search import Fake, searchable  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,6 +84,39 @@ def test_a_question_without_an_answer_needs_an_answer_that_says_so(ask, ladder):
     assert [answers.marks(q, a)[name] for a in (none, some)] == [True, False]
 
 
+def test_only_the_expected_conflict_counts_as_both_sides(ask, owner):  # noqa: F811
+    """Another conflict in the same answer is no credit, and neither is a question without sides."""
+    put(
+        owner,
+        {"one": OLD, "two": NEW, "three": "Ladder steps are 20 wide.", "four": "Ladder steps are 30 wide."},
+    )
+    finding(owner, "Ladder steps are 20 wide.", "Ladder steps are 30 wide.")
+    sides = [Right("one", "", OLD), Right("two", "", NEW)]
+    q = question(kind="conflict", right=sides, expect="disputed")
+
+    def shows(right=sides):
+        order = [s.document for s in ask("ladder").sources]
+        draft = Model(*((t, order.index(k) + 1, t) for k, t in (("one", OLD), ("three", "Ladder steps are 20 wide."))))  # fmt: skip
+        answer = ask("ladder", draft)
+        assert answer.disagreements and len(answer.lines) == 2
+        return answers.marks(q.model_copy(update={"right": right}), answer)["shows both sides"]
+
+    assert not shows()
+    assert not shows([])
+    finding(owner, OLD, NEW)
+    assert shows()
+    # Now it is a conflict with another document than the expected one
+    assert not shows([sides[0], Right("five", "", "x")])
+
+
+def test_a_hidden_text_with_quotation_marks_is_found(ask, owner):  # noqa: F811
+    put(owner, {"elm": 'Ladder rules of Project "Elm" \\ north.'})
+    answer = ask("ladder rules")
+    for words, found in (('project "elm"', True), ('"Elm" \\ north', True), ('Project "Oak"', False)):
+        mark = answers.marks(question(hidden=[words]), answer)["holds a text that is hidden from this person"]
+        assert mark == found
+
+
 def test_an_answer_is_kept_as_claims_with_whole_sentences(ask, ladder):  # noqa: F811
     answer = ask("ladder limit", Model((NEW, 1, "ladder limit is 4 metres")))
     row = Row.model_validate_json(answers.row(question(), "simple", answer, 1, 500).model_dump_json())
@@ -97,6 +130,24 @@ def test_the_comparison_names_the_questions(ask, ladder):  # noqa: F811
     rows = [bad, good.model_copy(update={"path": "investigator"})]
     assert compare(rows)["right only with the investigator"] == ["Q1"]
     assert compare(rows)["not right on the simple path, and no investigation"] == ["Q1"]
+
+
+@pytest.mark.parametrize(
+    ("agent", "ended"),
+    [
+        (Agent(steps=[step("finish")]), "finished"),
+        (Agent(problem="unavailable"), "stopped"),
+        (Agent(problem="limit"), "money"),
+    ],
+)
+def test_an_investigation_without_a_step_counts_as_one(run, agent, ended):
+    """It was started and paid for, so the rule for starting one did not miss the question."""
+    made = run(agent, question(right=[Right("rule", "v2", "x")]))
+    simple = answers.row(made.questions[0], "simple", made.ask(made.questions[0], "simple"), 1, 1)
+    row = answers.row(made.questions[0], "investigator", made.ask(made.questions[0], "investigator"), 1, 1)
+    assert (simple.investigation, row.investigation, row.steps) == (None, ended, [])
+    assert summary([row])["questions with an investigation"] == 1
+    assert compare([simple, row])["not right on the simple path, and no investigation"] == []
 
 
 # The money
@@ -160,24 +211,54 @@ class Paying(Agent):
 
 
 def test_a_real_run_stops_in_time_and_goes_on_later(run, tmp_path):
-    save = (tmp_path / "answers.json", "abc")
+    save = script.Save(tmp_path / "answers.json", "abc", {"second": None})
     questions = [question(id=f"Q{n}") for n in range(4)]
     # Room for the most that one question can cost, and for two real answers
     purse = Purse(Paying(), 0.0135)
     rows, stopped = script.real_run(run(purse, *questions, paths=("simple",)), purse, save)
     assert [r.id for r in rows] == ["Q0", "Q1"] and "--spend" in stopped
     script.keep(rows, save, stopped)
-    assert "stopped early" in json.loads(save[0].read_text("utf-8"))
+    assert "stopped early" in json.loads(save.path.read_text("utf-8"))
     again = Purse(Paying(), 1.0)
     rows, stopped = script.real_run(run(again, *questions, paths=("simple",)), again, save)
     assert ([r.id for r in rows], stopped, again.calls) == (["Q0", "Q1", "Q2", "Q3"], "", 2)
 
 
-def test_answers_of_other_code_are_not_mixed_in(tmp_path):
-    save = tmp_path / "answers.json"
-    script.keep([], (save, "abc"))
-    with pytest.raises(SystemExit, match="other code"):
-        script.earlier((save, "def"))
+def test_answers_of_another_experiment_are_not_mixed_in(tmp_path):
+    save = script.Save(tmp_path / "answers.json", "abc", {"second": "local", "questions": "1"})
+    script.keep([], save)
+    assert script.earlier(save) == []
+    with pytest.raises(SystemExit, match="commit"):
+        script.earlier(save._replace(commit="def"))
+    with pytest.raises(SystemExit, match="second"):
+        script.earlier(save._replace(made_with={"second": "paid", "questions": "1"}))
+
+
+def test_what_an_answer_is_made_with_changes_with_the_questions_the_checker_and_the_documents(
+    owner, ladder, tmp_path
+):  # noqa: F811
+    file = tmp_path / "q.yaml"
+    file.write_text("a", "utf-8")
+    names = SimpleNamespace(name="one"), None, SimpleNamespace(name="e"), SimpleNamespace(name="r")
+    first = script.made_with(owner, file, *names)
+    assert script.made_with(owner, file, *names) == first
+    assert script.made_with(owner, file, names[0], SimpleNamespace(name="local 0.8"), *names[2:]) != first
+    file.write_text("b", "utf-8")
+    assert script.made_with(owner, file, *names)["questions"] != first["questions"]
+    owner.execute("UPDATE stet.passages SET body = body || ' New.' WHERE body = %s", (NEW,))
+    assert script.made_with(owner, file, *names)["documents"] != first["documents"]
+
+
+def test_the_cost_belongs_to_the_question_that_was_asked(run, owner):
+    """Another program asks a question before the cost of this one is read."""
+    made = run(Paying(), question())
+    made.ask(question(), "simple")
+    mine = owner.execute("SELECT max(id) FROM stet.questions").fetchone()[0]
+    call = "INSERT INTO stet.calls (question_id, model, reserved_at, reserved, cost) VALUES (%s, 'm', now(), %s, %s)"
+    owner.execute(call, (mine, 900, 500))
+    other = owner.execute("SELECT stet.start_question('somebody')").fetchone()[0]
+    owner.execute(call, (other, 900, 700))
+    assert made.last_cost() == (1, 500)
 
 
 def test_a_real_run_stops_when_the_day_has_no_room(run, owner):
