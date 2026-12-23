@@ -146,8 +146,7 @@ class Ask:
         session = user_session(self._pool, user_id=user_id, workspace_id=workspace_id)
         sources = [show(hit, today) for hit in self._search(session, question).kept]
         reply, saved, key = self._write(question_id, workspace_id, question, sources, today)
-        # Does nothing when the gateway has already closed the question
-        finish(self._pool, question_id, "saved answer" if saved else "passages only")
+        outcome = "saved answer" if saved else "written" if reply and reply.draft else "passages only"
         answer = Answer(
             state="passages only",
             why="switched off",
@@ -165,11 +164,12 @@ class Ask:
         if not answer.lines:
             answer.closest = self._closest(question, sources)
         answer.milliseconds = round((datetime.now(UTC) - started).total_seconds() * 1000)
+        finish(self._pool, question_id, outcome, answer.milliseconds)
         return answer
 
     def _write(
         self, question_id: int, workspace_id: int, question: str, sources: list[Source], today: date
-    ) -> tuple[Reply | None, bool, str]:
+    ) -> tuple[Reply[Draft] | None, bool, str]:
         if not self._writer:
             return None, False, ""
         if not sources:
@@ -182,7 +182,7 @@ class Ask:
             row = conn.execute("SELECT stet.saved_answer(%s)", (key,)).fetchone()
         if row and row[0]:
             return Reply(Draft.model_validate(row[0])), True, key
-        return self._writer.write(question_id, INSTRUCTIONS, text), False, key
+        return self._writer.write(question_id, INSTRUCTIONS, text, Draft), False, key
 
     def _checked(self, answer: Answer, draft: Draft) -> Answer:
         sources = answer.sources

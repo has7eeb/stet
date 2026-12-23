@@ -15,6 +15,7 @@ def limits(owner):
 
     owner.execute("TRUNCATE stet.questions, stet.answers RESTART IDENTITY")
     set_to(month_micros=4_000_000, day_micros=300_000, visitor_questions=20, day_questions=200)
+    set_to(question_micros=300_000, question_calls=12)
     return set_to
 
 
@@ -33,7 +34,8 @@ def reserve(app, question, most):
 
 
 def finish(app, question, cost):
-    app.execute("SELECT stet.finish_question(%s, 'answered', 10, 5, %s, 100)", (question, cost))
+    app.execute("SELECT stet.settle_call(%s, 10, 5, %s)", (question, cost))
+    app.execute("SELECT stet.finish_question(%s, 'answered', 100)", (question,))
 
 
 def test_one_visitor_is_stopped_and_another_is_not(app, limits):
@@ -193,7 +195,7 @@ def test_a_finished_question_cannot_pay_again_or_be_rewritten(app, owner):
 def test_a_cost_below_zero_is_refused(app):
     question = start(app)
     reserve(app, question, 500)
-    with pytest.raises(psycopg.errors.CheckViolation):
+    with pytest.raises(psycopg.errors.RaiseException):
         finish(app, question, -1)
 
 
@@ -225,3 +227,45 @@ def test_the_functions_with_extra_rights_are_closed_to_everyone_else(owner):
 def test_the_application_cannot_make_temporary_tables(app):
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         app.execute("CREATE TEMP TABLE mine (a int)")
+
+
+def settle(app, question, cost):
+    app.execute("SELECT stet.settle_call(%s, 10, 5, %s)", (question, cost))
+
+
+def test_one_question_cannot_cost_more_than_its_own_limit(app, limits):
+    limits(question_micros=1000)
+    question = start(app)
+    assert reserve(app, question, 600)
+    settle(app, question, 500)
+    assert not reserve(app, question, 501)
+    assert reserve(app, question, 500)
+
+
+def test_a_question_has_a_highest_number_of_calls(app, limits):
+    limits(question_calls=2)
+    question = start(app)
+    for _ in range(2):
+        assert reserve(app, question, 10)
+        settle(app, question, 1)
+    assert not reserve(app, question, 10)
+
+
+def test_the_next_call_waits_until_the_last_one_is_settled(app):
+    question = start(app)
+    assert reserve(app, question, 100)
+    assert not reserve(app, question, 100)
+
+
+def test_a_call_with_an_unknown_cost_stays_counted_in_full_and_the_costs_add_up(app, owner):
+    question = start(app)
+    for amount, real in ((100, 40), (200, None)):
+        assert reserve(app, question, amount)
+        settle(app, question, real)
+    assert owner.execute("SELECT micros, reserved, calls FROM stet.questions").fetchone() == (240, 0, 2)
+
+
+def test_a_closed_question_can_spend_nothing_more(app):
+    question = start(app)
+    finish(app, question, 0)
+    assert not reserve(app, question, 10)

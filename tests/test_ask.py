@@ -24,7 +24,7 @@ class Model:
         )
         self.prompts = []
 
-    def write(self, question_id, instructions, prompt):
+    def write(self, question_id, instructions, prompt, shape):
         self.prompts.append(json.loads(prompt))
         return self.reply
 

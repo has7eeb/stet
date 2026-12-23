@@ -7,6 +7,7 @@ import httpx2
 import pytest
 from psycopg_pool import ConnectionPool
 
+from stet.answer.draft import Draft
 from stet.answer.gateway import MAX_OUTPUT_TOKENS, Claude, cost
 
 GOOD = {
@@ -46,14 +47,14 @@ def ask(owner, app_url):
         with ConnectionPool(app_url, min_size=1, max_size=1) as pool:
             with pool.connection() as conn:
                 question = conn.execute("SELECT stet.start_question('a')").fetchone()[0]
-            return Claude(client, pool).write(question, "Rules", prompt)
+            return Claude(client, pool).write(question, "Rules", prompt, Draft)
 
     run.calls = calls
     return run
 
 
 def recorded(owner):
-    return owner.execute("SELECT outcome, input_tokens, output_tokens, micros FROM stet.questions").fetchone()
+    return owner.execute("SELECT calls, input_tokens, output_tokens, micros FROM stet.questions").fetchone()
 
 
 def test_the_price_is_worked_out_by_hand():
@@ -64,7 +65,7 @@ def test_the_price_is_worked_out_by_hand():
 
 def test_a_good_reply_is_returned_and_its_real_cost_is_recorded(ask, owner):
     assert ask(reply(json.dumps(GOOD))).draft.statements[0].text == "We pay in 60 days."
-    assert recorded(owner) == ("written", 3000, 400, 500)
+    assert recorded(owner) == (1, 3000, 400, 500)
     [sent] = ask.calls
     assert (sent["model"], sent["max_tokens"]) == ("claude-haiku-5-5", MAX_OUTPUT_TOKENS)
     assert "tools" not in sent

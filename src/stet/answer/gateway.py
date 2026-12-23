@@ -5,15 +5,12 @@ real cost. If anything is unclear, for example a timeout, the full amount stays 
 """
 
 import logging
-import time
 from typing import NamedTuple, Protocol
 
 import anthropic
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
-from pydantic import ValidationError
-
-from stet.answer.draft import Draft
+from pydantic import BaseModel, ValidationError
 
 log = logging.getLogger(__name__)
 # Millionths of a dollar for one million tokens: input, output. Checked on 22 December 2026.
@@ -25,8 +22,8 @@ MAX_OUTPUT_TOKENS = 2_000
 FORMAT_TOKENS = 2_000
 
 
-class Reply(NamedTuple):
-    draft: Draft | None
+class Reply[T: BaseModel](NamedTuple):
+    draft: T | None
     # Why there is no draft: "limit", "unavailable" or "unusable"
     problem: str | None = None
 
@@ -34,7 +31,9 @@ class Reply(NamedTuple):
 class Writer(Protocol):
     name: str
 
-    def write(self, question_id: int, instructions: str, prompt: str) -> Reply: ...
+    def write[T: BaseModel](
+        self, question_id: int, instructions: str, prompt: str, shape: type[T]
+    ) -> Reply[T]: ...
 
 
 def cost(model: str, tokens_in: int, tokens_out: int) -> int:
@@ -51,7 +50,9 @@ class Claude:
         self._client = client.with_options(max_retries=0, timeout=30.0)
         self._pool, self.name = pool, model
 
-    def write(self, question_id: int, instructions: str, prompt: str) -> Reply:
+    def write[T: BaseModel](
+        self, question_id: int, instructions: str, prompt: str, shape: type[T]
+    ) -> Reply[T]:
         size = len(instructions.encode()) + len(prompt.encode())
         if size > MAX_PROMPT_BYTES:
             return Reply(None, "unusable")
@@ -63,10 +64,12 @@ class Claude:
             ).fetchone()
         if not (row and row[0]):
             return Reply(None, "limit")
-        started = time.monotonic()
 
-        def done(outcome: str, tokens_in: int | None, tokens_out: int | None, micros: int | None) -> None:
-            finish(self._pool, question_id, outcome, tokens_in, tokens_out, micros, started)
+        def settle(tokens_in: int | None, tokens_out: int | None, micros: int | None) -> None:
+            with self._pool.connection() as conn:
+                conn.execute(
+                    "SELECT stet.settle_call(%s, %s, %s, %s)", (question_id, tokens_in, tokens_out, micros)
+                )
 
         try:
             message = self._client.messages.create(
@@ -76,7 +79,7 @@ class Claude:
                 messages=[{"role": "user", "content": prompt}],
                 output_config={
                     "effort": "low",
-                    "format": {"type": "json_schema", "schema": anthropic.transform_schema(Draft)},
+                    "format": {"type": "json_schema", "schema": anthropic.transform_schema(shape)},
                 },
             )
         except anthropic.APIStatusError as error:
@@ -84,11 +87,11 @@ class Claude:
             # A refused request is not charged, and 529 means refused because the service is too busy. After any other
             # server error the work may have started, so the full amount stays counted.
             refused = error.status_code < 500 or error.status_code == 529
-            done("unavailable", None, None, 0 if refused else None)
+            settle(None, None, 0 if refused else None)
             return Reply(None, "unavailable")
         except anthropic.APIError as error:
             log.warning("model call failed: %s", type(error).__name__)
-            done("unavailable", None, None, None)
+            settle(None, None, None)
             return Reply(None, "unavailable")
         usage = message.usage
         tokens_in = (
@@ -98,29 +101,16 @@ class Claude:
         )
         text = next((b.text for b in reversed(message.content) if b.type == "text"), "")
         try:
-            draft = Draft.model_validate_json(text) if message.stop_reason == "end_turn" else None
+            draft = shape.model_validate_json(text) if message.stop_reason == "end_turn" else None
         except ValidationError:
             draft = None
         if draft is None:
             log.warning("model reply not usable: %s, request %s", message.stop_reason, message._request_id)
-        real = cost(self.name, tokens_in, usage.output_tokens)
-        done("written" if draft else "unusable", tokens_in, usage.output_tokens, real)
+        settle(tokens_in, usage.output_tokens, cost(self.name, tokens_in, usage.output_tokens))
         return Reply(draft, None if draft else "unusable")
 
 
-def finish(
-    pool: ConnectionPool[Connection],
-    question_id: int,
-    outcome: str,
-    tokens_in: int | None = None,
-    tokens_out: int | None = None,
-    micros: int | None = 0,
-    started: float | None = None,
-) -> None:
-    """Closes a question. Only the first call for a question counts."""
-    took = round((time.monotonic() - started) * 1000) if started else None
+def finish(pool: ConnectionPool[Connection], question_id: int, outcome: str, milliseconds: int) -> None:
+    """Closes a question, so nothing more can be spent on it. Only the first call for a question counts."""
     with pool.connection() as conn:
-        conn.execute(
-            "SELECT stet.finish_question(%s, %s, %s, %s, %s, %s)",
-            (question_id, outcome, tokens_in, tokens_out, micros, took),
-        )
+        conn.execute("SELECT stet.finish_question(%s, %s, %s)", (question_id, outcome, milliseconds))
