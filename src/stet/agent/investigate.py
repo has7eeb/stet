@@ -34,7 +34,7 @@ SEVERAL = re.compile(
 
 def needs_more(question: str, state: str, why: str | None) -> bool:
     """Whether the simple answer is worth an investigation. One small rule, so that it can be measured on its own."""
-    if why in ("switched off", "limit", "unavailable"):
+    if why in ("switched off", "limit", "unavailable", "not checked"):
         return False
     return state != "answered" or bool(SEVERAL.search(question))
 

@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from stet.answer.ask import Ask
+from stet.answer.ask import INSTRUCTIONS, Ask
 from stet.answer.check import HARD
 from stet.answer.second import Judged, Judgement
 from stet.db.session import user_session
@@ -123,10 +123,35 @@ def test_the_model_gets_the_day_and_the_reasons(ask, ladder):
     assert sent["passages"][0]["why"].startswith("This applies from 1 January 2024")
 
 
+def test_the_writer_leaves_the_standing_of_a_source_to_the_page():
+    """No quote can prove a remark such as "it is not clear if this still applies", so the check removes the whole
+    sentence, with the fact in it."""
+    assert "Never write about the age, the status or the version of a source" in INSTRUCTIONS
+    for order in ("say that in the statement", "say that the document does not"):
+        assert order not in INSTRUCTIONS
+
+
 def test_a_question_with_two_dates_is_answered_for_today_and_says_so(ask, ladder):
     answer = ask("ladder limit on 1 March 2025 and on 1 March 2026")
     assert answer.on == TODAY
     assert answer.notes == ["The question names more than one date, so this answer is about today."]
+
+
+@pytest.mark.parametrize(
+    ("question", "on", "notes"),
+    [
+        ("ladder limit in 2027", None, 1),
+        ("ladder limit in 2027", date(2027, 7, 1), 0),
+        ("ladder limit in 2026", None, 0),
+        ("ladder limit in 2025", None, 0),
+    ],
+)
+def test_a_question_about_a_later_year_is_answered_for_today_and_says_so(ask, ladder, question, on, notes):
+    """A later year is often a goal, as in "zero by 2040", so it does not choose the day by itself."""
+    answer = ask(question, on=on)
+    assert len(answer.notes) == notes
+    if notes:
+        assert answer.on == TODAY and "later year" in answer.notes[0]
 
 
 def test_it_says_when_nothing_that_is_quoted_applies(ask, owner):
@@ -137,6 +162,8 @@ def test_it_says_when_nothing_that_is_quoted_applies(ask, owner):
     answer = ask("ladder ladder rule", Model(("A ladder ladder rule.", last, "A ladder ladder rule")))
     assert answer.lines[0].standing == "replaced"
     assert answer.notes == ["Nothing that is quoted here applies on the day of the question."]
+    # The model said that this covers everything
+    assert answer.state == "answered in part"
 
 
 @pytest.mark.parametrize(
@@ -241,6 +268,11 @@ def test_a_saved_answer_is_not_found_after_a_change(ask, owner, change):
     assert calls(ask, apply) == 2
 
 
+def test_a_saved_answer_is_not_found_after_a_change_of_the_checks(ask, monkeypatch):
+    """The rules, the instructions of both models and the shape of an answer all count."""
+    assert calls(ask, lambda: monkeypatch.setattr("stet.answer.ask.REVISION", "another")) == 2
+
+
 def test_a_document_that_moves_away_takes_its_saved_answer_with_it(ask, owner):
     model = Model(GOOD)
     assert ask(INVOICE, model).lines
@@ -284,15 +316,43 @@ def test_the_second_check_never_sees_what_the_rules_removed_so_it_cannot_bring_i
     assert set(answer.removed) <= HARD
 
 
-def test_an_answer_without_its_second_check_says_so_and_is_not_saved(ask, owner):
-    answer = ask(INVOICE, Model(GOOD), second=Second("did not run"))
-    assert answer.lines and answer.second_check == "did not run"
+@pytest.mark.parametrize("second", [Second("did not run"), Second(), Second("", "")], ids=["did not run", "too few", "too many"])  # fmt: skip
+def test_nothing_that_the_model_wrote_is_shown_without_its_second_check(ask, owner, second):
+    """The sentence before the quote takes it back. Only the second check reads that one."""
+    put(owner, {"myth": "The next claim about the ladder is false. Ladder parking is free."})
+    n = [s.document for s in ask("ladder parking").sources].index("myth") + 1
+    draft = Model(("Ladder parking is free.", n, "Ladder parking is free."))
+    assert ask("ladder parking", draft).lines
+    owner.execute("DELETE FROM stet.answers")
+    answer = ask("ladder parking", draft, second=second)
+    assert (answer.state, answer.why, answer.lines) == ("passages only", "not checked", [])
+    assert answer.closest and answer.second_check == "off"
     assert owner.execute("SELECT count(*) FROM stet.answers").fetchone()[0] == 0
-    assert ask(INVOICE, Model(GOOD)).second_check == "off"
 
 
-def test_too_few_judgements_count_as_a_check_that_did_not_run(ask):
-    assert ask(INVOICE, Model(GOOD), second=Second()).second_check == "did not run"
+def test_the_same_sentence_twice_is_judged_twice(ask, owner):
+    """The first quote is from a page that calls it a myth. A yes for the second one is no yes for the first."""
+    put(owner, {"myth": "This is a myth about ladders. Ladder parking is free.", "rule": "Ladder parking is free."})  # fmt: skip
+    sources = [s.document for s in ask("ladder parking").sources]
+    same = [("Ladder parking is free.", sources.index(k) + 1, "Ladder parking is free.") for k in ("myth", "rule")]  # fmt: skip
+    model, second = Model(*same), Second("a second check found another subject", "")
+    for _ in range(2):
+        answer = ask("ladder parking", model, second=second)
+        assert [answer.sources[q.source].document for line in answer.lines for q in line.quotes] == ["rule"]
+        assert answer.removed == {"a second check found another subject": 1}
+    # The second time it came from the saved answer
+    assert len(model.prompts) == len(second.claims) == 1
+
+
+def test_the_reader_sees_what_the_second_check_read(ask, owner):
+    """The sentence is proven by the one before its quote, so that one stands in front of the quote."""
+    put(owner, {"park": "Ladder parking is free. Ladder parking is outdoors."})
+    n = [s.document for s in ask("ladder parking").sources].index("park") + 1
+    second = Second("")
+    answer = ask("ladder parking", Model(("Ladder parking is free.", n, "Ladder parking is outdoors")), second=second)  # fmt: skip
+    [[claim]], [quote] = second.claims, answer.lines[0].quotes
+    shown = f"{quote.lead} {answer.sources[quote.source].text[quote.start : quote.end]}"
+    assert shown == claim.sources[0][1] == "Ladder parking is free. Ladder parking is outdoors."
 
 
 def test_a_saved_answer_keeps_what_the_second_check_said(ask):
@@ -310,7 +370,7 @@ def test_a_question_that_fails_is_closed(ask, owner):
             raise RuntimeError("no luck")
 
     with pytest.raises(RuntimeError):
-        ask(INVOICE, Broken())
+        ask(INVOICE, Broken(covers="none"))
     assert owner.execute("SELECT outcome FROM stet.questions").fetchall() == [("failed",)]
 
 
@@ -330,12 +390,6 @@ def test_a_second_check_can_take_the_place_of_the_soft_rules(ask):
     assert ask(INVOICE, Model(SOFT)).lines == []
     answer = ask(INVOICE, Model(SOFT), second=Second("", rules=HARD))
     assert ([line.text for line in answer.lines], answer.second_check) == ([SOFT[0]], "done")
-
-
-def test_all_rules_apply_when_that_second_check_does_not_run(ask, owner):
-    answer = ask(INVOICE, Model(GOOD, SOFT), second=Second("did not run", rules=HARD))
-    assert ([line.text for line in answer.lines], answer.second_check) == ([GOOD[0]], "did not run")
-    assert owner.execute("SELECT count(*) FROM stet.answers").fetchone()[0] == 0
 
 
 def test_a_saved_answer_with_that_second_check_is_the_same_the_second_time(ask):

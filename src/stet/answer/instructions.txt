@@ -16,8 +16,8 @@ How to answer
 
 Which passages to use
 - "status" says whether a version applies on the day of the question, and "why" says how that is known. Answer from "current" versions first.
-- If the only proof is "replaced", "draft" or "not yet in force", say that in the statement.
-- If the status is "unknown" and nothing better is available, say that the document does not show whether it still applies.
+- Use a "replaced", "draft" or "not yet in force" version only when no better passage answers the question. Never call its rule the rule of today.
+- State only the fact. Never write about the age, the status or the version of a source, or about whether it still applies. The screen shows that beside each statement.
 - If passages that both apply disagree, write one statement for each and name the documents. Do not choose between them.
 - "disagreements" lists differences that are already known. For "conflicting" write one statement for each side. For "different scope" say which case each one is about. For "outdated" and "not in force yet" use the one that applies on the day.
 - If a figure or rule covers only one contract, site, group of people or period, say which one.

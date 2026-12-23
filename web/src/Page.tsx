@@ -1,9 +1,7 @@
 import { useState } from "react";
 import type { Place } from "./DocumentReader";
 import type { Answer, Quote } from "./types";
-import { cut, DIFFERENCE, longDate, message, onDay, type Proof, proofs, removed, standing } from "./words";
-
-const OUTDATED = new Set(["replaced", "draft", "not yet in force"]);
+import { cut, DIFFERENCE, flag, lead, longDate, message, OUTDATED, onDay, type Proof, proofs, removed, standing } from "./words";
 
 export function Page({ question, answer, open }: { question: string; answer: Answer; open: (p: Place) => void }) {
   const [lit, setLit] = useState<number | null>(null);
@@ -44,10 +42,10 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
         </b>
         <span className="version">{proof.source.version}</span>
         {proof.quotes.map((quote) => {
-          const [before, words, after] = cut(proof.source.text, quote.start, quote.end);
+          const [, words, after] = cut(proof.source.text, quote.start, quote.end);
           return (
             <q key={`${quote.start}-${quote.end}`}>
-              {quote.lead ? `${quote.lead} … ` : before.trim() && "… "}
+              <span className="lead">{lead(proof.source.text, quote)}</span>
               {words}
               {after.trim() && " …"}
             </q>
@@ -79,13 +77,7 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
             <p key={line.text} className={i ? undefined : "big"}>
               <span className="st">{line.text}</span>
               {marks(line.quotes)}
-              {OUTDATED.has(line.standing) && (
-                <em className="flag">
-                  {line.quotes.every((q) => OUTDATED.has(answer.sources[q.source]!.status)) ? "From" : "Partly from"} a
-                  version that does not apply {day}
-                </em>
-              )}
-              {line.standing === "unknown" && <em className="flag">The document does not say if this still applies</em>}
+              {flag(line, answer) && <em className="flag">{flag(line, answer)}</em>}
             </p>
           ))}
           {answer.closest.map((quote) => {
@@ -117,9 +109,6 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
                 </div>
               ))}
             </section>
-          )}
-          {answer.second_check === "did not run" && (
-            <p className="note red">The second check of these sentences did not run. Only the first check was made.</p>
           )}
           {answer.notes.map((note) => (
             <p key={note} className="note">

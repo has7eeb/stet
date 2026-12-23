@@ -140,9 +140,14 @@ def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> boo
     )
 
 
+def _links(text: str) -> set[str]:
+    """Whole links. A part of an address is another address."""
+    return {link.strip(".,;:!?()[]<>\"'“”‘’") for link in LINK.findall(text)}
+
+
 def problems(text: str, quoted: str, source: str, titles: str) -> Iterator[str]:
     """Every reason why a sentence cannot be shown. `quoted` is the quote itself and `source` the whole sentences around it."""
-    if has_strange_letters(text) or not all(link in source for link in LINK.findall(text)):
+    if has_strange_letters(text) or _links(text) - _links(source):
         yield "letters or links that are not allowed"
     if more_than_one(text):
         yield "more than one sentence"

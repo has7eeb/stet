@@ -1,4 +1,6 @@
-from stet.answer.sentences import in_context, sentences, whole_sentence
+import pytest
+
+from stet.answer.sentences import before, in_context, in_full, sentences, whole_sentence
 
 
 def cut(body):
@@ -38,3 +40,24 @@ def test_a_sentence_in_context_has_the_two_before_it_and_the_line_above_its_list
     assert in_context(body, 0, 4) == "One."
     body = "Zero. One. Two.\nYou must not:\n- smoke\n- run"
     assert in_context(body, body.index("- run"), len(body)) == "One. Two. You must not: - run"
+
+
+WRAPPED = """You must not:
+- Copy records for
+  outside use.
+- Edit records at the
+Head Office.
+- Publish records.
+- Delete records."""
+
+
+@pytest.mark.parametrize("words", ["- Delete records.", "- Publish records.", "  outside use."])
+def test_a_line_that_goes_on_inside_a_list_does_not_hide_the_line_above_the_list(words):
+    start = WRAPPED.index(words)
+    assert in_full(WRAPPED, start, start + len(words)) == f"You must not: {words}"
+
+
+def test_a_new_line_above_a_list_counts_and_so_does_a_paragraph_inside_it():
+    body = "You must:\n- sign it.\nYou must not:\n- run.\nStaff may ask for help.\n- walk."
+    assert before(body, body.index("- run")) == "You must: - sign it. You must not:"
+    assert in_full(body, body.index("- walk"), len(body)) == "- walk."

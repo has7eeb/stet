@@ -25,7 +25,11 @@ class Draft(Part):
     statements: list[Statement]
 
     @model_validator(mode="after")
-    def _can_be_stored(self) -> "Draft":
+    def _can_be_used(self) -> "Draft":
+        if (self.covers == "none") == bool(self.statements):
+            raise ValueError("What it covers does not fit the number of statements")
+        if not all(s.text.strip() for s in self.statements):
+            raise ValueError("A statement is empty")
         if any("\x00" in t for s in self.statements for t in (s.text, *(q.words for q in s.quotes))):
             raise ValueError("The database cannot store a zero character")
         return self

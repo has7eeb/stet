@@ -115,7 +115,9 @@ class Tools:
         self._session, self._search, self.on, self.today = session, search, on, today
         self.passages: dict[int, Hit] = {}
         self.versions: dict[str, Version] = {}
-        self._steps: list[tuple[Done, Version | None]] = []
+        # Every passage that any step has read, also those that did not fit in its reply
+        self._read: dict[int, Hit] = {}
+        self._steps: list[Done] = []
 
     def number(self, hit: Hit) -> int:
         """The number of a passage, the same one each time it is found."""
@@ -165,20 +167,22 @@ class Tools:
             result = self._find(step.text)
         else:
             result = self._look(step, version) if version else EMPTY
-        self._steps.append((Done(did=DID[step.action], asked=asked, found=result.found), version))
+        self._steps.append(Done(did=DID[step.action], asked=asked, found=result.found))
         return result
 
-    def trail(self) -> list[Done]:
-        """The steps, without those about a document that this person may no longer read."""
-        named = [(v.key, v.label) for _, v in self._steps if v]
-        with self._session() as conn:
-            rows = conn.execute(
-                "SELECT d.key, v.label FROM stet.documents d JOIN stet.document_versions v ON v.document_id = d.id"
-                " WHERE d.key = ANY(%s)",
-                ([key for key, _ in named],),
-            ).fetchall()
-        readable = set(rows)
-        return [done for done, v in self._steps if not v or (v.key, v.label) in readable]
+    def trail(self, conn: Connection) -> list[Done]:
+        """The steps, or none of them when something that they read is hidden or different by now. A step can give away
+        a document that it does not name, by a number or by words that the model read there."""
+        same = details(conn, list(self._read)) == list(self._read.values())
+        return list(self._steps) if same else []
+
+    def _details(self, conn: Connection, ids: list[int]) -> list[Hit]:
+        return self._remember(details(conn, ids))
+
+    def _remember(self, hits: list[Hit]) -> list[Hit]:
+        for hit in hits:
+            self._read.setdefault(hit.passage_id, hit)
+        return hits
 
     def _find(self, text: str) -> Result:
         if not text.strip():
@@ -186,7 +190,7 @@ class Tools:
         return self.list_passages(self._search(self._session(), text, keep=5).kept)
 
     def list_passages(self, hits: list[Hit]) -> Result:
-        return self._list(hits, self.passage, "passage")
+        return self._list(self._remember(hits), self.passage, "passage")
 
     def _look(self, step: Step, version: Version) -> Result:
         look: Callable[[Connection, dict], Result] = {
@@ -216,18 +220,18 @@ class Tools:
         )
 
     def _open(self, conn: Connection, where: dict) -> Result:
-        hits = details(conn, [row[0] for row in conn.execute(OPEN_SQL, where)])
+        hits = self._details(conn, [row[0] for row in conn.execute(OPEN_SQL, where)])
         return self.list_passages(hits)
 
     def _versions(self, conn: Connection, where: dict) -> Result:
-        hits = details(conn, [row[0] for row in conn.execute(VERSIONS_SQL, where)])
+        hits = self._details(conn, [row[0] for row in conn.execute(VERSIONS_SQL, where)])
         return self._list(hits, self.about, "version")
 
     def _links(self, conn: Connection, where: dict) -> Result:
         with conn.cursor(row_factory=dict_row) as cursor:
             rows = cursor.execute(LINKS_SQL, where).fetchall()
         ids = [row[k] for row in rows for k in ("passage_id", "other") if row[k]]
-        hits = {h.passage_id: h for h in details(conn, ids)}
+        hits = {h.passage_id: h for h in self._details(conn, ids)}
         rows = [row for row in rows if row["passage_id"] in hits and row["other"] in hits]
 
         def link(row: dict) -> dict:
@@ -243,7 +247,7 @@ class Tools:
 
     def _disagreements(self, conn: Connection, where: dict) -> Result:
         ids = [p for row in conn.execute(FINDINGS_SQL, where) for p in row]
-        hits = details(conn, list(dict.fromkeys(ids)))
+        hits = self._details(conn, list(dict.fromkeys(ids)))
 
         def side(quote: Quote) -> dict:
             hit = hits[quote.source]
@@ -270,7 +274,7 @@ class Tools:
     def _facts(self, conn: Connection, where: dict) -> Result:
         with conn.cursor(row_factory=dict_row) as cursor:
             rows = cursor.execute(FACTS_SQL, where).fetchall()
-        hits = {h.passage_id: h for h in details(conn, list({row["passage_id"] for row in rows}))}
+        hits = {h.passage_id: h for h in self._details(conn, list({row["passage_id"] for row in rows}))}
 
         def fact(row: dict) -> dict:
             hit = hits[row["passage_id"]]

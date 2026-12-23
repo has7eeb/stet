@@ -267,6 +267,15 @@ def test_a_partial_draft_is_never_called_a_full_answer(ask):
     assert ask(INVOICE, Model(GOOD, covers="part")).state == "answered in part"
 
 
+@pytest.mark.parametrize(
+    ("covers", "texts"), [("all", []), ("part", []), ("none", ["Invoices are paid."]), ("all", ["  "])]
+)
+def test_a_draft_that_contradicts_itself_is_refused(covers, texts):
+    statements = [{"text": t, "quotes": []} for t in texts]
+    with pytest.raises(ValueError, match=r"covers|empty"):
+        Draft.model_validate({"covers": covers, "statements": statements})
+
+
 def test_a_draft_that_showed_nothing_is_not_saved(ask, owner):
     ask(INVOICE, Model(("Pay in 10 days.", 1, "Our terms are 10 days")))
     assert owner.execute("SELECT count(*) FROM stet.answers").fetchone()[0] == 0

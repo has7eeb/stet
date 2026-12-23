@@ -2,7 +2,7 @@
 
 export interface Answer {
   state: "answered" | "answered in part" | "not in the documents" | "passages only";
-  why: "switched off" | "limit" | "unavailable" | "unusable" | "nothing passed the check" | null;
+  why: "switched off" | "limit" | "unavailable" | "unusable" | "not checked" | "nothing passed the check" | null;
   on: string;
   lines: Line[];
   closest: Quote[];
@@ -11,7 +11,7 @@ export interface Answer {
   notes: string[];
   trail: Done[];
   removed: Record<string, number>;
-  second_check: "off" | "done" | "did not run";
+  second_check: "off" | "done";
   checked_on: string;
   milliseconds: number;
 }

@@ -92,6 +92,7 @@ article h1 { font-size: clamp(29px, 4.3vw, 52px); line-height: 1.06; letter-spac
 .slip b { display: block; font-size: 16px; font-weight: 650; }
 .slip .version { display: block; font-size: 15px; color: var(--muted); }
 .slip q { display: block; quotes: none; font: 400 16.5px/1.5 var(--serif); margin-top: 9px; overflow-wrap: anywhere; }
+.slip .lead { color: var(--muted); font-size: 15px; }
 .slip small { display: block; font-size: 14.5px; color: var(--muted); margin-top: 9px; }
 .slip[data-status="replaced"] q { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; color: var(--muted); }
 .slips.old button { background: var(--pink); }

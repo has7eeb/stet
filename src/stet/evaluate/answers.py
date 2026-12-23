@@ -14,7 +14,7 @@ from pydantic import BaseModel
 from stet.agent.tools import Done
 from stet.answer.ask import Answer, full_title
 from stet.answer.second import Claim
-from stet.answer.sentences import in_full
+from stet.answer.sentences import in_context
 from stet.evaluate.questions import Question, Right
 
 Way = Literal["simple", "investigator"]
@@ -103,7 +103,7 @@ def row(question: Question, path: Way, answer: Answer, calls: int, micros: int) 
             Claim(
                 line.text,
                 tuple(
-                    (full_title(sources[q.source]), in_full(sources[q.source].text, q.start, q.end))
+                    (full_title(sources[q.source]), in_context(sources[q.source].text, q.start, q.end))
                     for q in line.quotes
                 ),
             )

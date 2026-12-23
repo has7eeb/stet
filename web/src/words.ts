@@ -1,9 +1,17 @@
-import type { Answer, Quote, Source, VersionText } from "./types";
+import type { Answer, Line, Quote, Source, VersionText } from "./types";
 
 /** Python counts whole characters and JavaScript counts halves of some, so the text is split into whole ones first. */
 export function cut(text: string, start: number, end: number): [string, string, string] {
   const all = Array.from(text);
   return [all.slice(0, start).join(""), all.slice(start, end).join(""), all.slice(end).join("")];
+}
+
+/** What the server gives as context for a quote, with a gap when something between the two is left out. */
+export function lead(text: string, quote: Quote): string {
+  const flat = (t: string) => t.split(/\s+/).join(" ").trim();
+  const before = flat(cut(text, quote.start, quote.end)[0]);
+  if (!quote.lead) return before && "… ";
+  return before.endsWith(flat(quote.lead)) ? `${quote.lead} ` : `${quote.lead} … `;
 }
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -26,6 +34,16 @@ export function standing(v: Dated): string {
 /** The day that the answer is about, as it stands at the end of a sentence. */
 export const onDay = (answer: Answer) => (answer.on === answer.checked_on ? "today" : `on ${longDate(answer.on)}`);
 
+export const OUTDATED = new Set(["replaced", "draft", "not yet in force"]);
+
+/** What the reader has to know about a sentence whose source may not apply. The model that writes never says it. */
+export function flag(line: Line, answer: Answer): string | null {
+  if (line.standing === "unknown") return "The document does not say if this still applies";
+  if (!OUTDATED.has(line.standing)) return null;
+  const all = line.quotes.every((q) => OUTDATED.has(answer.sources[q.source]!.status));
+  return `${all ? "From" : "Partly from"} a version that does not apply ${onDay(answer)}`;
+}
+
 export const DIFFERENCE: Record<Answer["disagreements"][number]["state"], string> = {
   conflicting: "The documents do not agree",
   outdated: "One of these is out of date",
@@ -40,6 +58,7 @@ const WHY: Record<NonNullable<Answer["why"]>, string> = {
   limit: `The budget for written answers is used up for now. ${CLOSEST}`,
   unavailable: `The writing model cannot be reached. ${CLOSEST}`,
   unusable: `The written answer could not be used. ${CLOSEST}`,
+  "not checked": `An answer was written, but it could not be checked, so it is not shown. ${CLOSEST}`,
   "nothing passed the check":
     `An answer was written, but no sentence passed the check, so it is not shown. ${CLOSEST}`,
 };

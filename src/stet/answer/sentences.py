@@ -54,13 +54,40 @@ def whole_sentence(body: str, start: int, end: int) -> tuple[int, int]:
     )
 
 
-def lead_in(body: str, start: int) -> str:
-    """The line above a list, such as "You must not:". It belongs to every item of the list."""
+def _goes_on_from_above(lines: list[str], n: int, here: int) -> bool:
+    """Whether this line is the rest of a list item that was too long for one line. A line with a capital letter could
+    also be a new paragraph, so it counts only between the items of a list."""
+    above, line = lines[n - 1].rstrip(), lines[n].rstrip()
+    if not above or line.endswith(":"):
+        return False
+    return line[0].isspace() or line[0].islower() or (n != here and above[-1] not in ".!?:;")
+
+
+def _above_the_list(body: str, start: int) -> tuple[int, int]:
+    """Where the line above a list starts and ends, or twice the start of the quote when there is none."""
     lines, here = body.split("\n"), body[:start].count("\n")
     n = here
-    while n > 0 and (_LIST_ITEM.match(lines[n]) or not lines[n].strip()):
+    while n > 0 and (
+        _LIST_ITEM.match(lines[n]) or not lines[n].strip() or _goes_on_from_above(lines, n, here)
+    ):
         n -= 1
-    return lines[n].strip() if n < here and lines[n].rstrip().endswith(":") else ""
+    if n == here or not lines[n].rstrip().endswith(":"):
+        return start, start
+    end = sum(len(line) + 1 for line in lines[:n]) + len(lines[n].rstrip())
+    return whole_sentence(body, end - 1, end)[0], end
+
+
+def lead_in(body: str, start: int) -> str:
+    """The line above a list, such as "You must not:". It belongs to every item of the list."""
+    a, b = _above_the_list(body, start)
+    return body[a:b]
+
+
+def before(body: str, start: int) -> str:
+    """What a reader needs in front of a quote: the two sentences before it, which say what a word such as "they" is
+    about, and the line above its list."""
+    a, b = _above_the_list(body, start)
+    return " ".join([*[body[x:y] for x, y in sentences(body) if y <= a][-2:], body[a:b]]).strip()
 
 
 def in_full(body: str, start: int, end: int) -> str:
@@ -69,8 +96,5 @@ def in_full(body: str, start: int, end: int) -> str:
 
 
 def in_context(body: str, start: int, end: int) -> str:
-    """With the two sentences before it, which say what a word such as "they" is about."""
-    lead = lead_in(body, start)
-    first = body.rfind(lead, 0, start) if lead else start
-    before = [body[a:b] for a, b in sentences(body) if b <= first][-2:]
-    return " ".join([*before, in_full(body, start, end)])
+    """What the second check reads and what the reader sees, word for word the same."""
+    return f"{before(body, start)} {body[start:end]}".strip()

@@ -171,6 +171,8 @@ def test_a_database_that_is_too_busy_gives_a_clear_message(app_url, searchable):
     fake = Fake()
     with ConnectionPool(app_url, min_size=1, max_size=1, timeout=0.2) as small:
         app = create_app(small, Ask(small, Search(fake, fake), fake))
+        # The pool opens its connection in the background. The 0.2 seconds are for the application, not for that
+        small.wait()
         with small.connection():
             reply = ask(TestClient(app, raise_server_exceptions=False))
     assert (reply.status_code, reply.json()["detail"]) == (503, "Stet is busy. Please try again in a moment.")

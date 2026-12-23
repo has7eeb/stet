@@ -25,7 +25,7 @@ class Quote(BaseModel):
     source: int
     start: int
     end: int
-    # The line above a list, such as "You must not:", when the quote is an item of that list
+    # The line above a list, such as "You must not:". For a sentence of the answer also the two sentences before it.
     lead: str = ""
 
 
@@ -118,6 +118,15 @@ class Evidence(BaseModel):
     disagreements: list[Disagreement]
 
 
+def look(conn: Connection, hits: list[Hit], on: date, today: date) -> Evidence:
+    """What these passages say at this moment, with the standing of each one and what is known between them."""
+    return Evidence(
+        passages=[h.passage_id for h in hits],
+        sources=[show(h, on, today) for h in hits],
+        disagreements=differences(conn, hits, on, today),
+    )
+
+
 def gather(session: Session, hits: list[Hit], on: date, today: date) -> Evidence:
     """Adds the version that applies on the day, puts it first, and keeps what fits in one prompt."""
     with session() as conn:
@@ -127,8 +136,4 @@ def gather(session: Session, hits: list[Hit], on: date, today: date) -> Evidence
             if kept and size > MAX_BYTES:
                 break
             kept.append(hit)
-        return Evidence(
-            passages=[h.passage_id for h in kept],
-            sources=[show(h, on, today) for h in kept],
-            disagreements=differences(conn, kept, on, today),
-        )
+        return look(conn, kept, on, today)
