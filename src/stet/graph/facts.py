@@ -4,6 +4,7 @@ A fact is a place in the text and never a new sentence, so it can always be show
 """
 
 import re
+from datetime import date
 from typing import Literal, NamedTuple
 
 from stet.answer.claims import QUANTITY, plain, quantities
@@ -33,9 +34,9 @@ MONTHS = {
 DATE = re.compile(
     rf"\b(?:(\d{{1,2}})(?:st|nd|rd|th)? (?:of )?)?({'|'.join(MONTHS)}) (\d{{4}})\b"
     r"|\b(\d{4})-(\d{2})-(\d{2})\b|\b(\d{1,2})/(\d{1,2})/(\d{4})\b",
-    re.I,
+    re.I | re.A,
 )
-YEAR = re.compile(r"\b(?:by|in|to|until|from|since) ((?:19|20)\d\d)\b")
+YEAR = re.compile(r"\b(?:by|in|to|until|from|since) ((?:19|20)\d\d)\b", re.I | re.A)
 CLOCK = re.compile(r"\b\d{1,2}(?:[:.]\d{2})? ?[ap]\.?m\b", re.I)
 TIME = {"minute", "hour", "day", "month", "week", "year", "working day"}
 NUMBERING = re.compile(r"^\s*\(?\d+(?:\.\d+)*[.)]?\s+(?=\D)")
@@ -55,14 +56,20 @@ class Fact(NamedTuple):
 
 
 def dates(text: str) -> list[str]:
-    """Each date as 2026-01-31, or as 2026-01 or 2026 when the text gives no more."""
+    """Each date as 2026-01-31, or as 2026-01 or 2026 when the text gives no more. A day that no calendar has is left
+    out."""
     found = []
     for m in DATE.finditer(text):
         day, month, year, y, mo, d, d2, mo2, y2 = m.groups()
-        if month:
-            found.append(f"{year}-{MONTHS[month.lower()]:02}" + (f"-{int(day):02}" if day else ""))
-        else:
-            found.append(f"{y}-{mo}-{d}" if y else f"{y2}-{int(mo2):02}-{int(d2):02}")
+        try:
+            exact = date(
+                int(year or y or y2),
+                MONTHS[month.lower()] if month else int(mo or mo2),
+                int(day or d or d2 or 1),
+            )
+        except ValueError:
+            continue
+        found.append(exact.isoformat() if day or not month else f"{exact:%Y-%m}")
     return found + YEAR.findall(DATE.sub(" ", text))
 
 
