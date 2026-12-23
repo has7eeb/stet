@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+# Each invented document starts with its name, such as "key: insurance-certificate-2025". It is not a secret.
+[[allowlists]]
+condition = "AND"
+regexTarget = "match"
+regexes = ['''^\s*key: [a-z0-9-]{3,60}\s*$''']
+paths = ['''^data/halvenstow/.+\.md$''']
