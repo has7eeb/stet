@@ -5,7 +5,7 @@ from datetime import date
 import numpy as np
 import pytest
 
-from stet.graph.compare import Statement, editions, label, near, on_the_day
+from stet.graph.compare import BOTH, Statement, editions, label, near, on_the_day
 from stet.graph.facts import facts
 
 NAMES = {"harbour", "mill", "lane", "owen"}
@@ -244,7 +244,7 @@ def test_a_figure_is_not_an_old_copy_before_the_day_on_which_it_was_replaced():
 
 
 def test_a_conflict_with_a_source_that_gives_no_dates_does_not_say_that_both_apply():
-    assert on_the_day("real conflict", "Both seem to apply.", "current", "unknown", one_line=False) == (
+    assert on_the_day("real conflict", BOTH, "current", "unknown", one_line=False) == (
         "real conflict",
         "They give different figures, and one of the two does not say when it applies.",
     )
