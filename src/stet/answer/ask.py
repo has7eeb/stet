@@ -217,6 +217,7 @@ class Ask:
     ) -> tuple[Evidence, Answer, str]:
         with asked.session() as conn:
             hits = details(conn, evidence.passages)
+        # shortcut: the steps are not saved, so the same question costs them again, save them when many people ask the same
         tools = Tools(asked.session, self._search, asked.on, asked.today)
         found = investigate(
             writer,
