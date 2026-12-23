@@ -27,8 +27,10 @@ from stet.settings import settings
 class CachedEmbedder:
     """Keeps vectors on disk, because making thousands of them takes minutes and the text rarely changes."""
 
-    def __init__(self, name: str = EMBEDDING_MODEL, folder: Path = Path("cache/embeddings")) -> None:
-        self.model, self._path = Embedder(name), folder / f"{name}.npz"
+    def __init__(
+        self, name: str = EMBEDDING_MODEL, folder: Path = Path("cache/embeddings"), batch: int = 16
+    ) -> None:
+        self.model, self._path = Embedder(name, batch=batch), folder / f"{name}.npz"
         self._known: dict[str, Floats] = {}
         if self._path.exists():
             with np.load(self._path) as saved:

@@ -2,17 +2,23 @@
 
 Two sentences are compared only when they hold the same kind of amount and are among each other's nearest ones in
 meaning. The numbers are hidden before their meaning is compared, so "60 days" and "30 days" do not push them apart.
-Then dates, the standing of each version and names decide the label. What these rules cannot tell is "unclear".
+Then the versions, the names and the words decide the label. What these rules cannot tell is "unclear".
+
+A pair of two access groups is worked out from the statements of these two groups only. So a document that a person may
+not open never changes a pair that this person sees. The label tells what the two are to each other when both apply.
+Which of them applies depends on the day, so that part is decided when a pair is read: see `on_the_day`.
 """
 
 import re
-from collections.abc import Callable
+from collections import defaultdict
+from collections.abc import Callable, Collection, Iterable, Mapping
 from datetime import date
-from typing import Literal, NamedTuple
+from itertools import combinations_with_replacement
+from typing import Literal, NamedTuple, Protocol
 
 import numpy as np
 
-from stet.dates import Status, status
+from stet.dates import Status
 from stet.graph.facts import Fact, dates
 from stet.models.local import Floats
 
@@ -30,21 +36,14 @@ ONLY_HERE = re.compile(
 class Statement(NamedTuple):
     passage_id: int
     document_id: int
+    access_group: int
     title: str
     version: str
     heading: str
     sentence: str
     fact: Fact
     valid_from: date | None
-    valid_to: date | None
-    published_on: date | None
-    publisher_status: str | None
-    authority: int
-
-    def on(self, day: date) -> Status:
-        return status(
-            on=day, valid_from=self.valid_from, valid_to=self.valid_to, publisher_status=self.publisher_status
-        )
+    draft: bool
 
 
 class Finding(NamedTuple):
@@ -52,29 +51,43 @@ class Finding(NamedTuple):
     one: int
     other: int
     reason: str
+    decided_by: str = "rules"
+
+
+class Judge(Protocol):
+    """Decides a pair that the rules leave open, for example with a language model. It sees the two statements only."""
+
+    name: str
+
+    def __call__(self, one: Statement, other: Statement) -> tuple[Label, str]: ...
+
+
+class Words:
+    """Which words a group of documents writes with a capital, and which in small letters."""
+
+    def __init__(self, texts: Iterable[str]) -> None:
+        self.capital: set[str] = set()
+        self.small: set[str] = set()
+        for text in texts:
+            for word in WORD.findall(text):
+                (self.capital if word[0].isupper() else self.small).add(word.lower())
+
+    def always_capital(self, other: "Words") -> set[str]:
+        """Words that neither side ever writes in small letters: the names of people, places and customers."""
+        return (self.capital | other.capital) - self.small - other.small
 
 
 def without_numbers(s: Statement) -> str:
     return DIGITS.sub("#", f"{s.heading}\n{s.sentence}")
 
 
-def always_capital(texts: list[str]) -> set[str]:
-    """Words that the documents never write in small letters. These are the names of people, places and customers."""
-    capital, small = set(), set()
-    for text in texts:
-        for word in WORD.findall(text):
-            (capital if word[0].isupper() else small).add(word.lower())
-    return capital - small
-
-
-def near(statements: list[Statement], vectors: Floats) -> list[tuple[int, int]]:
-    """Pairs from different versions that are among the nearest of at least one side."""
+def near(statements: list[Statement], vectors: Floats, members: list[int]) -> list[tuple[int, int]]:
+    """Pairs of members from different versions that are among the nearest of at least one side."""
     pairs = set()
-    versions = np.array([hash((s.document_id, s.version)) for s in statements])
+    version = {(s.document_id, s.version): n for n, s in enumerate(statements)}
+    versions = np.array([version[s.document_id, s.version] for s in statements])
     for kind in MEASURES:
-        rows = np.array([i for i, s in enumerate(statements) if s.fact.kind == kind])
-        if len(rows) < 2:
-            continue
+        rows = np.array([i for i in members if statements[i].fact.kind == kind], dtype=int)
         for start in range(0, len(rows), 1000):
             part = rows[start : start + 1000]
             close = vectors[part] @ vectors[rows].T
@@ -94,25 +107,13 @@ def _years(s: Statement) -> set[str]:
     return set(re.findall(r"\b(?:19|20)\d\d\b", s.title)) | {d[:7] for d in dates(s.title)}
 
 
-def label(a: Statement, b: Statement, on: date, names: set[str], old_values: Callable) -> tuple[Label, str]:
-    same = a.fact.amounts == b.fact.amounts
-    states = a.on(on), b.on(on)
-    if a.document_id == b.document_id:
-        if same:
-            return "same meaning", "Two versions of one document give the same figure."
-        if "not yet in force" in states:
-            return "not in force yet", "The newer version of this document has not started."
-        return "replaced", "One is an older version of the same document."
-    if same:
+def label(a: Statement, b: Statement, names: set[str], repeats_old: Callable) -> tuple[Label, str]:
+    if a.fact.amounts == b.fact.amounts:
         return "same meaning", "Both give the same figure."
-    if "not yet in force" in states:
-        return "not in force yet", "One of the two has not started yet."
-    if "draft" in states:
-        return "not in force yet", "One of the two is a draft."
-    if "replaced" in states:
-        return "replaced", "One of the two has been replaced."
-    if old_values(a, b) or old_values(b, a):
-        return "replaced", "One repeats a figure from an older version of the other document."
+    if a.document_id == b.document_id:
+        return "unclear", "Two versions of one document give different figures."
+    if repeats_old(a, b) or repeats_old(b, a):
+        return "replaced", "One repeats a figure that the other document has replaced."
     if ONLY_HERE.search(a.sentence) or ONLY_HERE.search(b.sentence):
         return "different scope", "One of the two is about a single case only."
     one, other = _names(a, names), _names(b, names)
@@ -123,25 +124,64 @@ def label(a: Statement, b: Statement, on: date, names: set[str], old_values: Cal
     return "real conflict", "Both seem to apply and they give different figures."
 
 
-def compare(statements: list[Statement], vectors: Floats, on: date, texts: list[str]) -> list[Finding]:
-    names = always_capital(texts)
-    pairs = near(statements, vectors)
-    # For each document, its older statements and the ones nearest to them now
-    old = {}
-    for i, j in pairs:
-        a, b = statements[i], statements[j]
-        if a.document_id == b.document_id and a.fact.amounts != b.fact.amounts:
-            for new, past in ((a, b), (b, a)):
-                if past.on(on) == "replaced" and new.on(on) != "replaced":
-                    old.setdefault((new.document_id, new.fact), set()).add(past.fact.amounts)
-
-    def old_values(copy: Statement, rule: Statement) -> bool:
-        return copy.fact.amounts in old.get((rule.document_id, rule.fact), ())
-
-    return [
-        Finding(*_first(label(statements[i], statements[j], on, names, old_values), i, j)) for i, j in pairs
-    ]
+def on_the_day(label: str, reason: str, one: Status, other: Status) -> tuple[str, str]:
+    """The label on one day, from the standing of both versions on that day."""
+    states = {one, other}
+    if label == "same meaning":
+        return label, reason
+    if "draft" in states:
+        return "not in force yet", "One of the two is a draft."
+    if "not yet in force" in states:
+        return "not in force yet", "One of the two has not started yet."
+    if "replaced" in states:
+        return "replaced", "One of the two no longer applies."
+    return label, reason
 
 
-def _first(found: tuple[Label, str], i: int, j: int) -> tuple[Label, int, int, str]:
+def compare(
+    statements: list[Statement],
+    vectors: Floats,
+    texts: Mapping[int, Iterable[str]],
+    replaced: Collection[tuple[int, int]] = (),
+    judge: Judge | None = None,
+) -> list[Finding]:
+    """`texts` holds every passage of each access group, `replaced` pairs of an old document and the new one."""
+    words = {group: Words(bodies) for group, bodies in texts.items()}
+    members = defaultdict(list)
+    for i, s in enumerate(statements):
+        members[s.access_group].append(i)
+    found = []
+    for x, y in combinations_with_replacement(sorted(members), 2):
+        pairs = near(statements, vectors, sorted({*members[x], *members[y]}))
+        names = words[x].always_capital(words[y])
+        # The figures that a statement replaced: from an older version of its document or from a document it replaced
+        old = defaultdict(set)
+        for i, j in pairs:
+            for new, past in ((statements[i], statements[j]), (statements[j], statements[i])):
+                if _comes_after(new, past, replaced):
+                    old[new].add(past.fact.amounts)
+
+        def repeats_old(copy: Statement, rule: Statement, old: dict = old) -> bool:
+            return copy.fact.amounts in old.get(rule, ())
+
+        for i, j in pairs:
+            a, b = statements[i], statements[j]
+            if sorted((a.access_group, b.access_group)) != [x, y]:
+                continue
+            finding = Finding(*_swap(label(a, b, names, repeats_old), i, j))
+            if judge and finding.label in ("unclear", "real conflict"):
+                finding = Finding(*_swap(judge(a, b), i, j), judge.name)
+            found.append(finding)
+    return found
+
+
+def _comes_after(new: Statement, past: Statement, replaced: Collection[tuple[int, int]]) -> bool:
+    if new.fact.amounts == past.fact.amounts or new.draft or past.draft:
+        return False
+    if new.document_id == past.document_id:
+        return bool(new.valid_from and past.valid_from and new.valid_from > past.valid_from)
+    return (past.document_id, new.document_id) in replaced
+
+
+def _swap(found: tuple[Label, str], i: int, j: int) -> tuple[Label, int, int, str]:
     return found[0], i, j, found[1]

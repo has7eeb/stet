@@ -13,6 +13,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel
 
 from stet.dates import Status, status
+from stet.graph.compare import on_the_day
 from stet.graph.facts import DATE, dates
 from stet.search.find import Hit, details
 
@@ -40,7 +41,7 @@ ORDER BY f.id <> here.document, near.distance, near.id
 FINDINGS_SQL = """
 SELECT label, reason, decided_by, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
 FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s) AND label <> 'same meaning'
-ORDER BY label <> 'real conflict', id
+ORDER BY id
 """
 DOES_NOT_APPLY = ("replaced", "not yet in force", "draft")
 # "In the year to March 2025" names a period that a figure is about, not a day on which a rule applied
@@ -159,7 +160,14 @@ def bring_applicable(conn: Connection, hits: list[Hit], on: date, today: date) -
     return sorted(out, key=lambda h: standing(h, on, today) in DOES_NOT_APPLY)
 
 
-def disagreements(conn: Connection, hits: list[Hit]) -> list[Pair]:
-    ids = [h.passage_id for h in hits]
-    with conn.cursor(row_factory=dict_row) as rows:
-        return [Pair(**row) for row in rows.execute(FINDINGS_SQL, {"ids": ids})]
+def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> list[Pair]:
+    """Which of the sources differ, and how on that day. Pairs that both apply and contradict each other come first."""
+    by_id = {h.passage_id: h for h in hits}
+    with conn.cursor(row_factory=dict_row) as cursor:
+        rows = cursor.execute(FINDINGS_SQL, {"ids": list(by_id)}).fetchall()
+    for row in rows:
+        one, other = by_id[row["one_passage"]], by_id[row["other_passage"]]
+        row["label"], row["reason"] = on_the_day(
+            row["label"], row["reason"], standing(one, on, today), standing(other, on, today)
+        )
+    return sorted((Pair(**row) for row in rows), key=lambda p: p.label != "real conflict")

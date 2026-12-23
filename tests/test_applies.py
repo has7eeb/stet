@@ -311,4 +311,22 @@ def test_a_finding_is_only_seen_by_someone_who_may_read_both_sides(pool, version
     for user, count in ((1, 0), (2, 1)):
         with user_session(pool, user_id=user, workspace_id=1) as conn:
             assert conn.execute("SELECT count(*) FROM stet.findings").fetchone() == (count,)
-            assert len(disagreements(conn, details(conn, [1, 3]))) == count
+            assert len(disagreements(conn, details(conn, [1, 3]), TODAY, TODAY)) == count
+
+
+@pytest.mark.parametrize(
+    ("on", "label"),
+    [(date(2023, 5, 1), "real conflict"), (TODAY, "replaced"), (date(2021, 5, 1), "not in force yet")],
+)
+def test_how_two_sources_differ_depends_on_the_day(pool, versions, on, label):
+    """Version 1 applied from 2022 to 2024. Document 2 was published in 2020 and has no end."""
+    versions.execute(
+        "UPDATE stet.document_versions SET published_on = '2020-01-01', valid_from = '2020-01-01' WHERE id = 2"
+    )
+    versions.execute(
+        "INSERT INTO stet.findings (workspace_id, label, kind, reason, decided_by, one_passage, one_starts, one_ends,"
+        " other_passage, other_starts, other_ends) VALUES (1, 'real conflict', 'money', 'r', 'rules', 1, 0, 4, 2, 0, 4)"
+    )
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [pair] = disagreements(conn, details(conn, [1, 2]), on, TODAY)
+    assert pair.label == label
