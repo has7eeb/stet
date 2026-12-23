@@ -57,8 +57,8 @@ def search():
 
 
 def keys(pool, search, question, user_id=1):
-    with user_session(pool, user_id=user_id, workspace_id=1) as conn:
-        return [hit.document for hit in search(conn, question).kept]
+    found = search(user_session(pool, user_id=user_id, workspace_id=1), question)
+    return [hit.document for hit in found.kept]
 
 
 def test_a_rare_word_counts_for_more_than_a_common_one(pool, world):
@@ -134,8 +134,8 @@ def test_the_query_gives_the_same_order_as_the_published_formula(pool, world):
         for k, t in texts.items()
     ]
     load(world, "bids", docs, Fake().passages, "fake")
-    # The title and the version are part of what is searched
-    whole = {k: [*t, "zz", "v1"] for k, t in texts.items()}
+    # The title is part of what is searched
+    whole = {k: [*t, "zz"] for k, t in texts.items()}
     for question in (["pump"], ["ladder", "pump"], ["wall", "glass", "roof"], words):
         with user_session(pool, user_id=1, workspace_id=1) as conn:
             found = by_words(conn, " ".join(question), 50)
@@ -202,8 +202,7 @@ def test_meaning_search_puts_the_closest_first(pool, searchable):
 
 
 def test_the_best_passage_comes_back_with_its_source(pool, searchable, search):
-    with user_session(pool, user_id=1, workspace_id=1) as conn:
-        hit = search(conn, "PPN 018 average").kept[0]
+    hit = search(user_session(pool, user_id=1, workspace_id=1), "PPN 018 average").kept[0]
     assert (hit.document, hit.version, hit.source_name) == ("note", "v1", "Files")
     assert hit.body == TEXTS["note"]
 
@@ -214,5 +213,5 @@ def test_a_hidden_passage_never_reaches_a_person_without_access(pool, searchable
 
 
 def test_the_number_kept_is_limited(pool, searchable, search):
-    with user_session(pool, user_id=2, workspace_id=1) as conn:
-        assert len(search(conn, "invoice ladder ppn plan", keep=2).kept) == 2
+    session = user_session(pool, user_id=2, workspace_id=1)
+    assert len(search(session, "invoice ladder ppn plan", keep=2).kept) == 2

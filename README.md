@@ -1,6 +1,6 @@
 # Stet
 
-An Enterprise Knowledge Intelligence System. It answers a question for a given person and date, shows the exact words that support each statement, and says so when the evidence is old or missing.
+An Enterprise Knowledge Intelligence System. It answers a question for a given person, checks which versions apply today, shows the exact words behind each statement, and says so when the evidence is old or missing.
 
 "Stet" is a proofreader's mark. It means "let it stand".
 
@@ -12,7 +12,7 @@ Companies keep the same rule in many places: a policy, last year's copy of it, a
 
 1. **It never shows a document that the person may not open.** The database enforces this, not the code around it.
 2. **It says when a version stopped applying**, and shows it apart from the current one.
-3. **It proves each sentence.** Ordinary code looks for the quote in the document, word for word. A sentence without proof is removed.
+3. **It checks every quote.** Ordinary code looks for the quote in the document, word for word, and compares the numbers, units and "not" in the sentence with it. A sentence that fails is removed. The code cannot tell whether a sentence understood its quote, so the quote always stands beside it.
 4. **It gives no verdict that no document gives.** It will not say "you comply".
 
 ## How it works

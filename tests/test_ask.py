@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 
 from stet.answer.ask import Ask, TooManyQuestions, prompt
-from stet.answer.draft import Draft
+from stet.answer.draft import Draft, Quote
 from stet.answer.gateway import Reply
 from stet.ingest.load import load
 from stet.ingest.model import Block, Document, Version
@@ -174,3 +174,64 @@ def test_the_prompt_holds_no_ids_scores_or_access_groups(ask):
         "text",
     }
     assert prompt("q", [], date(2026, 12, 22)) == '{"today": "2026-12-22", "question": "q", "passages": []}'
+
+
+def ladders(owner, *versions):
+    load(
+        owner,
+        "bids",
+        [Document(key="h", title="H", source="files", access_group="everyone", versions=list(versions))],
+        Fake().passages,
+        "fake",
+    )
+
+
+def test_the_version_that_applies_today_is_added_when_only_old_ones_come_first(ask, owner):
+    old = [
+        Version(
+            label=f"old {n}",
+            valid_to=date(2025, 1, n),
+            blocks=[Block(text=f"ladder ladder limit {n} metres")],
+        )
+        for n in (1, 2, 3)
+    ]
+    ladders(
+        owner, *old, Version(label="new", valid_from=date(2025, 1, 4), blocks=[Block(text="ladder 4 metres")])
+    )
+    answer = ask("ladder limit")
+    assert answer.sources[answer.closest[0].source].version == "new"
+    assert len(answer.closest) == 4
+
+
+def test_a_sentence_that_leans_on_an_old_version_and_a_new_one_is_marked(ask, owner):
+    ladders(
+        owner,
+        Version(label="old", valid_to=date(2025, 1, 1), blocks=[Block(text="ladder limit 9 metres")]),
+        Version(
+            label="new", valid_from=date(2025, 1, 2), blocks=[Block(text="ladder ladder limit steel only")]
+        ),
+    )
+    order = [s.version for s in ask("ladder limit").sources]
+    model = Model(("The limit is 9 metres, steel only.", order.index("old") + 1, "limit 9 metres"))
+    model.reply.draft.statements[0].quotes.append(
+        Quote(passage=order.index("new") + 1, words="limit steel only")
+    )
+    [line] = ask("ladder limit", model).lines
+    assert line.standing == "replaced"
+
+
+def test_the_database_is_free_while_the_models_work(pool, owner, searchable):  # noqa: F811
+    """The pool here has one connection, so a model that ran inside a session would block everyone else."""
+
+    class Slow(Fake):
+        def question(self, text):
+            with pool.connection(timeout=1):
+                return super().question(text)
+
+        def score(self, question, passages):
+            with pool.connection(timeout=1):
+                return super().score(question, passages)
+
+    owner.execute("TRUNCATE stet.questions")
+    slow = Slow()
+    assert Ask(pool, Search(slow, slow), slow)(INVOICE, user_id=1, workspace_id=1, visitor="a").closest

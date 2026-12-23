@@ -17,7 +17,15 @@ from psycopg_pool import ConnectionPool
 
 from stet.db.session import user_session
 from stet.evaluate.questions import Question, QuestionError, read_questions, resolve
-from stet.evaluate.scores import changes, first_right, mean_reciprocal, percentile, share, spread
+from stet.evaluate.scores import (
+    changes,
+    first_right,
+    mean_reciprocal,
+    percentile,
+    right_version,
+    share,
+    spread,
+)
 from stet.models.local import Embedder, Reranker
 from stet.search.find import Search, by_meaning, by_words, check_model, details
 from stet.search.merge import merge
@@ -80,17 +88,25 @@ def measure(name: str) -> dict:
         check_model(owner, embedder.name)
         people = dict(owner.execute("SELECT key, id FROM stet.users").fetchall())
         workspaces = dict(owner.execute("SELECT key, id FROM stet.workspaces").fetchall())
-        group_of = dict(owner.execute("SELECT id, access_group_id FROM stet.passages").fetchall())
+        rule_of = {
+            p: (workspace, group)
+            for p, workspace, group in owner.execute(
+                "SELECT id, workspace_id, access_group_id FROM stet.passages"
+            )
+        }
         key = answer_key(owner, questions)
         places, everything, versions, rows, leaks = defaultdict(list), [], [], [], 0
         times: dict[str, list[int]] = defaultdict(list)
         # The first question also loads pages of the database into memory, so it is asked once and not counted
-        with user_session(pool, user_id=people[questions[0].who], workspace_id=workspaces["bids"]) as conn:
-            search(conn, "warm up")
+        search(
+            user_session(pool, user_id=people[questions[0].who], workspace_id=workspaces["bids"]), "warm up"
+        )
         for q in questions:
-            with user_session(pool, user_id=people[q.who], workspace_id=workspaces[q.workspace]) as conn:
+            here = {"user_id": people[q.who], "workspace_id": workspaces[q.workspace]}
+            # The timed search comes first, so no other search has already read the same pages for it
+            found = search(user_session(pool, **here), q.ask, keep=50)
+            with user_session(pool, **here) as conn:
                 words, meaning = by_words(conn, q.ask, 50), by_meaning(conn, embedder.question(q.ask), 50)
-                found = search(conn, q.ask, keep=50)
                 hits = details(conn, list({*words, *meaning}))
             order = [h.passage_id for h in found.kept]
             for part, ms in {**found.milliseconds, "total": sum(found.milliseconds.values())}.items():
@@ -98,7 +114,8 @@ def measure(name: str) -> dict:
             scores = reranker.score(q.ask, [f"{h.context}\n{h.body}" for h in hits])
             score = {h.passage_id: float(s) for h, s in zip(hits, scores, strict=True)}
             alone = [sorted(ids, key=lambda p: -score[p]) for ids in (words, meaning)]
-            leaks += len({group_of[p] for p in {*words, *meaning, *order}} - readable(owner, q.who))
+            may_read = {(workspaces[q.workspace], group) for group in readable(owner, q.who)}
+            leaks += sum(rule_of[p] not in may_read for p in {*words, *meaning, *order})
             if not q.right:
                 continue
             right = set().union(*key[q.id])
@@ -109,9 +126,12 @@ def measure(name: str) -> dict:
             place = places[STET][-1]
             everything.append(all(first_right(order[:10], part) for part in key[q.id]))
             if q.kind == "version":
-                documents = {h.document for h in found.kept if h.passage_id in right}
-                first = next((h for h in found.kept if h.document in documents), None)
-                versions.append(bool(first and first.passage_id in right))
+                wanted = owner.execute(
+                    "SELECT DISTINCT d.key, v.label FROM stet.passages p JOIN stet.document_versions v ON v.id ="
+                    " p.version_id JOIN stet.documents d ON d.id = v.document_id WHERE p.id = ANY(%s)",
+                    (list(right),),
+                ).fetchall()
+                versions.append(right_version([(h.document, h.version) for h in found.kept], set(wanted)))
             rows.append({"id": q.id, "kind": q.kind, "place": place})
     total = len(rows)
     in_ten = sum(p is not None and p <= 10 for p in places[STET])
@@ -122,13 +142,13 @@ def measure(name: str) -> dict:
         "right_passage_within": {
             m: {str(n): round(share(places[m], n), 3) for n in (1, 3, 5, 8, 10, 50)} for m in METHODS
         },
-        "mean_reciprocal_rank": {m: round(mean_reciprocal(places[m]), 3) for m in METHODS},
+        "mean_reciprocal_rank_at_10": {m: round(mean_reciprocal(places[m]), 3) for m in METHODS},
         "questions_changed_in_10": {s: changes(places[a], places[b]) for s, (a, b) in STEPS.items()},
         "within_10_range": [round(x, 3) for x in spread(in_ten, total)],
         "all_evidence_within_10": round(sum(everything) / total, 3),
         "right_version_first": f"{sum(versions)} of {len(versions)}",
         "hidden_passages_seen": leaks,
-        "passages_searched": len(group_of),
+        "passages_searched": len(rule_of),
         "milliseconds": {
             part: {"median": percentile(t, 0.5), "95th percentile": percentile(t, 0.95), "slowest": max(t)}
             for part, t in times.items()

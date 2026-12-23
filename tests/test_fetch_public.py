@@ -16,6 +16,8 @@ from fetch_public import without_contacts
         "020-7946-0018",
         "(020) 7946 0018",
         "07700.900123",
+        "+33 1 23 45 67 89",
+        "+1 (212) 555-0123",
         "jane.doe@example.gov.uk",
         "info@example.gov.uk",
         "j-d+x@mail.example.org",

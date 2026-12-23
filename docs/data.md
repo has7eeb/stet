@@ -13,7 +13,8 @@ Stet uses public documents and invented documents. It uses no private, client or
 Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 
 - `scripts/fetch_public.py` downloads them. `data/public/manifest.json` gives the address, the date and a fingerprint of each one.
-- Every email address and phone number is removed before a document is saved, even when it is public on the original page.
+- Email addresses and phone numbers in the usual UK and international forms are found by pattern and removed before a document is saved, even when they are public on the original page. A form that the pattern does not know would stay.
+- The unchanged pages are kept in `cache/` on the computer that fetched them. That folder is never committed.
 - The text is a copy from December 2026. Use the original page for real decisions. Each document in Stet links to it.
 
 ## Invented documents

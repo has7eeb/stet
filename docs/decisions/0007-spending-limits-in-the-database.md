@@ -6,7 +6,8 @@
 
 **Details worth knowing**
 - One question can pay for one call. The client's own automatic retries are off, because a retry is a second call that nobody set money aside for.
-- After a timeout the full amount stays counted, because the call may have been charged.
+- After a timeout or an error inside the service, the full amount stays counted, because the call may have been charged. Only a clear refusal gives the money back.
+- Money counts for the moment it was set aside. A question asked just before midnight cannot spend money that the new day never sees.
 - One token is at least one byte, so the number of bytes is a safe upper limit for the number of tokens.
 - When the limit is reached, people still get the closest passages.
 

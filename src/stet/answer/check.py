@@ -2,7 +2,8 @@
 
 A sentence is kept only when all of these hold:
 1. It has a quote, and every quote is in the passage it names, word for word.
-2. Every number in it is also in one of its quotes, in the title of the document, or in the question.
+2. Every number in it is also in one of its quotes or in the title of the document, and has the same unit there.
+   A number that is only in the question does not count, because the question may be wrong.
 3. It gives no verdict, such as "you comply", unless a quote uses that word.
 4. It has no "not" or "never" unless a quote has one too.
 
@@ -16,7 +17,6 @@ from dataclasses import dataclass, field
 from stet.answer.draft import Draft
 
 SAME = ("'‘’ʼ`´", '"“”„', "-‐‑‒–—−")
-NUMBER = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
 UNITS = [
     "one",
     "two",
@@ -40,14 +40,28 @@ UNITS = [
 ]
 TENS = ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
 WORD_VALUES = {w: n for n, w in enumerate(UNITS, 1)} | {w: n * 10 for n, w in enumerate(TENS, 2)}
-SPELLED = re.compile(
-    rf"\b({'|'.join(TENS)})(?:[\s-]({'|'.join(UNITS[:9])}))?\b|\b({'|'.join(UNITS)})\b", re.I
+# A number, with the currency in front of it and the word after it that gives it a size or a unit
+QUANTITY = re.compile(
+    r"(?P<money>[£$€]\s?)?(?:(?P<digits>\d+(?:,\d{3})*(?:\.\d+)?)"
+    rf"|\b(?P<tens>{'|'.join(TENS)})(?:[\s-](?P<rest>{'|'.join(UNITS[:9])}))?\b|\b(?P<word>{'|'.join(UNITS)})\b)"
+    r"(?:[\s-]?(?P<size>million|billion|thousand|bn|m|k)\b)?"
+    r"(?:(?:[\s-]|\b)?(?P<unit>(?:calendar |working |business )?(?:minute|hour|day|week|month|year|mile)s?\b|%|per ?cent\b|pence\b|p\b|pounds?\b))?",
+    re.I | re.A,
 )
-VERDICT = re.compile(
-    r"\b(compl(?:y|ies|ied|iant|iance)|noncompliant|breach|illegal|unlawful|lawful|eligible|ineligible|pass|fail)",
-    re.I,
-)
-
+SAME_UNIT = {"bn": "billion", "m": "million", "k": "thousand", "percent": "%", "per cent": "%", "p": "pence", "pounds": "£", "pound": "£",
+             "business day": "working day"}  # fmt: skip
+VERDICTS = {
+    "comply": "comply|complies|complied|complying|compliant",
+    "compliance": "compliance",
+    "noncompliant": "non-?compliant|non-?compliance",
+    "breach": "breach|breaches|breached|breaching",
+    "illegal": "illegal|illegally|unlawful|unlawfully",
+    "lawful": "lawful|lawfully|legal|legally",
+    "eligible": "eligible",
+    "ineligible": "ineligible",
+    "pass": "pass|passes|passed",
+    "fail": "fail|fails|failed",
+}
 # "No later than" and similar words set a limit, they do not deny anything
 DENIAL = re.compile(
     r"\b(?:not|never|cannot|none|nobody|nothing|neither|nor|without|no(?! (?:later|longer|more|less|fewer|earlier) than))\b"
@@ -92,18 +106,41 @@ def locate(body: str, quote: str) -> tuple[int, int] | None:
     return found.span() if found else None
 
 
-def numbers(text: str) -> set[str]:
-    found = {n.replace(",", "") for n in NUMBER.findall(text)}
-    for tens, unit, single in SPELLED.findall(text):
-        found.add(str(WORD_VALUES[(tens or single).lower()] + (WORD_VALUES[unit.lower()] if unit else 0)))
+Quantity = tuple[str, str, frozenset[str]]
+
+
+def quantities(text: str) -> set[Quantity]:
+    """Each number with its size, such as "million", and its units, such as "£" or "day"."""
+    found = set()
+    for m in QUANTITY.finditer(text):
+        unit = " ".join((m["unit"] or "").lower().split()).removeprefix("calendar ")
+        unit = SAME_UNIT.get(unit, SAME_UNIT.get(unit.removesuffix("s"), unit.removesuffix("s")))
+        if m["word"] and m["word"].lower() == "one" and not (unit or m["size"]):
+            continue  # mostly used as an ordinary word
+        value = (m["digits"] or "").replace(",", "") or str(
+            WORD_VALUES[(m["tens"] or m["word"]).lower()]
+            + (WORD_VALUES[m["rest"].lower()] if m["rest"] else 0)
+        )
+        size = (m["size"] or "").lower()
+        found.add(
+            (value, SAME_UNIT.get(size, size), frozenset(filter(None, ((m["money"] or "").strip(), unit))))
+        )
     return found
 
 
+def proven(quantity: Quantity, proof: set[Quantity]) -> bool:
+    """The proof may leave the unit out, as a table does. It may not have another unit or another size."""
+    value, size, units = quantity
+    return any(v == value and s == size and (units <= u or not u) for v, s, u in proof)
+
+
 def verdicts(text: str) -> set[str]:
-    return {v.lower()[:5] for v in VERDICT.findall(text)}
+    return {
+        name for name, words in VERDICTS.items() if re.search(rf"(?<![\w-])(?:{words})(?![\w-])", text, re.I)
+    }
 
 
-def check(draft: Draft, sources: list[tuple[str, str]], question: str) -> Checked:
+def check(draft: Draft, sources: list[tuple[str, str]]) -> Checked:
     """`sources` holds the title and the text of each passage, in the order the model saw them."""
     result = Checked()
     for statement in draft.statements:
@@ -114,8 +151,8 @@ def check(draft: Draft, sources: list[tuple[str, str]], question: str) -> Checke
         good = tuple(q for q in quotes if q)
         proof = " ".join(sources[s][1][a:b] for s, a, b in good)
         titles = " ".join(sources[s][0] for s, _, _ in good)
-        # "One" is left out because it is mostly used as an ordinary word
-        unproven = numbers(statement.text) - numbers(f"{proof} {titles} {question}") - {"1"}
+        known = quantities(f"{proof} | {titles}")
+        unproven = [q for q in quantities(statement.text) if not proven(q, known)]
         if not quotes:
             reason = "no quote"
         elif len(good) < len(quotes):
@@ -124,9 +161,14 @@ def check(draft: Draft, sources: list[tuple[str, str]], question: str) -> Checke
             reason = "number not in the quote"
         elif verdicts(statement.text) - verdicts(proof):
             reason = "verdict not in the quote"
-        # shortcut: a "not" that the sentence leaves out is not caught, add a second reader model in Phase 3
         elif DENIAL.search(statement.text) and not DENIAL.search(proof):
             reason = "a 'not' that is not in the quote"
+        elif DENIAL.search(proof) and not DENIAL.search(statement.text):
+            reason = "a 'not' in the quote is missing"
+        elif re.search(r"[.!?]\s+[A-Z]", statement.text.strip()):
+            reason = "more than one sentence"
+        # shortcut: a true quote with a sentence that says something else in ordinary words is not caught, add a
+        # second model that compares the two in Phase 3
         else:
             result.kept.append(Kept(statement.text.strip(), good))
             continue

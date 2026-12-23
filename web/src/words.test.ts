@@ -52,6 +52,11 @@ describe("messages", () => {
     expect(message(answer({ state: "passages only", why: "limit" }))).toContain("budget");
     expect(message(answer({}))).toBeNull();
   });
+  it("speaks only about the passages that were read", () => {
+    expect(message(answer({ state: "not in the documents" }))).toContain("passages that were read do not answer");
+    expect(message(answer({ state: "answered in part" }))).toContain("passages that were read answer only part");
+    expect(message(answer({ state: "answered in part", removed: { "no quote": 1 } }))).toContain("did not pass the check");
+  });
   it("explains each removed sentence", () => {
     expect(removed(answer({ removed: { "quote not found": 1, "no quote": 2 } }))).toEqual([
       "1 sentence was removed: the quote is not in the document.",

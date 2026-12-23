@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { getDocument, type Reader } from "./api";
 import type { DocumentText } from "./types";
-import { standing } from "./words";
+import { cut, standing } from "./words";
 
 export interface Place {
   document: string;
   version: string;
   place: number;
+  /** Where the checked quote is. The words themselves could also stand somewhere else in the passage. */
+  start: number;
+  end: number;
   words: string;
 }
 
@@ -80,21 +83,22 @@ export function DocumentReader({ reader, place, close }: { reader: Reader; place
             <div className="text" role="region" aria-label="Text of the document" tabIndex={0}>
               {version.passages.map((p, i) => {
                 const here = label === place.version && p.place === place.place;
-                const at = here ? p.text.indexOf(place.words) : -1;
+                const [before, words, after] = here ? cut(p.text, place.start, place.end) : ["", "", ""];
                 return (
                   <section key={p.place} className={here ? "here" : undefined}>
                     {p.heading && p.heading !== version.passages[i - 1]?.heading && <h3>{p.heading}</h3>}
                     <p>
-                      {at < 0 ? (
-                        p.text
-                      ) : (
+                      {/* A document that changed since the answer was made gets no mark at all */}
+                      {here && words === place.words ? (
                         <>
-                          {p.text.slice(0, at)}
+                          {before}
                           <mark ref={spot} className="st">
-                            {place.words}
+                            {words}
                           </mark>
-                          {p.text.slice(at + place.words.length)}
+                          {after}
                         </>
+                      ) : (
+                        p.text
                       )}
                     </p>
                   </section>

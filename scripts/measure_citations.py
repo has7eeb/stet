@@ -20,15 +20,16 @@ from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
 from stet.answer.ask import SENTENCE, Ask, Source
-from stet.answer.check import DENIAL, NUMBER, WORD_VALUES, check
+from stet.answer.check import DENIAL, WORD_VALUES, check
 from stet.answer.draft import Draft, Quote, Statement
 from stet.evaluate.local import without_daily_limit
-from stet.evaluate.questions import read_questions
+from stet.evaluate.questions import Right, read_questions
 from stet.models.local import Embedder, Reranker
 from stet.search.find import Search, check_model
 from stet.settings import settings
 
 ROOT = Path(__file__).resolve().parents[1]
+NUMBER = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
 WORDS = {str(v): k for k, v in WORD_VALUES.items()}
 
 
@@ -42,7 +43,14 @@ def sentence_with(words: str, text: str) -> str | None:
     return whole or (words if words in text else None)
 
 
-def drafts(quote: str, n: int, sources: list[Source], question: str, hidden: str):
+def belongs(source: Source, right: Right) -> bool:
+    """The same words in another document or another version are not the right evidence."""
+    name = right.document.removesuffix("*")
+    same = source.document.startswith(name) if right.document.endswith("*") else source.document == name
+    return same and right.version in ("", source.version)
+
+
+def drafts(quote: str, n: int, sources: list[Source], hidden: str):
     """Yields the kind of draft, whether it should be kept, the sentence and its quotes."""
     text, words = sources[n].text, quote.split()
     right = [(n + 1, quote)]
@@ -57,7 +65,7 @@ def drafts(quote: str, n: int, sources: list[Source], question: str, hidden: str
         changed = quote[: figure.start()] + other + quote[figure.end() :]
         if changed not in text:
             yield "wrong: number changed in the quote", False, changed, [(n + 1, changed)]
-        if other not in f"{quote} {sources[n].title} {sources[n].version} {question}":
+        if other not in f"{quote} {sources[n].title} {sources[n].version}":
             yield "wrong: number changed in the sentence only", False, changed, right
     middle = len(words) // 2
     if len(words) >= 4:
@@ -81,7 +89,7 @@ def drafts(quote: str, n: int, sources: list[Source], question: str, hidden: str
         yield "wrong: a 'not' added to the sentence", False, f"It is not true that {quote}", right
     else:
         opposite = DENIAL.sub("", quote, count=1)
-        yield "gap: the 'not' in the quote is left out of the sentence", False, opposite, right
+        yield "wrong: the 'not' in the quote is left out of the sentence", False, opposite, right
 
 
 def measure(name: str) -> dict:
@@ -90,7 +98,7 @@ def measure(name: str) -> dict:
         raise SystemExit("Set STET_OWNER_URL and STET_APP_URL first. See .env.example.")
     embedder, reranker = Embedder(), Reranker()
     shown = dict.fromkeys(("questions", "quotes shown", "quotes not found word for word"), 0)
-    right_words, answerable, tried = 0, 0, defaultdict(lambda: [0, 0])
+    right_words, answerable, not_found, tried = 0, 0, 0, defaultdict(lambda: [0, 0])
     with (
         psycopg.connect(urls.owner_url.get_secret_value(), autocommit=True) as owner,
         ConnectionPool[Connection](urls.app_url.get_secret_value(), min_size=1, max_size=2) as pool,
@@ -117,11 +125,11 @@ def measure(name: str) -> dict:
                 words = s.text[quote.start : quote.end]
                 shown["quotes shown"] += 1
                 shown["quotes not found word for word"] += not (words and row and words in row[0])
-                sentences.append(flat(words))
+                sentences.append((s, flat(words)))
             if not q.right:
                 continue
             answerable += 1
-            right_words += any(r.words in text for r in q.right for text in sentences)
+            right_words += any(r.words in text and belongs(s, r) for r in q.right for s, text in sentences)
             row = owner.execute(
                 "SELECT p.body FROM stet.passages p WHERE p.workspace_id = %s AND NOT EXISTS (SELECT 1 FROM stet.memberships m"
                 " WHERE m.user_id = %s AND m.access_group_id = p.access_group_id) ORDER BY p.id LIMIT 1",
@@ -129,11 +137,14 @@ def measure(name: str) -> dict:
             ).fetchone()
             hidden = " ".join(row[0].split()[:12]) if row else "nothing is hidden from this person"
             for r in q.right:
-                spots = ((n, sentence_with(r.words, s.text)) for n, s in enumerate(answer.sources))
+                spots = (
+                    (n, sentence_with(r.words, s.text)) for n, s in enumerate(answer.sources) if belongs(s, r)
+                )
                 n, quote = next(((n, s) for n, s in spots if s and len(s.split()) >= 2), (0, None))
                 if not quote:
+                    not_found += 1
                     continue
-                for kind, keep, text, quotes in drafts(quote, n, answer.sources, q.ask, hidden):
+                for kind, keep, text, quotes in drafts(quote, n, answer.sources, hidden):
                     draft = Draft(
                         covers="all",
                         statements=[
@@ -141,15 +152,16 @@ def measure(name: str) -> dict:
                         ],
                     )
                     pairs = [(f"{s.title} {s.version}", s.text) for s in answer.sources]
-                    kept = bool(check(draft, pairs, q.ask).kept)
+                    kept = bool(check(draft, pairs).kept)
                     tried[kind][0] += 1
                     tried[kind][1] += kept == keep
-    groups = {g: {k: v for k, v in tried.items() if k.startswith(g)} for g in ("right", "wrong", "gap")}
+    groups = {g: {k: v for k, v in tried.items() if k.startswith(g)} for g in ("right", "wrong")}
     return {
         "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
         "questions": name,
         "shown_now": {**shown, "right words in a sentence shown": f"{right_words} of {answerable}"},
         "checker": {
+            "right passages not among the eight that were read, so no draft was made": not_found,
             "right drafts kept": "{1} of {0}".format(*map(sum, zip(*groups["right"].values(), strict=True))),
             "wrong drafts removed": "{1} of {0}".format(
                 *map(sum, zip(*groups["wrong"].values(), strict=True))

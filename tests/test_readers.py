@@ -187,3 +187,39 @@ def test_table_rows_keep_their_column_names():
     assert pairs(readers.read_csv(raw, title="Payment performance")) == [
         ("Payment performance", "period: Jan to Jun 2026; average days: 51")
     ]
+
+
+def test_pdf_a_figure_on_its_own_line_in_the_text_is_kept():
+    out = io.BytesIO()
+    page = Canvas(out)
+    page.drawString(72, 500, "The yearly limit in pounds is")
+    page.drawString(72, 470, "250000")
+    page.drawString(72, 30, "7")
+    page.save()
+    text = " ".join(b.text for b in readers.read_pdf(out.getvalue()))
+    assert "250000" in text and not text.endswith("7")
+
+
+def test_pdf_a_page_without_text_is_reported(caplog):
+    out = io.BytesIO()
+    page = Canvas(out)
+    page.drawString(72, 500, "Words.")
+    page.showPage()
+    page.rect(72, 72, 200, 200, fill=1)
+    page.save()
+    readers.read_pdf(out.getvalue())
+    assert "page 2 has no text" in caplog.text
+
+
+def test_pdf_a_small_footnote_mark_is_not_read_as_part_of_the_sentence():
+    out = io.BytesIO()
+    page = Canvas(out)
+    page.setFont("Helvetica", 12)
+    page.drawString(72, 500, "New rules apply to contracts above 5 million pounds")
+    page.setFont("Helvetica", 7)
+    page.drawString(72, 480, "1")
+    page.setFont("Helvetica", 12)
+    page.drawString(72, 460, "from the first day of the year.")
+    page.save()
+    text = " ".join(b.text for b in readers.read_pdf(out.getvalue()))
+    assert text == "New rules apply to contracts above 5 million pounds from the first day of the year."

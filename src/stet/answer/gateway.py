@@ -80,9 +80,11 @@ class Claude:
                 },
             )
         except anthropic.APIStatusError as error:
-            # The service refused the request, and a refused request is not charged
             log.warning("model call failed: status %s, request %s", error.status_code, error.request_id)
-            done("unavailable", None, None, 0)
+            # A refused request is not charged, and 529 means refused because the service is too busy. After any other
+            # server error the work may have started, so the full amount stays counted.
+            refused = error.status_code < 500 or error.status_code == 529
+            done("unavailable", None, None, 0 if refused else None)
             return Reply(None, "unavailable")
         except anthropic.APIError as error:
             log.warning("model call failed: %s", type(error).__name__)

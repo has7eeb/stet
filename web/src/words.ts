@@ -39,9 +39,12 @@ const WHY: Record<NonNullable<Answer["why"]>, string> = {
 };
 
 export function message(answer: Answer): string | null {
-  if (answer.state === "answered in part") return "The documents this person can open answer only part of the question.";
+  if (answer.state === "answered in part")
+    return Object.keys(answer.removed).length
+      ? "This answer is not complete, because some of it did not pass the check."
+      : "The passages that were read answer only part of the question.";
   if (answer.state === "not in the documents")
-    return "The documents this person can open do not answer this question. These are the closest sentences that were read.";
+    return "The passages that were read do not answer this question. These are the closest sentences in them.";
   return answer.why && WHY[answer.why];
 }
 
@@ -51,6 +54,8 @@ const REMOVED: Record<string, string> = {
   "number not in the quote": "a number is not in the quote",
   "verdict not in the quote": "no document gives that verdict",
   "a 'not' that is not in the quote": "it says \"not\" and the quote does not",
+  "a 'not' in the quote is missing": "the quote says \"not\" and the sentence does not",
+  "more than one sentence": "it was more than one sentence with one quote",
 };
 
 export function removed(answer: Answer): string[] {

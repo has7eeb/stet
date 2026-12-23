@@ -18,7 +18,7 @@
 - {id: F16, who: priya, kind: conflict, ask: "How much public liability cover do subcontractors need according to the playbook and the policy?", right: ["bid-playbook-insurance | | public liability cover of £5 million", "subcontractor-policy | Version 3 | at least £10 million"]}
 - {id: F17, who: priya, kind: near copy, ask: "How many urgent calls did Riverside Hospital have in June 2026?", right: ["site-report-riverside-2026-06 | | urgent calls in June 2026"]}
 - {id: F18, who: priya, kind: near copy, ask: "What are the payment terms for Caldrow Roofing?", right: ["supplier-caldrow-roofing | | Payment terms"]}
-- {id: F19, who: priya, kind: near copy, ask: "What did Northfield Airport say about us in the April to June review?", right: ["review-northfield-7 | | What the customer said"]}
+- {id: F19, who: priya, kind: near copy, ask: "What did Northfield Airport say about us in the April to June review?", right: ["review-northfield-7 | | Repairs are quick, but updates are slow"]}
 - {id: F20, who: marcus, kind: fact, ask: "What happens to the Doncaster depot if we lose the rail bid?", right: ["board-minutes-october | | close the Doncaster depot in June 2027", "budget-2026 | | Doncaster depot if the rail bid is lost"]}
 - {id: F21, who: helen, kind: version, ask: "Did we buy Pennine Window Cleaning?", right: ["board-minutes-december | | decided not to buy Pennine Window Cleaning"]}
 - {id: F22, who: jo, kind: paraphrase, ask: "Who do I phone if a workmate ends up in A&E?", right: ["health-and-safety-policy | Version 6 | Call the duty safety manager at once if someone is taken to hospital"]}

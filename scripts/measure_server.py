@@ -42,8 +42,7 @@ def ask(q: Question) -> int:
     return round((time.perf_counter() - start) * 1000)
 
 
-def ready(within: float = 60) -> float:
-    start = time.perf_counter()
+def ready(start: float, within: float = 60) -> float:
     while time.perf_counter() - start < within:
         try:
             with urllib.request.urlopen(f"{ADDRESS}/api/health", timeout=2):  # noqa: S310
@@ -68,6 +67,7 @@ def main(*args: str) -> None:
     )
     questions = read_questions(ROOT / "data/questions/practice.yaml")
     # The address goes in through the environment of this process, so it is not shown in the list of running programs
+    launched = time.perf_counter()
     subprocess.run(
         ["docker", "run", "-d", "--rm", "--name", NAME, "--cpus", "1", "--memory", "2g", "--read-only",
          "--add-host", "host.docker.internal:host-gateway", "-p", "127.0.0.1:8091:8080", "-e", "STET_APP_URL", "stet"],
@@ -78,7 +78,7 @@ def main(*args: str) -> None:
             psycopg.connect(urls.owner_url.get_secret_value(), autocommit=True) as owner,
             without_daily_limit(owner),
         ):
-            start = ready()
+            start = ready(launched)
             idle = int(docker("exec", NAME, "cat", "/sys/fs/cgroup/memory.current"))
             first, *rest = [ask(q) for q in questions]
             with ThreadPoolExecutor(4) as four:

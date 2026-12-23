@@ -55,7 +55,7 @@ sequenceDiagram
     A->>C: Question and 8 passages, as data
     C-->>A: Draft sentences with quotes
     A->>D: Record the real cost
-    A->>A: Remove every sentence without exact proof
+    A->>A: Remove every sentence that fails the check
     A-->>P: Checked sentences, quotes, dates
   else Over the limit, switched off or not reachable
     A-->>P: The closest sentences from the documents
@@ -101,7 +101,8 @@ The access group is repeated on versions and passages, and it is part of the for
 | Boundary | What could go wrong | What stops it |
 |---|---|---|
 | Browser to server | Someone sends another role or group | The API accepts only a person's name from the demo list. Extra fields are refused |
-| Server to database | A query forgets the access rule | The rule is in the database. No person set means no rows |
+| Server to database | A query forgets the access rule | The rule is in the database. No person set means no rows. A server with a login that the rules do not bind refuses to start |
+| Sign-in to server | The server names the wrong person | The database believes the server about who is asking, so this step must be right. In this demonstration it accepts demo people only. Real use needs real sign-in here |
 | Document to model | A document contains "ignore your instructions" | The text is sent as data. The model has no tools. A sentence still needs an exact quote, with its document named beside it |
 | Model to page | An invented quote, number or verdict | Code checks each one and removes the sentence. The page shows text only, never HTML or links from the model |
 | Visitor to budget | Someone asks thousands of questions | 20 questions a day for one visitor, 200 in total, 30 cents a day and 4 dollars a month, all held in the database |

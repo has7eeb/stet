@@ -37,7 +37,7 @@ class Quote(BaseModel):
 class Line(BaseModel):
     text: str
     quotes: list[Quote]
-    # The strongest standing among the versions it is quoted from
+    # The weakest standing among the versions it is quoted from
     standing: Status
 
 
@@ -138,8 +138,8 @@ class Ask:
         if not (row and row[0]):
             raise TooManyQuestions
         question_id: int = row[0]
-        with user_session(self._pool, user_id=user_id, workspace_id=workspace_id) as conn:
-            sources = [show(hit, today) for hit in self._search(conn, question).kept]
+        session = user_session(self._pool, user_id=user_id, workspace_id=workspace_id)
+        sources = [show(hit, today) for hit in self._search(session, question).kept]
         reply, saved = self._write(question_id, workspace_id, question, sources, today)
         # Does nothing when the gateway has already closed the question
         finish(self._pool, question_id, "saved answer" if saved else "passages only")
@@ -154,9 +154,9 @@ class Ask:
         if reply and not reply.draft:
             answer = answer.model_copy(update={"why": reply.problem})
         elif reply and reply.draft:
-            answer = self._checked(answer, reply.draft, question)
+            answer = self._checked(answer, reply.draft)
         if not answer.lines:
-            answer.closest = self._closest(question, sources[:3])
+            answer.closest = self._closest(question, sources)
         answer.milliseconds = round((datetime.now(UTC) - started).total_seconds() * 1000)
         return answer
 
@@ -181,14 +181,14 @@ class Ask:
                 conn.execute("SELECT stet.save_answer(%s, %s)", (key, Jsonb(reply.draft.model_dump())))
         return reply, False
 
-    def _checked(self, answer: Answer, draft: Draft, question: str) -> Answer:
+    def _checked(self, answer: Answer, draft: Draft) -> Answer:
         sources = answer.sources
-        checked = check(draft, [(f"{s.title} {s.version}", s.text) for s in sources], question)
+        checked = check(draft, [(f"{s.title} {s.version}", s.text) for s in sources])
         lines = [
             Line(
                 text=kept.text,
                 quotes=[Quote(source=s, start=a, end=b) for s, a, b in kept.quotes],
-                standing=min((sources[s].status for s, _, _ in kept.quotes), key=ORDER.index),
+                standing=max((sources[s].status for s, _, _ in kept.quotes), key=ORDER.index),
             )
             for kept in checked.kept
         ]
@@ -202,10 +202,17 @@ class Ask:
         return answer.model_copy(update={"state": state, "why": why, "lines": lines, "removed": removed})
 
     def _closest(self, question: str, sources: list[Source]) -> list[Quote]:
+        chosen = list(range(min(3, len(sources))))
+        applies = [ORDER.index(s.status) <= 1 for s in sources]
+        for document in dict.fromkeys(sources[n].document for n in chosen):
+            same = [n for n, s in enumerate(sources) if s.document == document and applies[n]]
+            # An old version is never shown alone when the search also found the version that applies today
+            if same and not set(same) & set(chosen):
+                chosen.append(same[0])
         spans = [
             (n, m.start() + len(m[0]) - len(m[0].lstrip()), m.end())
-            for n, s in enumerate(sources)
-            for m in SENTENCE.finditer(s.text)
+            for n in chosen
+            for m in SENTENCE.finditer(sources[n].text)
             if m[0].strip()
         ]
         if not spans:
@@ -216,5 +223,5 @@ class Ask:
             if n not in best or scores[i] > scores[best[n]]:
                 best[n] = i
         # What applies today comes first, then the order of the search
-        order = sorted(best, key=lambda n: (ORDER.index(sources[n].status) > 1, n))
+        order = sorted(best, key=lambda n: (not applies[n], n))
         return [Quote(source=n, start=spans[best[n]][1], end=spans[best[n]][2]) for n in order]

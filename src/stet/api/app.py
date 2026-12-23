@@ -17,7 +17,7 @@ from typing import Annotated
 from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from psycopg import Connection
+from psycopg import Connection, OperationalError
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, ConfigDict, Field
@@ -136,11 +136,12 @@ def create_app(
     ask: Ask,
     *,
     proxies: int = 0,
+    secret: bytes | None = None,
     site: Path | None = None,
     today: Callable[[], date] = lambda: datetime.now(UTC).date(),
 ) -> FastAPI:
     app = FastAPI(title="Stet", docs_url=None, redoc_url=None, openapi_url=None)
-    secret = secrets.token_bytes(32)
+    code_secret = secret or secrets.token_bytes(32)
 
     @app.middleware("http")
     async def protect(request: Request, call_next) -> Response:
@@ -155,6 +156,11 @@ def create_app(
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
         return response
+
+    @app.exception_handler(OperationalError)
+    async def busy(_request: Request, _error: OperationalError) -> Response:
+        """No free connection, a query that took too long, or a database that cannot be reached."""
+        return JSONResponse({"detail": "Stet is busy. Please try again in a moment."}, 503)
 
     def identify(person: str, workspace: str | None = None) -> tuple[int, int]:
         """Only demo people can be chosen. Real accounts would need real sign-in."""
@@ -205,7 +211,7 @@ def create_app(
     @app.post("/api/ask")
     def post_question(body: Question, request: Request) -> Answer:
         user_id, workspace_id = identify(body.person, body.workspace)
-        visitor = visitor_code(request, secret, proxies, today())
+        visitor = visitor_code(request, code_secret, proxies, today())
         try:
             return ask(body.question, user_id=user_id, workspace_id=workspace_id, visitor=visitor)
         except TooManyQuestions:

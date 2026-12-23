@@ -31,6 +31,8 @@ class Question(BaseModel):
 
 def parse_right(text: str) -> Right:
     document, version, words = (part.strip() for part in text.split("|", 2))
+    if not words:
+        raise QuestionError(f"{text}: there are no words to look for")
     return Right(document, version, words)
 
 
@@ -54,7 +56,7 @@ def resolve(owner: Connection, workspace: str, right: Right) -> set[int]:
             JOIN stet.workspaces w ON w.id = d.workspace_id
             WHERE w.key = %(workspace)s AND (%(version)s = '' OR v.label = %(version)s)
               AND CASE WHEN %(prefix)s THEN starts_with(d.key, %(document)s) ELSE d.key = %(document)s END
-              AND strpos(regexp_replace(p.context || ' ' || p.body, '\s+', ' ', 'g'), %(words)s) > 0""",
+              AND strpos(regexp_replace(p.body, '\s+', ' ', 'g'), %(words)s) > 0""",
         {
             "workspace": workspace,
             "version": right.version,

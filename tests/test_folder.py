@@ -69,3 +69,9 @@ def test_older_wiki_edits_are_marked_out_of_date(tmp_path):
         ("Edit 1", "out of date"),
         ("Edit 2", None),
     ]
+
+
+def test_one_file_cannot_be_listed_for_two_documents(tmp_path):
+    """Otherwise a private file could also be listed for everyone."""
+    with pytest.raises(FolderError, match="more than once"):
+        read_folder(folder(tmp_path, ENTRY, ENTRY | {"key": "pay-2", "access_group": "board"}))

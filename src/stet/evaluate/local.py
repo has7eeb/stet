@@ -12,10 +12,12 @@ def without_daily_limit(owner: Connection) -> Iterator[None]:
         raise SystemExit("This changes the daily limit while it works, so it only runs on a local database.")
     limits = owner.execute("SELECT visitor_questions, day_questions FROM stet.limits").fetchone()
     last = owner.execute("SELECT coalesce(max(id), 0) FROM stet.questions").fetchone()
+    # shortcut: if this program is killed, the higher number of questions a day stays, use a separate database then
     try:
         # The limits on money stay as they are
         owner.execute("UPDATE stet.limits SET visitor_questions = 100000, day_questions = 100000")
         yield
     finally:
         owner.execute("UPDATE stet.limits SET visitor_questions = %s, day_questions = %s", limits)
-        owner.execute("DELETE FROM stet.questions WHERE id > %s", last)
+        # A question that cost money keeps its record, even one that somebody asked while this was running
+        owner.execute("DELETE FROM stet.questions WHERE id > %s AND reserved_at IS NULL", last)

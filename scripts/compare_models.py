@@ -104,7 +104,7 @@ def main(*embedders: str) -> None:
             allowed = np.array([r[3] in people[q.who] and r[4] == q.workspace for r in rows])
             scores = np.where(allowed, vectors @ embed.model.question(q.ask), -2)
             results.setdefault(f"meaning: {model}", {})[q.id] = [
-                int(i) for i in ids[(-scores).argsort()[:50]]
+                int(ids[i]) for i in (-scores).argsort()[:50] if allowed[i]
             ]
         for words in ("built-in ranking", "BM25"):
             results[f"merged: {words} + {model}"] = {

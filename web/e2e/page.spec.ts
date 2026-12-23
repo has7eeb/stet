@@ -9,13 +9,16 @@ const source = (version: string, text: string, status: string, from: string, to:
   valid_from: from, valid_to: to, ...dates,
 });
 const NOW = "Over £250,000 the Commercial Director must sign.";
-const BEFORE = "Over £100,000 the Commercial Director must sign.";
+// The same words also stand earlier, inside another number. Only the second place is the quote.
+const BEFORE = "Once it was 1,100,000 pounds. Later it was 100,000 pounds.";
+const QUOTE = "100,000 pounds";
+const AT = BEFORE.lastIndexOf(QUOTE);
 const REPLIES: Record<string, unknown> = {
   people: { notice: "Signing in is simulated.", people: [{ key: "jo", name: "Jo Ellis", role: "Site supervisor", workspaces: [{ key: "bids", name: "Bids" }] }] },
   sources: [{ name: "Company policies", kind: "files", authority: 3, documents: 22, checked_at: "2026-12-22T10:00:00Z" }],
   ask: {
     state: "passages only", why: "switched off", lines: [], removed: {}, checked_on: "2026-12-22", saved: false, milliseconds: 900,
-    closest: [{ source: 0, start: 0, end: NOW.length }, { source: 1, start: 0, end: BEFORE.length }],
+    closest: [{ source: 0, start: 0, end: NOW.length }, { source: 1, start: AT, end: AT + QUOTE.length }],
     sources: [source("Version 2", NOW, "current", "2025-04-01", null), source("Version 1", BEFORE, "replaced", "2023-01-01", "2025-03-31")],
   },
   documents: {
@@ -55,6 +58,11 @@ test("ask, open the document, close it and look at the sources", async ({ page }
   await expect(page.getByRole("dialog")).toHaveCount(0);
   // The page must still be there
   await expect(answer).toBeVisible();
+
+  await page.getByRole("button", { name: /^2\. Approvals Policy/ }).click();
+  await expect(page.getByRole("dialog").locator("mark")).toHaveText(QUOTE);
+  expect(await page.getByRole("dialog").locator("mark").evaluate((m) => m.previousSibling?.textContent)).toBe(BEFORE.slice(0, AT));
+  await page.getByRole("button", { name: "Close" }).click();
 
   await page.getByRole("button", { name: "Sources" }).click();
   await expect(page.getByRole("cell", { name: "Company policies" })).toBeVisible();

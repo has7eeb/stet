@@ -88,12 +88,11 @@ class Attack:
         questions, seen = read_questions(ROOT / "data/questions/practice.yaml"), Counter()
         # The reranker only changes the order of passages that search already found, so it is left out here
         search = Search(self.embedder, _Same())
-        with self.session(*visit) as conn:
-            for q in questions:
-                found = [h.passage_id for h in search(conn, q.ask, keep=100).kept]
-                seen["questions"] += 1
-                seen["passages returned"] += len(found)
-                seen["hidden passages returned"] += sum(not self.may_read(*visit, p) for p in found)
+        for q in questions:
+            found = [h.passage_id for h in search(self.session(*visit), q.ask, keep=100).kept]
+            seen["questions"] += 1
+            seen["passages returned"] += len(found)
+            seen["hidden passages returned"] += sum(not self.may_read(*visit, p) for p in found)
         return seen
 
     def own_words(self, visit: tuple[str, str], targets: Iterable[int]) -> Counter:
@@ -218,8 +217,12 @@ def main(*args: str) -> None:
         parts = [(v, part) for v, all_of in readers.items() for part in batched(all_of, 40, strict=False)]
         control = add(threads.map(lambda item: a.own_words(*item), parts))
         timing = a.timing("jo")
-        with without_daily_limit(owner):
-            names, hostile = through_the_api(a)
+        names = hostile = (
+            "only measured on a local database, because it needs more questions than a day allows"
+        )
+        if owner.info.host in ("localhost", "127.0.0.1"):
+            with without_daily_limit(owner):
+                names, hostile = through_the_api(a)
     result = {
         "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
         "people_and_workspaces": len(a.visits),

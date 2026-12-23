@@ -6,6 +6,7 @@ import email.policy
 import email.utils
 import io
 import json
+import logging
 import re
 from datetime import date, datetime
 from statistics import median
@@ -17,6 +18,8 @@ from bs4.element import NavigableString
 from docx.table import Table
 
 from stet.ingest.model import Block, Version
+
+log = logging.getLogger(__name__)
 
 WEB_HEADINGS = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5, "h6": 6}
 BULLET = re.compile(r"[•●▪◦○■\uf0b7–-]\s?")
@@ -114,6 +117,7 @@ def read_pdf(data: bytes) -> list[Block]:
     lines: list[
         tuple[int, str, float, bool, float]
     ] = []  # page, text, size, bold, distance from the line above
+    margin: set[int] = set()  # places in `lines`
     edges: dict[str, set[int]] = {}  # lines in the page margins, numbers removed, and the pages they are on
     pdf = pdfium.PdfDocument(data)
     try:
@@ -141,7 +145,10 @@ def read_pdf(data: bytes) -> list[Block]:
                 )
                 above = bottom
                 if bottom > height * 0.92 or top < height * 0.08:
+                    margin.add(len(lines) - 1)
                     edges.setdefault(_without_numbers(text), set()).add(number)
+            if not whole.strip():
+                log.warning("page %s has no text. A scanned page needs text recognition first", number)
     finally:
         pdf.close()
     if not lines:
@@ -152,12 +159,14 @@ def read_pdf(data: bytes) -> list[Block]:
     page_number = re.compile(r"(page )?\d+( of \d+)?", re.I)
     lines = [
         line
-        for line in lines
-        if _without_numbers(line[1]) not in repeated and not page_number.fullmatch(line[1])
+        for n, line in enumerate(lines)
+        if n not in margin or not (_without_numbers(line[1]) in repeated or page_number.fullmatch(line[1]))
     ]
     if not lines:
         return []
     body_size = median(size for _, text, size, *_ in lines for _ in text.split())
+    # A small number on its own line marks a footnote. A figure of the usual size is part of the text.
+    lines = [line for line in lines if not (re.fullmatch(r"\d{1,2}", line[1]) and line[2] < body_size * 0.8)]
 
     headings, blocks = _Headings(), []
     previous: tuple | None = None

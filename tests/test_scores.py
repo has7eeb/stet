@@ -2,7 +2,15 @@
 
 import pytest
 
-from stet.evaluate.scores import changes, first_right, mean_reciprocal, percentile, share, spread
+from stet.evaluate.scores import (
+    changes,
+    first_right,
+    mean_reciprocal,
+    percentile,
+    right_version,
+    share,
+    spread,
+)
 
 
 def test_position_of_the_first_right_passage():
@@ -45,3 +53,11 @@ def test_percentile_is_a_time_that_really_happened():
     assert percentile([10, 20, 30, 40], 0.5) == 20
     assert percentile(list(range(1, 101)), 0.95) == 95
     assert percentile([7], 0.95) == 7
+
+
+def test_the_first_version_shown_of_the_right_document_must_be_the_right_one():
+    right = {("policy", "v3")}
+    assert right_version([("other", "v1"), ("policy", "v3"), ("policy", "v2")], right)
+    assert not right_version([("policy", "v2"), ("policy", "v3")], right)
+    # A document that was not found at all is a miss, not a question to leave out
+    assert not right_version([("other", "v1")], right)

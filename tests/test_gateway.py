@@ -109,3 +109,14 @@ def test_the_most_a_call_can_cost_is_never_below_the_real_cost():
     prompt = "x" * 40_000
     most = cost("claude-haiku-5-5", len(prompt) + 2000, MAX_OUTPUT_TOKENS)
     assert most >= cost("claude-haiku-5-5", len(prompt), MAX_OUTPUT_TOKENS)
+
+
+@pytest.mark.parametrize("status", [500, 504])
+def test_an_error_after_the_work_may_have_started_keeps_the_full_amount(ask, owner, status):
+    assert ask(reply("", status=status)).problem == "unavailable"
+    assert recorded(owner)[3] == 1201
+
+
+def test_a_reply_that_the_database_cannot_store_is_not_used(ask):
+    bad = {**GOOD, "statements": [{**GOOD["statements"][0], "text": "We pay in 60\x00 days."}]}
+    assert ask(reply(json.dumps(bad))).problem == "unusable"

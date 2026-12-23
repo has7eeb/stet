@@ -53,6 +53,8 @@ def read_folder(folder: Path) -> list[Document]:
             path = (folder / item["file"]).resolve()
             if not path.is_relative_to(folder):
                 raise FolderError(f"{item['file']}: the file is outside the folder")
+            if path in used:
+                raise FolderError(f"{item['file']}: the file is listed more than once")
             used.add(path)
             details, blocks = {k: v for k, v in item.items() if k != "file"}, []
             for part in _read_file(path, entry.get("title", "")):

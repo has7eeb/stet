@@ -3,7 +3,7 @@
 import psycopg
 import pytest
 
-from stet.db.session import user_session
+from stet.db.session import UnsafeLogin, check_login, user_session
 
 CONTENT = ("documents", "document_versions", "passages")
 
@@ -140,3 +140,11 @@ def test_this_test_would_notice_a_missing_rule(pool, world):
     finally:
         world.execute("ALTER TABLE stet.passages ENABLE ROW LEVEL SECURITY")
     assert "board secret" not in bodies(pool, 1)
+
+
+def test_the_server_refuses_a_login_that_the_access_rules_do_not_bind(owner_url, app_url):
+    """With the owner's login by mistake, every search would show every document."""
+    with psycopg.connect(app_url) as conn:
+        check_login(conn)
+    with psycopg.connect(owner_url) as conn, pytest.raises(UnsafeLogin):
+        check_login(conn)

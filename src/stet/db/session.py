@@ -16,3 +16,21 @@ def user_session(pool: ConnectionPool, *, user_id: int, workspace_id: int) -> It
             (str(user_id), str(workspace_id)),
         )
         yield conn
+
+
+class UnsafeLogin(Exception):
+    pass
+
+
+def check_login(conn: Connection) -> None:
+    """The access rules do not bind an owner or an administrator. A server with such a login must not start."""
+    row = conn.execute(
+        """SELECT count(*), coalesce(bool_and(row_security_active(c.oid)), false)
+             AND NOT (SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user)
+           FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+           WHERE n.nspname = 'stet' AND c.relkind = 'r' AND has_table_privilege(c.oid, 'SELECT')"""
+    ).fetchone()
+    if not (row and row[0] and row[1]):
+        raise UnsafeLogin(
+            "STET_APP_URL must hold the login of stet_app. The access rules do not bind this one."
+        )

@@ -14,6 +14,8 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
       document: proof.source.document,
       version: proof.source.version,
       place: proof.source.place,
+      start: quote.start,
+      end: quote.end,
       words: cut(proof.source.text, quote.start, quote.end)[1],
     });
 
@@ -75,7 +77,12 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
             <p key={line.text} className={i ? undefined : "big"}>
               <span className="st">{line.text}</span>
               {marks(line.quotes)}
-              {OUTDATED.has(line.standing) && <em className="flag">From a version that does not apply today</em>}
+              {OUTDATED.has(line.standing) && (
+                <em className="flag">
+                  {line.quotes.every((q) => OUTDATED.has(answer.sources[q.source]!.status)) ? "From" : "Partly from"} a
+                  version that does not apply today
+                </em>
+              )}
               {line.standing === "unknown" && <em className="flag">The document does not say if this still applies</em>}
             </p>
           ))}

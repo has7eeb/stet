@@ -4,6 +4,7 @@ Every query here runs inside `user_session`, so the database removes hidden pass
 """
 
 import time
+from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Protocol
@@ -129,14 +130,18 @@ class Search:
     def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 50) -> None:
         self._embedder, self._reranker, self._pool = embedder, reranker, pool
 
-    def __call__(self, conn: Connection, question: str, keep: int = 8) -> Found:
+    def __call__(self, session: AbstractContextManager[Connection], question: str, keep: int = 8) -> Found:
+        """Both models work outside the session, so a waiting question does not hold a database connection."""
         clock, times = time.perf_counter, {}
         start = clock()
-        words = by_words(conn, question, self._pool)
-        times["words"], start = round((clock() - start) * 1000), clock()
-        meaning = by_meaning(conn, self._embedder.question(question), self._pool)
-        times["meaning"], start = round((clock() - start) * 1000), clock()
-        hits = details(conn, merge([words, meaning])[: self._pool])
+        vector = self._embedder.question(question)
+        embedding, start = clock() - start, clock()
+        with session as conn:
+            words = by_words(conn, question, self._pool)
+            times["words"], start = round((clock() - start) * 1000), clock()
+            meaning = by_meaning(conn, vector, self._pool)
+            hits = details(conn, merge([words, meaning])[: self._pool])
+        times["meaning"], start = round((clock() - start + embedding) * 1000), clock()
         if hits:
             scores = self._reranker.score(question, [f"{h.context}\n{h.body}" for h in hits])
             hits = [hits[i] for i in (-scores).argsort(kind="stable")]

@@ -108,6 +108,8 @@ WRITERS = {
 
 
 def build(workspace: str) -> int:
+    if workspace not in {p.name for p in SOURCE.iterdir() if p.is_dir()}:
+        raise SystemExit(f"{workspace!r} is not a workspace in {SOURCE}")
     out = OUT / workspace
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
@@ -132,6 +134,8 @@ def build(workspace: str) -> int:
             continue
         write, suffix = WRITERS[meta["format"]]
         name = f"{path.stem}{suffix}"
+        if (out / name).exists():
+            raise SystemExit(f"{path}: another document already made {name}. File names must be different.")
         (out / name).write_bytes(write(meta, body))
         dates = {
             k: date.fromisoformat(v) if k != "publisher_status" else v for k in DETAILS if (v := meta.get(k))

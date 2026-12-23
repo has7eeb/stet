@@ -78,7 +78,7 @@ def test_yesterday_counts_for_the_month_but_not_for_today(app, owner, limits):
     first = start(app)
     reserve(app, first, 1000)
     owner.execute(
-        "UPDATE stet.questions SET asked_at = date_trunc('day', now(), 'UTC') - interval '1 second'"
+        "UPDATE stet.questions SET asked_at = date_trunc('day', now(), 'UTC') - interval '1 second', reserved_at = date_trunc('day', now(), 'UTC') - interval '1 second'"
     )
     same_month = owner.execute(
         "SELECT asked_at >= date_trunc('month', now(), 'UTC') FROM stet.questions"
@@ -138,3 +138,29 @@ def test_a_saved_answer_is_found_only_by_its_exact_key(app):
     app.execute("SELECT stet.save_answer('key-1', '{\"a\": 1}')")
     assert app.execute("SELECT stet.saved_answer('key-1')").fetchone()[0] == {"a": 1}
     assert app.execute("SELECT stet.saved_answer('key-2')").fetchone()[0] is None
+
+
+def test_money_set_aside_after_midnight_counts_for_the_new_day(app, owner, limits):
+    """A question can start just before midnight and call the model just after it."""
+    limits(day_micros=1000)
+    late = start(app)
+    owner.execute("UPDATE stet.questions SET asked_at = now() - interval '1 day'")
+    assert reserve(app, late, 900)
+    assert not reserve(app, start(app), 200)
+
+
+@pytest.mark.parametrize("model", [None, ""])
+def test_money_is_never_set_aside_without_the_name_of_the_model(app, model):
+    question = start(app)
+    with pytest.raises(psycopg.errors.RaiseException):
+        app.execute("SELECT stet.reserve_money(%s, 100, %s)", (question, model))
+
+
+def test_a_cost_is_only_accepted_after_money_was_set_aside(app):
+    question = start(app)
+    with pytest.raises(psycopg.errors.RaiseException):
+        finish(app, question, 100)
+
+
+def test_a_slow_query_of_the_application_is_stopped_by_the_database(app):
+    assert app.execute("SHOW statement_timeout").fetchone()[0] == "10s"

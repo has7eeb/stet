@@ -2,6 +2,7 @@ from datetime import date
 
 import pytest
 from fastapi.testclient import TestClient
+from psycopg_pool import ConnectionPool
 from starlette.requests import Request
 
 from stet.answer.ask import Ask
@@ -152,3 +153,23 @@ def test_one_home_with_many_version_6_addresses_counts_once():
         for h in ("2001:db8:1:1::1", "2001:db8:1:1::2", "2001:db8:1:2::1")
     )
     assert a == b != c
+
+
+def test_the_same_visitor_keeps_the_same_code_after_a_restart(pool, owner, searchable):  # noqa: F811
+    owner.execute("TRUNCATE stet.questions")
+    owner.execute("UPDATE stet.users SET is_demo = true WHERE key = 'priya'")
+    fake = Fake()
+    for _ in range(2):
+        app = create_app(pool, Ask(pool, Search(fake, fake), fake), secret=b"kept outside the server")
+        ask(TestClient(app))
+    assert owner.execute("SELECT count(*), count(DISTINCT visitor) FROM stet.questions").fetchone() == (2, 1)
+
+
+def test_a_database_that_is_too_busy_gives_a_clear_message(app_url, searchable):  # noqa: F811
+    fake = Fake()
+    with ConnectionPool(app_url, min_size=1, max_size=1, timeout=0.2) as small:
+        app = create_app(small, Ask(small, Search(fake, fake), fake))
+        with small.connection():
+            reply = ask(TestClient(app, raise_server_exceptions=False))
+    assert (reply.status_code, reply.json()["detail"]) == (503, "Stet is busy. Please try again in a moment.")
+    assert "Content-Security-Policy" in reply.headers

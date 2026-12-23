@@ -1,13 +1,14 @@
 """Downloads the public documents and saves them as a compact snapshot for each workspace.
 
-All of it is published under the Open Government Licence v3.0. Run it again to refresh the snapshot:
-    uv run python scripts/fetch_public.py
+All of it is published under the Open Government Licence v3.0. Pages are kept in `cache/`, so add `--again` to refresh them:
+    uv run python scripts/fetch_public.py --again
 """
 
 import gzip
 import hashlib
 import json
 import re
+import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, date, datetime, timedelta
@@ -54,18 +55,23 @@ STAFF_GUIDES = [
 TENDER_CODES = ("7031", "7033", "7993", "9091", "9092", "5070", "5080", "7731", "7971", "5552")
 EMAIL = re.compile(r"[\w.+'-]+@[\w-]+(?:\.[\w-]+)+")
 PHONE = re.compile(
+    r"(?<![\w/.,£-])\+(?!44)\d{1,3}(?:[\s().-]*\d){7,12}(?![\w/]|[.,]\d)|"
     r"(?<![\w/.,£-])(?:(?:\+|00)44[\s().-]*(?:\(?0\)?)?|\(?0)[\s().-]*\d(?:[\s().-]*\d){8,9}(?![\w/]|[.,]\d)"
 )
 
 
+used: dict[Path, float] = {}
+
+
 def get(url: str) -> bytes:
-    """Fetch once, then reuse the local copy."""
+    """Fetch once, then reuse the local copy. With --again, every page is fetched anew."""
     path = CACHE / hashlib.sha256(url.encode()).hexdigest()
-    if not path.exists():
+    if not path.exists() or ("--again" in sys.argv and path not in used):
         request = urllib.request.Request(url, headers={"User-Agent": "stet-demo/0.2"})  # noqa: S310
         with urllib.request.urlopen(request, timeout=40) as reply:  # noqa: S310
             data = reply.read()
         path.write_bytes(data)
+    used[path] = path.stat().st_mtime
     return path.read_bytes()
 
 
@@ -274,7 +280,8 @@ def main() -> None:
         ):
             z.write("\n".join(chosen).encode())
     manifest = {
-        "fetched_on": datetime.now(UTC).date().isoformat(),
+        # The oldest page that was used, so a run from local copies never looks fresh
+        "fetched_on": datetime.fromtimestamp(min(used.values()), UTC).date().isoformat(),
         "licence": LICENCE,
         "changes_made": "Page furniture removed. Email addresses and phone numbers removed.",
         "documents": [

@@ -10,11 +10,11 @@ import hashlib
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import numpy as np
 import psycopg
 import yaml
+from psycopg.conninfo import conninfo_to_dict
 
 from stet.db.migrate import migrate
 from stet.ingest.folder import read_folder
@@ -58,21 +58,24 @@ def read(path: Path) -> list[Document]:
         return [Document.model_validate_json(line) for line in lines]
 
 
+def password_in(url: str) -> str | None:
+    return conninfo_to_dict(url).get("password")  # pyright: ignore[reportReturnType]
+
+
 def main(command: str, *args: str) -> None:
     if not (secret := settings().owner_url):
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
     url, started = secret.get_secret_value(), time.monotonic()
     if command == "migrate":
         app = settings().app_url
-        print(
-            "applied:",
-            migrate(url, urlsplit(app.get_secret_value()).password if app else None) or "nothing new",
-        )
+        print("applied:", migrate(url, password_in(app.get_secret_value()) if app else None) or "nothing new")
         return
     with psycopg.connect(url) as conn:
         if command == "setup":
             setup_workspaces(conn, yaml.safe_load(Path(args[0]).read_text("utf-8")))
         elif command == "load":
+            if len(args) < 2:
+                raise SystemExit("Name the files to load. A load replaces everything in the workspace.")
             documents = [d for path in args[1:] for d in read(Path(path))]
             embed = CachedEmbedder()
             print(load(conn, args[0], documents, embed, embed.model.name))

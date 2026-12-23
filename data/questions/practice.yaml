@@ -15,7 +15,7 @@
 - {id: P13, who: priya, kind: version, ask: "By what year will Halvenstow reach net zero?", right: ["carbon-reduction-plan-2026 | | net zero by 2040"]}
 - {id: P14, who: priya, kind: version, ask: "What insurance does a subcontractor need before it can work for us?", right: ["subcontractor-policy | Version 3 | at least £10 million"]}
 - {id: P15, who: priya, kind: conflict, ask: "How long do we keep contract records after a contract ends?", right: ["records-retention-policy | | kept for seven years", "data-protection-policy | | for six years after the contract ends"]}
-- {id: P16, who: priya, kind: near copy, ask: "What went wrong at Harbour Offices in October 2026?", right: ["site-report-harbour-2026-10 | | Main problem"]}
+- {id: P16, who: priya, kind: near copy, ask: "What went wrong at Harbour Offices in October 2026?", right: ["site-report-harbour-2026-10 | | Lift 2 stopped twice"]}
 - {id: P17, who: priya, kind: near copy, ask: "What is the approval number for Fenbrick Electrical?", right: ["supplier-fenbrick-electrical | | Approval number"]}
 - {id: P18, who: priya, kind: near copy, ask: "What score did Eastgate College give us for July to September 2026?", right: ["review-eastgate-10 | | out of 10 for July to September 2026"]}
 - {id: P19, who: marcus, kind: fact, ask: "Which supplier waited longest to be paid this year?", right: ["late-payers-review | | supplier: Kestrel Lifts"]}

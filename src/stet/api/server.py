@@ -11,6 +11,7 @@ from psycopg_pool import ConnectionPool
 from stet.answer.ask import Ask
 from stet.answer.gateway import Claude
 from stet.api.app import create_app
+from stet.db.session import check_login
 from stet.models.local import Embedder, Reranker
 from stet.search.find import Search, check_model
 from stet.settings import settings
@@ -27,10 +28,11 @@ def start() -> FastAPI:
         # A hosted database sleeps when nobody uses it and closes its connections, so each one is tested first
         check=ConnectionPool.check_connection,
         max_idle=120,
-        timeout=20,
+        timeout=10,
     )
     embedder, reranker = Embedder(), Reranker()
     with pool.connection() as conn:
+        check_login(conn)
         check_model(conn, embedder.name)
     writer = None
     if config.anthropic_key:
@@ -38,6 +40,11 @@ def start() -> FastAPI:
         client = anthropic.Anthropic(api_key=config.anthropic_key.get_secret_value(), auth_token=None)
         writer = Claude(client, pool)
     site = Path(os.environ.get("STET_SITE", Path(__file__).resolve().parents[3] / "web/dist"))
+    secret = config.visitor_secret.get_secret_value().encode() if config.visitor_secret else None
     return create_app(
-        pool, Ask(pool, Search(embedder, reranker), reranker, writer), proxies=config.proxies, site=site
+        pool,
+        Ask(pool, Search(embedder, reranker), reranker, writer),
+        proxies=config.proxies,
+        secret=secret,
+        site=site,
     )

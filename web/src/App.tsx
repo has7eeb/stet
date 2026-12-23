@@ -133,7 +133,7 @@ export function App() {
 
       <main>
         {view === "sources" && reader && person ? (
-          <Sources reader={reader} name={person.name} />
+          <Sources key={`${reader.person} ${reader.workspace}`} reader={reader} name={person.name} />
         ) : (
           <>
             <form className={answer || busy ? "ask small" : "ask"} onSubmit={submit}>

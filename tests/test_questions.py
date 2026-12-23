@@ -22,3 +22,15 @@ def test_a_question_whose_answer_is_not_in_the_documents_is_an_error(world, text
 def test_a_document_in_another_workspace_does_not_count(world):
     with pytest.raises(QuestionError):
         resolve(world, "bids", parse_right("doc-4 | | hr words"))
+
+
+def test_words_that_are_only_in_a_heading_are_not_proof(world):
+    """A quote is checked against the text of a passage, so the answer key must be too."""
+    world.execute("UPDATE stet.passages SET context = 'Title > Late payment' WHERE id = 1")
+    with pytest.raises(QuestionError):
+        resolve(world, "bids", parse_right("doc-1 | | Late payment"))
+
+
+def test_an_empty_answer_is_refused():
+    with pytest.raises(QuestionError, match="no words"):
+        parse_right("doc-1 | v1 | ")
