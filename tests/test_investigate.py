@@ -236,9 +236,9 @@ def look(tools, agent, hits=(), **more):
 
 
 def test_it_ends_after_eight_steps_whatever_the_model_wants(tools):
-    agent = Agent(steps=[step("search", text=f"ladder {n}") for n in range(50)])
-    found = look(tools(), agent)
-    assert (found.ended, len(found.trail), len(agent.prompts)) == ("steps", MAX_STEPS, MAX_STEPS)
+    agent, kit = Agent(steps=[step("search", text=f"ladder {n}") for n in range(50)]), tools()
+    found = look(kit, agent)
+    assert (found.ended, len(kit.trail()), len(agent.prompts)) == ("steps", MAX_STEPS, MAX_STEPS)
     assert [p["steps_left"] for p in agent.prompts] == [8, 7, 6, 5, 4, 3, 2, 1]
 
 
@@ -246,9 +246,9 @@ def test_the_same_step_again_is_counted_and_not_run(tools, monkeypatch):
     kit, ran = tools(), []
     monkeypatch.setattr(kit, "_find", lambda text: ran.append(text) or kit.list_passages([]))
     agent = Agent(steps=[step("search", text=t) for t in ("Ladder  limit", "ladder limit", "ladder limit ")])
-    found = look(kit, agent)
+    look(kit, agent)
     assert len(ran) == 1
-    assert [d.found for d in found.trail][1:] == ["nothing new, because this was already asked"] * 2
+    assert [d.found for d in kit.trail()][1:] == ["nothing new, because this was already asked"] * 2
 
 
 def test_it_ends_when_the_time_is_over(tools):
@@ -260,8 +260,9 @@ def test_it_ends_when_the_time_is_over(tools):
 
 @pytest.mark.parametrize(("problem", "ended"), [("limit", "money"), ("unusable", "stopped"), ("unavailable", "stopped")])  # fmt: skip
 def test_it_ends_when_the_model_does_not_reply(tools, problem, ended):
-    found = look(tools(), Agent(steps=[step("search", text="ladder")], problem=problem))
-    assert (found.ended, len(found.trail)) == (ended, 1)
+    kit = tools()
+    found = look(kit, Agent(steps=[step("search", text="ladder")], problem=problem))
+    assert (found.ended, len(kit.trail())) == (ended, 1)
 
 
 def test_only_passages_that_were_really_shown_can_be_kept(tools):
