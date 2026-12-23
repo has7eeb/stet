@@ -13,7 +13,7 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel
 
 from stet.dates import Status, status
-from stet.graph.compare import on_the_day
+from stet.graph.compare import editions, on_the_day
 from stet.graph.facts import DATE, dates
 from stet.search.find import Hit, details
 
@@ -40,9 +40,11 @@ ORDER BY f.id <> here.document, near.distance, near.id
 """
 FINDINGS_SQL = """
 SELECT label, reason, decided_by, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
-FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s) AND label <> 'same meaning'
+FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s)
 ORDER BY id
 """
+# What the rules leave open is kept for a judge and not shown, because a warning must be right
+NO_WARNING = ("same meaning", "unclear")
 DOES_NOT_APPLY = ("replaced", "not yet in force", "draft")
 # "In the year to March 2025" names a period that a figure is about, not a day on which a rule applied
 PERIOD = re.compile(
@@ -90,7 +92,10 @@ def standing(hit: Hit, on: date, today: date) -> Status:
         valid_from=_start(hit) or published_later,
         valid_to=hit.valid_to,
         replaced_from=hit.replaced_from,
-        publisher_status=hit.publisher_status,
+        # Like the label of a publisher, this is known for today only
+        publisher_status="out of date"
+        if hit.replaced_already and hit.publisher_status != "draft"
+        else hit.publisher_status,
     )
 
 
@@ -172,6 +177,7 @@ def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> l
             row["reason"],
             standing(one, on, today),
             standing(other, on, today),
-            same_document=one.document == other.document,
+            one_line=editions(one.title, other.title),
         )
-    return sorted((Pair(**row) for row in rows), key=lambda p: p.label != "real conflict")
+    pairs = (Pair(**row) for row in rows if row["label"] not in NO_WARNING)
+    return sorted(pairs, key=lambda p: p.label != "real conflict")

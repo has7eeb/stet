@@ -125,6 +125,32 @@ def test_an_unconfirmed_claim_does_not_bring_its_own_document_forward(pool, vers
     assert shown(pool, [3], TODAY) == [("Title 3", "v1", "replaced")]
 
 
+@pytest.mark.parametrize(
+    ("newer", "today", "before"),
+    [
+        # The publisher lists the newer one as current, so the change has happened. Nobody says on which day.
+        ("current", "replaced", "unknown"),
+        ("out of date", "replaced", "unknown"),
+        (None, "unknown", "unknown"),
+    ],
+)
+def test_a_replacement_without_a_day_counts_today_when_the_newer_one_is_in_use(
+    pool, versions, newer, today, before
+):
+    versions.execute("UPDATE stet.links SET from_day = NULL")
+    versions.execute("UPDATE stet.document_versions SET publisher_status = NULL WHERE id = 3")
+    versions.execute(
+        "UPDATE stet.document_versions SET publisher_status = %s, valid_from = NULL WHERE id = 2", (newer,)
+    )
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [3])
+    assert hit.replaced_from is None
+    assert standing(hit, TODAY, TODAY) == today
+    assert standing(hit, date(2024, 6, 1), TODAY) == before
+    if today == "replaced":
+        assert why(hit, TODAY, TODAY) == "This was replaced by Title 2."
+
+
 def test_a_stronger_source_may_replace_a_weaker_one(pool, versions):
     versions.execute(
         "INSERT INTO stet.sources (workspace_id, key, name, kind, authority) VALUES (1, 'law', 'Law', 'web', 1)"
@@ -330,3 +356,15 @@ def test_how_two_sources_differ_depends_on_the_day(pool, versions, on, label):
     with user_session(pool, user_id=2, workspace_id=1) as conn:
         [pair] = disagreements(conn, details(conn, [1, 2]), on, TODAY)
     assert pair.label == label
+
+
+@pytest.mark.parametrize("other", [2, 3])
+def test_what_the_rules_could_not_decide_is_no_warning(pool, versions, other):
+    """It stays in the graph for a judge. A person sees only what is probably right."""
+    versions.execute(
+        "INSERT INTO stet.findings (workspace_id, label, kind, reason, decided_by, one_passage, one_starts, one_ends,"
+        " other_passage, other_starts, other_ends) VALUES (1, 'unclear', 'money', 'r', 'rules', 1, 0, 4, %s, 0, 4)",
+        (other,),
+    )
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        assert disagreements(conn, details(conn, [1, other]), TODAY, TODAY) == []

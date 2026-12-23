@@ -1,14 +1,15 @@
 """How many of the listed pairs of statements are found, and how many of the reported ones are right.
 
     uv run python scripts/measure_findings.py [--pairs data/questions/pairs.yaml] [--show] [--save <file>]
-    uv run python scripts/measure_findings.py --sample 60 7    pairs called a conflict, to judge by hand: how many, seed
+    uv run python scripts/measure_findings.py --sample 20 7    warnings to judge by hand: how many of each label, seed
 
 Without --pairs it uses the planted facts of the example company (data/halvenstow/answer-key.yaml). It reads the graph
 in the database, so run `python -m stet.graph.build bids hr` first. It prints totals only. Only --show and --sample
 print a text or an id, and an error never does without them, so it can be used on a list that must stay sealed.
 
-A listed pair is found when the graph holds the same two sentences, whatever the label. A reported pair is right when
-the list has the same two sentences with the same label. A list cannot hold every pair of the documents, so only
+A listed pair is found when the graph holds the same two sentences, whatever the label. Most found pairs are warnings.
+The rest are "same meaning" or "unclear", which nobody is shown. A reported pair is right when the list has the same two
+sentences with the same label. A list cannot hold every pair of the documents, so only
 reported pairs between two listed sentences are counted there.
 """
 
@@ -24,12 +25,12 @@ import psycopg
 import yaml
 from psycopg import Connection
 
-from stet.answer.applies import standing
+from stet.answer.applies import NO_WARNING, standing
 from stet.answer.check import locate
 from stet.answer.sentences import whole_sentence
 from stet.evaluate.questions import Pair, QuestionError, Right, parse_right, read_pairs, resolve
 from stet.evaluate.results import ROOT, destination, write
-from stet.graph.compare import MEASURES, on_the_day
+from stet.graph.compare import MEASURES, editions, on_the_day
 from stet.graph.facts import facts
 from stet.search.find import details
 from stet.settings import settings
@@ -46,6 +47,7 @@ Place = tuple[int, int, int]
 
 class Reported(NamedTuple):
     label: str
+    reason: str
     kind: str
     one: Place
     other: Place
@@ -80,14 +82,14 @@ def reported(owner: Connection, on: date, today: date) -> list[Reported]:
     out = []
     for label, reason, kind, *places, workspace in rows:
         a, b = hits[places[0]], hits[places[3]]
-        shown, _ = on_the_day(
+        shown, because = on_the_day(
             label,
             reason,
             standing(a, on, today),
             standing(b, on, today),
-            same_document=a.document == b.document,
+            one_line=editions(a.title, b.title),
         )
-        out.append(Reported(shown, kind, tuple(places[:3]), tuple(places[3:]), workspace))
+        out.append(Reported(shown, because, kind, tuple(places[:3]), tuple(places[3:]), workspace))
     return out
 
 
@@ -145,29 +147,31 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
     by_places: dict[frozenset[Place], list[Reported]] = defaultdict(list)
     for f in found:
         by_places[frozenset((f.one, f.other))].append(f)
-    hit, labelled, total = Counter(), Counter(), Counter(p.label for p in amounts)
+    hit, shown, labelled, total = Counter(), 0, Counter(), Counter(p.label for p in amounts)
     expected: dict[frozenset[Place], str] = {}
     for p in amounts:
         both = [frozenset((a, b)) for a in places[p.id][0] for b in places[p.id][1]]
         expected |= dict.fromkeys(both, p.label)
         labels = {f.label for pair in both for f in by_places.get(pair, [])}
         hit[p.label] += bool(labels)
+        # A pair that says the same is found when the graph says so. Any other must be shown to somebody.
+        shown += p.label in labels or bool(labels.difference(NO_WARNING))
         labelled[p.label] += p.label in labels
         if show and p.label not in labels:
             print(f"{p.id}: {p.label}, reported as {sorted(labels) or 'nothing'}: {p.a.words} | {p.b.words}")
     known = {place for pair in expected for place in pair}
     between = [f for f in found if f.one in known and f.other in known]
-    warnings = [f for f in between if f.label == "real conflict"]
+    warnings = [f for f in between if f.label not in NO_WARNING]
     right = lambda pairs: sum(expected.get(frozenset((f.one, f.other))) == f.label for f in pairs)  # noqa: E731
     return {
         "listed": len(amounts),
         "listed_about_words_only": len(listed) - len(amounts),
         "found": share(hit.total(), len(amounts)),
+        "found_and_shown": share(shown, len(amounts)),
         "found_with_the_right_label": share(labelled.total(), len(amounts)),
         "found_by_label": {k: share(hit[k], n) for k, n in sorted(total.items())},
         "right_label_by_label": {k: share(labelled[k], n) for k, n in sorted(total.items())},
-        "reported_between_listed_sentences_and_right": share(right(between), len(between)),
-        "called_a_conflict_between_listed_sentences_and_right": share(right(warnings), len(warnings)),
+        "warnings_between_listed_sentences_and_right": share(right(warnings), len(warnings)),
         "reported_in_all_documents": {
             w: dict(Counter(f.label for f in found if f.workspace == w).most_common()) for w in ("bids", "hr")
         },
@@ -175,9 +179,15 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
 
 
 def sample(owner: Connection, found: list[Reported], size: int, seed: int) -> None:
-    conflicts = [f for f in found if f.label == "real conflict"]
-    for f in random.Random(seed).sample(conflicts, min(size, len(conflicts))):  # noqa: S311
-        print(f"{f.kind} ({f.workspace})")
+    chosen = random.Random(seed)  # noqa: S311
+    warnings = defaultdict(list)
+    for f in found:
+        if f.label not in NO_WARNING:
+            warnings[f.label].append(f)
+    for f in [
+        f for _, group in sorted(warnings.items()) for f in chosen.sample(group, min(size, len(group)))
+    ]:
+        print(f"{f.label}, {f.kind} ({f.workspace}): {f.reason}")
         for passage, start, end in (f.one, f.other):
             [title, label, text] = owner.execute(
                 "SELECT d.title, v.label, substr(p.body, %s, %s) FROM stet.passages p JOIN stet.document_versions v"

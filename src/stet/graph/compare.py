@@ -42,6 +42,17 @@ MOST = re.compile(
 FIELD = re.compile(r"(?:^|; )([^:;.]{2,60}): ")
 # "Dan Foster: the limit is lower now" in a chat
 SPEAKER = re.compile(r"^[A-Z][\w'’-]+ [A-Z][\w'’-]+: ")
+# "Certificate 2025" and "Certificate 2026", or a policy and "a policy, draft of version 4"
+EDITION = re.compile(r"\W*\b(?:(?:19|20)\d\d(?: ?(?:to|[-–/]) ?\d{2,4})?|(?:draft|version)\b.*)$", re.I)
+# Two sentences that share only "within 10 working days before" are not about the same thing
+UNITS = re.compile(
+    r"\b(?:(?:working|calendar) )?(?:hour|day|week|month|year)s?\b"
+    r"|\b(?:thousand|million|billion|within|average|least|most|before|after)\b",
+    re.I,
+)
+AVERAGE = re.compile(r"\baverage\b", re.I)
+# The link between two documents says this already
+REPLACES = re.compile(r"\b(?:replaces|supersedes)\b", re.I)
 CALENDAR = {*MONTHS, "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
 OPEN = "The rules cannot tell whether both answer the same question."
 
@@ -97,11 +108,16 @@ def without_numbers(s: Statement) -> str:
 
 
 def near(statements: list[Statement], vectors: Floats, members: list[int]) -> list[tuple[int, int, float]]:
-    """Pairs of members from different versions that are among the nearest of at least one side, and how near."""
+    """Pairs of members from different versions that are among the nearest of at least one side, and how near.
+
+    Each of the two is also the nearest one to the other in its own version. So "central bodies: 30 days" is never held
+    against "other bodies: 90 days" of a document that has a sentence about central bodies too.
+    """
     pairs = {}
     version = {(s.document_id, s.version): n for n, s in enumerate(statements)}
     versions = np.array([version[s.document_id, s.version] for s in statements])
     for kind in MEASURES:
+        found = {}
         rows = np.array([i for i in members if statements[i].fact.kind == kind], dtype=int)
         for start in range(0, len(rows), 1000):
             part = rows[start : start + 1000]
@@ -111,8 +127,21 @@ def near(statements: list[Statement], vectors: Floats, members: list[int]) -> li
                 for n in np.argsort(-line, kind="stable")[:NEAREST]:
                     if line[n] >= CLOSE:
                         j = int(rows[n])
-                        pairs[min(i, j), max(i, j)] = float(line[n])
+                        found[min(i, j), max(i, j)] = float(line[n])
+        of_version = {v: rows[versions[rows] == v] for v in np.unique(versions[rows])}
+        for (i, j), close in found.items():
+            nearest = max((vectors[of_version[versions[y]]] @ vectors[x]).max() for x, y in ((i, j), (j, i)))
+            # Two sentences with the same words are equally near, so a rounding error must not part them
+            if close >= nearest - 1e-6:
+                pairs[i, j] = close
     return sorted((i, j, near) for (i, j), near in pairs.items())
+
+
+def editions(one: str, other: str) -> bool:
+    """Two titles that differ in their year or version only. A record of certain months is not an edition."""
+    if one != other and any(w.lower() in MONTHS for w in WORD.findall(one)):
+        return False
+    return EDITION.sub("", one) == EDITION.sub("", other)
 
 
 def _names(s: Statement, names: set[str]) -> set[str]:
@@ -127,22 +156,27 @@ def _periods(s: Statement) -> set[str]:
 
 
 def _own_case(a: Statement, b: Statement) -> bool:
-    """Two forms of one sort: "Rail depot: bid summary" and "Court repairs: bid summary", or two rows of a table."""
+    """Two forms of one sort: "Rail depot: bid summary" and "Court repairs: bid summary", or a field of two records."""
     one, other = (s.title.partition(": ") for s in (a, b))
     if one[2] and other[2] and (one[0] == other[0]) != (one[2] == other[2]):
         return True
-    fields, more = FIELD.findall(a.sentence), FIELD.findall(b.sentence)
-    if not fields or fields != more:
-        return False
-    if len(fields) == 1:
-        return a.publisher is not None and a.publisher == b.publisher
-    cells = ({c for c in s.sentence.split("; ") if not DIGITS.search(c)} for s in (a, b))
-    return next(cells) != next(cells)
+    fields = FIELD.findall(a.sentence)
+    return (
+        len(fields) == 1
+        and fields == FIELD.findall(b.sentence)
+        and a.publisher is not None
+        and a.publisher == b.publisher
+    )
 
 
 def _same_question(a: Statement, b: Statement, close: float) -> bool:
-    one, other = subjects(a.sentence), subjects(b.sentence)
-    if close < SURE or len(one & other) < SHARED * min(len(one), len(other)):
+    one, other = (subjects(UNITS.sub(" ", s.sentence)) for s in (a, b))
+    if REPLACES.search(a.sentence) and REPLACES.search(b.sentence):
+        return False
+    if close < SURE or not one & other or len(one & other) < SHARED * min(len(one), len(other)):
+        return False
+    # A line without a full stop is a row of a table or a heading. Only the same row of another table answers it.
+    if one != other and not all(s.sentence.rstrip().endswith((".", "?", "!")) for s in (a, b)):
         return False
     if a.fact.kind != "number":
         return True
@@ -152,15 +186,29 @@ def _same_question(a: Statement, b: Statement, close: float) -> bool:
 
 
 def label(
-    a: Statement, b: Statement, close: float, names: set[str], repeats_old: Callable
+    a: Statement,
+    b: Statement,
+    close: float,
+    names: set[str],
+    repeats_old: Callable,
+    *,
+    replaced: bool = False,
 ) -> tuple[Label, str]:
-    if a.document_id == b.document_id and a.fact.amounts != b.fact.amounts:
-        return "unclear", "Two versions of one document give different figures."
+    """`replaced` says that one of the two documents replaced the other."""
     if not _same_question(a, b, close):
         return "unclear", OPEN
     one, other = set(a.fact.amounts), set(b.fact.amounts)
-    if one <= other or other <= one:
+    if one == other:
         return "same meaning", "Both give the same figure."
+    if bool(AVERAGE.search(a.sentence)) != bool(AVERAGE.search(b.sentence)):
+        return (
+            "different scope",
+            "One is an average and the other a limit for each case, so both can be true.",
+        )
+    if a.document_id == b.document_id:
+        return "real conflict", "Two versions of one document give different figures."
+    if replaced:
+        return "real conflict", "One document replaced the other and they give different figures."
     if repeats_old(a, b) or repeats_old(b, a):
         return "replaced", "One repeats a figure that the other document has replaced."
     if ONLY_HERE.search(a.sentence) or ONLY_HERE.search(b.sentence):
@@ -171,6 +219,8 @@ def label(
         return "different scope", "They name different customers, places or people."
     if _periods(a) and _periods(b) and _periods(a) != _periods(b):
         return "different scope", "They are about different periods."
+    if one < other or other < one:
+        return "same meaning", "Both give the same figure, and one adds another."
     limits = [(bool(LEAST.search(s.sentence)), bool(MOST.search(s.sentence))) for s in (a, b)]
     if sorted(limits) == [(False, True), (True, False)]:
         return "different scope", "One gives the least and the other the most, so both can be true."
@@ -179,12 +229,10 @@ def label(
     return "real conflict", "Both seem to apply and they give different figures."
 
 
-def on_the_day(
-    label: str, reason: str, one: Status, other: Status, *, same_document: bool
-) -> tuple[str, str]:
-    """The label on one day, from the standing of both versions on that day."""
+def on_the_day(label: str, reason: str, one: Status, other: Status, *, one_line: bool) -> tuple[str, str]:
+    """The label on one day, from the standing of both on that day. `one_line`: they are editions of one paper."""
     states = {one, other}
-    if label == "same meaning" or (label == "unclear" and not same_document):
+    if label in ("same meaning", "unclear") or (label == "different scope" and not one_line):
         return label, reason
     if "draft" in states:
         return "not in force yet", "One of the two is a draft."
@@ -213,7 +261,11 @@ def compare(
         names = words[x].always_capital(words[y])
         # The figures that a statement replaced: from an older version of its document or from a document it replaced
         old = defaultdict(set)
-        for i, j, _ in pairs:
+        for i, j, close in pairs:
+            if statements[i].document_id != statements[j].document_id and not _same_question(
+                statements[i], statements[j], close
+            ):
+                continue
             for new, past in ((statements[i], statements[j]), (statements[j], statements[i])):
                 if _comes_after(new, past, replaced):
                     old[new].add(past.fact.amounts)
@@ -225,7 +277,9 @@ def compare(
             a, b = statements[i], statements[j]
             if sorted((a.access_group, b.access_group)) != [x, y]:
                 continue
-            decision, by = label(a, b, close, names, repeats_old), "rules"
+            line = {(a.document_id, b.document_id), (b.document_id, a.document_id)}
+            decision = label(a, b, close, names, repeats_old, replaced=not line.isdisjoint(replaced))
+            by = "rules"
             if judge and decision[0] in ("unclear", "real conflict"):
                 decision, by = judge(a, b), judge.name
             found.append(Finding(decision[0], i, j, decision[1], by))

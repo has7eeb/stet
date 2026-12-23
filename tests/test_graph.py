@@ -234,12 +234,12 @@ def test_a_guide_that_repeats_a_replaced_figure_is_an_old_copy(world, pool):
     assert labels[order.format(7), order.format(9)] == "replaced"
 
 
-def test_two_versions_of_one_document_that_differ_are_left_to_their_dates(world, pool):
+def test_two_versions_that_differ_are_stored_as_a_conflict_that_their_dates_decide(world, pool):
     policy = add(world, "policy", 1, "Payment terms", PAY.format(45), start="2022-01-01")
     add_version(world, policy, 1, "v2", "2024-01-01", None, PAY.format(60))
     build(world, "bids", embed)
     [finding] = seen(pool, PRIYA)["findings"]
-    assert finding[0] == "unclear"
+    assert finding[0] == "real conflict"
 
 
 class Scripted:

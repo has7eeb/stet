@@ -2,9 +2,10 @@
 
 from datetime import date
 
+import numpy as np
 import pytest
 
-from stet.graph.compare import Statement, label, on_the_day
+from stet.graph.compare import Statement, editions, label, near, on_the_day
 from stet.graph.facts import facts
 
 NAMES = {"harbour", "mill", "lane", "owen"}
@@ -78,12 +79,93 @@ def test_both_can_be_true(one, other, titles):
     assert label(a, b, 0.9, NAMES, lambda *_: False)[0] == "different scope"
 
 
+def test_two_customers_that_share_one_of_their_figures_still_differ():
+    """The first says 2 hours by day. "Both give the same figure" would hide that."""
+    one = statement("At Harbour Mill we attend within 2 hours by day and within 4 hours at night.")
+    other = statement("We attend within 4 hours, by day and at night.", document=2, title="Notes for buyers")
+    assert label(one, other, 0.9, NAMES, lambda *_: False)[0] == "different scope"
+    same = statement(
+        "We attend within 2 hours by day and within 4 hours at night.", document=2, title="Notes"
+    )
+    assert label(one, same, 0.9, NAMES, lambda *_: False)[0] == "same meaning"
+
+
 def test_a_field_of_a_record_belongs_to_its_own_case():
     one, other = "Closing date: 2026-10-27", "Closing date: 2027-01-22"
     assert related(one, other, publisher=7) == "different scope"
-    rows = "Contract: works; Threshold: £5,372,609", "Contract: cleaning; Threshold: £663,540"
-    assert related(*rows) == "different scope"
     assert related("Contract: works; Threshold: £500", "Contract: works; Threshold: £900") == "real conflict"
+
+
+@pytest.mark.parametrize(
+    ("one", "other"),
+    [
+        ("Contract: works; Threshold: £5,372,609", "Contract: cleaning; Threshold: £663,540"),
+        ("Works, all sectors - £4,322,012", "Services, all sectors - £328,352"),
+        # A row that lost its heading says nothing about what its figure is for
+        ("- £66,672", "- £111,676"),
+        ("- £66,672", "The limit for small lots is £62,842."),
+    ],
+)
+def test_a_row_of_a_table_is_compared_with_the_same_row_only(one, other):
+    assert related(one, other) == "unclear"
+
+
+def test_a_unit_is_not_a_subject():
+    """Both sentences have "working days" and nothing else in common."""
+    assert (
+        related("The review takes up to 15 working days.", "We have 10 working days to send a reply.")
+        == "unclear"
+    )
+    # "Before" is no subject either
+    assert related("The buyer reads our reports 6 days before closing.", "Send questions 9 days before closing.") == "unclear"  # fmt: skip
+
+
+def test_what_a_document_says_about_its_own_place_in_the_line_is_not_compared():
+    a = statement("This note replaces note 3 from 1 April 2024.", title="Note 4")
+    b = statement("This note replaces note 4 from 1 April 2025.", title="Note 9", document=2)
+    assert label(a, b, 0.95, NAMES, lambda *_: False, replaced=True)[0] == "unclear"
+
+
+def test_an_average_and_a_limit_for_each_case_can_both_be_true():
+    average = "We pay suppliers within an average of 40 days."
+    assert related("We pay suppliers within 60 days.", average) == "different scope"
+    assert related("We pay suppliers within an average of 55 days.", average) == "real conflict"
+
+
+def test_a_document_and_the_one_it_replaced_are_about_the_same_thing():
+    """Each names its own first year, and one publisher wrote both. The day decides which one applies."""
+    one = statement(
+        "From 2024 we pay each supplier within 60 days.", kind="duration", title="Note 4", publisher=7
+    )
+    other = statement(
+        "From 2025 we pay each supplier within 45 days.",
+        kind="duration",
+        title="Note 9",
+        publisher=7,
+        document=2,
+    )
+    never = lambda *_: False  # noqa: E731
+    assert label(one, other, 0.9, NAMES, never)[0] == "different scope"
+    assert label(one, other, 0.9, NAMES, never, replaced=True)[0] == "real conflict"
+
+
+def test_a_sentence_is_compared_with_its_counterpart_and_not_with_the_neighbour_of_it():
+    """The new version gives 30 days to central bodies, as the old one did. The 90 days are for somebody else."""
+    old = [statement(f"{who} bodies publish within {n} days.") for who, n in (("Central", 30), ("Local", 90))]
+    new = [
+        statement(f"{who} bodies publish within {n} days.", document=2)
+        for who, n in (("Central", 30), ("Local", 60))
+    ]
+    # Central, Local, Central, Local: near to each other, and nearest to their own counterpart
+    vectors = np.array([[1, 0], [0.9, 0.436], [1, 0.01], [0.9, 0.43]], dtype=np.float32)
+    vectors /= np.linalg.norm(vectors, axis=1, keepdims=True)
+    assert [pair[:2] for pair in near([*old, *new], vectors, [0, 1, 2, 3])] == [(0, 2), (1, 3)]
+
+
+def test_two_versions_that_changed_a_rule():
+    version = {"document": 1, "title": "Payment terms"}
+    assert related(PAY.format(60), PAY.format(45), **version) == "real conflict"
+    assert related(PAY.format(60), "The buyer reviews this policy every two years.", **version) == "unclear"
 
 
 def test_months_and_the_name_of_a_speaker_are_not_the_subject():
@@ -106,17 +188,35 @@ ON = date(2026, 12, 23)
 
 
 @pytest.mark.parametrize(
-    ("label", "states", "same_document", "shown"),
+    ("label", "states", "one_line", "shown"),
     [
         ("real conflict", ("current", "unknown"), False, "real conflict"),
         ("real conflict", ("current", "replaced"), False, "replaced"),
-        ("different scope", ("draft", "current"), False, "not in force yet"),
+        # Two different cases stay two cases when one of them has ended
+        ("different scope", ("draft", "current"), False, "different scope"),
+        ("different scope", ("replaced", "current"), False, "different scope"),
+        ("different scope", ("replaced", "current"), True, "replaced"),
         ("real conflict", ("not yet in force", "current"), False, "not in force yet"),
         ("same meaning", ("replaced", "current"), False, "same meaning"),
-        # What the rules left open stays open. Only two versions of one document are surely about the same thing.
         ("unclear", ("replaced", "current"), False, "unclear"),
-        ("unclear", ("replaced", "current"), True, "replaced"),
+        ("unclear", ("replaced", "current"), True, "unclear"),
     ],
 )
-def test_the_label_on_a_day(label, states, same_document, shown):
-    assert on_the_day(label, "r", *states, same_document=same_document)[0] == shown
+def test_the_label_on_a_day(label, states, one_line, shown):
+    assert on_the_day(label, "r", *states, one_line=one_line)[0] == shown
+
+
+@pytest.mark.parametrize(
+    ("one", "other", "same"),
+    [
+        ("Insurance certificate 2025", "Insurance certificate 2026", True),
+        ("Insurance certificate 2025 to 2026", "Insurance certificate 2026 to 2027", True),
+        # Each of these covers its own months, and a later one does not replace an earlier one
+        ("Payment record, January to June 2024", "Payment record, January to June 2026", False),
+        ("Payment policy", "Payment policy, draft of version 4", True),
+        ("Site report: Harbour, May 2026", "Site report: Mill Lane, May 2026", False),
+        ("Note 04/11: Yearly figures", "Note 08/13: Yearly figures", False),
+    ],
+)
+def test_two_editions_of_one_paper(one, other, same):
+    assert editions(one, other) == same

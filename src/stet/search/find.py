@@ -51,6 +51,8 @@ class Hit:
     # The first day of what replaced this version, and its name: a later version, or a document with a confirmed link
     replaced_from: date | None = None
     replaced_by: str | None = None
+    # A document with a confirmed link replaced it, does not say when, and is in use today
+    replaced_already: bool = False
     # The day from which this version says that it replaces another document
     replaces_from: date | None = None
     # A document that says it replaces this one, when that is not confirmed. It changes no date.
@@ -93,7 +95,10 @@ DETAILS_SQL = """
 SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.ordinal, p.body, p.context,
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
        v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,
-       r.from_day AS replaced_from, r.title AS replaced_by, b.from_day AS replaces_from, c.title AS replaced_claim
+       r.from_day AS replaced_from, r.title AS replaced_by, b.from_day AS replaces_from, c.title AS replaced_claim,
+       EXISTS (SELECT 1 FROM stet.replacements k JOIN stet.document_versions n ON n.document_id = k.from_document
+               WHERE k.to_document = d.id AND k.confirmed AND k.from_day IS NULL
+                 AND n.publisher_status IN ('current', 'out of date')) AS replaced_already
 FROM stet.passages p
 JOIN stet.document_versions v ON v.id = p.version_id
 JOIN stet.documents d ON d.id = v.document_id
