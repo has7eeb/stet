@@ -110,7 +110,7 @@ def test_the_day_comes_from_the_request_then_the_question_then_today(ask, ladder
 def test_every_source_says_why_it_applies_or_not(ask, ladder):
     reasons = {s.version: (s.status, s.reason) for s in ask("ladder limit").sources if s.document == "rule"}
     assert reasons == {
-        "v1": ("replaced", "This ended on 30 June 2025, so it does not apply today."),
+        "v1": ("replaced", "This ended on 30 June 2025 and was replaced by v2, so it does not apply today."),
         "v2": ("current", "This applies from 1 July 2025."),
     }
 

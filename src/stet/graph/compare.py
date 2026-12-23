@@ -61,6 +61,7 @@ AVERAGE = re.compile(r"\baverage\b", re.I)
 REPLACES = re.compile(r"\b(?:replaces|supersedes)\b", re.I)
 CALENDAR = {*MONTHS, "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
 OPEN = "The rules cannot tell whether both answer the same question."
+BOTH = "Both seem to apply and they give different figures."
 
 
 class Statement(NamedTuple):
@@ -261,7 +262,7 @@ def label(
             return "different scope", "One gives the least and the other the most, so both can be true."
     if a.publisher is not None and a.publisher == b.publisher:
         return "unclear", "One publisher wrote both. Its own dates and notes tell which one applies."
-    return "real conflict", "Both seem to apply and they give different figures."
+    return "real conflict", BOTH
 
 
 def on_the_day(
@@ -280,7 +281,8 @@ def on_the_day(
         return "replaced", "One of the two no longer applies."
     if not started and label in ("replaced", "real conflict"):
         return "not in force yet", "One of the two figures counts only from a later day."
-    if label == "real conflict" and "unknown" in states:
+    # Only the reason of the rules claims that both apply. The reason of a judge stays.
+    if reason == BOTH and "unknown" in states:
         return label, "They give different figures, and one of the two does not say when it applies."
     return label, reason
 
