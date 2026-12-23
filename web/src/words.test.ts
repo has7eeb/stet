@@ -7,6 +7,7 @@ const answer = (part: Partial<Answer>): Answer => ({
   state: "answered",
   why: null,
   lines: [],
+  left_open: "",
   on: "2026-12-22",
   closest: [],
   disagreements: [],
@@ -126,6 +127,16 @@ describe("messages", () => {
     expect(message(answer({ state: "not in the documents" }))).toContain("passages that were read do not answer");
     expect(message(answer({ state: "answered in part" }))).toContain("passages that were read answer only part");
     expect(message(answer({ state: "answered in part", removed: { "no quote": 1 } }))).toContain("did not pass the check");
+  });
+  it("says what was read and what stays open", () => {
+    const sources = [{ document: "a" }, { document: "a" }, { document: "b" }] as Source[];
+    expect(message(answer({ state: "not in the documents", sources }))).toContain("Stet read 3 passages from 2 documents.");
+    expect(message(answer({ state: "passages only", why: "limit", sources: sources.slice(0, 1) }))).toContain(
+      "Stet read 1 passage from 1 document.",
+    );
+    expect(message(answer({ state: "answered in part", left_open: "who signs them", sources }))).toContain(
+      "Still open: “who signs them”.",
+    );
   });
   it("explains each removed sentence", () => {
     expect(removed(answer({ removed: { "quote not found": 1, "no quote": 2 } }))).toEqual([

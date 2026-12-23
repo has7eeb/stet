@@ -44,6 +44,8 @@ class Row(BaseModel):
     # The words of the document that the page shows as the proof of each sentence, and the lines that limit it
     quoted: list[list[str]] = []
     limits: list[list[str]] = []
+    # The words of the question that the model called open
+    left_open: str = ""
     marks: dict[str, bool]
     removed: dict[str, int]
     second_check: str
@@ -151,6 +153,7 @@ def row(question: Question, path: Way, answer: Answer, calls: int, micros: int) 
         ],
         quoted=[[sources[q.source].text[q.start : q.end] for q in line.quotes] for line in answer.lines],
         limits=[[limit.text for limit in line.limits] for line in answer.lines],
+        left_open=answer.left_open,
         marks=marks(question, answer),
         removed=answer.removed,
         second_check=answer.second_check,
@@ -177,10 +180,12 @@ def summary(rows: list[Row]) -> dict:
         asked.update(r.marks.keys())
         yes.update(name for name, value in r.marks.items() if value)
     steps = [len(r.steps) for r in rows if r.investigation]
+    there = [r for r in rows if "quotes the right document and version" in r.marks]
     return {
         "questions": len(rows),
         "states": dict(Counter(r.state for r in rows)),
         **{name: f"{yes[name]} of {n}" for name, n in asked.items()},
+        "says so although the file has an answer": f"{sum(r.state == 'not in the documents' for r in there)} of {len(there)}",
         "sentences shown": sum(len(r.claims) for r in rows),
         "sentences removed": dict(sum((Counter(r.removed) for r in rows), Counter()).most_common()),
         "questions with an investigation": len(steps),

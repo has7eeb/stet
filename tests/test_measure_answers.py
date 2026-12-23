@@ -131,6 +131,14 @@ def test_the_judge_reads_the_whole_passage_and_not_only_the_quote(ask, owner):  
     assert limit in row.claims[0].sources[0][1]
 
 
+def test_it_counts_both_ways_of_being_wrong_about_no_answer(ask, ladder):  # noqa: F811
+    none = ask("ladder limit", Model(covers="none"))
+    there, not_there = question(right=[Right("rule", "v2", "x")]), question(expect="not found")
+    figures = summary([answers.row(q, "simple", none, 1, 1) for q in (there, there, not_there)])
+    assert figures["says that there is no answer"] == "1 of 1"
+    assert figures["says so although the file has an answer"] == "2 of 2"
+
+
 def test_the_comparison_names_the_questions(ask, ladder):  # noqa: F811
     good = answers.row(question(), "simple", ask("ladder limit", Model((NEW, 1, "The ladder limit is 4 metres"))), 1, 1)  # fmt: skip
     bad = answers.row(question(), "simple", ask("ladder limit"), 1, 1)

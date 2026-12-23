@@ -17,11 +17,10 @@ class Model:
 
     name = "pretend"
 
-    def __init__(self, *statements, covers="all", problem=None):
+    def __init__(self, *statements, covers="all", problem=None, left_open=""):
         items = [{"text": t, "quotes": [{"passage": p, "words": w}]} for t, p, w in statements]
-        self.reply = Reply(
-            None if problem else Draft.model_validate({"covers": covers, "statements": items}), problem
-        )
+        draft = {"covers": covers, "left_open": left_open, "statements": items}
+        self.reply = Reply(None if problem else Draft.model_validate(draft), problem)
         self.prompts = []
 
     def write(self, question_id, instructions, prompt, shape, bounds=None):
@@ -265,6 +264,25 @@ def test_the_database_is_free_while_the_models_work(pool, owner, searchable):  #
 
 def test_a_partial_draft_is_never_called_a_full_answer(ask):
     assert ask(INVOICE, Model(GOOD, covers="part")).state == "answered in part"
+
+
+@pytest.mark.parametrize(
+    ("said", "shown", "state"),
+    [
+        ("who  Signs them", "who signs them", "answered in part"),
+        ("", "", "answered"),
+        # Only the reader's own words are repeated, so a document cannot speak here and nothing hidden is named
+        ("the board approved a plan", "", "answered"),
+        ("igns the", "", "answered"),
+    ],
+)
+def test_it_says_which_words_of_the_question_stay_open(ask, said, shown, state):
+    answer = ask("invoice terms, and who signs them?", Model(GOOD, left_open=said))
+    assert (answer.left_open, answer.state) == (shown, state)
+
+
+def test_nothing_is_called_open_when_there_is_no_answer_at_all(ask):
+    assert ask(INVOICE, Model(covers="none", left_open="terms")).left_open == ""
 
 
 @pytest.mark.parametrize(

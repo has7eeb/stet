@@ -67,15 +67,22 @@ const WHY: Record<NonNullable<Answer["why"]>, string> = {
     `An answer was written, but no sentence passed the check, so it is not shown. ${CLOSEST}`,
 };
 
+const count = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`;
+
 export function message(answer: Answer): string | null {
   if (!answer.sources.length) return "This person cannot open any documents here, so there was nothing to search.";
-  if (answer.state === "answered in part")
-    return Object.keys(answer.removed).length
+  if (answer.state === "answered in part") {
+    const why = Object.keys(answer.removed).length
       ? "This answer is not complete, because some of it did not pass the check."
       : "The passages that were read answer only part of the question.";
-  if (answer.state === "not in the documents")
-    return "The passages that were read do not answer this question. These are the closest sentences in them.";
-  return answer.why && WHY[answer.why];
+    return answer.left_open ? `${why} Still open: “${answer.left_open}”.` : why;
+  }
+  const text =
+    answer.state === "not in the documents"
+      ? "The passages that were read do not answer this question. These are the closest sentences in them."
+      : answer.why && WHY[answer.why];
+  const documents = new Set(answer.sources.map((s) => s.document)).size;
+  return text && `${text} Stet read ${count(answer.sources.length, "passage")} from ${count(documents, "document")}.`;
 }
 
 const REMOVED: Record<string, string> = {

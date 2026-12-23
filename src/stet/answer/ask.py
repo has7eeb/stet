@@ -8,6 +8,7 @@ passages, and the answer is written and checked again in the same way.
 import hashlib
 import json
 import logging
+import re
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -61,7 +62,7 @@ STEPS_END = 35.0
 LAST = Bounds(seconds=12.0)
 # The longest prompt for an answer, in bytes, and the most that a call with it can cost, in millionths of a dollar. An
 # investigation leaves this much. tests/test_investigate.py works it out from the real prices.
-LONGEST, FOR_THE_ANSWER = 24_000, 4_000
+LONGEST, FOR_THE_ANSWER = 24_000, 4_100
 
 
 class Limit(BaseModel):
@@ -91,6 +92,8 @@ class Answer(BaseModel):
     # The day that the answer is about
     on: date
     lines: list[Line] = []
+    # The words of the question that the answer leaves open, when the model has named them
+    left_open: str = ""
     # The sentence in each of the first passages that is closest to the question. Only used when there are no lines.
     closest: list[Quote] = []
     sources: list[Source]
@@ -391,8 +394,9 @@ class Ask:
         removed = Counter(r.reason for r in checked.removed) + Counter(filter(None, refused))
         # What no longer applies, or does not yet, is no full answer, whatever the model says
         applies = any(sources[q.source].status not in DOES_NOT_APPLY for line in lines for q in line.quotes)
+        left_open = _own_words(asked.question, draft.left_open) if lines else ""
         if lines:
-            whole = draft.covers == "all" and applies and not removed
+            whole = draft.covers == "all" and not left_open and applies and not removed
             state, why = ("answered" if whole else "answered in part"), None
         elif removed:
             state, why = "passages only", "nothing passed the check"
@@ -406,6 +410,7 @@ class Ask:
             "state": state,
             "why": why,
             "lines": lines,
+            "left_open": left_open,
             "removed": dict(removed),
             "second_check": "off" if judged is None else "done",
         }
@@ -445,6 +450,12 @@ class Ask:
             if n not in best or scores[i] > scores[best[n]]:
                 best[n] = i
         return [quote(sources, *spans[i]) for i in best.values()]
+
+
+def _own_words(question: str, words: str) -> str:
+    """These words as they stand in the question, or nothing. So no other text can be shown as a part of it."""
+    found = re.search(rf"(?<!\w){r'\s+'.join(map(re.escape, words.split()))}(?!\w)", question, re.I)
+    return found[0] if found and words.strip() else ""
 
 
 def _shown(answer: Answer) -> list[Quote]:

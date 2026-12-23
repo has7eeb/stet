@@ -5,6 +5,7 @@ export interface Answer {
   why: "switched off" | "limit" | "unavailable" | "unusable" | "not checked" | "nothing passed the check" | null;
   on: string;
   lines: Line[];
+  left_open: string;
   closest: Quote[];
   sources: Source[];
   disagreements: Disagreement[];

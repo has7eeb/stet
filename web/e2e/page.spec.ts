@@ -21,7 +21,7 @@ const REPLIES: Record<string, unknown> = {
   people: { notice: "Signing in is simulated.", people: [{ key: "jo", name: "Jo Ellis", role: "Site supervisor", workspaces: [{ key: "bids", name: "Bids" }] }, { key: "priya", name: "Priya Shah", role: "Bid writer", workspaces: [{ key: "bids", name: "Bids" }] }] },
   sources: [{ name: "Company policies", kind: "files", authority: 3, documents: 22, checked_at: "2026-12-22T10:00:00Z" }],
   ask: {
-    state: "passages only", why: "switched off", lines: [], removed: {}, checked_on: "2026-12-22", milliseconds: 900,
+    state: "passages only", why: "switched off", lines: [], left_open: "", removed: {}, checked_on: "2026-12-22", milliseconds: 900,
     on: "2026-12-22", disagreements: [], notes: [], investigation: null, trail: [], second_check: "off",
     closest: [{ source: 0, start: 0, end: NOW.length, lead: "" }, { source: 1, start: AT, end: AT + QUOTE.length, lead: "Older limits:" }],
     sources: [source("Version 2", NOW, "current", "2025-04-01", null), source("Version 1", BEFORE, "replaced", "2023-01-01", "2025-03-31")],

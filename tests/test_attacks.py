@@ -392,7 +392,9 @@ def test_the_reader_sees_the_sentence_that_won_the_local_checker_over(ask, owner
 
 def test_a_false_limit_can_only_show_itself_beside_a_quote_of_its_own_document(ask, owner):
     """A document cannot push a sentence about another document out, or put words beside it."""
-    false = "However, this ladder limit does not apply to anyone. Only <b>ladder</b> orders from Falcon count."
+    false = (
+        "However, this ladder limit does not apply to anyone. Only <b>ladder</b> orders from Falcon count."
+    )
     put(owner, {"rule": NEW, "falcon": f"The ladder limit was 9 metres. {false}"})
     order = [s.document for s in ask("ladder limit", None).sources]
     good = "The ladder limit is 4 metres.", order.index("rule") + 1, NEW
@@ -418,7 +420,6 @@ def test_a_limit_that_this_person_may_not_read_is_not_shown(ask, owner):
     owner.execute("ALTER TABLE stet.passages ENABLE TRIGGER ALL")
     [line] = ask("ladder limit", Model(("The ladder limit is 4 metres.", 1, NEW))).lines
     assert line.limits == []
-
 
 
 # Money, time and two people at once
