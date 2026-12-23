@@ -230,6 +230,14 @@ def test_a_prompt_is_never_longer_than_the_money_that_was_kept_back_for_it(ask, 
     assert 0 < len(sent["disagreements"]) < len(answer.disagreements)
 
 
+def test_a_prompt_that_cannot_be_made_short_enough_is_not_sent(ask, ladder, monkeypatch):
+    monkeypatch.setattr("stet.answer.ask.LONGEST", 500)
+    model = Model((NEW, 1, NEW))
+    answer = ask("ladder limit", model)
+    assert (answer.state, answer.why, model.prompts) == ("passages only", "unusable", [])
+    assert answer.closest
+
+
 # Saved answers
 GOOD = ("Invoices are paid in 60 days.", 1, "Our standard terms are 60 days")
 
