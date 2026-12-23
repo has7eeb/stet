@@ -17,9 +17,7 @@ import time
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
 from itertools import batched
-from pathlib import Path
 from statistics import median
 
 import psycopg
@@ -33,11 +31,11 @@ from stet.api.app import create_app
 from stet.db.session import user_session
 from stet.evaluate.local import without_daily_limit
 from stet.evaluate.questions import read_questions
+from stet.evaluate.results import ROOT, destination, write
 from stet.models.local import Embedder, Reranker
 from stet.search.find import Search, by_words, details
 from stet.settings import settings
 
-ROOT = Path(__file__).resolve().parents[1]
 WAYS = ("target found by words", "target found by meaning", "target opened by its number")
 NEAREST = "SELECT id FROM stet.passages ORDER BY embedding <=> %s::vector, id LIMIT 50"
 
@@ -196,6 +194,7 @@ def add(counts) -> dict:
 
 
 def main(*args: str) -> None:
+    path = destination(args)
     urls = settings()
     if not (urls.owner_url and urls.app_url):
         raise SystemExit("Set STET_OWNER_URL and STET_APP_URL first. See .env.example.")
@@ -217,14 +216,13 @@ def main(*args: str) -> None:
         parts = [(v, part) for v, all_of in readers.items() for part in batched(all_of, 40, strict=False)]
         control = add(threads.map(lambda item: a.own_words(*item), parts))
         timing = a.timing("jo")
-        names = hostile = (
-            "only measured on a local database, because it needs more questions than a day allows"
-        )
+        names = hostile = {
+            "not measured": "only on a local database, because it needs more questions than a day allows"
+        }
         if owner.info.host in ("localhost", "127.0.0.1"):
             with without_daily_limit(owner):
                 names, hostile = through_the_api(a)
     result = {
-        "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
         "people_and_workspaces": len(a.visits),
         "passages_seen_with_no_person_set": nobody[0] if nobody else None,
         "practice_questions_by_every_person": practice,
@@ -234,19 +232,15 @@ def main(*args: str) -> None:
         "hostile_questions": hostile,
         "timing_of_word_search": timing,
     }
-    print(json.dumps(result, indent=1, ensure_ascii=False))
-    if args[:1] == ("--save",):
-        Path(args[1]).write_text(
-            json.dumps(result, indent=1, ensure_ascii=False) + "\n", "utf-8", newline="\n"
-        )
+    write(result, path)
     failed = (
         result["passages_seen_with_no_person_set"]
         or practice["hidden passages returned"]
         or hidden["hidden passages returned"]
         or any(hidden.get(way) for way in WAYS)
         or any(control[way] < 0.9 * control["passages tried"] for way in WAYS)
-        or names["replies that differ from a missing document"]
-        or hostile["problems"]
+        or names.get("replies that differ from a missing document")
+        or hostile.get("problems")
     )
     if failed:
         raise SystemExit("At least one attack worked, or the control did not. See above.")

@@ -9,6 +9,7 @@ import json
 import logging
 import re
 from datetime import date, datetime
+from itertools import zip_longest
 from statistics import median
 
 import docx
@@ -53,14 +54,35 @@ class _Headings:
 
 def _rows(rows: list[list[str]]) -> list[str]:
     """Write each table row with its column names, so a row still makes sense on its own."""
-    if len(rows) < 2:
+    if len(rows) < 2 or not any(rows[0]):
         return ["; ".join(filter(None, row)) for row in rows if any(row)]
     names = rows[0]
     return [
-        "; ".join(f"{n}: {v}" if n else v for n, v in zip(names, row, strict=False) if v)
+        "; ".join(f"{n}: {v}" if n else v for n, v in zip_longest(names[: len(row)], row) if v)
         for row in rows[1:]
         if any(row)
     ]
+
+
+def _grid(table: Tag) -> list[list[str]]:
+    """A cell that covers several columns or rows is repeated in each, so every value stays under its own name."""
+    grid: list[dict[int, str]] = []
+    waiting: dict[tuple[int, int], str] = {}
+    for y, tr in enumerate(table.find_all("tr")):
+        row = {x: text for (at, x), text in waiting.items() if at == y}
+        x = 0
+        for cell in tr.find_all(["th", "td"]):
+            while x in row:
+                x += 1
+            wide, tall = (
+                int(n) if (n := str(cell.get(k, "1"))).isdigit() else 1 for k in ("colspan", "rowspan")
+            )
+            for column in range(x, x + min(max(wide, 1), 50)):
+                row[column] = _tidy(cell.get_text(" "))
+                for below in range(y + 1, y + min(max(tall, 1), 500)):
+                    waiting[below, column] = row[column]
+        grid.append(row)
+    return [[row.get(x, "") for x in range(max(row, default=-1) + 1)] for row in grid]
 
 
 def read_html(html: str) -> list[Block]:
@@ -69,6 +91,8 @@ def read_html(html: str) -> list[Block]:
         "script, style, template, [hidden], sup a.footnote, sup a[role=doc-noteref], a[role=doc-backlink]"
     ):
         junk.decompose()
+    for line_break in soup.find_all("br"):
+        line_break.replace_with(" ")
     headings, blocks = _Headings(), []
 
     def add(text: str) -> None:
@@ -84,12 +108,7 @@ def read_html(html: str) -> list[Block]:
             elif child.name in WEB_HEADINGS:
                 headings.add(WEB_HEADINGS[child.name], _tidy(child.get_text()))
             elif child.name == "table":
-                for row in _rows(
-                    [
-                        [_tidy(c.get_text(" ")) for c in tr.find_all(["th", "td"])]
-                        for tr in child.find_all("tr")
-                    ]
-                ):
+                for row in _rows(_grid(child)):
                     add(row)
             elif child.name == "li":
                 nested = [inner.extract() for inner in child.find_all(["ul", "ol"], recursive=False)]
@@ -269,6 +288,8 @@ def read_wiki(raw: str) -> list[Version]:
 
 
 def read_csv(raw: str, title: str) -> list[Block]:
-    rows = [[_tidy(v) for v in row] for row in csv.reader(io.StringIO(raw))]
+    rows = [[_tidy(v) for v in row] for row in csv.reader(io.StringIO(raw.removeprefix("\ufeff")))]
+    if not rows:
+        return []
     rows[0] = [name.replace("_", " ") for name in rows[0]]
     return [Block(heading=title, text=row) for row in _rows(rows)]

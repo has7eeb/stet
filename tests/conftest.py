@@ -9,7 +9,7 @@ from psycopg_pool import ConnectionPool
 from stet.db.migrate import migrate
 
 SERVER = os.environ.get("STET_TEST_SERVER", "postgresql://stet_owner:local-owner-only@127.0.0.1:54329")
-# Each run (and each parallel run) gets its own database, so runs never disturb each other.
+# Each run (and each parallel run) gets its own database, so runs never see each other's rows.
 NAME = f"stet_test_{os.getpid()}"
 APP_PASSWORD = "local-app-only"
 
@@ -24,7 +24,10 @@ def owner_url():
     _admin(f'CREATE DATABASE "{NAME}"')
     url = f"{SERVER}/{NAME}"
     try:
-        migrate(url, app_password=APP_PASSWORD)
+        # Logins belong to the whole server and not to one database, so two runs at once must take turns here
+        with psycopg.connect(f"{SERVER}/postgres") as turn:
+            turn.execute("SELECT pg_advisory_xact_lock(hashtext('stet-test-logins'))")
+            migrate(url, app_password=APP_PASSWORD)
         yield url
     finally:
         _admin(f'DROP DATABASE "{NAME}" WITH (FORCE)')

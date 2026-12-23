@@ -53,7 +53,6 @@ class Hit:
 @dataclass
 class Found:
     kept: list[Hit]
-    considered: int = 0
     milliseconds: dict[str, int] = field(default_factory=dict)
 
 
@@ -146,4 +145,4 @@ class Search:
             scores = self._reranker.score(question, [f"{h.context}\n{h.body}" for h in hits])
             hits = [hits[i] for i in (-scores).argsort(kind="stable")]
         times["reranking"] = round((clock() - start) * 1000)
-        return Found(hits[:keep], len(set(words) | set(meaning)), times)
+        return Found(hits[:keep], times)

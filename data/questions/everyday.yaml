@@ -1,0 +1,12 @@
+# Ten questions in everyday words, written by an independent reviewer after the search was finished. They avoid the words
+# that the documents use. Nothing in Phase 2 was chosen or changed because of them. In Phase 3 they are practice questions.
+- {id: E01, who: jo, kind: everyday, ask: "Am I allowed to take the work van to the beach on Saturday?", right: ["vehicle-policy | Version 3 | You may not use it at weekends without written approval"]}
+- {id: E02, who: priya, kind: everyday, ask: "A cleaning firm that wants our subcontract sent me a £20 bottle of wine. Can I keep it?", right: ["gifts-and-hospitality-policy | Version 2 | Never accept a gift of any value from a company that is bidding for work with us"]}
+- {id: E03, who: priya, kind: everyday, ask: "Who answers the phones if the Leeds office burns down?", right: ["business-continuity-plan | Version 5 | calls move to the Bristol depot within 30 minutes", "control-room | | Bristol takes the calls"]}
+- {id: E04, who: priya, kind: everyday, ask: "Why did we lose marks in the school kitchens competition?", right: ["school-kitchens-lessons | | We lost seven points on social value"]}
+- {id: E05, who: priya, kind: everyday, ask: "What is the smallest profit we normally accept on a job?", right: ["email-margin | | The normal minimum of 6%"]}
+- {id: E06, who: priya, kind: everyday, ask: "What vetting do our people need before they set foot in the college?", right: ["eastgate-college-contract | | enhanced background check before the first visit"]}
+- {id: E07, who: jo, in: hr, kind: everyday, ask: "I feel too ill to come in tomorrow. When do I have to phone?", right: ["sickness-policy | Version 3 | at least one hour before your shift starts"]}
+- {id: E08, who: jo, in: hr, kind: everyday, ask: "Can my boss say no if I need time off to look after my elderly mum?", right: ["govuk-employment/carers-leave | | Employers cannot refuse a carer’s leave request"]}
+- {id: E09, who: jo, kind: everyday, ask: "How long does a buyer have to publish a notice after a supplier breaks its contract?", right: ["govuk-procurement/guidance-contract-performance-notices* | | within 30 days of the day on which section 71(5) first applies"]}
+- {id: E10, who: jo, kind: everyday, ask: "Can a council keep its small contracts for local firms only?", right: ["govuk-procurement/* | | Reserve the procurement by supplier location"]}

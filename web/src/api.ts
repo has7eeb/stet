@@ -15,9 +15,10 @@ async function call<T>(path: string, options?: RequestInit): Promise<T> {
     throw new Error("The server cannot be reached. Check your connection and try again.");
   }
   if (reply.ok) return reply.json() as Promise<T>;
-  if (reply.status === 429) {
+  if (reply.status === 429 || reply.status === 503) {
+    // Only the reason that Stet itself gives is shown. The host uses the same numbers when every place is taken.
     const { detail } = (await reply.json().catch(() => ({}))) as { detail?: string };
-    throw new Error(detail ?? "The limit for today has been reached. Please try again tomorrow.");
+    throw new Error(detail ?? "The server is busy. Please try again in a moment.");
   }
   if (reply.status === 404) throw new Error("There is nothing here that this person can open.");
   if (reply.status === 422) throw new Error("Write a question of 3 to 300 characters, on one line.");

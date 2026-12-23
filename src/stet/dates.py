@@ -13,7 +13,8 @@ def status(
     valid_to: date | None = None,
     publisher_status: str | None = None,
 ) -> Status:
-    """Dates come before the publisher's label. With neither, the honest answer is 'unknown'."""
+    """A draft or a version marked as out of date never counts as current, whatever its dates say. Then the dates
+    decide, then the publisher's label. With none of these, the honest answer is 'unknown'."""
     if publisher_status == "draft":
         return "draft"
     if valid_from and valid_from > on:

@@ -14,7 +14,7 @@ Prices were checked on 22 December 2026 at £1 = $1.2786, with 20% tax added. Ch
 
 ## The limits, from the inside out
 
-1. **In the database:** 30 cents a day, 4 dollars a month, 20 questions a day for one visitor, 200 a day in total. The server cannot change these.
+1. **In the database:** 30 cents a day, 4 dollars a month, 20 questions a day for one visitor, 200 a day in total. The server cannot change the limits. It does report the cost of each call itself, so the next limit matters: it does not trust the server.
 2. **In the Claude Console:** a monthly limit of 4 dollars, and no automatic top-up. When the credit is gone, calls fail and people see passages only.
 3. **In Google Cloud:** a limit of one instance for the whole service, no minimum instance, and a spend cap. Cloud Run can go above the limit for a short time, and a Google cap can take some time to act and covers only the services it names. It is the last line and not the first.
 

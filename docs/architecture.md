@@ -102,9 +102,10 @@ The access group is repeated on versions and passages, and it is part of the for
 |---|---|---|
 | Browser to server | Someone sends another role or group | The API accepts only a person's name from the demo list. Extra fields are refused |
 | Server to database | A query forgets the access rule | The rule is in the database. No person set means no rows. A server with a login that the rules do not bind refuses to start |
+| Login of the server | Someone steals the login `stet_app` | It can only read, but it can name any person, so it could read every document. Keep it in the secret store of the host. A company would need sign-in that the database can check for itself |
 | Sign-in to server | The server names the wrong person | The database believes the server about who is asking, so this step must be right. In this demonstration it accepts demo people only. Real use needs real sign-in here |
 | Document to model | A document contains "ignore your instructions" | The text is sent as data. The model has no tools. A sentence still needs an exact quote, with its document named beside it |
-| Model to page | An invented quote, number or verdict | Code checks each one and removes the sentence. The page shows text only, never HTML or links from the model |
+| Model to page | An invented quote, number, name or verdict | Code checks each one and removes the sentence. Some mistakes get through, so the whole source sentence stands beside it. The page shows text only, never HTML or links from the model |
 | Visitor to budget | Someone asks thousands of questions | 20 questions a day for one visitor, 200 in total, 30 cents a day and 4 dollars a month, all held in the database |
 
 ## The code

@@ -1,6 +1,6 @@
 # Stet
 
-An Enterprise Knowledge Intelligence System. It answers a question for a given person, checks which versions apply today, shows the exact words behind each statement, and says so when the evidence is old or missing.
+An Enterprise Knowledge Intelligence System. It answers a question for a given person, checks which versions apply today, shows the exact words behind each statement, and says so when the evidence is old. With a writing model it also says when the documents do not answer the question.
 
 "Stet" is a proofreader's mark. It means "let it stand".
 
@@ -12,7 +12,7 @@ Companies keep the same rule in many places: a policy, last year's copy of it, a
 
 1. **It never shows a document that the person may not open.** The database enforces this, not the code around it.
 2. **It says when a version stopped applying**, and shows it apart from the current one.
-3. **It checks every quote.** Ordinary code looks for the quote in the document, word for word, and compares the numbers, units and "not" in the sentence with it. A sentence that fails is removed. The code cannot tell whether a sentence understood its quote, so the quote always stands beside it.
+3. **It checks every quote.** Ordinary code looks for the quote in the document, word for word. It then compares the numbers, units, names, limits and "not" in the sentence with it, and removes a sentence that fails. The code cannot tell whether a sentence understood its source, and some mistakes get through ([known gaps](docs/evaluation.md#what-the-checker-does-not-catch)). So the whole source sentence always stands beside it.
 4. **It gives no verdict that no document gives.** It will not say "you comply".
 
 ## How it works
@@ -33,6 +33,7 @@ Everything is in one PostgreSQL database with row-level security. The search mod
 - The government documents are real and used under the Open Government Licence.
 - The company, Halvenstow, its people and its documents are invented.
 - Choosing a person is simulated. There is no sign-in. The access rules behind it are real.
+- The writing model is off until someone adds a paid key, so answers written by a model have not been measured yet. Without it the page shows the closest sentences. It then cannot say that the documents do not answer a question.
 - AI coding tools were used to build this project, with a person directing the design and approving each phase.
 
 ## Run it
@@ -60,6 +61,7 @@ Then open http://127.0.0.1:8000. The first load turns 9,000 passages into vector
 ```sh
 uv run pytest
 uv run python -m stet.evaluate.run practice
+uv run python -m stet.evaluate.run everyday
 uv run python scripts/measure_citations.py practice
 uv run python scripts/attack.py
 ```

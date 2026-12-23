@@ -21,7 +21,7 @@ def _read_file(path: Path, title: str) -> list[Block] | list[Version]:
     if name.endswith(".wiki.json"):
         versions = readers.read_wiki(path.read_text("utf-8"))
         for old in versions[:-1]:
-            old.publisher_status = "out of date"
+            old.publisher_status, old.publisher_note = "out of date", "Replaced by a later edit"
         return versions
     if name.endswith(".chat.json"):
         return readers.read_chat(path.read_text("utf-8"))

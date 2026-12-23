@@ -6,6 +6,7 @@ read. The browser can never send a role or an access group.
 
 import hashlib
 import hmac
+import logging
 import secrets
 from collections import defaultdict
 from collections.abc import Callable
@@ -15,6 +16,8 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg import Connection, OperationalError
@@ -26,6 +29,7 @@ from stet.answer.ask import Answer, Ask, TooManyQuestions
 from stet.dates import Status, status
 from stet.db.session import user_session
 
+log = logging.getLogger(__name__)
 NOTICE = "Signing in is simulated. These people are invented, and anyone can choose any of them."
 HEADERS = {
     "Content-Security-Policy": (
@@ -124,6 +128,8 @@ def visitor_code(request: Request, secret: bytes, proxies: int, day: date) -> st
         address = chain[-proxies] if len(chain) >= proxies else address
     try:
         parsed = ip_address(address)
+        # An old address can also be written inside a new one
+        parsed = getattr(parsed, "ipv4_mapped", None) or parsed
         # One home usually has a whole block of version 6 addresses
         address = str(ip_network(f"{parsed}/64", strict=False)) if parsed.version == 6 else str(parsed)
     except ValueError:
@@ -141,6 +147,7 @@ def create_app(
     today: Callable[[], date] = lambda: datetime.now(UTC).date(),
 ) -> FastAPI:
     app = FastAPI(title="Stet", docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(GZipMiddleware, minimum_size=1000)
     code_secret = secret or secrets.token_bytes(32)
 
     @app.middleware("http")
@@ -151,16 +158,29 @@ def create_app(
         ):
             response: Response = JSONResponse({"detail": "The request is too long"}, 413)
         else:
-            response = await call_next(request)
+            try:
+                response = await call_next(request)
+            except Exception:
+                # Answered here, so that even a fault carries the safety headers and gives nothing away
+                log.exception("a request failed")
+                response = JSONResponse({"detail": "Something went wrong"}, 500)
         response.headers.update(HEADERS)
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
+        elif request.url.path.startswith("/assets/") and response.status_code == 200:
+            # The name of each of these files changes with its content
+            response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         return response
 
     @app.exception_handler(OperationalError)
     async def busy(_request: Request, _error: OperationalError) -> Response:
         """No free connection, a query that took too long, or a database that cannot be reached."""
         return JSONResponse({"detail": "Stet is busy. Please try again in a moment."}, 503)
+
+    @app.exception_handler(RequestValidationError)
+    async def wrong_form(_request: Request, _error: RequestValidationError) -> Response:
+        """Does not repeat what was sent. Some of it may not even be possible to write back."""
+        return JSONResponse({"detail": "The request is not in the right form"}, 422)
 
     def identify(person: str, workspace: str | None = None) -> tuple[int, int]:
         """Only demo people can be chosen. Real accounts would need real sign-in."""
@@ -221,7 +241,7 @@ def create_app(
 
     @app.get("/api/documents/{key:path}")
     def document(
-        key: Annotated[str, Field(max_length=300)],
+        key: Annotated[str, Field(max_length=300, pattern=r"^[^\x00-\x1f\x7f]+$")],
         person: Annotated[Key, Query()],
         workspace: Annotated[Key, Query()],
     ) -> DocumentText:

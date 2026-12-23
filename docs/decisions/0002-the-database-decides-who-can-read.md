@@ -12,3 +12,5 @@
 - A file with no access rule is refused when it is loaded. There is no default.
 
 **The limit of this.** The rules decide who can open a passage. They do not stop a person from copying what they are allowed to read, and they do not prove who the person is. In this demonstration signing in is simulated.
+
+**The login of the server must be guarded.** `stet_app` tells the database who is asking, and the database believes it. Someone who steals this login can name any person and read every document, but cannot change one. In a real company the database should check a signed token from the sign-in service itself.

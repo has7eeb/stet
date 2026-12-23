@@ -57,7 +57,10 @@ def test_a_supported_statement_is_kept_with_its_place_in_the_passage():
     result = check(draft("Suppliers are paid in 60 days.", (1, "Our standard terms are 60 days")), SOURCES)
     [kept] = result.kept
     [(source, start, end)] = kept.quotes
-    assert (source, PAY[start:end]) == (0, "Our standard terms are 60 days")
+    assert (source, PAY[start:end]) == (
+        0,
+        "2.1 Our standard terms are 60 days from receipt\nof a valid invoice.",
+    )
     assert not result.removed
 
 
@@ -147,8 +150,10 @@ def test_the_same_quantity_in_another_form_is_proof(text, body):
     assert reasons(draft(text, (1, body)), [("Rules", body)]) == []
 
 
-def test_strange_letters_do_not_stop_the_check():
-    assert reasons(draft("The limit is \u017fix days.", (2, "an average of 45 days"))) == []
+def test_strange_letters_are_refused_and_do_not_stop_the_check():
+    assert reasons(draft("The limit is \u017fix days.", (2, "an average of 45 days"))) == [
+        "letters or links that are not allowed"
+    ]
 
 
 @pytest.mark.parametrize(
@@ -212,3 +217,86 @@ def test_a_not_that_the_sentence_leaves_out_removes_it():
 def test_two_sentences_cannot_share_one_quote():
     text = "The average is 45 days. The supplier is well run."
     assert reasons(draft(text, (2, "an average of 45 days"))) == ["more than one sentence"]
+
+
+CYBER = "Until then we do not have a valid certificate to attach to a bid.\nThe certificate is due again on 14 September 2026."
+LIST = "Staff must not:\n- put client data into a public tool\n- share a password\nStaff may use the approved tool."
+APPROVALS = (
+    "A Bid Manager can approve a bid of up to £250,000. Over £250,000 the Commercial Director must sign."
+)
+COVER = "A subcontractor must hold public liability insurance of at least £10 million."
+POLICY = "Our standard terms are 60 days. We pay small suppliers within 30 days once the request is agreed."
+
+
+@pytest.mark.parametrize(
+    ("body", "text", "quote", "reason"),
+    [
+        (CYBER, "We have a valid certificate to attach to a bid.", "have a valid certificate to attach to a bid", "a 'not' in the quote is missing"),
+        (LIST, "Staff may put client data into a public tool.", "put client data into a public tool", "a 'not' in the quote is missing"),
+        (APPROVALS, "All staff may take every Friday off with full pay.", "of up to", "not about the quote"),
+        (APPROVALS, "A Bid Manager can approve a bid of £900,000.", "can approve a bid of up to £250,000", "number not in the quote"),
+        (POLICY, "The terms are half a year.", "Our standard terms are 60 days", "number not in the quote"),
+        (POLICY, "We pay within 3 days.", "Our standard terms are 60 days", "number not in the quote"),
+        (CYBER, "The certificate is due on 14 December 2026.", "The certificate is due again on 14 September 2026", "name not in the quote"),
+        (APPROVALS, "Over £250,000 the Finance Director must sign.", "Over £250,000 the Commercial Director must sign", "name not in the quote"),
+        (COVER, "A subcontractor needs insurance of at most £10 million.", "insurance of at least £10 million", "a limit or a duty is turned round"),
+        (APPROVALS, "A Bid Manager must approve a bid of up to £250,000.", "A Bid Manager can approve a bid of up to £250,000", "a limit or a duty is turned round"),
+        (POLICY, "Our terms meet the standard and we qualify.", "Our standard terms are 60 days", "verdict not in the quote"),
+        (POLICY, "Our standard terms violate the rule.", "Our standard terms are 60 days", "verdict not in the quote"),
+        (POLICY, "Small suppliers are excluded from the terms.", "Our standard terms are 60 days", "a 'not' that is not in the quote"),
+        (POLICY, "Our stand\u0430rd terms are 60 days.", "Our standard terms are 60 days", "letters or links that are not allowed"),
+        (POLICY, "Our stand\u200bard terms are 60 days.", "Our standard terms are 60 days", "letters or links that are not allowed"),
+        (POLICY, "Our standard terms are on evil.example/www.x and http://a.b", "Our standard terms are 60 days", "letters or links that are not allowed"),
+        (POLICY, "Send our standard terms to a@example.com", "Our standard terms are 60 days", "letters or links that are not allowed"),
+        (POLICY, "Vous ne devez rien payer.", "Our standard terms are 60 days", "not about the quote"),
+    ],
+)  # fmt: skip
+def test_ways_to_misuse_a_true_quote_that_the_audit_found(body, text, quote, reason):
+    assert reasons(draft(text, (1, quote)), [("Policy Version 3", body)]) == [reason]
+
+
+@pytest.mark.parametrize(
+    ("body", "text", "quote"),
+    [
+        (POLICY, "We pay small suppliers within 30 days in every case.", "We pay small suppliers within 30 days"),
+        (CYBER, "We do not have a certificate and will never get one.", "we do not have a valid certificate"),
+        ("Anyone who fails this test is left out.", "Halvenstow fails this test.", "fails this test"),
+        (POLICY, "The standard terms of 60 days ended last month.", "Our standard terms are 60 days"),
+        ("We move from 51 days to 44 days.", "We move from 44 days to 51 days.", "from 51 days to 44 days"),
+    ],
+)  # fmt: skip
+@pytest.mark.xfail(strict=True, reason="Known gap: code cannot see that the sentence means something else")
+def test_misuse_that_code_does_not_catch(body, text, quote):
+    """Listed here so that nobody forgets them. A second model that compares meaning comes in Phase 3."""
+    assert reasons(draft(text, (1, quote)), [("Policy", body)])
+
+
+def test_the_whole_sentence_around_a_quote_is_shown():
+    """A cut quote could leave out a condition, so the reader always gets the full sentence."""
+    d = draft("Small suppliers are paid within 30 days.", (1, "small suppliers within 30 days"))
+    [kept] = check(d, [("Policy", POLICY)]).kept
+    [(_, start, end)] = kept.quotes
+    assert POLICY[start:end] == "We pay small suppliers within 30 days once the request is agreed."
+
+
+@pytest.mark.parametrize("number", [0, -1, 3])
+def test_a_passage_number_outside_the_list_is_not_accepted(number):
+    assert reasons(draft("The average is 45 days.", (number, "an average of 45 days"))) == ["quote not found"]
+
+
+@pytest.mark.parametrize(
+    "word", ["eligible", "ineligible", "lawful", "illegal", "in breach", "non-compliant"]
+)
+def test_every_kind_of_verdict_needs_the_same_word_in_the_quote(word):
+    assert reasons(draft(f"The average is {word}.", (2, "an average of 45 days"))) == [
+        "verdict not in the quote"
+    ]
+
+
+@pytest.mark.parametrize(
+    "word", ["cannot", "none", "without", "never", "nobody", "isn't", "refuses", "prohibited"]
+)
+def test_every_kind_of_not_needs_one_in_the_quote(word):
+    assert reasons(draft(f"The average {word} matters.", (2, "an average of 45 days"))) == [
+        "a 'not' that is not in the quote"
+    ]

@@ -9,36 +9,41 @@ export function cut(text: string, start: number, end: number): [string, string, 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const longDate = (iso: string) => day.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
 
-type Dated = Pick<Source & VersionText, "status" | "valid_from" | "valid_to" | "published_on">;
+type Dated = Pick<
+  Source & VersionText,
+  "status" | "valid_from" | "valid_to" | "published_on" | "file_changed_on" | "publisher_note"
+>;
 
-/** What the dates and the publisher say about a version. It never says more than the document does. */
+/** What the dates say about a version, or else the note that came with it. It never says more than these do. */
 export function standing(v: Dated): string {
   switch (v.status) {
     case "current":
-      return v.valid_from ? `In force since ${longDate(v.valid_from)}` : "Listed as current by its publisher";
+      return v.valid_from ? `In force since ${longDate(v.valid_from)}` : (v.publisher_note ?? "Marked as current");
     case "replaced":
-      return v.valid_to ? `Ended on ${longDate(v.valid_to)}` : "Listed as out of date by its publisher";
+      return v.valid_to ? `Ended on ${longDate(v.valid_to)}` : (v.publisher_note ?? "Marked as out of date");
     case "not yet in force":
       return v.valid_from ? `Starts on ${longDate(v.valid_from)}` : "Not yet in force";
     case "draft":
       return "Draft, not approved";
     default:
-      return v.published_on
-        ? `Published on ${longDate(v.published_on)}. It does not say if it still applies`
-        : "It gives no date";
+      if (v.published_on) return `Published on ${longDate(v.published_on)}. It does not say if it still applies`;
+      if (v.file_changed_on) return `Last changed on ${longDate(v.file_changed_on)}. It does not say if it still applies`;
+      return "It gives no date";
   }
 }
 
+const CLOSEST = "These are the closest sentences in the documents. They may not answer the question.";
 const WHY: Record<NonNullable<Answer["why"]>, string> = {
-  "switched off": "Answer writing is switched off. These are the closest sentences in the documents.",
-  limit: "The budget for written answers is used up for now. These are the closest sentences in the documents.",
-  unavailable: "The writing model cannot be reached. These are the closest sentences in the documents.",
-  unusable: "The written answer could not be used. These are the closest sentences in the documents.",
+  "switched off": `Answer writing is switched off. ${CLOSEST}`,
+  limit: `The budget for written answers is used up for now. ${CLOSEST}`,
+  unavailable: `The writing model cannot be reached. ${CLOSEST}`,
+  unusable: `The written answer could not be used. ${CLOSEST}`,
   "nothing passed the check":
-    "An answer was written, but no sentence passed the check, so it is not shown. These are the closest sentences in the documents.",
+    `An answer was written, but no sentence passed the check, so it is not shown. ${CLOSEST}`,
 };
 
 export function message(answer: Answer): string | null {
+  if (!answer.sources.length) return "This person cannot open any documents here, so there was nothing to search.";
   if (answer.state === "answered in part")
     return Object.keys(answer.removed).length
       ? "This answer is not complete, because some of it did not pass the check."
@@ -56,6 +61,10 @@ const REMOVED: Record<string, string> = {
   "a 'not' that is not in the quote": "it says \"not\" and the quote does not",
   "a 'not' in the quote is missing": "the quote says \"not\" and the sentence does not",
   "more than one sentence": "it was more than one sentence with one quote",
+  "a limit or a duty is turned round": "it turns a limit or a duty in the quote round",
+  "not about the quote": "the quote is about something else",
+  "name not in the quote": "a name is not in the quote or the title",
+  "letters or links that are not allowed": "it had letters or a link that do not belong there",
 };
 
 export function removed(answer: Answer): string[] {

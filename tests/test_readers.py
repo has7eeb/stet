@@ -223,3 +223,27 @@ def test_pdf_a_small_footnote_mark_is_not_read_as_part_of_the_sentence():
     page.save()
     text = " ".join(b.text for b in readers.read_pdf(out.getvalue()))
     assert text == "New rules apply to contracts above 5 million pounds from the first day of the year."
+
+
+def texts(html):
+    return [b.text for b in readers.read_html(html)]
+
+
+def test_html_cells_that_cover_two_columns_or_rows_keep_every_value_in_its_column():
+    wide = "<table><tr><th>Buyer</th><th colspan=2>Threshold</th></tr><tr><td>NHS</td><td>Goods</td><td>£139,688</td></tr></table>"
+    assert texts(wide) == ["Buyer: NHS; Threshold: Goods; Threshold: £139,688"]
+    tall = "<table><tr><th>Item</th><th>Year</th><th>Cost</th></tr><tr><td rowspan=2>Paint</td><td>2025</td><td>£1</td></tr><tr><td>2026</td><td>£2</td></tr></table>"
+    assert texts(tall) == ["Item: Paint; Year: 2025; Cost: £1", "Item: Paint; Year: 2026; Cost: £2"]
+
+
+def test_html_a_row_longer_than_its_header_loses_nothing():
+    assert texts("<table><tr><th>A</th></tr><tr><td>1</td><td>2</td></tr></table>") == ["A: 1; 2"]
+
+
+def test_html_a_new_line_does_not_join_two_words():
+    assert texts("<p>Cabinet Office<br>London</p>") == ["Cabinet Office London"]
+
+
+def test_csv_a_hidden_first_mark_is_removed_and_an_empty_file_is_empty():
+    assert [b.text for b in readers.read_csv("\ufeffname,cost\na,1\n", "T")] == ["name: a; cost: 1"]
+    assert readers.read_csv("", "T") == []

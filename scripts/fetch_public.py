@@ -131,7 +131,7 @@ def policy_note(path: str, group: str) -> tuple[Document | None, dict]:
         published_on=day(page.get("first_published_at")),
         file_changed_on=day(page.get("public_updated_at")),
         publisher_status=STATUS.get(group),
-        publisher_note=group,
+        publisher_note=f"Listed by GOV.UK under: {group}",
         blocks=blocks,
     )
     return document("govuk-procurement", path, page["title"], version), about
@@ -166,7 +166,7 @@ def act_guides() -> list[Document]:
             label="Published version",
             file_changed_on=stamp,
             publisher_status="current",
-            publisher_note="Procurement Act 2023 guidance documents",
+            publisher_note="Listed by GOV.UK under: Procurement Act 2023 guidance documents",
             blocks=read_html(page["details"]["body"]),
         )
         docs.append(document("govuk-procurement", url, page["title"], version))
@@ -190,6 +190,7 @@ def staff_guide(slug: str) -> Document:
         published_on=day(page.get("first_published_at")),
         file_changed_on=day(page.get("public_updated_at")),
         publisher_status="current",
+        publisher_note="Live on GOV.UK when it was fetched",
         blocks=blocks,
     )
     return document("govuk-employment", "/" + slug, page["title"], version)

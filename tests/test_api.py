@@ -6,7 +6,7 @@ from psycopg_pool import ConnectionPool
 from starlette.requests import Request
 
 from stet.answer.ask import Ask
-from stet.api.app import create_app, visitor_code
+from stet.api.app import HEADERS, create_app, visitor_code
 from stet.search.find import Search
 from test_search import Fake, searchable  # noqa: F401
 
@@ -126,8 +126,10 @@ def test_every_reply_carries_the_safety_headers(client):
         client.get("/nothing"),
         client.post("/api/ask", content=b"x" * 5000),
     ):
-        assert "default-src 'none'" in reply.headers["content-security-policy"]
-        assert reply.headers["x-content-type-options"] == "nosniff"
+        assert {k: reply.headers.get(k) for k in HEADERS} == HEADERS
+    policy = HEADERS["Content-Security-Policy"]
+    assert "default-src 'none'; script-src 'self';" in policy and "frame-ancestors 'none'" in policy
+    assert client.get("/api/people").headers["cache-control"] == "no-store"
 
 
 def request(host, *forwarded):
@@ -173,3 +175,50 @@ def test_a_database_that_is_too_busy_gives_a_clear_message(app_url, searchable):
             reply = ask(TestClient(app, raise_server_exceptions=False))
     assert (reply.status_code, reply.json()["detail"]) == (503, "Stet is busy. Please try again in a moment.")
     assert "Content-Security-Policy" in reply.headers
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        '{"person": "priya", "workspace": "bids", "question": "hello \\ud800 there"}',
+        '{"person": "\\ud800", "workspace": "bids", "question": "hello there"}',
+        '{"person": "priya", "workspace": "bids", "question": NaN}',
+        "[" * 1900 + "]" * 1900,
+        "{",
+    ],
+)
+def test_broken_input_gets_a_plain_refusal_with_every_safety_header(client, body):
+    quiet = TestClient(client.app, raise_server_exceptions=False)
+    reply = quiet.post("/api/ask", content=body, headers={"content-type": "application/json"})
+    assert reply.status_code == 422
+    assert reply.json() == {"detail": "The request is not in the right form"}
+    assert {k: reply.headers.get(k) for k in HEADERS} == HEADERS
+
+
+def test_a_document_name_with_a_zero_character_is_refused(client):
+    quiet = TestClient(client.app, raise_server_exceptions=False)
+    assert quiet.get("/api/documents/a%00b?person=priya&workspace=bids").status_code == 422
+
+
+def test_a_fault_in_the_server_says_nothing_and_keeps_the_headers(pool, caplog):
+    def broken():
+        raise RuntimeError("private detail")
+
+    app = create_app(pool, lambda *_: None)
+    app.get("/api/broken")(broken)
+    reply = TestClient(app, raise_server_exceptions=False).get("/api/broken")
+    assert (reply.status_code, reply.json()) == (500, {"detail": "Something went wrong"})
+    assert {k: reply.headers.get(k) for k in HEADERS} == HEADERS
+    assert "private detail" in caplog.text
+
+
+def test_an_old_address_inside_a_new_one_is_still_one_visitor():
+    codes = {
+        visitor_code(request(a), b"secret", 0, TODAY)
+        for a in ("::ffff:203.0.113.5", "203.0.113.5", "::ffff:203.0.113.6")
+    }
+    assert len(codes) == 2
+
+
+def test_the_reply_does_not_say_that_someone_else_asked_the_same(client):
+    assert "saved" not in ask(client).json()

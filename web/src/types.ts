@@ -8,7 +8,6 @@ export interface Answer {
   sources: Source[];
   removed: Record<string, number>;
   checked_on: string;
-  saved: boolean;
   milliseconds: number;
 }
 
@@ -52,6 +51,7 @@ export interface Quote {
   source: number;
   start: number;
   end: number;
+  lead: string;
 }
 
 export interface Source {

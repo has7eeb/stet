@@ -148,3 +148,8 @@ def test_the_server_refuses_a_login_that_the_access_rules_do_not_bind(owner_url,
         check_login(conn)
     with psycopg.connect(owner_url) as conn, pytest.raises(UnsafeLogin):
         check_login(conn)
+
+
+def test_a_person_sees_only_their_own_memberships(pool, world):
+    with user_session(pool, user_id=1, workspace_id=1) as conn:
+        assert conn.execute("SELECT DISTINCT user_id FROM stet.memberships").fetchall() == [(1,)]

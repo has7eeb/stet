@@ -1,6 +1,7 @@
 """The limits live in the database. These tests run as the live application's login."""
 
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import psycopg
 import pytest
@@ -164,3 +165,63 @@ def test_a_cost_is_only_accepted_after_money_was_set_aside(app):
 
 def test_a_slow_query_of_the_application_is_stopped_by_the_database(app):
     assert app.execute("SHOW statement_timeout").fetchone()[0] == "10s"
+
+
+@pytest.mark.parametrize("call", ["stet.start_question('b')", "stet.reserve_money(%(q)s, 100, 'm')"])
+def test_a_second_question_waits_until_the_first_has_been_counted(app, app_url, call):
+    """Without the lock both would read the same total, and both would be allowed."""
+    question = start(app)
+    with psycopg.connect(app_url) as first, psycopg.connect(app_url) as second:
+        first.execute("SELECT stet.start_question('a')")
+        second.execute("SET LOCAL lock_timeout = '300ms'")
+        with pytest.raises(psycopg.errors.LockNotAvailable):
+            second.execute(f"SELECT {call}", {"q": question})
+
+
+def test_a_finished_question_cannot_pay_again_or_be_rewritten(app, owner):
+    question = start(app)
+    assert reserve(app, question, 500)
+    finish(app, question, 200)
+    assert not reserve(app, question, 500)
+    finish(app, question, 0)
+    assert owner.execute("SELECT micros FROM stet.questions").fetchone()[0] == 200
+    unpaid = start(app)
+    finish(app, unpaid, 0)
+    assert not reserve(app, unpaid, 500)
+
+
+def test_a_cost_below_zero_is_refused(app):
+    question = start(app)
+    reserve(app, question, 500)
+    with pytest.raises(psycopg.errors.CheckViolation):
+        finish(app, question, -1)
+
+
+def test_a_saved_answer_is_forgotten_after_a_day(app, owner):
+    """Its key holds the date of the day, so it could never be found later anyway."""
+    app.execute("SELECT stet.save_answer('key-1', '{\"a\": 1}')")
+    owner.execute("UPDATE stet.answers SET made_at = now() - interval '25 hours'")
+    assert app.execute("SELECT stet.saved_answer('key-1')").fetchone()[0] is None
+    app.execute("SELECT stet.save_answer('key-2', '{\"a\": 1}')")
+    assert owner.execute("SELECT count(*) FROM stet.answers").fetchone()[0] == 1
+
+
+def test_a_new_database_starts_with_the_agreed_limits():
+    code = (Path(__file__).resolve().parents[1] / "migrations/002_limits.sql").read_text("utf-8")
+    # 4 dollars a month, 30 cents a day, 20 questions for one visitor, 200 for everyone
+    assert "INSERT INTO stet.limits VALUES (true, 4000000, 300000, 20, 200);" in code
+
+
+def test_the_functions_with_extra_rights_are_closed_to_everyone_else(owner):
+    rows = owner.execute(
+        "SELECT proname, proconfig, has_function_privilege('public', p.oid, 'EXECUTE') FROM pg_proc p"
+        " JOIN pg_namespace n ON n.oid = p.pronamespace WHERE nspname = 'stet' AND prosecdef"
+    ).fetchall()
+    assert len(rows) >= 5
+    # A fixed search path means that nobody can put a table of their own in front of the real one
+    assert [r[0] for r in rows if r[1] != ['search_path=""'] or r[2]] == []
+
+
+def test_the_application_cannot_make_temporary_tables(app):
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        app.execute("CREATE TEMP TABLE mine (a int)")

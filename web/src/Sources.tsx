@@ -10,6 +10,8 @@ export function Sources({ reader, name }: { reader: Reader; name: string }) {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     const loading = new AbortController();
+    setRows(null);
+    setError(null);
     getSources(reader, loading.signal)
       .then((found) => !loading.signal.aborted && setRows(found))
       .catch((e: Error) => !loading.signal.aborted && setError(e.message));

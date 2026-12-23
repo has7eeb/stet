@@ -34,7 +34,7 @@ def make_passages(blocks: list[Block], target: int = 160, limit: int = 240) -> l
     for block in blocks:
         for piece in _split_long(block.text, limit) if _size(block.text) > limit else [block.text]:
             last = passages[-1] if passages else None
-            if last and last.heading == block.heading and _size(piece) <= room:
+            if last and last.heading == block.heading and last.page == block.page and _size(piece) <= room:
                 last.body += "\n" + piece
             else:
                 passages.append(Passage(heading=block.heading, body=piece, page=block.page))

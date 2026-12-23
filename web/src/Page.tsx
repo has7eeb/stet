@@ -47,7 +47,7 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
           const [before, words, after] = cut(proof.source.text, quote.start, quote.end);
           return (
             <q key={`${quote.start}-${quote.end}`}>
-              {before.trim() && "… "}
+              {quote.lead ? `${quote.lead} … ` : before.trim() && "… "}
               {words}
               {after.trim() && " …"}
             </q>
@@ -91,6 +91,7 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
             const outdated = OUTDATED.has(source.status);
             return (
               <p key={quote.source} className={outdated ? "doc old" : "doc"}>
+                {quote.lead && `${quote.lead} … `}
                 <span className="st">{cut(source.text, quote.start, quote.end)[1]}</span>
                 {marks([quote])}
                 {outdated && <em className="flag">From a version that does not apply today</em>}
@@ -113,9 +114,9 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
         <li>
           Read {answer.sources.length} {answer.sources.length === 1 ? "passage" : "passages"}
         </li>
-        <li>Every quote checked word for word</li>
+        {all.length > 0 && <li>Every quote checked word for word</li>}
         <li>Dates checked for {longDate(answer.checked_on)}</li>
-        <li>{answer.saved ? "From a saved answer" : `${(answer.milliseconds / 1000).toFixed(1)} seconds`}</li>
+        <li>{(answer.milliseconds / 1000).toFixed(1)} seconds</li>
       </ul>
     </article>
   );

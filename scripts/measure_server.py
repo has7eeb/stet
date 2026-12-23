@@ -13,17 +13,15 @@ import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import UTC, datetime
-from pathlib import Path
 
 import psycopg
 
 from stet.evaluate.local import without_daily_limit
 from stet.evaluate.questions import Question, read_questions
+from stet.evaluate.results import ROOT, destination, write
 from stet.evaluate.scores import percentile
 from stet.settings import settings
 
-ROOT = Path(__file__).resolve().parents[1]
 NAME, ADDRESS = "stet-measure", "http://127.0.0.1:8091"
 
 
@@ -57,6 +55,7 @@ def times(ms: list[int]) -> dict[str, int]:
 
 
 def main(*args: str) -> None:
+    path = destination(args)
     urls = settings()
     if not (urls.owner_url and urls.app_url):
         raise SystemExit("Set STET_OWNER_URL and STET_APP_URL first. See .env.example.")
@@ -87,7 +86,6 @@ def main(*args: str) -> None:
     finally:
         docker("stop", NAME)
     result = {
-        "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
         "container": {
             "processors": 1,
             "memory limit MB": 2048,
@@ -99,10 +97,7 @@ def main(*args: str) -> None:
         "milliseconds, one question at a time": times(rest),
         "milliseconds, four people at once": times(together),
     }
-    text = json.dumps(result, indent=1)
-    print(text)
-    if args[:1] == ("--save",):
-        Path(args[1]).write_text(text + "\n", "utf-8", newline="\n")
+    write(result, path)
 
 
 if __name__ == "__main__":

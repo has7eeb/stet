@@ -51,7 +51,8 @@ def test_a_checked_answer_points_at_the_exact_words(ask):
     [line] = answer.lines
     [quote] = line.quotes
     assert answer.state == "answered"
-    assert answer.sources[quote.source].text[quote.start : quote.end] == "Our standard terms are 60 days"
+    shown = answer.sources[quote.source].text[quote.start : quote.end]
+    assert shown == "Our standard terms are 60 days from receipt of a valid invoice."
 
 
 def test_a_removed_sentence_is_counted_and_the_answer_is_called_partial(ask):
@@ -114,8 +115,7 @@ def test_the_model_never_sees_a_hidden_passage(ask):
 
 def test_a_saved_answer_is_not_shared_with_someone_who_sees_other_passages(ask):
     model = Model(GOOD)
-    assert not ask(INVOICE, model).saved
-    assert ask(INVOICE, model).saved
+    assert ask(INVOICE, model).lines == ask(INVOICE, model).lines != []
     assert len(model.prompts) == 1
     ask(INVOICE, model, user_id=2)
     assert len(model.prompts) == 2
@@ -235,3 +235,22 @@ def test_the_database_is_free_while_the_models_work(pool, owner, searchable):  #
     owner.execute("TRUNCATE stet.questions")
     slow = Slow()
     assert Ask(pool, Search(slow, slow), slow)(INVOICE, user_id=1, workspace_id=1, visitor="a").closest
+
+
+def test_a_partial_draft_is_never_called_a_full_answer(ask):
+    assert ask(INVOICE, Model(GOOD, covers="part")).state == "answered in part"
+
+
+def test_a_draft_that_showed_nothing_is_not_saved(ask, owner):
+    ask(INVOICE, Model(("Pay in 10 days.", 1, "Our terms are 10 days")))
+    assert owner.execute("SELECT count(*) FROM stet.answers").fetchone()[0] == 0
+    ask(INVOICE, Model(GOOD))
+    assert owner.execute("SELECT count(*) FROM stet.answers").fetchone()[0] == 1
+
+
+def test_an_item_of_a_list_is_shown_with_the_line_above_the_list(ask, owner):
+    """ "Use a ladder alone" would mean the opposite without "You must not:"."""
+    ladders(owner, Version(blocks=[Block(text="You must not:"), Block(text="- use a ladder ladder alone")]))
+    answer = ask("ladder")
+    quote = next(q for q in answer.closest if answer.sources[q.source].document == "h")
+    assert quote.lead == "You must not:"

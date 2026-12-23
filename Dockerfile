@@ -25,7 +25,7 @@ WORKDIR /app
 COPY --from=build /app/.venv .venv
 COPY --from=build /app/models models
 COPY --from=web /web/dist site
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 STET_MODELS=/app/models STET_SITE=/app/site STET_THREADS=1 PORT=8080
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 STET_MODELS=/app/models STET_SITE=/app/site STET_THREADS=1 ORT_DISABLE_TELEMETRY=1 PORT=8080
 USER stet
 EXPOSE 8080
 # The server reads the visitor's address itself (src/stet/api/app.py), so uvicorn must not change it

@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 from psycopg import Connection
 
-from stet.ingest.model import Document
+from stet.ingest.model import Document, Passage
 from stet.ingest.passages import make_passages
 from stet.models.local import Floats
 
@@ -28,6 +28,21 @@ class Report:
     passages: int = 0
 
 
+def _stored(conn: Connection, workspace: str) -> dict[str, str]:
+    """The fingerprint of each document that the workspace holds now."""
+    return dict(
+        conn.execute(
+            "SELECT d.key, d.content_sha256 FROM stet.documents d JOIN stet.workspaces w ON w.id = d.workspace_id"
+            " WHERE w.key = %s",
+            (workspace,),
+        ).fetchall()
+    )
+
+
+def _context(d: Document, p: Passage) -> str:
+    return f"{d.title} > {p.heading}" if p.heading else d.title
+
+
 def load(
     conn: Connection,
     workspace: str,
@@ -38,6 +53,22 @@ def load(
     """All or nothing. One bad document stops the load and leaves the database as it was."""
     if twice := [key for key, n in Counter(d.key for d in documents).items() if n > 1]:
         raise LoadError(f"These keys appear twice: {', '.join(twice)}")
+    made = {d.key: [make_passages(v.blocks) for v in d.versions] for d in documents}
+    # The passages are part of the fingerprint, so a change in how they are made is loaded too
+    prints = {
+        d.key: hashlib.sha256(f"{model}\n{d.model_dump_json()}\n{made[d.key]}".encode()).hexdigest()
+        for d in documents
+    }
+    stored = _stored(conn, workspace)
+    # Made before the transaction, because this can take minutes and a hosted database ends a transaction that waits
+    new = [
+        (d.key, f"{_context(d, p)}\n{p.body}")
+        for d in documents
+        if stored.get(d.key) != prints[d.key]
+        for version in made[d.key]
+        for p in version
+    ]
+    vectors = dict(zip(new, embed([text for _, text in new]), strict=True)) if new else {}
     with conn.transaction():
         found = conn.execute(
             "SELECT id FROM stet.workspaces WHERE key = %s FOR UPDATE", (workspace,)
@@ -58,13 +89,9 @@ def load(
             if d.source not in sources:
                 raise LoadError(f"{d.key}: this workspace has no source called {d.source}")
 
-        rows = conn.execute(
-            "SELECT key, content_sha256 FROM stet.documents WHERE workspace_id = %s", here
-        ).fetchall()
-        stored, report = dict(rows), Report()
-        prints = {
-            d.key: hashlib.sha256(f"{model}\n{d.model_dump_json()}".encode()).hexdigest() for d in documents
-        }
+        if stored != _stored(conn, workspace):
+            raise LoadError("Another load changed this workspace at the same time. Run it again.")
+        report = Report()
         changed = [d for d in documents if stored.get(d.key) != prints[d.key]]
         gone = [key for key in stored if key not in prints]
         conn.execute(
@@ -95,7 +122,7 @@ def load(
                     prints[d.key],
                 ),
             ).fetchone()[0]  # pyright: ignore[reportOptionalSubscript]
-            for v in d.versions:
+            for v, passages in zip(d.versions, made[d.key], strict=True):
                 version_id = conn.execute(
                     "INSERT INTO stet.document_versions (document_id, workspace_id, access_group_id, label, published_on,"
                     " file_changed_on, valid_from, valid_to, publisher_status, publisher_note)"
@@ -103,19 +130,30 @@ def load(
                     (document_id, workspace_id, group, v.label, v.published_on, v.file_changed_on, v.valid_from, v.valid_to,
                      v.publisher_status, v.publisher_note),
                 ).fetchone()[0]  # pyright: ignore[reportOptionalSubscript]  # fmt: skip
-                for n, p in enumerate(make_passages(v.blocks)):
-                    context = f"{d.title} > {p.heading}" if p.heading else d.title
+                for n, p in enumerate(passages):
+                    context = _context(d, p)
+                    vector = as_text(vectors[d.key, f"{context}\n{p.body}"])
                     waiting.append(
-                        (version_id, workspace_id, group, n, p.heading, p.page, context, p.body, model)
+                        (
+                            version_id,
+                            workspace_id,
+                            group,
+                            n,
+                            p.heading,
+                            p.page,
+                            context,
+                            p.body,
+                            model,
+                            vector,
+                        )
                     )
         if waiting:
-            vectors = embed([f"{row[6]}\n{row[7]}" for row in waiting])
             with conn.cursor().copy(
                 "COPY stet.passages (version_id, workspace_id, access_group_id, ordinal, heading, page, context, body,"
                 " embedding_model, embedding) FROM STDIN"
             ) as copy:
-                for row, vector in zip(waiting, vectors, strict=True):
-                    copy.write_row((*row, as_text(vector)))
+                for row in waiting:
+                    copy.write_row(row)
         conn.execute("UPDATE stet.sources SET last_checked_at = now() WHERE workspace_id = %s", here)
         report.passages = len(waiting)
     return report

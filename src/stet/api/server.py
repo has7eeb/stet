@@ -29,6 +29,7 @@ def start() -> FastAPI:
         check=ConnectionPool.check_connection,
         max_idle=120,
         timeout=10,
+        open=True,
     )
     embedder, reranker = Embedder(), Reranker()
     with pool.connection() as conn:

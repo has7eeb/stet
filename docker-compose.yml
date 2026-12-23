@@ -2,7 +2,7 @@
 services:
   db:
     # The same pgvector version as the hosted database, so results match.
-    image: pgvector/pgvector:0.8.7-pg17-trixie
+    image: pgvector/pgvector:0.8.7-pg17-trixie@sha256:89947206f52eac3a9df9b663df7e76987cbdc623be6576b3a524953d568700d7
     environment:
       POSTGRES_USER: stet_owner
       POSTGRES_PASSWORD: local-owner-only

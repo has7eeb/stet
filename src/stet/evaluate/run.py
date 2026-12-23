@@ -4,12 +4,8 @@ python -m stet.evaluate.run practice
 python -m stet.evaluate.run final --save docs/results/phase-2-search.json
 """
 
-import json
-import subprocess
 import sys
 from collections import defaultdict
-from datetime import UTC, datetime
-from pathlib import Path
 
 import psycopg
 from psycopg import Connection
@@ -17,6 +13,7 @@ from psycopg_pool import ConnectionPool
 
 from stet.db.session import user_session
 from stet.evaluate.questions import Question, QuestionError, read_questions, resolve
+from stet.evaluate.results import ROOT, destination, write
 from stet.evaluate.scores import (
     changes,
     first_right,
@@ -31,7 +28,6 @@ from stet.search.find import Search, by_meaning, by_words, check_model, details
 from stet.search.merge import merge
 from stet.settings import settings
 
-ROOT = Path(__file__).resolve().parents[3]
 METHODS = (
     "BM25",
     "semantic",
@@ -160,19 +156,8 @@ def measure(name: str) -> dict:
 
 
 def main(name: str, *rest: str) -> None:
-    result = measure(name)
-    commit = subprocess.run(
-        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT, check=False
-    )
-    result = {
-        "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
-        "commit": commit.stdout.strip(),
-        **result,
-    }
-    if rest[:1] == ("--save",):
-        Path(rest[1]).parent.mkdir(parents=True, exist_ok=True)
-        Path(rest[1]).write_text(json.dumps(result, indent=1) + "\n", "utf-8", newline="\n")
-    print(json.dumps({k: v for k, v in result.items() if k != "places"}, indent=1))
+    path = destination(rest)
+    write(measure(name), path)
 
 
 if __name__ == "__main__":

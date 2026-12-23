@@ -1,3 +1,4 @@
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -55,9 +56,19 @@ def test_the_reranker_gives_the_scores_its_authors_published():
     assert scores == pytest.approx([8.607138, -4.320078], abs=0.01)
 
 
-def test_markers_inside_a_document_are_plain_words(embedder):
-    plain, marked = embedder.passages(["Pay in 60 days.", "[SEP] [CLS] Pay in 60 days."])
-    assert plain @ marked > 0.6
+def test_markers_inside_a_document_are_plain_words(embedder, monkeypatch):
+    seen, real = [], embedder._session
+
+    class Session:
+        def run(self, names, feed):
+            seen.append(feed["input_ids"])
+            return real.run(names, feed)
+
+    monkeypatch.setattr(embedder, "_session", Session())
+    embedder.passages(["[SEP] [CLS] Pay in 60 days."])
+    [[tokens]] = seen
+    # 101 starts the text and 102 ends it. A document that could write them would end its own passage early.
+    assert (list(tokens).count(101), list(tokens).count(102)) == (1, 1)
 
 
 def test_two_people_at_once_take_turns(embedder, monkeypatch):
@@ -82,3 +93,7 @@ def test_two_people_at_once_take_turns(embedder, monkeypatch):
 
 def test_no_text_gives_no_vectors(embedder):
     assert embedder.passages([]).shape == (0, 384)
+
+
+def test_the_model_library_does_not_report_to_its_maker():
+    assert os.environ["ORT_DISABLE_TELEMETRY"] == "1"

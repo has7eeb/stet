@@ -1,9 +1,15 @@
+from types import SimpleNamespace
+
 import numpy as np
+import psycopg
 import pytest
+from pydantic import SecretStr
 
 from stet.db.session import user_session
+from stet.ingest import __main__ as command
 from stet.ingest.load import LoadError, load, setup_workspaces
 from stet.ingest.model import Block, Document, Version
+from stet.ingest.passages import make_passages
 
 
 def fake_embed(texts):
@@ -130,3 +136,41 @@ def test_a_person_in_an_unknown_group_is_refused(world):
         setup_workspaces(
             world, CONFIG | {"people": {"ann": {"name": "Ann", "role": "Boss", "groups": ["typo"]}}}
         )
+
+
+def test_a_new_way_of_making_passages_is_loaded(world, monkeypatch):
+    """Otherwise a fix in that code would look done and never reach the database."""
+    doc = Document(key="k", title="T", source="files", access_group="everyone",
+                   versions=[Version(blocks=[Block(text="one two"), Block(text="three four")])])  # fmt: skip
+    load(world, "bids", [doc], fake_embed, "m")
+    assert load(world, "bids", [doc], fake_embed, "m").unchanged == 1
+    monkeypatch.setattr(
+        "stet.ingest.load.make_passages", lambda blocks: [p for b in blocks for p in make_passages([b])]
+    )
+    assert load(world, "bids", [doc], fake_embed, "m").changed == 1
+
+
+def test_no_transaction_is_open_while_vectors_are_made(owner_url, world):
+    """A hosted database closes a transaction that waits for minutes, and the first load makes thousands of vectors."""
+    seen = []
+    with psycopg.connect(owner_url, autocommit=True) as conn:
+
+        def slow(texts):
+            seen.append(conn.info.transaction_status.name)
+            return fake_embed(texts)
+
+        doc = Document(key="k", title="T", source="files", access_group="everyone",
+                       versions=[Version(blocks=[Block(text="one two")])])  # fmt: skip
+        load(conn, "bids", [doc], slow, "m")
+    assert seen == ["IDLE"]
+
+
+@pytest.mark.parametrize("words", [("load", "bids"), ("load",), ("setup",), ("nothing",)])
+def test_a_command_with_something_missing_changes_nothing(world, owner_url, monkeypatch, words):
+    monkeypatch.setattr(
+        command, "settings", lambda: SimpleNamespace(owner_url=SecretStr(owner_url), app_url=None)
+    )
+    before = world.execute("SELECT count(*) FROM stet.documents").fetchone()
+    with pytest.raises(SystemExit):
+        command.main(*words)
+    assert world.execute("SELECT count(*) FROM stet.documents").fetchone() == before

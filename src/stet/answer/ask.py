@@ -5,7 +5,6 @@ When the model is switched off, over its limit or not reachable, the person stil
 
 import hashlib
 import json
-import re
 from collections import Counter
 from collections.abc import Callable
 from datetime import UTC, date, datetime
@@ -20,18 +19,20 @@ from pydantic import BaseModel
 from stet.answer.check import check
 from stet.answer.draft import Draft
 from stet.answer.gateway import Reply, Writer, finish
+from stet.answer.sentences import lead_in, sentences
 from stet.dates import Status, status
 from stet.db.session import user_session
 from stet.search.find import Hit, PassageScorer, Search
 
 INSTRUCTIONS = files("stet.answer").joinpath("instructions.txt").read_text("utf-8")
-SENTENCE = re.compile(r"[^\n]+?(?:[.!?](?=\s|$)|(?=\n|$))")
 
 
 class Quote(BaseModel):
     source: int
     start: int
     end: int
+    # The line above a list, such as "You must not:", when the quote is an item of that list
+    lead: str = ""
 
 
 class Line(BaseModel):
@@ -73,7 +74,6 @@ class Answer(BaseModel):
     sources: list[Source]
     removed: dict[str, int] = {}
     checked_on: date
-    saved: bool = False
     milliseconds: int
 
 
@@ -93,6 +93,11 @@ def show(hit: Hit, on: date) -> Source:
         ),
         **{k: getattr(hit, k) for k in Source.model_fields if k not in ("text", "place", "status")},
     )
+
+
+def full_title(source: Source) -> str:
+    """What the reader sees above a passage. A name or a number from here does not need to stand in the quote too."""
+    return f"{source.title} {source.version} {source.heading}"
 
 
 def prompt(question: str, sources: list[Source], today: date) -> str:
@@ -140,7 +145,7 @@ class Ask:
         question_id: int = row[0]
         session = user_session(self._pool, user_id=user_id, workspace_id=workspace_id)
         sources = [show(hit, today) for hit in self._search(session, question).kept]
-        reply, saved = self._write(question_id, workspace_id, question, sources, today)
+        reply, saved, key = self._write(question_id, workspace_id, question, sources, today)
         # Does nothing when the gateway has already closed the question
         finish(self._pool, question_id, "saved answer" if saved else "passages only")
         answer = Answer(
@@ -148,13 +153,15 @@ class Ask:
             why="switched off",
             sources=sources,
             checked_on=today,
-            saved=saved,
             milliseconds=0,
         )
         if reply and not reply.draft:
             answer = answer.model_copy(update={"why": reply.problem})
         elif reply and reply.draft:
             answer = self._checked(answer, reply.draft)
+            if answer.lines and key and not saved:
+                with self._pool.connection() as conn:
+                    conn.execute("SELECT stet.save_answer(%s, %s)", (key, Jsonb(reply.draft.model_dump())))
         if not answer.lines:
             answer.closest = self._closest(question, sources)
         answer.milliseconds = round((datetime.now(UTC) - started).total_seconds() * 1000)
@@ -162,11 +169,11 @@ class Ask:
 
     def _write(
         self, question_id: int, workspace_id: int, question: str, sources: list[Source], today: date
-    ) -> tuple[Reply | None, bool]:
+    ) -> tuple[Reply | None, bool, str]:
         if not self._writer:
-            return None, False
+            return None, False, ""
         if not sources:
-            return Reply(Draft(covers="none", statements=[])), False
+            return Reply(Draft(covers="none", statements=[])), False, ""
         text = prompt(question, sources, today)
         # The key holds every passage in full, so an answer is only found again by someone who can read them all
         parts = json.dumps([self._writer.name, INSTRUCTIONS, workspace_id, text])
@@ -174,20 +181,16 @@ class Ask:
         with self._pool.connection() as conn:
             row = conn.execute("SELECT stet.saved_answer(%s)", (key,)).fetchone()
         if row and row[0]:
-            return Reply(Draft.model_validate(row[0])), True
-        reply = self._writer.write(question_id, INSTRUCTIONS, text)
-        if reply.draft:
-            with self._pool.connection() as conn:
-                conn.execute("SELECT stet.save_answer(%s, %s)", (key, Jsonb(reply.draft.model_dump())))
-        return reply, False
+            return Reply(Draft.model_validate(row[0])), True, key
+        return self._writer.write(question_id, INSTRUCTIONS, text), False, key
 
     def _checked(self, answer: Answer, draft: Draft) -> Answer:
         sources = answer.sources
-        checked = check(draft, [(f"{s.title} {s.version}", s.text) for s in sources])
+        checked = check(draft, [(full_title(s), s.text) for s in sources])
         lines = [
             Line(
                 text=kept.text,
-                quotes=[Quote(source=s, start=a, end=b) for s, a, b in kept.quotes],
+                quotes=[self._quote(sources, *place) for place in kept.quotes],
                 standing=max((sources[s].status for s, _, _ in kept.quotes), key=ORDER.index),
             )
             for kept in checked.kept
@@ -209,12 +212,7 @@ class Ask:
             # An old version is never shown alone when the search also found the version that applies today
             if same and not set(same) & set(chosen):
                 chosen.append(same[0])
-        spans = [
-            (n, m.start() + len(m[0]) - len(m[0].lstrip()), m.end())
-            for n in chosen
-            for m in SENTENCE.finditer(sources[n].text)
-            if m[0].strip()
-        ]
+        spans = [(n, a, b) for n in chosen for a, b in sentences(sources[n].text)]
         if not spans:
             return []
         scores = self._scorer.score(question, [sources[n].text[a:b] for n, a, b in spans])
@@ -224,4 +222,8 @@ class Ask:
                 best[n] = i
         # What applies today comes first, then the order of the search
         order = sorted(best, key=lambda n: (not applies[n], n))
-        return [Quote(source=n, start=spans[best[n]][1], end=spans[best[n]][2]) for n in order]
+        return [self._quote(sources, *spans[best[n]]) for n in order]
+
+    @staticmethod
+    def _quote(sources: list[Source], n: int, start: int, end: int) -> Quote:
+        return Quote(source=n, start=start, end=end, lead=lead_in(sources[n].text, start))

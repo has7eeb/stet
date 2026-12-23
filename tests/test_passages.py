@@ -41,3 +41,9 @@ def test_the_first_page_number_is_kept():
         make_passages([Block(heading="A", text="x", page=3), Block(heading="A", text="y", page=4)])[0].page
         == 3
     )
+
+
+def test_a_passage_never_covers_two_pages():
+    """The page number is shown beside the quote, so it must be right for every word of the passage."""
+    made = make_passages([Block(text="End of page one.", page=1), Block(text="Start of page two.", page=2)])
+    assert [(p.page, p.body) for p in made] == [(1, "End of page one."), (2, "Start of page two.")]

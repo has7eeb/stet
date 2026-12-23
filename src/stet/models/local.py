@@ -9,9 +9,12 @@ from pathlib import Path
 from threading import Lock
 
 import numpy as np
-import onnxruntime as ort
 from numpy.typing import NDArray
 from tokenizers import Padding, Tokenizer, Truncation
+
+# The library reports usage to Microsoft unless this is set before it is loaded
+os.environ.setdefault("ORT_DISABLE_TELEMETRY", "1")
+import onnxruntime as ort
 
 MODELS = Path(os.environ.get("STET_MODELS", Path(__file__).resolve().parents[3] / "models"))
 Floats = NDArray[np.float32]

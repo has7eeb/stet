@@ -70,17 +70,18 @@ def main(command: str, *args: str) -> None:
         app = settings().app_url
         print("applied:", migrate(url, password_in(app.get_secret_value()) if app else None) or "nothing new")
         return
-    with psycopg.connect(url) as conn:
+    if command not in ("setup", "load") or not args:
+        raise SystemExit(__doc__)
+    # Each step opens its own transaction, so none stays open while vectors are made
+    with psycopg.connect(url, autocommit=True) as conn:
         if command == "setup":
             setup_workspaces(conn, yaml.safe_load(Path(args[0]).read_text("utf-8")))
-        elif command == "load":
+        else:
             if len(args) < 2:
                 raise SystemExit("Name the files to load. A load replaces everything in the workspace.")
             documents = [d for path in args[1:] for d in read(Path(path))]
             embed = CachedEmbedder()
             print(load(conn, args[0], documents, embed, embed.model.name))
-        else:
-            raise SystemExit(__doc__)
     print(f"done in {time.monotonic() - started:.0f} s")
 
 

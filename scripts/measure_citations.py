@@ -8,27 +8,26 @@ uv run python scripts/measure_citations.py practice --save docs/results/phase-2-
    often a real model makes the mistake.
 """
 
-import json
 import re
 import sys
 from collections import defaultdict
-from datetime import UTC, datetime
-from pathlib import Path
 
 import psycopg
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
-from stet.answer.ask import SENTENCE, Ask, Source
-from stet.answer.check import DENIAL, WORD_VALUES, check
+from stet.answer.ask import Ask, Source, full_title
+from stet.answer.check import check
+from stet.answer.claims import DENIAL, WORD_VALUES
 from stet.answer.draft import Draft, Quote, Statement
+from stet.answer.sentences import sentences
 from stet.evaluate.local import without_daily_limit
 from stet.evaluate.questions import Right, read_questions
+from stet.evaluate.results import ROOT, destination, write
 from stet.models.local import Embedder, Reranker
 from stet.search.find import Search, check_model
 from stet.settings import settings
 
-ROOT = Path(__file__).resolve().parents[1]
 NUMBER = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
 WORDS = {str(v): k for k, v in WORD_VALUES.items()}
 
@@ -39,7 +38,7 @@ def flat(text: str) -> str:
 
 def sentence_with(words: str, text: str) -> str | None:
     """The whole sentence around the right words, or the words alone when they run over a line."""
-    whole = next((m[0].strip() for m in SENTENCE.finditer(text) if words in flat(m[0])), None)
+    whole = next((text[a:b] for a, b in sentences(text) if words in flat(text[a:b])), None)
     return whole or (words if words in text else None)
 
 
@@ -113,7 +112,7 @@ def measure(name: str) -> dict:
                 q.ask, user_id=people[q.who], workspace_id=places[q.workspace], visitor="measurement"
             )
             shown["questions"] += 1
-            sentences = []
+            seen = []
             for quote in answer.closest:
                 s = answer.sources[quote.source]
                 row = owner.execute(
@@ -125,11 +124,11 @@ def measure(name: str) -> dict:
                 words = s.text[quote.start : quote.end]
                 shown["quotes shown"] += 1
                 shown["quotes not found word for word"] += not (words and row and words in row[0])
-                sentences.append((s, flat(words)))
+                seen.append((s, flat(words)))
             if not q.right:
                 continue
             answerable += 1
-            right_words += any(r.words in text and belongs(s, r) for r in q.right for s, text in sentences)
+            right_words += any(r.words in text and belongs(s, r) for r in q.right for s, text in seen)
             row = owner.execute(
                 "SELECT p.body FROM stet.passages p WHERE p.workspace_id = %s AND NOT EXISTS (SELECT 1 FROM stet.memberships m"
                 " WHERE m.user_id = %s AND m.access_group_id = p.access_group_id) ORDER BY p.id LIMIT 1",
@@ -151,13 +150,12 @@ def measure(name: str) -> dict:
                             Statement(text=text, quotes=[Quote(passage=p, words=w) for p, w in quotes])
                         ],
                     )
-                    pairs = [(f"{s.title} {s.version}", s.text) for s in answer.sources]
+                    pairs = [(full_title(s), s.text) for s in answer.sources]
                     kept = bool(check(draft, pairs).kept)
                     tried[kind][0] += 1
                     tried[kind][1] += kept == keep
     groups = {g: {k: v for k, v in tried.items() if k.startswith(g)} for g in ("right", "wrong")}
     return {
-        "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
         "questions": name,
         "shown_now": {**shown, "right words in a sentence shown": f"{right_words} of {answerable}"},
         "checker": {
@@ -172,10 +170,8 @@ def measure(name: str) -> dict:
 
 
 def main(name: str, *rest: str) -> None:
-    result = json.dumps(measure(name), indent=1, ensure_ascii=False)
-    print(result)
-    if rest[:1] == ("--save",):
-        Path(rest[1]).write_text(result + "\n", "utf-8", newline="\n")
+    path = destination(rest)
+    write(measure(name), path)
 
 
 if __name__ == "__main__":

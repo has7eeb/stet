@@ -24,7 +24,7 @@ class Version(Strict):
     file_changed_on: date | None = None
     valid_from: date | None = None
     valid_to: date | None = None
-    # What the publisher says about it, and the heading it is listed under. Not a judgement made by Stet.
+    # What the publisher or the history of the page says about it, and where that was read, in words for the reader
     publisher_status: Literal["current", "out of date", "draft"] | None = None
     publisher_note: str | None = None
     blocks: list[Block] = Field(min_length=1)
