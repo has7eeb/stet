@@ -554,6 +554,22 @@ def test_a_sentence_that_tells_the_condition_gives_no_doubt():
         ("The clause is in every contract.", "The clause is legal.", ["verdict not in the quote"]),
         ("We may use this clause.", "It is legal to use this clause.", ["verdict not in the quote"]),
         ("We sent the form.", "We qualify for the form.", ["verdict not in the quote"]),
+        (
+            "The legal owner of the clause is the buyer.",
+            "The clause is lawful.",
+            ["verdict not in the quote"],
+        ),
+        ("The legal owner is the buyer.", "The legal owner is the buyer.", []),
+        ("The clause is in every contract.", "The clause is Legal.", ["verdict not in the quote"]),
+        ("The clause is in every contract.", "It is a legal clause.", ["verdict not in the quote"]),
+        ("The clause is lawful.", "The clause is legal.", []),
+        ("You worked here for 26 weeks.", "You are a qualifying employee.", ["verdict not in the quote"]),
+        ("The qualifying period is 26 weeks.", "The qualifying period is 26 weeks.", []),
+        (
+            "Employees who are paid less still qualify for it.",
+            "Low pay does not stop you qualifying for it.",
+            [],
+        ),
     ],
 )
 def test_the_name_of_a_department_is_no_verdict(body, text, reasons):

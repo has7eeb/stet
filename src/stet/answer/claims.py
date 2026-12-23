@@ -39,15 +39,20 @@ QUANTITY = re.compile(
 )
 SAME_UNIT = {"bn": "billion", "m": "million", "k": "thousand", "percent": "%", "per cent": "%", "p": "pence", "pounds": "£", "pound": "£",
              "business day": "working day"}  # fmt: skip
+# What follows "legal" when it is said about something, and is not part of a name for something
+SAID = r"\s*(?:[.,;:!?)]|$)|\s+(?:to|under|in|for|and|or|if|when|unless|because|as|but|since|at|now|today|here|again)\b"
 VERDICTS = {
     "comply": "comply|complies|complied|complying|compliant",
     "compliance": "compliance",
     "noncompliant": "non-?compliant|non-?compliance",
     "breach": "breach|breaches|breached|breaching",
     "illegal": "illegal|illegally|unlawful|unlawfully",
+    # "It is legal" says what "the legal owner" does not, so the second one cannot prove the first
+    "lawful": rf"lawful|lawfully|legally|(?:(?-i:legal)|(?<=\bis )legal|(?<=\bare )legal)(?={SAID})",
     # "Legal advised us" and "legal action" are no verdicts
-    "lawful": "lawful|lawfully|legally|(?-i:legal)(?! (?:action|advice|team|department|fees|costs|claim))",
-    "eligible": "eligible|qualify|qualifies|qualified",
+    "legal": rf"(?-i:legal)(?!{SAID}|\s+(?:action|advice|team|department|fees|costs|claim)\b)",
+    "eligible": r"eligible|qualify|qualifies|qualified|qualifying(?=\s+for\b)",
+    "qualifying": r"qualifying(?!\s+for\b)",
     "ineligible": "ineligible",
     "pass": "pass|passes|passed",
     "fail": "fail|fails|failed",
