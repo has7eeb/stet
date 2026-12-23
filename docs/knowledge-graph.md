@@ -98,6 +98,29 @@ The targets were 80% of the warnings right and 70% of the planted ones found.
 
 The files are [phase-3-links.json](results/phase-3-links.json) and [phase-3-findings.json](results/phase-3-findings.json).
 
+## The GraphRAG experiment
+
+GraphRAG means that the search also follows a graph: when it finds one document, it looks at the documents that are connected to it. We tested this small and outside the product, in `scripts/graph_experiment.py`. Stet itself does not search this way.
+
+Three ways were compared on 100 documents and 36 questions that need 87 pieces of evidence together. 13 of them need several documents one after the other and 9 ask for an overview, because those are the questions that GraphRAG is made for.
+
+- **Search:** the search by meaning that Stet uses, without the search by words.
+- **Typed links:** the search, and then the documents that its best results refer to, replace or repeat.
+- **Names:** the search, and then the passages that share rare names with the best results. This is the usual form of GraphRAG, with rules in the place of a model that reads the names.
+
+| Questions with all of their evidence | Search | Typed links | Names |
+|---|---|---|---|
+| In the first eight | 26 of 36 | 27 of 36 | 27 of 36 |
+| In the first twelve | 29 of 36 | 30 of 36 | 29 of 36 |
+| In the first eight, after the second sort | 27 of 36 | 28 of 36 | 28 of 36 |
+| In the first twelve, after the second sort | 28 of 36 | 29 of 36 | 29 of 36 |
+
+**Result: no graph in the search.** A graph wins one question at most. The rule for keeping a part was written before: at least three questions more in the first eight. It was measured three times, the last time after all corrections to the links, and the result did not change.
+
+**What the links are for.** They tell which document replaced another one and from which day, they carry the warnings about two documents that differ, and the investigator can follow them. That is where they are kept.
+
+**Not tested yet:** names that a model has read from the text, instead of rules. That needs paid calls: 107 calls, at most $0.18. The raw figures are in [phase-3-graph.json](results/phase-3-graph.json).
+
 ## Known limits
 
 - **What the rules cannot see.** "The approval limit is £500,000 now" and "A Bid Manager can approve a bid up to £250,000" share one word. The rules say "unclear". This needs a judge that understands both sentences.
