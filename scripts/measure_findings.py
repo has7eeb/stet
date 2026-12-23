@@ -54,13 +54,15 @@ class Reported(NamedTuple):
     workspace: str
 
 
-def planted() -> list[Pair]:
-    """Each two quotes of a planted fact that hold the same kind of amount."""
-    pairs = []
+def planted() -> tuple[list[Pair], int]:
+    """Each two quotes of a planted fact that hold the same kind of amount, and how many hold no such amount. The rules
+    decide what an amount is, so the second number is given too: some of those pairs do disagree."""
+    pairs, others = [], 0
     for fact in yaml.safe_load((ROOT / "data/halvenstow/answer-key.yaml").read_text("utf-8")):
         quotes = [parse_right(q) for q in fact["quotes"]]
         for n, (a, b) in enumerate(combinations(quotes, 2)):
             shared = {f.kind for f in facts(a.words)} & {f.kind for f in facts(b.words)} & set(MEASURES)
+            others += not shared
             for measure in sorted(shared)[:1]:
                 pairs.append(
                     Pair(
@@ -73,7 +75,7 @@ def planted() -> list[Pair]:
                         why="",
                     )
                 )
-    return pairs
+    return pairs, others
 
 
 def reported(owner: Connection, on: date, today: date) -> list[Reported]:
@@ -132,8 +134,10 @@ def main() -> None:
             found = reported(owner, today, today)
             if args.sample:
                 return sample(owner, found, *args.sample)
-            listed = read_pairs(args.pairs) if args.pairs else planted()
+            listed, others = (read_pairs(args.pairs), None) if args.pairs else planted()
             result = measure(owner, listed, found, show=args.show)
+            if others is not None:
+                result["pairs_of_quotes_without_an_amount_that_the_rules_read"] = others
     except Exception as error:
         if args.show or args.sample:
             raise
@@ -155,8 +159,8 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
         expected |= dict.fromkeys(both, p.label)
         labels = {f.label for pair in both for f in by_places.get(pair, [])}
         hit[p.label] += bool(labels)
-        # A pair that says the same is found when the graph says so. Any other must be shown to somebody.
-        shown += p.label in labels or bool(labels.difference(NO_WARNING))
+        # Only a warning reaches the reader, so a pair that says the same is not in this figure
+        shown += p.label not in NO_WARNING and bool(labels.difference(NO_WARNING))
         labelled[p.label] += p.label in labels
         if show and p.label not in labels:
             print(f"{p.id}: {p.label}, reported as {sorted(labels) or 'nothing'}: {p.a.words} | {p.b.words}")
@@ -168,7 +172,7 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
         "listed": len(amounts),
         "listed_about_words_only": len(listed) - len(amounts),
         "found": share(hit.total(), len(amounts)),
-        "found_and_shown": share(shown, len(amounts)),
+        "found_and_shown": share(shown, sum(p.label not in NO_WARNING for p in amounts)),
         "found_with_the_right_label": share(labelled.total(), len(amounts)),
         "found_by_label": {k: share(hit[k], n) for k, n in sorted(total.items())},
         "right_label_by_label": {k: share(labelled[k], n) for k, n in sorted(total.items())},
