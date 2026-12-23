@@ -6,6 +6,10 @@
 Every way is tried on all passages and on all four open sets of questions, and each asker finds only what they may
 read. It needs a loaded database. Vectors and the scores of the second sort are kept in cache/, so only the first run
 is slow. A question counts for a place when one of its right passages stands at that place or before it.
+
+The open questions hardly ever name a document by its code, and people do. So a second list has one made-up question
+for each code that stands in one title only: "What does ABC 012 ask us to do?" It is counted apart. The same questions
+with the code in another form, "ABC 12", are counted apart too.
 """
 
 import json
@@ -18,10 +22,11 @@ from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
 from stet.db.session import user_session
-from stet.evaluate.questions import read_questions
+from stet.evaluate.questions import Question, read_questions
 from stet.evaluate.results import ROOT, destination, write
 from stet.evaluate.run import answer_key, readable
 from stet.evaluate.scores import changes, first_right, spread
+from stet.graph.links import codes
 from stet.ingest.__main__ import CachedEmbedder
 from stet.models.local import Embedder, Floats, Reranker
 from stet.search.find import by_words
@@ -30,6 +35,7 @@ from stet.settings import settings
 
 SETS = ("practice", "final", "everyday", "practice-2")
 PLACES = (1, 3, 8, 10, 50)
+POOLS = (20, 30, 40, 50)
 ASKED = "Represent this sentence for searching relevant passages: "
 # What each model was trained to see before a question and before a passage, and whether it averages its tokens
 MODELS = {
@@ -39,7 +45,17 @@ MODELS = {
     "gte-small": ("", "", True),
     "e5-small": ("query: ", "passage: ", True),
 }
-NOW = "words + bge-small, sorted again"
+NOW = "words + bge-small, best 50 sorted again"
+CLOSE_CALLS = (
+    NOW,
+    "words + bge-small, best 40 sorted again",
+    "words + arctic-m, best 50 sorted again",
+    "arctic-m, best 40 sorted again",
+    "arctic-m with 5 places for the words, sorted again",
+    "words + gte-small, best 20 sorted again",
+)
+# The lists that the questions about a code are asked of. More would take hours.
+FOR_CODES = ("words", "bge-small", "arctic-m")
 SCORES = Path("cache/second-sort.json")
 
 
@@ -91,6 +107,8 @@ def main(*args: str) -> None:
         for s in SETS:
             asked = [q for q in read_questions(ROOT / f"data/questions/{s}.yaml") if q.right]
             right |= {f"{s}/{q}": set().union(*key) for q, key in answer_key(owner, asked).items()}
+        about_codes, of_code = named_by_code(owner)
+        questions, right = questions | about_codes, right | of_code
         rows = owner.execute(
             "SELECT p.id, p.context, p.body, p.access_group_id, w.key FROM stet.passages p"
             " JOIN stet.workspaces w ON w.id = p.workspace_id ORDER BY p.id"
@@ -127,13 +145,39 @@ def main(*args: str) -> None:
     write(result(questions, right, found), to)
 
 
+def named_by_code(owner: Connection) -> tuple[dict[str, Question], dict[str, set[int]]]:
+    rows = owner.execute(
+        "SELECT d.title, array_agg(p.id) FROM stet.documents d JOIN stet.document_versions v ON v.document_id = d.id"
+        " JOIN stet.passages p ON p.version_id = v.id JOIN stet.workspaces w ON w.id = d.workspace_id"
+        " JOIN stet.access_groups g ON g.id = p.access_group_id WHERE w.key = 'bids' AND g.key = 'everyone'"
+        " GROUP BY d.id, d.title"
+    ).fetchall()
+    owners: dict[str, list[tuple[str, list[int]]]] = {}
+    for title, passages in rows:
+        for code, form in {code: title[start:end] for code, start, end in codes(title) if start < 40}.items():
+            owners.setdefault(code, []).append((form, passages))
+    asked, right = {}, {}
+    for code, of in sorted(owners.items()):
+        if len(of) > 1:
+            continue
+        [(written, passages)] = of
+        # `codes` drops the zeros in front: "ABC 12" for "ABC 012"
+        for key, form in {f"code/{written}": written, f"other form/{code}": code}.items():
+            if key.startswith("code/") or form != written:
+                ask = f"What does {form} ask us to do?"
+                asked[key] = Question(id=form, who="priya", kind="code", ask=ask, right=[])
+                right[key] = set(passages)
+    return asked, right
+
+
 def second_sort(questions: dict, lists: dict, text_of: dict[int, str]) -> dict[str, dict[int, float]]:
     """The score of the slower model for each passage that any of the lists has for a question."""
     known = json.loads(SCORES.read_text()) if SCORES.exists() else {}
     reranker = Reranker()
     for n, (key, q) in enumerate(questions.items()):
         have = known.setdefault(key, {})
-        new = sorted({p for found in lists.values() for p in found[key]} - {int(p) for p in have})
+        asked_of = FOR_CODES if q.kind == "code" else lists
+        new = sorted({p for name in asked_of for p in lists[name][key]} - {int(p) for p in have})
         if new:
             scores = reranker.score(q.ask, [text_of[p] for p in new])
             have |= {str(p): round(float(s), 5) for p, s in zip(new, scores, strict=True)}
@@ -143,40 +187,51 @@ def second_sort(questions: dict, lists: dict, text_of: dict[int, str]) -> dict[s
 
 
 def ways(lists: dict, score: dict[str, dict[int, float]]) -> dict[str, dict[str, list[int]]]:
-    """Each way to search, with the first fifty passages for each question."""
+    """Each way to search, with the first fifty passages for each question that it was asked."""
 
     def sort_again(found: dict[str, list[int]], pool: int = 50) -> dict[str, list[int]]:
-        return {k: sorted(v[:pool], key=lambda p: -score[k][p]) for k, v in found.items()}
+        known = {k: v for k, v in found.items() if set(v[:pool]) <= score[k].keys()}
+        return {k: sorted(v[:pool], key=lambda p: -score[k][p]) for k, v in known.items()}
 
-    def together(*several: dict[str, list[int]]) -> dict[str, list[int]]:
-        return {k: merge([one[k] for one in several])[:50] for k in several[0]}
+    def together(*several: dict[str, list[int]], pool: int = 50) -> dict[str, list[int]]:
+        # The real search asks for lists as long as the pool. Longer ones, cut after the merge, give another order.
+        return {k: merge([one[k][:pool] for one in several])[:pool] for k in several[-1]}
 
     words, out = lists["words"], dict(lists)
-    out["words, sorted again"] = sort_again(words)
+    out["words, best 50 sorted again"] = sort_again(words)
     for name in list(lists)[1:]:
-        both = together(words, lists[name])
-        out[f"{name}, sorted again"] = again = sort_again(lists[name])
+        one, both = lists[name], together(words, lists[name])
         out[f"words + {name}"] = both
-        out[f"words + {name}, sorted again"] = best = sort_again(both)
-        out[f"words + {name}, first 20 sorted again"] = sort_again(both, 20)
+        for pool in POOLS:
+            out[f"{name}, best {pool} sorted again"] = sort_again(one, pool)
+            out[f"words + {name}, best {pool} sorted again"] = sort_again(together(words, one, pool=pool))
+        # Five places are kept for the words, and the rest are the best by meaning
+        kept = {k: list(dict.fromkeys(one[k][:40] + words[k][:5])) for k in one}
+        out[f"{name} with 5 places for the words, sorted again"] = sort_again(kept)
         # The second sort gets one vote and not the last word
-        out[f"{name} + its own second sort"] = together(lists[name], again)
-        out[f"words + {name} + second sort of both"] = together(words, lists[name], best)
-        out[f"{name} twice + words"] = together(lists[name], lists[name], words)
-        out[f"{name} + second sort of both"] = together(lists[name], best)
+        out[f"{name} + its own second sort"] = together(one, sort_again(one))
+        out[f"words + {name} + second sort of both"] = together(words, one, sort_again(both))
+        out[f"{name} twice + words"] = together(one, one, words)
+        out[f"{name} + second sort of both"] = together(one, sort_again(both))
     for one, other in (("bge-small", "arctic-m"), ("arctic-s", "arctic-m"), ("gte-small", "arctic-m")):
         out[f"{one} + {other}"] = together(lists[one], lists[other])
-        out[f"words + {one} + {other}, sorted again"] = sort_again(together(words, lists[one], lists[other]))
+        out[f"words + {one} + {other}, best 50 sorted again"] = sort_again(
+            together(words, lists[one], lists[other])
+        )
     return out
 
 
 def result(questions: dict, right: dict[str, set[int]], found: dict) -> dict:
-    places = {way: {k: first_right(of[k], right[k]) for k in questions} for way, of in found.items()}
+    written = [k for k in questions if k.startswith("code/")]
+    other_form = [k for k in questions if k.startswith("other form/")]
+    questions = {k: q for k, q in questions.items() if q.kind != "code"}
+    places = {way: {k: first_right(v, right[k]) for k, v in of.items()} for way, of in found.items()}
     of_set = {s: [k for k in questions if k.startswith(f"{s}/")] for s in SETS}
     count = lambda way, keys, n: sum((places[way][k] or 99) <= n for k in keys)  # noqa: E731
     now = [places[NOW][k] for k in questions]
     return {
         "questions": {s: len(keys) for s, keys in of_set.items()},
+        "questions_that_name_a_code": {"as_in_the_title": len(written), "in_another_form": len(other_form)},
         "passages": "all, and for each question only those that its asker may read",
         "ways": {
             way: {
@@ -184,10 +239,17 @@ def result(questions: dict, right: dict[str, set[int]], found: dict) -> dict:
                 "within_8_by_set": {s: count(way, keys, 8) for s, keys in of_set.items()},
                 "95%_interval_of_8": [round(x, 3) for x in spread(count(way, questions, 8), len(questions))],
                 "against_today_in_8": changes(now, [of[k] for k in questions], within=8),
+                "against_today_in_10": changes(now, [of[k] for k in questions], within=10),
+                # None when this way was not asked
+                "code_as_in_the_title_within_8": count(way, written, 8) if of.keys() >= {*written} else None,
+                "code_in_another_form_within_8": count(way, other_form, 8)
+                if of.keys() >= {*other_form}
+                else None,
             }
             for way, of in places.items()
         },
-        "places": places,
+        # Question by question for the close calls only, because the whole list has twenty thousand lines
+        "places": {way: places[way] for way in CLOSE_CALLS},
     }
 
 
