@@ -89,11 +89,36 @@ def test_the_day_on_which_the_old_document_was_issued_is_not_the_day_of_the_chan
     assert made(2, "This note replaces ABC 015 dated 9 May 2012.") == [("replaces", 2, 1, None)]
 
 
-def test_a_later_sentence_with_a_day_adds_it_and_two_different_days_leave_it_open():
+def test_a_later_sentence_with_a_day_adds_it_and_of_two_different_days_the_later_counts():
     first = "This note replaces ABC 015."
     assert made(2, first, "It replaces ABC 015 from 1 June 2025.") == [("replaces", 2, 1, date(2025, 6, 1))]
-    days = "It replaces ABC 015 from 1 June 2025.", "It replaces ABC 015 from 1 July 2025."
-    assert made(2, *days) == [("replaces", 2, 1, None)]
+    days = "It replaces ABC 015 from 1 July 2025.", "It replaces ABC 015 from 1 June 2025."
+    # Only from the later of the two days is it sure that the old one no longer applies
+    assert made(2, first, *days) == [("replaces", 2, 1, date(2025, 7, 1))]
+
+
+def test_the_sentence_that_gives_the_day_is_the_proof():
+    """Without it the day would stay when that sentence is gone."""
+    says = (
+        "This note replaces ABC 015.",
+        "This note replaces ABC 015 from 1 June 2027.",
+        "It replaces ABC 015.",
+    )
+    texts = [Text(1, 1, TITLES[1], ""), *(Text(n, 2, TITLES[2], s) for n, s in enumerate(says, 10))]
+    assert [(k.passage_id, k.from_day) for k in links(texts)] == [(11, date(2027, 6, 1))]
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "This note replaces our old letter and refers to ABC 015.",
+        "This note replaces ABC 018 and refers to ABC 015.",
+        "This note replaces our old letter and should be read with ABC 015.",
+        "This note replaces our old letter, which ABC 018 explains, and supports ABC 015.",
+    ],
+)
+def test_a_second_statement_after_replaces_is_about_something_else(body):
+    assert ("refers to", 4, 1, None) in made(4, body)
 
 
 def test_a_name_alone_is_only_a_reference():

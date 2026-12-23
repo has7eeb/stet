@@ -7,8 +7,10 @@ import numpy as np
 import psycopg
 import pytest
 
+from stet.answer.applies import disagreements
 from stet.db.session import user_session
 from stet.graph.build import build
+from stet.search.find import details
 
 PRIYA, MARCUS = 1, 2  # Marcus also reads the board papers, group 3
 
@@ -240,6 +242,77 @@ def test_two_versions_that_differ_are_stored_as_a_conflict_that_their_dates_deci
     build(world, "bids", embed)
     [finding] = seen(pool, PRIYA)["findings"]
     assert finding[0] == "real conflict"
+
+
+def a_copy_of_a_replaced_figure(world):
+    """The guide gives the figure of ABC 10. Only ABC 11 and ABC 10 together tell that the figure is an old one."""
+    order = "We deliver each order within {} days."
+    old = add(world, "old", 1, "ABC 10: Orders", order.format(9))
+    add(
+        world,
+        "new",
+        1,
+        "ABC 11: Orders",
+        order.format(7),
+        "It replaces ABC 10 from 1 January 2027.",
+        start="2025-01-01",
+    )
+    add(world, "copy", 1, "Notes for sellers", order.format(9), start="2025-01-01")
+    build(world, "bids", embed)
+    return old
+
+
+def labels(pool, on, user=PRIYA):
+    """How the guide and ABC 11 differ for a reader on a day."""
+    with user_session(pool, user_id=user, workspace_id=1) as conn:
+        ids = [
+            p
+            for (p,) in conn.execute(
+                "SELECT p.id FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id"
+                " JOIN stet.documents d ON d.id = v.document_id WHERE d.key IN ('new', 'copy')"
+            )
+        ]
+        return [p.label for p in disagreements(conn, details(conn, ids), on, date(2026, 12, 23))]
+
+
+def test_a_figure_that_will_be_replaced_later_is_not_an_old_copy_yet(world, pool):
+    a_copy_of_a_replaced_figure(world)
+    assert labels(pool, date(2026, 6, 1)) == ["not in force yet"]
+    assert labels(pool, date(2027, 6, 1)) == ["replaced"]
+
+
+@pytest.mark.parametrize(
+    "gone",
+    [
+        "UPDATE stet.documents SET access_group_id = 3 WHERE id = %s",
+        "DELETE FROM stet.documents WHERE id = %s",
+    ],
+)
+def test_nothing_is_kept_that_was_learned_from_a_document_that_a_person_can_no_longer_read(world, pool, gone):
+    old = a_copy_of_a_replaced_figure(world)
+    assert labels(pool, date(2027, 6, 1)) == ["replaced"]
+    world.execute(gone, (old,))
+    assert labels(pool, date(2027, 6, 1)) == []
+    # The next build works it out again from what this group can read
+    build(world, "bids", embed)
+    [label] = labels(pool, date(2027, 6, 1))
+    assert label != "replaced"
+
+
+def test_a_document_that_moves_takes_nothing_away_from_other_groups(world, pool):
+    visible(world)
+    add(world, "board-a", 3, "First board paper", PAY.format(20))
+    moved = add(world, "board-b", 3, "Second board paper", PAY.format(20))
+    build(world, "bids", embed)
+    before = seen(pool, PRIYA)
+    world.execute("DELETE FROM stet.documents WHERE id = %s", (moved,))
+    assert seen(pool, PRIYA) == before
+
+
+def test_a_passage_cannot_have_another_access_group_than_its_document(world):
+    """So the second proof of a link is as readable as the document that holds it."""
+    with pytest.raises(psycopg.errors.ForeignKeyViolation):
+        world.execute("UPDATE stet.passages SET access_group_id = 3 WHERE id = 1")
 
 
 class Scripted:

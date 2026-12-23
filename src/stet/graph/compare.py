@@ -11,9 +11,11 @@ Which of them applies depends on the day, so that part is decided when a pair is
 
 import re
 from collections import defaultdict
-from collections.abc import Callable, Collection, Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from datetime import date
+from decimal import Decimal
 from itertools import combinations_with_replacement
+from types import MappingProxyType
 from typing import Literal, NamedTuple, Protocol
 
 import numpy as np
@@ -78,6 +80,8 @@ class Finding(NamedTuple):
     other: int
     reason: str
     decided_by: str = "rules"
+    # For "replaced": the day on which the old figure was replaced, when one is known
+    from_day: date | None = None
 
 
 class Judge(Protocol):
@@ -169,6 +173,20 @@ def _own_case(a: Statement, b: Statement) -> bool:
     )
 
 
+def _words(s: Statement) -> str:
+    return " ".join(s.sentence.lower().split())
+
+
+def _fits(least: Statement, most: Statement) -> bool | None:
+    """Whether any amount can meet both limits. Several amounts, or two units, give no answer."""
+    if len(least.fact.amounts) > 1 or len(most.fact.amounts) > 1:
+        return None
+    (low, _, unit), (high, _, other) = (s.fact.amounts[0].partition(" ") for s in (least, most))
+    if least.fact.kind == "date":
+        return low <= high if len(low) == len(high) else None
+    return Decimal(low) <= Decimal(high) if unit == other else None
+
+
 def _same_question(a: Statement, b: Statement, close: float) -> bool:
     one, other = (subjects(UNITS.sub(" ", s.sentence)) for s in (a, b))
     if REPLACES.search(a.sentence) and REPLACES.search(b.sentence):
@@ -198,7 +216,12 @@ def label(
     if not _same_question(a, b, close):
         return "unclear", OPEN
     one, other = set(a.fact.amounts), set(b.fact.amounts)
+    limits = [(bool(LEAST.search(s.sentence)), bool(MOST.search(s.sentence))) for s in (a, b)]
+    least_and_most = sorted(limits) == [(False, True), (True, False)]
     if one == other:
+        # "The adult fee is £40 and the child fee is £10" has the same figures as the other way round
+        if least_and_most or (len(one) > 1 and _words(a) != _words(b)):
+            return "unclear", OPEN
         return "same meaning", "Both give the same figure."
     if bool(AVERAGE.search(a.sentence)) != bool(AVERAGE.search(b.sentence)):
         return (
@@ -208,7 +231,7 @@ def label(
     if a.document_id == b.document_id:
         return "real conflict", "Two versions of one document give different figures."
     if replaced:
-        return "real conflict", "One document replaced the other and they give different figures."
+        return "real conflict", "One document replaces the other and they give different figures."
     if repeats_old(a, b) or repeats_old(b, a):
         return "replaced", "One repeats a figure that the other document has replaced."
     if ONLY_HERE.search(a.sentence) or ONLY_HERE.search(b.sentence):
@@ -220,17 +243,22 @@ def label(
     if _periods(a) and _periods(b) and _periods(a) != _periods(b):
         return "different scope", "They are about different periods."
     if one < other or other < one:
-        return "same meaning", "Both give the same figure, and one adds another."
-    limits = [(bool(LEAST.search(s.sentence)), bool(MOST.search(s.sentence))) for s in (a, b)]
-    if sorted(limits) == [(False, True), (True, False)]:
-        return "different scope", "One gives the least and the other the most, so both can be true."
+        return "unclear", OPEN
+    if least_and_most:
+        if (fits := _fits(*((b, a) if limits[0][1] else (a, b)))) is None:
+            return "unclear", OPEN
+        if fits:
+            return "different scope", "One gives the least and the other the most, so both can be true."
     if a.publisher is not None and a.publisher == b.publisher:
         return "unclear", "One publisher wrote both. Its own dates and notes tell which one applies."
     return "real conflict", "Both seem to apply and they give different figures."
 
 
-def on_the_day(label: str, reason: str, one: Status, other: Status, *, one_line: bool) -> tuple[str, str]:
-    """The label on one day, from the standing of both on that day. `one_line`: they are editions of one paper."""
+def on_the_day(
+    label: str, reason: str, one: Status, other: Status, *, one_line: bool, started: bool = True
+) -> tuple[str, str]:
+    """The label on one day, from the standing of both on that day. `one_line`: they are editions of one paper.
+    `started`: the old figure of an old copy had been replaced by that day."""
     states = {one, other}
     if label in ("same meaning", "unclear") or (label == "different scope" and not one_line):
         return label, reason
@@ -240,6 +268,10 @@ def on_the_day(label: str, reason: str, one: Status, other: Status, *, one_line:
         return "not in force yet", "One of the two has not started yet."
     if "replaced" in states:
         return "replaced", "One of the two no longer applies."
+    if label == "replaced" and not started:
+        return "not in force yet", "One repeats a figure that the other document replaces on a later day."
+    if label == "real conflict" and "unknown" in states:
+        return label, "They give different figures, and one of the two does not say when it applies."
     return label, reason
 
 
@@ -247,10 +279,10 @@ def compare(
     statements: list[Statement],
     vectors: Floats,
     texts: Mapping[int, Iterable[str]],
-    replaced: Collection[tuple[int, int]] = (),
+    replaced: Mapping[tuple[int, int], date | None] = MappingProxyType({}),
     judge: Judge | None = None,
 ) -> list[Finding]:
-    """`texts` holds every passage of each access group, `replaced` pairs of an old document and the new one."""
+    """`texts` holds every passage of each access group, `replaced` the day for an old document and the new one."""
     words = {group: Words(bodies) for group, bodies in texts.items()}
     members = defaultdict(list)
     for i, s in enumerate(statements):
@@ -259,8 +291,8 @@ def compare(
     for x, y in combinations_with_replacement(sorted(members), 2):
         pairs = near(statements, vectors, sorted({*members[x], *members[y]}))
         names = words[x].always_capital(words[y])
-        # The figures that a statement replaced: from an older version of its document or from a document it replaced
-        old = defaultdict(set)
+        # The figures that a statement replaced, each with its day: from an older version or from a document it replaced
+        old: dict[Statement, dict[tuple[str, ...], date | None]] = defaultdict(dict)
         for i, j, close in pairs:
             if statements[i].document_id != statements[j].document_id and not _same_question(
                 statements[i], statements[j], close
@@ -268,7 +300,12 @@ def compare(
                 continue
             for new, past in ((statements[i], statements[j]), (statements[j], statements[i])):
                 if _comes_after(new, past, replaced):
-                    old[new].add(past.fact.amounts)
+                    day = new.valid_from
+                    if new.document_id != past.document_id:
+                        day = replaced[past.document_id, new.document_id]
+                    known = old[new].setdefault(past.fact.amounts, day)
+                    # No day means that it has happened. Else the first one counts.
+                    old[new][past.fact.amounts] = min(known, day) if known and day else None
 
         def repeats_old(copy: Statement, rule: Statement, old: dict = old) -> bool:
             return copy.fact.amounts in old.get(rule, ())
@@ -282,11 +319,13 @@ def compare(
             by = "rules"
             if judge and decision[0] in ("unclear", "real conflict"):
                 decision, by = judge(a, b), judge.name
-            found.append(Finding(decision[0], i, j, decision[1], by))
+            days = [old[y][x.fact.amounts] for x, y in ((a, b), (b, a)) if repeats_old(x, y)]
+            since = days[0] if decision[0] == "replaced" and days else None
+            found.append(Finding(decision[0], i, j, decision[1], by, since))
     return found
 
 
-def _comes_after(new: Statement, past: Statement, replaced: Collection[tuple[int, int]]) -> bool:
+def _comes_after(new: Statement, past: Statement, replaced: Mapping[tuple[int, int], date | None]) -> bool:
     if new.fact.amounts == past.fact.amounts or new.draft or past.draft:
         return False
     if new.document_id == past.document_id:

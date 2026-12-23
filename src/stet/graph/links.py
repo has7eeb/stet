@@ -42,8 +42,13 @@ WORDS = re.compile(r"\w+")
 SHORTEST_NAME = 3
 # So many documents may be about one job. A name with more owners than this says too little.
 MOST_FOR_ONE_JOB = 5
-# Between "replaces" and the name there may be a short list, but not another statement
+# Between "replaces" and the name there may be a short list, but not another statement: "replaces our letter and refers to"
 FARTHEST = 100
+STATEMENT = re.compile(
+    r"\b(?:refers?|relates?|appl(?:y|ies)|amends?|updates?|supplements?|complements?|extends?|follows?|builds?|cites?"
+    r"|mentions?|quotes?|explains?|describes?|supports?|see|read|should|must|may|will|can|is|are|has|have|does|do)\b",
+    re.I,
+)
 
 
 class Text(NamedTuple):
@@ -202,7 +207,14 @@ def _kind(
         whole = not PART.search(subject) and not PART.search(between)
         # "Replaced" without "by" tells about something else: "ABC 12, which replaced ABC 11"
         active = not verb[0].lower().startswith(("replaced", "superseded"))
-        if not speaks or others or not whole or denies(subject[-20:]) or len(between) > FARTHEST:
+        if (
+            not speaks
+            or others
+            or not whole
+            or denies(subject[-20:])
+            or len(between) > FARTHEST
+            or STATEMENT.search(between)
+        ):
             continue
         if passive or active:
             return "replaces", bool(passive)
@@ -220,7 +232,7 @@ def links(texts: list[Text]) -> Iterator[Link]:
     order: list[LinkKind] = ["replaces", "applies to", "refers to"]
     # The strongest kind counts, and for one kind a sentence outside a draft is the better proof
     best: dict[tuple[int, int], tuple[tuple[int, bool], Link]] = {}
-    days: dict[tuple[int, int, bool], set[date]] = defaultdict(set)
+    days: dict[tuple[int, int, bool], dict[date, Link]] = defaultdict(dict)
     group_of = {t.document_id: t.access_group for t in texts}
     outside = {t.document_id for t in texts if t.outside}
     series_of = {t.document_id: series(t.title) for t in texts}
@@ -246,12 +258,14 @@ def links(texts: list[Text]) -> Iterator[Link]:
                             bool(series_of[t.document_id] & series_of[other]),
                         )
                         pair = (other, t.document_id) if turned else (t.document_id, other)
+                        link = Link(kind, *pair, t.passage_id, start, end)
                         if kind == "replaces" and (day := _day(text)):
-                            days[*pair, t.draft].add(day)
+                            days[*pair, t.draft].setdefault(day, link._replace(from_day=day))
                         rank = order.index(kind), t.draft
                         if pair not in best or rank < best[pair][0]:
-                            best[pair] = rank, Link(kind, *pair, t.passage_id, start, end)
+                            best[pair] = rank, link
     for pair, ((_, draft), link) in best.items():
-        # The days in a draft count only when nothing else says it. Two different days leave the day open.
+        # The days in a draft count only when nothing else says it. The sentence with the day is then the proof. Of two
+        # different days the later one counts, because only then is it sure that the old document no longer applies.
         known = days[*pair, draft]
-        yield link._replace(from_day=next(iter(known)) if len(known) == 1 else None)
+        yield known[max(known)] if known else link
