@@ -26,14 +26,14 @@ APPLIES = re.compile(
 LIMITS = re.compile(r"\bnot\b|\bonly\b", re.I)
 WHOLE = re.compile(
     r"(?:\W*\d+[.)]?\W+)?(?:(?:however|for the avoidance of doubt)\W+)*(?:the (?:contents?|provisions?) of )?this "
-    r"(?:[\w/’'-]+ ){0,4}(?:policy|note|ppn|guidance|guide|document|procedure|handbook|plan|contract|agreement)"
+    r"(?:[\w/’'-]+ ){0,4}(?:policy|note|guidance|guide|document|procedure|handbook|plan|contract|agreement|(?-i:[A-Z]{2,6}))"
     r"(?: \(\w+\))?(?: \d[\d/]*)?\s*(?:is\s*)?",
     re.I,
 )
 # Words that only say that there is a rule, and not which one
 RULE = content(
     "act provision regulation rule requirement obligation duty law legislation section paragraph schedule measure limit"
-    " exemption exception condition clause policy note guidance document contract contracting authority supplier ppn set"
+    " exemption exception condition clause policy note guidance document contract contracting authority supplier set"
     " accordance"
 )
 # "This limit does not apply" speaks about the line above it, which only a reader of that passage can see

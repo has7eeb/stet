@@ -41,6 +41,12 @@ def test_who_the_whole_document_is_for_limits_every_other_passage(pool, world):
     assert scope not in found(pool, [scope, rule])
 
 
+def test_a_document_may_call_itself_by_an_abbreviation(pool, world):
+    line = "This SOP applies to drivers only."
+    _, rule = put(world, ("Vans > Scope", line), ("Vans > Keys", "Hand in the keys by 6pm."))
+    assert texts(pool, rule) == [line]
+
+
 def test_a_rule_that_does_not_apply_to_something_limits_the_passages_about_that_rule(pool, world):
     line = "The duty to publish a payment notice does not apply to schools."
     rule, other, _ = put(
