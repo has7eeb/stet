@@ -1,8 +1,8 @@
 """A small loop that collects more evidence when the first search was not enough.
 
 The model chooses the next step and code does everything else: it runs the tool, counts the steps, the time and the
-money, and decides when it is over. The loop returns passages and a record of the steps, never an answer. The answer
-is written and checked in the same way as every other one.
+money, and decides when it is over. The loop returns passages, never an answer. The answer is written and checked in
+the same way as every other one. The record of the steps stays in the tools.
 """
 
 import json
@@ -13,7 +13,7 @@ from importlib.resources import files
 from typing import Literal, NamedTuple
 
 from stet.agent.step import Step
-from stet.agent.tools import Done, Tools
+from stet.agent.tools import Tools
 from stet.answer.gateway import Bounds, Writer
 from stet.search.find import Hit
 
@@ -42,7 +42,6 @@ def needs_more(question: str, state: str, why: str | None) -> bool:
 class Investigation(NamedTuple):
     # What the model kept, in the order in which it kept it
     kept: list[Hit]
-    trail: list[Done]
     ended: Ended
 
 
@@ -99,4 +98,4 @@ def investigate(
         result, found = tools.run(step, repeated=same in asked)
         asked.add(same)
         earlier.append(f"{step.action} {step.document or step.text}: {found}")
-    return Investigation([tools.passages[n] for n in kept], tools.trail(), ended)
+    return Investigation([tools.passages[n] for n in kept], ended)

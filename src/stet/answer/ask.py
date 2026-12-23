@@ -7,6 +7,7 @@ passages, and the answer is written and checked again in the same way.
 
 import hashlib
 import json
+import logging
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -15,6 +16,7 @@ from functools import partial
 from importlib.resources import files
 from typing import Literal, NamedTuple
 
+import psycopg
 from psycopg import Connection
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
@@ -43,6 +45,7 @@ from stet.db.session import user_session
 from stet.graph.facts import dates
 from stet.search.find import PassageScorer, Search, details
 
+log = logging.getLogger(__name__)
 INSTRUCTIONS = files("stet.answer").joinpath("instructions.txt").read_text("utf-8")
 # The server stops a request after 60 seconds. An investigation has to end early enough to write, to check and to
 # reply: 35 seconds, then at most 12 for the answer and 5 for the second check.
@@ -94,7 +97,7 @@ ENDED: dict[Ended, str] = {
     "steps": "The investigation reached its largest number of steps, so there may be more in the documents.",
     "money": "The investigation reached its limit on cost, so there may be more in the documents.",
     "time": "The investigation ran out of time, so there may be more in the documents.",
-    "stopped": "The investigation stopped early, because the model gave no usable reply.",
+    "stopped": "The investigation stopped early, so there may be more in the documents.",
 }
 
 
@@ -188,9 +191,14 @@ class Ask:
             answer, outcome = self._written(asked, evidence, FULL)
             if self._writer and self._investigations and needs_more(question, answer.state, answer.why):
                 until = started + STEPS_END
-                evidence, answer, outcome = self._look_further(
-                    self._writer, asked, evidence, answer, outcome, until
-                )
+                try:
+                    evidence, answer, outcome = self._look_further(
+                        self._writer, asked, evidence, answer, outcome, until
+                    )
+                except psycopg.Error:
+                    # The first answer is ready, so a fault while looking further must not take it away
+                    log.exception("an investigation stopped")
+                    answer.notes.append(ENDED["stopped"])
             with asked.session() as conn:
                 still = details(conn, evidence.passages)
             if len(still) < len(evidence.passages):
@@ -209,9 +217,10 @@ class Ask:
     ) -> tuple[Evidence, Answer, str]:
         with asked.session() as conn:
             hits = details(conn, evidence.passages)
+        tools = Tools(asked.session, self._search, asked.on, asked.today)
         found = investigate(
             writer,
-            Tools(asked.session, self._search, asked.on, asked.today),
+            tools,
             asked.question_id,
             asked.question,
             hits,
@@ -230,7 +239,8 @@ class Ask:
             # The first answer stays when the second one says less
             if STATES.index(longer.state) <= STATES.index(first.state):
                 evidence, best, outcome = more, longer, its_outcome
-        best.trail = found.trail
+        # Read last, because a document can move while the model writes
+        best.trail = tools.trail()
         if note := ENDED[found.ended]:
             best.notes.append(note)
         return evidence, best, outcome
