@@ -8,7 +8,19 @@ from collections.abc import Iterator
 from itertools import takewhile
 
 from stet.answer.claims import DENIAL, QUANTITY, WORD_VALUES, plain, quantities, subjects
-from stet.answer.compare import ARTICLES, TOKEN, VERB, closest, content, is_number, root, words
+from stet.answer.compare import (
+    ARTICLES,
+    PEOPLE,
+    TIME_UNITS,
+    TOKEN,
+    VERB,
+    closest,
+    content,
+    content_and_numbers,
+    is_number,
+    root,
+    words,
+)
 
 CONDITION = re.compile(
     r"\b(?:if(?! (?:possible|necessary|needed)\b)|unless|once (?!an? (?:hour|day|week|month|year))(?:the|an?|we|you|they|it|all|your|their|our)|only|except"
@@ -41,6 +53,8 @@ PLANNED = re.compile(
     r"\b(?:will|shall|(?:plan|intend|expect|aim|hope)(?:s|ed|ned)? to|planned|planning|due|going to|propos\w+)\b",
     re.I,
 )
+AIM = re.compile(r"\b(?:aim|hope|plan|intend|expect|try|tries)(?:s|ed|ned)? to\b", re.I)
+AIMED = re.compile(r"\b(?:aim\w*|hop\w+|plan\w*|inten\w+|expect\w*|should|goal|target)\b", re.I)
 RUNNING = re.compile(r"\b(?:is|are|being) (?:now |still |currently )?[a-z]{2,}ing\b", re.I)
 DONE = re.compile(
     r"\b(?:has|have|had) (?:\w+ly |now |just |been |already )*(\w+ed|been|made|taken|given|won|begun|done|paid|set|put|built|sent|chosen)\b"
@@ -49,6 +63,12 @@ DONE = re.compile(
 )
 ARRIVED = re.compile(r"\b(?:arrived|finished|completed|opened|ended|began|started|came|happened)\b", re.I)
 NOW = re.compile(r"\b(?:currently|at present|today|soon|about to|upcoming|under ?way)\b", re.I)
+ORDER = re.compile(r"\b(?P<word>before|after)\b", re.I)
+RATE = re.compile(r"\b(?:an?|per|each|every|for one) (?P<unit>hour|day|night|week|month|year)\b", re.I)
+A_SHARE = re.compile(
+    rf"\b(?:\d+|{'|'.join(WORD_VALUES)}|some|most|few|several|half) of (?:the |our |all )*(?:\d+ )?(\w+)|^(?:some|most|few) (\w+)",
+    re.I,
+)
 PART = re.compile(r"[,;:]\s+|\s\|\s|\s+(?:and|but|while|or)\s+", re.I)
 RANGE = re.compile(r"\bbetween\s+\S+\s+and\s+\S+|\bfrom\s+\S*\d\S*\s+to\s+\S*\d\S*", re.I)
 # "A1" and "3rd" are names and places in a row, not amounts
@@ -72,7 +92,7 @@ DIRECTIONS = [
         ),
         (rf"{_N}[\w%,.]* more\b(?! than {_N})", rf"{_N}[\w%,.]* (?:less|fewer)\b(?! than {_N})"),
         (
-            r"\bbefore\b|\bno later than\b|\buntil\b|\bby (?=\d)",
+            r"\bno later than\b|\buntil\b|\bby (?=\d)|\bwithin\b|\bbefore (?=\d)",
             r"\bafter\b|\bno earlier than\b|\bsince\b",
         ),
     )
@@ -82,7 +102,7 @@ MAY = re.compile(r"\b(?:may|can|could|optional)\b(?! not| never)", re.I)
 UNSURE = re.compile(r"\b(?:may|might|could|can)\b", re.I)
 CERTAIN = re.compile(r"\b(?:will|(?:is|are) going to)\b(?! not\b)", re.I)
 BECAUSE = re.compile(
-    r"\b(?:because|therefore|so(?! (?:that|long|far|much|many))|thus|hence|as a result|due to|means that|which means|thanks to)\b",
+    r"(?<=, )as (?!well|long|far|soon|such)|\b(?:because|therefore|so(?! (?:that|long|far|much|many))|thus|hence|as a result|due to|means that|which means|thanks to)\b",
     re.I,
 )
 ANY_REASON = re.compile(
@@ -90,8 +110,7 @@ ANY_REASON = re.compile(
     re.I,
 )
 # Each of these says that something was settled, so the source has to say it too
-DECISIVE = {root(w) for w in ("approve", "approval", "accept", "award", "win", "won", "winner", "guarantee", "prove", "proof", "confirm", "damage", "reject", "agree")}  # fmt: skip
-TIME_UNITS = {root(w) for w in ("minute", "hour", "day", "week", "month", "year")}
+DECISIVE = {root(w) for w in ("approve", "approval", "accept", "award", "win", "won", "winner", "guarantee", "prove", "proof", "confirm", "damage", "reject", "agree", "decide")}  # fmt: skip
 MORE_WORDS = set(f"{_MORE}|better|larger|bigger|later|faster".split("|"))
 LESS_WORDS = set(f"{_LESS}|worse|smaller|earlier|slower|cheaper".split("|"))
 
@@ -164,6 +183,9 @@ def widens(text: str, source: str) -> bool:
     said, there = ([w.lower() for w in TOKEN.findall(t)] for t in (text, source))
     if NO_LIMIT.search(text) and not NO_LIMIT.search(source):
         return True
+    share = A_SHARE.search(source)
+    if share and root(share[1] or share[2]) in content(text) and not (_shares(said) or SOME.search(text) or "%" in text):  # fmt: skip
+        return True
     if MANY.search(text) and not (MANY.search(source) or SHARE.search(source) or "%" in source):
         return True
     for n, word in enumerate(said):
@@ -184,6 +206,8 @@ def widens(text: str, source: str) -> bool:
 def tells_plan_as_done(text: str, source: str) -> bool:
     if NOW.search(text) and not (NOW.search(source) or RUNNING.search(source)):
         return True
+    if AIM.search(source) and not (PLANNED.search(text) or AIMED.search(text) or UNSURE.search(text)):
+        return True
     if PLANNED.search(text) or DONE.search(source):
         return False
     done, arrived = DONE.search(text), {root(m[0]) for m in ARRIVED.finditer(text)}
@@ -193,8 +217,9 @@ def tells_plan_as_done(text: str, source: str) -> bool:
     return bool(
         done
         and done[1]
-        and root(done[1]) not in content(source)
-        and not re.search(r"\b(?:did|was|were|[a-z]{2,}ed)\b", source)
+        and not re.search(
+            r"\b(?:did|was|were|[a-z]{2,}ed)\b", re.sub(r"\b(?:is|are|be) \w+ed\b", " ", source)
+        )
         and not re.search(r"\b(?:once|if|when|after|until|who|that)\b", text[: done.start()], re.I)
     )
 
@@ -214,8 +239,34 @@ def adds_conclusion(text: str, source: str) -> bool:
     return bool(DECISIVE & {root(w) for w in words(text)} - {root(w) for w in words(source)})
 
 
+def _order(text: str) -> tuple[set[str], set[str]] | None:
+    """What comes first and what comes later, in a sentence with one "before" or "after"."""
+    found = list(ORDER.finditer(text))
+    if len(found) != 1:
+        return None
+    [m] = found
+    left, right = text[: m.start()], text[m.end() :]
+    if not content(left):
+        # "After X, Y" and "After X we do Y". Without such a mark nobody can say where X ends.
+        if not (cut := re.search(rf",|\b(?={PEOPLE}\b)", right)):
+            return None
+        right, left = right[: cut.start()], right[cut.end() :]
+    first, later = (left, right) if m["word"].lower() == "before" else (right, left)
+    return content_and_numbers(first), content_and_numbers(later)
+
+
+def turns_order(text: str, source: str) -> bool:
+    here, there = _order(text), _order(source)
+    if not here or not there:
+        return False
+    straight = len(here[0] & there[0]) + len(here[1] & there[1])
+    return len(here[0] & there[1]) + len(here[1] & there[0]) > straight
+
+
 def turns_direction(text: str, source: str) -> bool:
     """ "Less" for "more", "after" for "before", or "must" for "may" in the part of the source that is told."""
+    if turns_order(text, source):
+        return True
     for a, b in DIRECTIONS:
         for one, other in ((a, b), (b, a)):
             if one.search(text) and not other.search(text) and other.search(source) and not one.search(source):  # fmt: skip
@@ -232,7 +283,8 @@ def turns_direction(text: str, source: str) -> bool:
 
 
 def _told(text: str) -> set[str]:
-    return content(text) | ({"the rest"} if _REST.search(text) else set())
+    rates = {f"per {m['unit'].lower()}" for m in RATE.finditer(text)}
+    return content(text) | rates | ({"the rest"} if _REST.search(text) else set())
 
 
 def _ties(text: str) -> Iterator[tuple[set[str], set[str]]]:
@@ -301,12 +353,13 @@ def exchanges_amounts(text: str, source: str) -> bool:
 
 
 def _denied(text: str) -> set[str]:
-    """The first word of meaning after each "not"."""
-    found = set()
-    for m in re.finditer(r"\b(?:not|never|cannot|without)\b|n['’]t\b", text, re.I):
-        after = words(re.split(r"[,;:.|]|\b(?:but|and|unless|if)\b", text[m.end() :])[0])[:4]
-        found |= next((content([w]) for w in after if content([w])), set())
-    return found
+    """The words of each part of a sentence that has a "not"."""
+    pieces = re.split(
+        rf"{PART.pattern}|\b(?:unless|if|when|that|who|because|until|rather than)\b", text, flags=re.I
+    )
+    return set().union(
+        *(content(p) for p in pieces if p and re.search(r"\b(?:not|never|cannot)\b|n['’]t\b", p, re.I))
+    )
 
 
 def _moves(text: str) -> set[tuple[str, str]]:
@@ -322,7 +375,7 @@ def _direction(side: str) -> int:
 
 def exchanges_things(text: str, source: str) -> bool:
     here, there = _denied(text), _denied(source)
-    if (here - there) & content(source) and (there - here) & content(text):
+    if not here & there and here & content(source) and there & content(text):
         return True
     if any((b, a) in _moves(source) and (a, b) not in _moves(source) for a, b in _moves(text)):
         return True

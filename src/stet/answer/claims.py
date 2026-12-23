@@ -65,6 +65,12 @@ DENIAL = re.compile(
 NO_DENIAL = re.compile(
     r"\bnot\b[^,;.]{1,40}\bbut\b|\b(?:not|never)\b(?: \w+){0,3} (?:prevent|stop|exclude|rule out)\b", re.I
 )
+# Words that deny something without a "not"
+HIDDEN_DENIAL = re.compile(
+    r"\b(?:free|exempt|too \w+ to|(?:is|are|was|were) down|closed|empty|missing)\b", re.I
+)
+NOT_MORE = re.compile(r"\b(?:not|never|no)\b(?: \w+){0,3} (?:more|\w{2,}er) than\b", re.I)
+A_LIMIT = re.compile(r"\b(?:limit|at most|maximum|up to|within|highest|no more)\b", re.I)
 ONLY_IF = re.compile(r"\bonly (?:if|when|after|once|with|some)\b|\b(?:if|when|after|once|with) only\b", re.I)
 # Two words for amounts that the list above cannot turn into a number
 LOOSE = re.compile(r"\b(?:half|quarter|hundred|dozen|twice|double|triple)\b", re.I)
@@ -82,7 +88,7 @@ OPPOSITES = [
             r"\bat most\b|\bmaximum\b|\bup to\b|\bor (?:less|fewer)\b|\b(?:no|not) more than\b|"
             + _NEAR.format("under|below|within"),
         ),
-        (r"\bbefore\b|\bno later than\b|\buntil\b", r"\bafter\b|\bno earlier than\b|\bsince\b"),
+        (r"\bagainst\b|\boppos\w+", r"\bin favour\b|\bsupport\w*"),
         (r"\b(?:larg|high|bigg)est\b", r"\b(?:small|low|few)est\b"),
         (
             r"\bincreas\w+|\br(?:ise[sn]?|ose|ais\w+)\b",
@@ -196,12 +202,19 @@ def denies(text: str) -> bool:
 
 def adds_denial(text: str, source: str) -> bool:
     """ "Do not visit but stay at home" says no more than "stay at home", and "does not prevent" is no denial."""
-    return denies(NO_DENIAL.sub(" ", text)) and not denies(source)
+    return denies(NO_DENIAL.sub(" ", text)) and not denies(source) and not HIDDEN_DENIAL.search(source)
 
 
 def drops_denial(text: str, source: str) -> bool:
-    """ "Only when it is dry" can be right for "not when it rains"."""
-    return denies(source) and not (denies(text) or ONLY_IF.search(text))
+    """ "Only when it is dry" can be right for "not when it rains", and "at most 5" for "not more than 5"."""
+    if denies(text) or ONLY_IF.search(text) or HIDDEN_DENIAL.search(text):
+        return False
+    if A_LIMIT.search(text):
+        source = NOT_MORE.sub(" ", source)
+    # What follows "and" is a statement of its own. The sentence may leave it out when it says nothing about it.
+    return any(denies(p) and subjects(p) & subjects(text) for p in re.split(r"\s+and\s+|;\s", source)) or (
+        denies(re.split(r"\s+and\s+|;\s", source)[0])
+    )
 
 
 def turned_round(text: str, proof: str) -> bool:
