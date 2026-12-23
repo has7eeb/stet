@@ -215,3 +215,22 @@ def test_a_hidden_passage_never_reaches_a_person_without_access(pool, searchable
 def test_the_number_kept_is_limited(pool, searchable, search):
     session = user_session(pool, user_id=2, workspace_id=1)
     assert len(search(session, "invoice ladder ppn plan", keep=2).kept) == 2
+
+
+def test_the_slow_model_reads_the_best_forty_and_no_more(pool, world):
+    """It is most of the time of a search. Fifty found nothing that forty did not (docs/search-phase-3.md)."""
+    many = [
+        Document(key=f"d{n}", title=f"Rule {n}", source="files", access_group="everyone",
+                 versions=[Version(label="v1", blocks=[Block(text=f"The invoice rule number {n}.")])])
+        for n in range(60)
+    ]  # fmt: skip
+    load(world, "bids", many, Fake().passages, "fake")
+    fake, read = Fake(), []
+
+    class Counting(Fake):
+        def score(self, question, passages):
+            read.append(len(passages))
+            return super().score(question, passages)
+
+    Search(fake, Counting())(user_session(pool, user_id=1, workspace_id=1), "invoice rule")
+    assert read == [40]

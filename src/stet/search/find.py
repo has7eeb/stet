@@ -154,7 +154,7 @@ def check_model(conn: Connection, name: str) -> None:
 class Search:
     """Two searches, one merged list, then a slower and more careful sort of the best ones."""
 
-    def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 50) -> None:
+    def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 40) -> None:
         self._embedder, self._reranker, self._pool = embedder, reranker, pool
 
     def __call__(self, session: AbstractContextManager[Connection], question: str, keep: int = 8) -> Found:
