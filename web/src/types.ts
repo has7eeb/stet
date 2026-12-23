@@ -41,10 +41,17 @@ export interface Done {
   found: string;
 }
 
+export interface Limit {
+  source: number;
+  heading: string;
+  text: string;
+}
+
 export interface Line {
   text: string;
   quotes: Quote[];
   standing: "current" | "replaced" | "not yet in force" | "draft" | "unknown";
+  limits: Limit[];
 }
 
 export interface PassageText {

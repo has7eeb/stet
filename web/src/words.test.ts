@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, Source } from "./types";
-import { cut, flag, lead, message, onDay, proofs, removed, standing } from "./words";
+import { cut, flag, lead, message, onDay, proofs, removed, standing, where } from "./words";
 
 const none = { valid_from: null, valid_to: null, published_on: null, file_changed_on: null, publisher_note: null };
 const answer = (part: Partial<Answer>): Answer => ({
@@ -41,6 +41,15 @@ describe("what stands in front of a quote", () => {
   });
 });
 
+describe("a line that limits a sentence", () => {
+  it("says where it stands", () => {
+    expect(where({ source: 0, heading: "", text: "Only for staff." })).toBe("The same passage also says:");
+    expect(where({ source: 0, heading: "Rules > Scope", text: "Only for staff." })).toBe(
+      "The same document also says, under “Rules > Scope”:",
+    );
+  });
+});
+
 describe("standing", () => {
   const reason = "The server says why.";
   it("repeats the reason of the server when there are dates", () => {
@@ -68,7 +77,7 @@ describe("the day of the answer", () => {
 describe("what the page says about a sentence whose source may not apply", () => {
   const states = ["current", "unknown", "replaced", "draft", "not yet in force"] as const;
   const sources = states.map((status) => ({ status })) as Source[];
-  const line = (...n: number[]) => ({ text: "", quotes: n.map(q), standing: states[Math.max(...n)]! });
+  const line = (...n: number[]) => ({ text: "", quotes: n.map(q), standing: states[Math.max(...n)]!, limits: [] });
   it("covers every standing but current", () => {
     expect(flag(line(0), answer({ sources }))).toBeNull();
     expect(flag(line(1), answer({ sources }))).toBe("The document does not say if this still applies");
@@ -82,8 +91,8 @@ describe("what the page says about a sentence whose source may not apply", () =>
 describe("proofs", () => {
   it("numbers the sources in reading order and lists each one once", () => {
     const lines = [
-      { text: "1", quotes: [q(2), q(0)], standing: "current" as const },
-      { text: "2", quotes: [q(2)], standing: "current" as const },
+      { text: "1", quotes: [q(2), q(0)], standing: "current" as const, limits: [] },
+      { text: "2", quotes: [q(2)], standing: "current" as const, limits: [] },
     ];
     expect(proofs(answer({ lines })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
       [1, "C", 2],
@@ -91,7 +100,7 @@ describe("proofs", () => {
     ]);
   });
   it("gives both sides of a disagreement a number, and no sentence twice", () => {
-    const lines = [{ text: "1", quotes: [q(1)], standing: "current" as const }];
+    const lines = [{ text: "1", quotes: [q(1)], standing: "current" as const, limits: [] }];
     const disagreements = [{ state: "conflicting" as const, reason: "", one: q(1), other: q(2) }];
     expect(proofs(answer({ lines, disagreements })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
       [1, "B", 1],

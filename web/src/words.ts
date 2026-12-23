@@ -1,4 +1,4 @@
-import type { Answer, Line, Quote, Source, VersionText } from "./types";
+import type { Answer, Limit, Line, Quote, Source, VersionText } from "./types";
 
 /** Python counts whole characters and JavaScript counts halves of some, so the text is split into whole ones first. */
 export function cut(text: string, start: number, end: number): [string, string, string] {
@@ -43,6 +43,10 @@ export function flag(line: Line, answer: Answer): string | null {
   const all = line.quotes.every((q) => OUTDATED.has(answer.sources[q.source]!.status));
   return `${all ? "From" : "Partly from"} a version that does not apply ${onDay(answer)}`;
 }
+
+/** Where a line stands that limits a sentence. */
+export const where = (limit: Limit) =>
+  limit.heading ? `The same document also says, under “${limit.heading}”:` : "The same passage also says:";
 
 export const DIFFERENCE: Record<Answer["disagreements"][number]["state"], string> = {
   conflicting: "The documents do not agree",

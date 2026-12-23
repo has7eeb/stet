@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { Place } from "./DocumentReader";
 import type { Answer, Quote } from "./types";
-import { cut, DIFFERENCE, flag, lead, longDate, message, OUTDATED, onDay, type Proof, proofs, removed, standing } from "./words";
+import { cut, DIFFERENCE, flag, lead, longDate, message, OUTDATED, onDay, type Proof, proofs, removed, standing, where } from "./words";
 
 export function Page({ question, answer, open }: { question: string; answer: Answer; open: (p: Place) => void }) {
   const [lit, setLit] = useState<number | null>(null);
@@ -41,6 +41,7 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
           {proof.number}. {proof.source.title}
         </b>
         <span className="version">{proof.source.version}</span>
+        <span className="version">{proof.source.heading}</span>
         {proof.quotes.map((quote) => {
           const [, words, after] = cut(proof.source.text, quote.start, quote.end);
           return (
@@ -74,11 +75,19 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
         <div className="page">
           {text && <p className={answer.lines.length ? "note after" : "note"}>{text}</p>}
           {answer.lines.map((line, i) => (
-            <p key={line.text} className={i ? undefined : "big"}>
-              <span className="st">{line.text}</span>
-              {marks(line.quotes)}
-              {flag(line, answer) && <em className="flag">{flag(line, answer)}</em>}
-            </p>
+            <Fragment key={line.text}>
+              <p className={i ? undefined : "big"}>
+                <span className="st">{line.text}</span>
+                {marks(line.quotes)}
+                {flag(line, answer) && <em className="flag">{flag(line, answer)}</em>}
+              </p>
+              {line.limits.map((limit) => (
+                <p key={limit.text} className="note limit">
+                  {where(limit)} <q>{limit.text}</q>
+                  {marks(line.quotes.filter((q) => q.source === limit.source).slice(0, 1))}
+                </p>
+              ))}
+            </Fragment>
           ))}
           {answer.closest.map((quote) => {
             const source = answer.sources[quote.source]!;
