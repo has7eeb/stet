@@ -117,5 +117,7 @@ class Entailment(_Model):
         scores = self._run(pairs, 3)
         sure = np.exp(scores - scores.max(axis=1, keepdims=True))
         # What did not fit was not read, so it proves nothing
-        cut = [len(e.ids) >= self._max for e in self._tokenizer.encode_batch(pairs)]
+        cut = [
+            len(e.ids) >= self._max for e in self._tokenizer.encode_batch(pairs, encode_special_tokens=True)
+        ]
         return [0.0 if c else float(s) for c, s in zip(cut, sure[:, 0] / sure.sum(axis=1), strict=True)]
