@@ -217,7 +217,8 @@ class Ask:
             # about one document can name another one, so the same passages are not enough.
             with asked.session() as conn:
                 still = details(conn, evidence.passages)
-                same = look(conn, still, asked.on, today) == evidence
+                # The model has read what the steps found, so an answer after an investigation rests on all of it
+                same = tools.unchanged(conn) and look(conn, still, asked.on, today) == evidence
                 answer.trail = tools.trail(conn)
                 if same:
                     _add_conflicts(conn, asked, still, answer)

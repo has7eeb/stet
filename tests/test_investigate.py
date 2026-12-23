@@ -151,6 +151,28 @@ def test_links_are_told_from_both_sides_with_their_proof(tools, owner):
     assert (new_side["this document"], new_side["document"]) == ("replaces", one)
 
 
+def test_a_claim_to_replace_something_is_not_told_as_a_fact(tools, owner):
+    """Found by review: a document from a source with less authority said it, and the model read it as the truth."""
+    put(owner, {"one": OLD, "two": NEW})
+    link(owner, "replaces", "two", "one", NEW)
+    kit = tools()
+    one, two = seen(kit, owner, OLD, NEW)
+    owner.execute("UPDATE stet.document_versions SET publisher_status = 'draft'"
+                  " WHERE document_id = (SELECT id FROM stet.documents WHERE key = 'two')")  # fmt: skip
+    [old_side], [new_side] = run(kit, "links", one), run(kit, "links", two)
+    assert old_side["this document"] == "is replaced by, as only that document claims,"
+    assert new_side["this document"] == "claims to replace"
+
+
+def test_a_link_says_from_which_day_something_is_replaced(tools, owner):
+    put(owner, {"one": OLD, "two": NEW})
+    link(owner, "replaces", "two", "one", NEW)
+    owner.execute("UPDATE stet.links SET from_day = '2027-01-01'")
+    kit = tools()
+    [label] = seen(kit, owner, OLD)
+    assert run(kit, "links", label)[0]["from"] == "2027-01-01"
+
+
 def test_disagreements_give_both_sentences(tools, owner):
     put(owner, {"one": OLD, "two": NEW})
     finding(owner, OLD, NEW)
@@ -181,6 +203,45 @@ def test_no_result_is_longer_than_its_limit(tools, owner):
     result = kit.run(Step.model_validate(step("search", text="ladder")))
     assert len(result.reply) <= MAX_RESULT
     assert json.loads(result.reply)["not shown"] == 5 - len(json.loads(result.reply)["found"])
+
+
+def test_what_did_not_fit_has_no_number(tools, owner):
+    """Found by review: the model could keep a passage that it was never shown."""
+    rules = [Block(text=f"Rule {n}. " + "very long rule " * 60, heading=f"H{n}") for n in range(9)]
+    put(owner, {"long": [Version(label="v1", blocks=rules)]})
+    kit = tools()
+    [label] = seen(kit, owner, rules[0].text.strip())
+    reply = json.loads(kit.run(Step.model_validate(step("open", label))).reply)
+    assert reply["not shown"] > 0
+    assert set(kit.passages) == {p["passage"] for p in reply["found"]}
+
+
+def test_the_record_says_when_there_may_be_more(tools, owner):
+    put(owner, {"one": OLD})
+    owner.execute(
+        "INSERT INTO stet.facts (passage_id, workspace_id, access_group_id, kind, amounts, starts_at, ends_at)"
+        " SELECT id, workspace_id, access_group_id, 'number', '{9}', 0, n FROM stet.passages, generate_series(1, 21) n"
+        " WHERE body = %s",
+        (OLD,),
+    )
+    kit = tools()
+    [label] = seen(kit, owner, OLD)
+    run(kit, "facts", label)
+    assert steps(kit)[0].found == "at least 20 facts"
+
+
+@pytest.mark.parametrize("table", ["links", "findings"])
+def test_the_steps_are_gone_when_a_link_or_a_disagreement_that_they_counted_is_gone(tools, owner, table):
+    """Such a row can rest on a third document. When that one is hidden the row goes, and the two passages stay."""
+    put(owner, {"one": OLD, "two": NEW})
+    link(owner, "refers to", "two", "one", NEW)
+    finding(owner, OLD, NEW)
+    kit = tools()
+    [label] = seen(kit, owner, OLD)
+    run(kit, "disagreements" if table == "findings" else "links", label)
+    assert steps(kit)
+    owner.execute(f"DELETE FROM stet.{table}")
+    assert steps(kit) == []
 
 
 # What the model cannot do
@@ -285,10 +346,18 @@ def test_only_what_a_tool_uses_makes_a_step_a_new_one(tools, owner, one, other, 
 
 
 def test_it_ends_when_the_time_is_over(tools):
-    now = iter([0.0, 5.0, 9.5])
+    now = iter([0.0, 3.0, 5.0, 8.0, 9.5])
     agent = Agent(steps=[step("search", text=f"ladder {n}") for n in range(9)])
     found = look(tools(), agent, until=10.0, clock=lambda: next(now))
     assert (found.ended, [b.seconds for b in agent.bounds]) == ("time", [8.0, 5.0])
+
+
+def test_no_tool_starts_when_the_time_is_over(tools):
+    """Found by review: the model may use all the time that is left, and then a search began as well."""
+    now = iter([0.0, 9.5])
+    kit = tools()
+    found = look(kit, Agent(steps=[step("search", text="ladder")]), until=10.0, clock=lambda: next(now))
+    assert (found.ended, steps(kit)) == ("time", [])
 
 
 @pytest.mark.parametrize(("problem", "ended"), [("limit", "money"), ("unusable", "stopped"), ("unavailable", "stopped")])  # fmt: skip
@@ -436,3 +505,25 @@ def test_a_check_that_would_cost_more_than_was_kept_back_is_not_made():
     claims = [Claim("Rugs are red.", (("Shop", "x" * LONGEST_CHECK),))]
     agent = Agent()
     assert PaidCheck(agent).judge(claims, 1) == (None, 0)
+
+
+def test_an_answer_goes_when_a_document_that_the_investigation_read_is_hidden_by_now(ask, far, owner):
+    """Found by review: the steps were hidden and the answer stayed, though the model had read the document."""
+    put(owner, {f"r{n}": f"ladder ladder ladder rule {n}." for n in range(9)}
+        | {"far": "Steel plan height is 4 metres.", "wide": "Steel plan width is 3 metres."})  # fmt: skip
+
+    class Late:
+        @property
+        def reply(self):
+            owner.execute("UPDATE stet.documents SET access_group_id = (SELECT id FROM stet.access_groups"
+                          " WHERE key = 'board') WHERE key = 'far'")  # fmt: skip
+            return written("Steel plan width is 3 metres.", "Steel plan width is 3 metres").reply
+
+    def keep_one(prompt):
+        [wide] = [p for p in json.loads(prompt["result"])["found"] if "width" in p["text"]]
+        return step("finish", keep=[wide["passage"]])
+
+    answer = ask(
+        "ladder", Agent([Model(covers="none"), Late()], [step("search", text="steel plan"), keep_one])
+    )
+    assert (answer.state, answer.lines, answer.trail) == ("passages only", [], [])
