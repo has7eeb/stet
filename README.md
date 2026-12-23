@@ -21,6 +21,14 @@ A question goes through two searches: by words (BM25) and by meaning (vectors). 
 
 Everything is in one PostgreSQL database with row-level security. The search models are small, open and run on the server's processor.
 
+## How well it works
+
+On 36 questions that were kept apart until the end, Stet put a right passage in the first ten for 31: **86.1%**. With so few questions the true figure could be anywhere from 71% to 94%. No hidden passage was shown in the leak tests, and every quote on the page was found word for word.
+
+It is weaker when people use everyday words that are not in the documents: 6 of 10. The practice questions gave 100%, but they were used to choose the models, so that is not the result to trust. [All results, with what each part adds](docs/evaluation.md).
+
+## Read more
+
 - [Architecture, with diagrams](docs/architecture.md)
 - [Search by words: BM25 explained](docs/bm25.md)
 - [How it was measured, and the results](docs/evaluation.md)

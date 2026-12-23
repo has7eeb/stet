@@ -1,25 +1,25 @@
 {
- "measured_at": "2026-12-23T03:14+00:00",
- "commit": "7d9694e",
+ "measured_at": "2026-12-23T03:35+00:00",
+ "commit": "07a6078",
  "container": {
   "processors": 1,
   "memory limit MB": 2048,
   "image MB": 917
  },
- "seconds until it answers after a start": 2.8,
+ "seconds until it answers after a start": 2.9,
  "memory MB": {
   "after start": 443,
   "highest": 1137
  },
- "milliseconds, first question": 2459,
+ "milliseconds, first question": 2502,
  "milliseconds, one question at a time": {
-  "median": 2536,
-  "95th percentile": 3528,
-  "slowest": 4056
+  "median": 2533,
+  "95th percentile": 3538,
+  "slowest": 4242
  },
  "milliseconds, four people at once": {
-  "median": 8063,
-  "95th percentile": 9923,
-  "slowest": 9931
+  "median": 8090,
+  "95th percentile": 9981,
+  "slowest": 9986
  }
 }

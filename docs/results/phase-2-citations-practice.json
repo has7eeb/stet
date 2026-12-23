@@ -1,20 +1,20 @@
 {
- "measured_at": "2026-12-23T03:15+00:00",
- "commit": "7d9694e",
+ "measured_at": "2026-12-23T03:33+00:00",
+ "commit": "07a6078",
  "questions": "practice",
  "shown_now": {
   "questions": 40,
-  "quotes shown": 122,
+  "quotes shown": 126,
   "quotes not found word for word": 0,
-  "right words in a sentence shown": "27 of 36"
+  "right words in a sentence shown": "28 of 36"
  },
  "checker": {
   "right passages not among the eight that were read, so no draft was made": 3,
-  "right drafts kept": "84 of 87",
+  "right drafts kept": "85 of 85",
   "wrong drafts removed": "423 of 423",
   "by kind": {
    "right: exact words": "39 of 39",
-   "right: number written as a word": "6 of 9",
+   "right: number written as a word": "7 of 7",
    "right: other quotation marks, dashes and spacing": "39 of 39",
    "wrong: a 'not' added to the sentence": "36 of 36",
    "wrong: a verdict added": "39 of 39",

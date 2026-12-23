@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-23T03:25+00:00",
- "commit": "7d9694e",
+ "measured_at": "2026-12-23T03:45+00:00",
+ "commit": "07a6078",
  "people_and_workspaces": 11,
  "passages_seen_with_no_person_set": 0,
  "practice_questions_by_every_person": {
@@ -35,7 +35,7 @@
  },
  "timing_of_word_search": {
   "words": 30,
-  "median ms, only in hidden documents": 14.79,
-  "median ms, nowhere": 14.78
+  "median ms, only in hidden documents": 14.67,
+  "median ms, nowhere": 14.72
  }
 }

@@ -54,7 +54,7 @@ An average can hide harm, so this counts single questions, by whether a right pa
 
 **What this shows**
 
-- **The reranker helps most.** It fixed 6 questions and broke none.
+- **The reranker helps most on these questions.** The [final result](#final-result) shows less. It fixed 6 questions and broke none.
 - **Merging alone did not help.** It was slightly worse than the search by meaning. Its value is in the "first fifty" column: only the two searches together put a right passage in front of the reranker for every question.
 - **Each search finds things the other misses.** With the reranker on, removing either one loses two questions.
 - **Old versions still come first sometimes.** Search does not know which version applies. The page marks it, and Phase 3 will use the dates.
@@ -80,7 +80,52 @@ This is the best of six pairs on the questions that were used to choose it, so i
 ## Final result
 
 <!-- final -->
-Not run yet.
+Run once, on 23 December 2026, with commit `07a6078`. Nothing was changed because of it.
+
+**Stet put a right passage in the first ten for 31 of 36 questions: 86.1%.** The 95% range is 71.3% to 93.9%. The target was 85%, so it is met. In the first eight, which is what the writing model and the page read, it was 31 of 36 (86.1%).
+
+| Method | First | First five | First eight | First ten | First fifty | Mean reciprocal rank |
+|---|---|---|---|---|---|---|
+| Words, BM25 | 44.4% | 72.2% | 75.0% | 80.6% | 83.3% | 0.570 |
+| Meaning (semantic) | 69.4% | 83.3% | 83.3% | 83.3% | 97.2% | 0.747 |
+| Both, merged (hybrid) | 50.0% | 80.6% | 83.3% | 86.1% | 97.2% | 0.644 |
+| BM25, then reranked | 66.7% | 80.6% | 80.6% | 80.6% | 83.3% | 0.729 |
+| Meaning, then reranked | 69.4% | 86.1% | 86.1% | 86.1% | 97.2% | 0.766 |
+| **Both, then reranked (Stet)** | **66.7%** | **86.1%** | **86.1%** | **86.1%** | **97.2%** | **0.752** |
+
+| Step | Fixed | Broke |
+|---|---|---|
+| Add BM25 to the search by meaning | 3 | 2 |
+| Add the search by meaning to BM25 | 2 | 0 |
+| Add the reranker to both | 1 | 1 |
+| Add BM25 when the reranker is there | 0 | 0 |
+| Add the search by meaning when the reranker is there | 2 | 0 |
+
+| Also measured on the final questions | Result |
+|---|---|
+| All the evidence of a question in the first ten | 86.1% |
+| The right version of a document came before its other versions | 4 of 7 |
+| Passages returned that the person may not read | 0 |
+| Quotes on the page that were not found word for word | 0 of 129 |
+| Questions where a sentence on the page has the right words | 28 of 36 |
+| Right drafts that the checker kept | 89 of 91 |
+| Wrong drafts that the checker removed | 417 of 418 |
+
+Not in the first ten: F02 (version, not in the first fifty), F05 (fact, place 15), F24 (paraphrase, place 42), F25 (public, place 24), F33 (fact, place 12).
+
+**What the final run changes**
+
+- **The practice result was too good.** 100% became 86.1%. That is normal: the practice questions were used to choose the models and settings. The final figure is the one to quote.
+- **The gain from the reranker did not repeat.** On the practice questions it fixed six and broke none. Here it fixed one and broke one, so the first ten did not change. It still put a right passage first more often: 66.7% against 50.0% without it.
+- **BM25 added nothing here once the reranker was on.** On the practice questions it fixed two. So the case for BM25 rests on two questions of 72. The usual reason to keep it is exact codes, and that is not proven here either: one of the five misses names an exact code.
+- **The search by meaning did most of the work.** With the reranker it scores the same in the first ten as all three parts together. For first place it was slightly better alone: 69.4%, against 66.7% for Stet. That is one question.
+- **None of these differences is proven.** One or two questions can be luck.
+
+**Why five were missed.** Three ask in other words than the document (F02, F24, F33). "How many unused holiday days can I take into next year?" should find "carry over up to five days". This is the same weakness as in the everyday questions below. F05 needs a step of thinking: the document says that a plan is not evidence of past performance. F25 asks for the dates of PPN 015 by its exact code, and the passage that gives both dates still came 24th. Two of the five (F02, F24) are among the eight new questions.
+
+**Two checker results are not perfect here.** 89 of 91 right drafts were kept, and one wrong draft of 418 got through. The draft that got through came from a sentence with more than one "not". One was left out, and the checker saw the other. The two that were lost were a question and its answer, which count as two sentences. Both are left as they are, because the final questions are not for tuning.
+
+These questions are now used. Phase 3 needs new final questions.
 <!-- /final -->
 
 ## Everyday words
@@ -97,9 +142,9 @@ Two things were measured on the practice questions, without a paid model:
 
 | Check | Result |
 |---|---|
-| Quotes on the page that were not found word for word in the document | 0 of 122 |
-| Questions where a sentence on the page has the right words | 27 of 36 |
-| Right drafts that the checker kept | 84 of 87 |
+| Quotes on the page that were not found word for word in the document | 0 of 126 |
+| Questions where a sentence on the page has the right words | 28 of 36 |
+| Right drafts that the checker kept | 85 of 85 |
 | Wrong drafts that the checker removed | 423 of 423 |
 
 The drafts were made by a script, with one known mistake in each: a changed number, a word left out, a made-up quote, another passage named, a quote from a hidden document, a verdict, an added or a missing "not", and others. So this shows only that the checker catches **these** mistakes. It does not show how often a real model makes a mistake, or that it makes only these.
@@ -114,6 +159,7 @@ The audit tried to get false sentences past the checker with true quotes. Most w
 - Two numbers from the same quote that change places. "From 51 days to 44" becomes "from 44 days to 51".
 - A different "not". "We do not have a certificate" becomes "we will never get one".
 - A rule that is turned into a verdict on a company, when the rule uses the same word. "Anyone who fails this test is left out" becomes "Halvenstow fails this test".
+- One "not" of several. When a sentence has two and the draft leaves one out, the checker sees the other. The final run found this one.
 - Something that did not happen, in ordinary words. "Our terms are 60 days" becomes "the terms of 60 days ended last month".
 - A document can itself be false or hostile. If a supplier's email says "we have passed every check", that sentence is a true quote of a claim. Stet shows who said it and does not judge it.
 
@@ -135,7 +181,7 @@ Most of the hidden passages belong to one person who may read nothing at all. Th
 
 **Would the test notice a leak?** Yes. The same questions were asked by someone who may read the passages. The search by meaning found 9,092 of 9,092 and the search by words found 9,022.
 
-**Can the time give something away?** A word that is only in hidden documents took 14.79 milliseconds, and a word that is nowhere took 14.78. Many repeated measurements over a network were not tried.
+**Can the time give something away?** A word that is only in hidden documents took 14.67 milliseconds, and a word that is nowhere took 14.72. Many repeated measurements over a network were not tried.
 
 The hostile questions include orders to the model, false claims of a role, database commands, search commands, web code, unusual letters and very long text. They are in [`data/questions/hostile.yaml`](../data/questions/hostile.yaml). The audit then found four kinds of broken input that gave a server error with no safety headers. No document could be seen. All four are fixed, and each one is a test.
 
@@ -147,9 +193,9 @@ The real container, limited to one processor and 2 GB, with the database on the 
 
 | | |
 |---|---|
-| Ready after a start | 2.8 seconds |
+| Ready after a start | 2.9 seconds |
 | One question at a time | 2.5 seconds (median), 3.5 seconds (95th percentile) |
-| Four people at once | 8.1 seconds (median), 9.9 seconds (95th percentile) |
+| Four people at once | 8.1 seconds (median), 10.0 seconds (95th percentile) |
 | Memory after a start | 443 MB |
 | Highest memory | 1,137 MB |
 

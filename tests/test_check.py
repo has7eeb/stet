@@ -263,6 +263,7 @@ def test_ways_to_misuse_a_true_quote_that_the_audit_found(body, text, quote, rea
         ("Anyone who fails this test is left out.", "Halvenstow fails this test.", "fails this test"),
         (POLICY, "The standard terms of 60 days ended last month.", "Our standard terms are 60 days"),
         ("We move from 51 days to 44 days.", "We move from 44 days to 51 days.", "from 51 days to 44 days"),
+        ("We do not sell it and do not lend it.", "We do sell it and do not lend it.", "We do not sell it and do not lend it"),
     ],
 )  # fmt: skip
 @pytest.mark.xfail(strict=True, reason="Known gap: code cannot see that the sentence means something else")
