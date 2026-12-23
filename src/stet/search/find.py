@@ -63,11 +63,12 @@ class Found:
 # read, so the order of the results says nothing about hidden ones. docs/bm25.md explains it with an example.
 WORDS_SQL = """
 WITH asked AS (
-  SELECT lexeme, quote_literal(lexeme)::tsquery AS query FROM unnest(to_tsvector('english', %(question)s))
+  SELECT array_agg(lexeme) AS words, string_agg(quote_literal(lexeme), ' | ')::tsquery AS any_word
+  FROM unnest(to_tsvector('english', %(question)s))
 ), found AS (
-  SELECT asked.lexeme, p.id, length(p.words) AS size,
-         (SELECT cardinality(w.positions) FROM unnest(p.words) w WHERE w.lexeme = asked.lexeme) AS times
-  FROM asked JOIN stet.passages p ON p.words @@ asked.query
+  SELECT p.id, length(p.words) AS size, w.lexeme, cardinality(w.positions) AS times
+  FROM asked JOIN stet.passages p ON p.words @@ any_word, unnest(p.words) w
+  WHERE w.lexeme = ANY (asked.words)
 ), readable AS (
   SELECT count(*)::float8 AS passages, avg(length(words))::float8 AS size FROM stet.passages
 ), rarity AS (

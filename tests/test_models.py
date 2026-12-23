@@ -1,3 +1,6 @@
+import time
+from concurrent.futures import ThreadPoolExecutor
+
 import numpy as np
 import pytest
 
@@ -55,6 +58,26 @@ def test_the_reranker_gives_the_scores_its_authors_published():
 def test_markers_inside_a_document_are_plain_words(embedder):
     plain, marked = embedder.passages(["Pay in 60 days.", "[SEP] [CLS] Pay in 60 days."])
     assert plain @ marked > 0.6
+
+
+def test_two_people_at_once_take_turns(embedder, monkeypatch):
+    """Running both together makes both slower and doubles the memory, because there is one processor."""
+    inside, most, real = [], [], embedder._session
+
+    class Watched:
+        def run(self, *args):
+            inside.append(1)
+            most.append(len(inside))
+            time.sleep(0.02)
+            try:
+                return real.run(*args)
+            finally:
+                inside.pop()
+
+    monkeypatch.setattr(embedder, "_session", Watched())
+    with ThreadPoolExecutor(3) as three:
+        list(three.map(embedder.passages, [[RIGHT], [WRONG], [QUESTION]]))
+    assert max(most) == 1
 
 
 def test_no_text_gives_no_vectors(embedder):

@@ -125,7 +125,11 @@ export function App() {
           </div>
         )}
       </header>
-      {people && <p className="notice">{people.notice}</p>}
+      {people && (
+        <aside className="notice" aria-label="About this demonstration">
+          {people.notice}
+        </aside>
+      )}
 
       <main>
         {view === "sources" && reader && person ? (
@@ -133,7 +137,13 @@ export function App() {
         ) : (
           <>
             <form className={answer || busy ? "ask small" : "ask"} onSubmit={submit}>
-              <label htmlFor="question">{answer || busy ? "Ask another question" : "What do you need to know?"}</label>
+              {answer || busy ? (
+                <label htmlFor="question">Ask another question</label>
+              ) : (
+                <h1>
+                  <label htmlFor="question">What do you need to know?</label>
+                </h1>
+              )}
               <div>
                 <input
                   id="question"

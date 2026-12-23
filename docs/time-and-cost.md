@@ -6,4 +6,5 @@ Times are when work happened, from the clock on the machine. Costs are what was 
 
 | Date | From | To | Work | Cost |
 |---|---|---|---|---|
-| 2026-12-22 | 21:53 | | Setup, checks and first build | £0.00 |
+| 2026-12-22 | 21:53 | 23:30 | First build, comparison of search methods, new company name, leak tests | £0.00 |
+| 2026-12-23 | 01:42 | | Page fixes, container, measurements, documents, audits | £0.00 |

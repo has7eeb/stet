@@ -1,0 +1,24 @@
+{
+ "measured_at": "2026-12-23T01:52+00:00",
+ "container": {
+  "processors": 1,
+  "memory limit MB": 2048,
+  "image MB": 917
+ },
+ "seconds until it answers after a start": 2.3,
+ "memory MB": {
+  "after start": 436,
+  "highest": 928
+ },
+ "milliseconds, first question": 2563,
+ "milliseconds, one question at a time": {
+  "median": 2592,
+  "95th percentile": 3097,
+  "slowest": 3569
+ },
+ "milliseconds, four people at once": {
+  "median": 7990,
+  "95th percentile": 9879,
+  "slowest": 10032
+ }
+}

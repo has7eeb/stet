@@ -27,7 +27,10 @@ export function DocumentReader({ reader, place, close }: { reader: Reader; place
     return () => loading.abort();
   }, [reader, place]);
 
-  useEffect(() => spot.current?.scrollIntoView({ block: "center" }), [doc, label]);
+  useEffect(() => {
+    // Newer browsers return a promise here. React would call it as a function on closing, so it must not be returned.
+    void spot.current?.scrollIntoView({ block: "center" });
+  }, [doc, label]);
 
   const version = doc?.versions.find((v) => v.label === label);
   return (
@@ -73,7 +76,8 @@ export function DocumentReader({ reader, place, close }: { reader: Reader; place
               )}
               {doc.licence && <span>{doc.licence}</span>}
             </div>
-            <div className="text">
+            {/* Can be reached by keyboard, so it can also be scrolled by keyboard */}
+            <div className="text" role="region" aria-label="Text of the document" tabIndex={0}>
               {version.passages.map((p, i) => {
                 const here = label === place.version && p.place === place.place;
                 const at = here ? p.text.indexOf(place.words) : -1;

@@ -6,6 +6,7 @@ Both run on the processor with ONNX Runtime, so there is no charge for each ques
 import os
 from collections.abc import Sequence
 from pathlib import Path
+from threading import Lock
 
 import numpy as np
 import onnxruntime as ort
@@ -35,9 +36,15 @@ class _Model:
         self._session = ort.InferenceSession(
             str(next(folder.glob("*.onnx"))), options, providers=["CPUExecutionProvider"]
         )
+        # One question at a time. Together they would share one processor, so both would be slower and use more memory.
+        self._turn = Lock()
         self._inputs = {i.name for i in self._session.get_inputs()}
 
     def _run(self, texts: Sequence[str | tuple[str, str]], width: int) -> Floats:
+        with self._turn:
+            return self._run_batches(texts, width)
+
+    def _run_batches(self, texts: Sequence[str | tuple[str, str]], width: int) -> Floats:
         out = np.zeros((len(texts), width), dtype=np.float32)
         order = sorted(range(len(texts)), key=lambda i: len("".join(texts[i])))
         for start in range(0, len(order), self._batch):

@@ -30,8 +30,8 @@ workspaces:
       hr-policies: {name: HR policies, kind: files, authority: 3}
       hr-private: {name: Private HR files, kind: files, authority: 3}
 people:
-  jo: {name: Jo Ellis, role: Site supervisor, demo: true, groups: [everyone, hr-everyone]}
   priya: {name: Priya Nair, role: Bid team, demo: true, groups: [everyone, staff, hr-everyone]}
+  jo: {name: Jo Ellis, role: Site supervisor, demo: true, groups: [everyone, hr-everyone]}
   marcus: {name: Marcus Webb, role: Finance, demo: true, groups: [everyone, staff, board, finance-only, hr-everyone]}
   helen: {name: Helen Marsh, role: Legal, demo: true, groups: [everyone, staff, board, legal-only, hr-everyone]}
   grace: {name: Grace Lin, role: HR, demo: true, groups: [everyone, hr-everyone, hr-only]}

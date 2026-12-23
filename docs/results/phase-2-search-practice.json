@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-22T22:59+00:00",
- "commit": "d49e6c9",
+ "measured_at": "2026-12-23T01:45+00:00",
+ "commit": "0b3180b",
  "questions": "practice",
  "answerable": 36,
  "without_evidence": 4,
@@ -91,27 +91,27 @@
  "all_evidence_within_10": 0.972,
  "right_version_first": "6 of 9",
  "hidden_passages_seen": 0,
- "passages_searched": 9240,
+ "passages_searched": 9241,
  "milliseconds": {
   "words": {
-   "median": 259,
-   "95th percentile": 487,
-   "slowest": 543
+   "median": 96,
+   "95th percentile": 338,
+   "slowest": 357
   },
   "meaning": {
-   "median": 61,
-   "95th percentile": 118,
-   "slowest": 136
+   "median": 54,
+   "95th percentile": 64,
+   "slowest": 65
   },
   "reranking": {
-   "median": 1292,
-   "95th percentile": 1871,
-   "slowest": 2156
+   "median": 995,
+   "95th percentile": 1133,
+   "slowest": 1204
   },
   "total": {
-   "median": 1625,
-   "95th percentile": 2413,
-   "slowest": 2653
+   "median": 1186,
+   "95th percentile": 1453,
+   "slowest": 1565
   }
  },
  "models": [

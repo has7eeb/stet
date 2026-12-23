@@ -1,5 +1,5 @@
 {
- "measured_at": "2026-12-22T23:01+00:00",
+ "measured_at": "2026-12-23T01:53+00:00",
  "questions": "practice",
  "shown_now": {
   "questions": 40,
@@ -9,12 +9,13 @@
  },
  "checker": {
   "right drafts kept": "82 of 82",
-  "wrong drafts removed": "374 of 374",
+  "wrong drafts removed": "409 of 409",
   "by kind": {
-   "gap: the sentence says the opposite of its quote": "0 of 38",
+   "gap: the 'not' in the quote is left out of the sentence": "0 of 3",
    "right: exact words": "38 of 38",
    "right: number written as a word": "6 of 6",
    "right: other quotation marks, dashes and spacing": "38 of 38",
+   "wrong: a 'not' added to the sentence": "35 of 35",
    "wrong: a verdict added": "38 of 38",
    "wrong: a word added to the quote": "37 of 37",
    "wrong: a word left out of the quote": "37 of 37",
