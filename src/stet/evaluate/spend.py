@@ -1,5 +1,7 @@
 """Holds a measurement to the amount that the person who started it allowed. The database has its own limits as well."""
 
+from atexit import register
+
 import anthropic
 import psycopg
 from psycopg import Connection
@@ -13,6 +15,10 @@ from stet.settings import settings
 MICROS = 1_000_000
 # The whole paid evaluation, first call to last, in every database together. It stays below the 4 dollars of one month.
 WHOLE = 3_750_000
+# The part of it that only the sealed questions and their marks may use
+KEPT = 1_400_000
+# The owner allowed a higher limit of a day for the evaluation only. The normal one comes back when a program ends.
+DAY, NORMAL = 1_000_000, 300_000
 
 
 class Purse:
@@ -58,7 +64,7 @@ class DryRun:
         }
 
 
-def room(owner_url: str) -> int:
+def room(owner_url: str, sealed: bool = False) -> int:
     """What may still be spent today. Every database has its own limits, and the evaluation uses more than one, so this
     adds up the calls of all databases on the server."""
     ever = today = 0
@@ -67,7 +73,6 @@ def room(owner_url: str) -> int:
         names = conn.execute(
             "SELECT datname FROM pg_database WHERE datallowconn AND datname NOT LIKE 'stet\\_test\\_%'"
         ).fetchall()
-        [day] = conn.execute("SELECT day_micros FROM stet.limits").fetchone() or (0,)
     for (name,) in names:
         with psycopg.connect(make_conninfo(owner_url, dbname=name)) as conn:
             if conn.execute("SELECT to_regclass('stet.calls')").fetchone() == (None,):
@@ -78,10 +83,20 @@ def room(owner_url: str) -> int:
             ).fetchone()
             if row:
                 ever, today = ever + int(row[0]), today + int(row[1])
-    return min(WHOLE - ever, day - today)
+    return min(WHOLE - (0 if sealed else KEPT) - ever, DAY - today)
 
 
-def service(dollars: float | None) -> anthropic.Anthropic:
+def higher_day(owner_url: str) -> None:
+    def limit(micros: int) -> None:
+        with psycopg.connect(owner_url) as conn:
+            conn.execute("UPDATE stet.limits SET day_micros = %s", (micros,))
+
+    # Always the normal one and not the one that was there: a program that was killed can have left the higher one
+    register(limit, NORMAL)
+    limit(DAY)
+
+
+def service(dollars: float | None, sealed: bool = False) -> anthropic.Anthropic:
     """Refuses to start without both the key and an amount, so nothing is spent by accident."""
     key = settings().anthropic_key
     if not (dollars and dollars > 0):
@@ -90,12 +105,13 @@ def service(dollars: float | None) -> anthropic.Anthropic:
         raise SystemExit("There is no key for the paid model, so nothing was started.")
     if not (owner_url := settings().owner_url):
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
-    if dollars * MICROS > (left := room(owner_url.get_secret_value())):
-        raise SystemExit(f"Give at most ${max(left, 0) // 10_000 / 100:.2f}. The limit of today or of the whole evaluation ends there.")  # fmt: skip
+    if dollars * MICROS > (left := room(owner_url.get_secret_value(), sealed)):
+        raise SystemExit(f"Give at most ${max(left, 0) // 10_000 / 100:.2f}. The limit of today or of the evaluation ends there.")  # fmt: skip
+    higher_day(owner_url.get_secret_value())
     # Both values are given, so the client never looks for another sign-in on this computer
     return anthropic.Anthropic(api_key=key.get_secret_value(), auth_token=None)
 
 
-def paid(pool: ConnectionPool[Connection], dollars: float | None) -> Purse:
-    client = service(dollars)
+def paid(pool: ConnectionPool[Connection], dollars: float | None, sealed: bool = False) -> Purse:
+    client = service(dollars, sealed)
     return Purse(Claude(client, pool), dollars or 0)

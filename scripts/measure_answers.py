@@ -236,6 +236,9 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--spend", type=float, metavar="DOLLARS")
+    parser.add_argument(
+        "--sealed", action="store_true", help="use the money that is kept for the sealed questions"
+    )
     parser.add_argument("--save")
     args = parser.parse_args(argv)
     urls = settings()
@@ -250,7 +253,7 @@ def main(argv: list[str] | None = None) -> None:
         ) as pool,
     ):
         # Refuses before anything is loaded, asked or removed
-        writer = Rehearsal() if args.dry_run else paid(pool, args.spend)
+        writer = Rehearsal() if args.dry_run else paid(pool, args.spend, args.sealed)
         target = destination(("--save", args.save) if args.save else ())
         embedder, reranker = Embedder(), Reranker()
         check_model(owner, embedder.name)

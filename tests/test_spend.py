@@ -10,7 +10,7 @@ from stet.answer.draft import Draft
 from stet.answer.gateway import Bounds, Reply, most
 from stet.db.migrate import migrate
 from stet.evaluate import spend
-from stet.evaluate.spend import WHOLE, DryRun, Purse, paid, room
+from stet.evaluate.spend import DAY, KEPT, NORMAL, WHOLE, DryRun, Purse, higher_day, paid, room
 
 NAME = "claude-haiku-5-5"
 ONE = most(NAME, "i", "p", Draft, 100)
@@ -96,12 +96,32 @@ def test_money_spent_in_another_database_counts_as_well(owner_url, other):
 
 def test_a_new_month_brings_no_new_money_for_the_evaluation(owner_url, other):
     call(other, WHOLE - 500, ago="40 days")
-    assert room(owner_url) <= 500
+    assert room(owner_url, sealed=True) <= 500
 
 
 def test_it_refuses_more_than_what_is_left(monkeypatch, owner_url, other):
-    call(other, 281_000)
+    call(other, DAY - 19_000)
     login = SimpleNamespace(anthropic_key=SecretStr("pretend"), owner_url=SecretStr(owner_url))
     monkeypatch.setattr(spend, "settings", lambda: login)
     with pytest.raises(SystemExit, match=r"at most \$0\.01\."):
         paid(None, 0.02)
+
+
+def test_the_money_for_the_sealed_questions_is_kept_until_they_are_asked(owner_url, other):
+    call(other, WHOLE - KEPT - 500, ago="2 days")
+    assert room(owner_url) <= 500 < room(owner_url, sealed=True)
+
+
+def test_the_higher_limit_of_a_day_ends_with_the_program(monkeypatch, owner_url, owner):
+    def day():
+        return owner.execute("SELECT day_micros FROM stet.limits").fetchone()[0]
+
+    at_the_end = []
+    monkeypatch.setattr(spend, "register", lambda function, *args: at_the_end.append((function, args)))
+    # A program that was killed left the higher limit behind
+    owner.execute("UPDATE stet.limits SET day_micros = %s", (DAY,))
+    higher_day(owner_url)
+    assert day() == DAY == 1_000_000
+    [(function, args)] = at_the_end
+    function(*args)
+    assert day() == NORMAL == 300_000

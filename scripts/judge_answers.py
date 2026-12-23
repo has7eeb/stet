@@ -110,6 +110,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("file", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--spend", type=float, metavar="DOLLARS")
+    parser.add_argument(
+        "--sealed", action="store_true", help="use the money that is kept for the sealed questions"
+    )
     parser.add_argument("--save")
     args = parser.parse_args(argv)
     of, marks = sentences(args.file), saved()
@@ -118,7 +121,7 @@ def main(argv: list[str] | None = None) -> None:
         most = {"sentences to mark": len(todo), "requests": len(groups(todo)), "highest cost in dollars": round(cost(todo) / MICROS, 4)}  # fmt: skip
         print(json.dumps({"nothing was sent": True} | most, indent=1))
         return
-    client = service(args.spend)
+    client = service(args.spend, args.sealed)
     to = destination(("--save", args.save) if args.save else ())
     if not ((owner_url := settings().owner_url) and (app_url := settings().app_url)):
         raise SystemExit("Set STET_OWNER_URL and STET_APP_URL first. See .env.example.")
