@@ -203,6 +203,29 @@ def test_the_version_that_applies_today_is_added_when_only_old_ones_come_first(a
     assert len(answer.closest) == 4
 
 
+def test_documents_that_apply_today_are_shown_even_when_old_ones_come_first(ask, owner):
+    """The page once showed three old notes and left out the paper that answers the question today."""
+    ended, started = {"valid_to": date(2025, 1, 1)}, {"valid_from": date(2025, 1, 2)}
+    texts = {
+        **{f"old {n}": (f"ladder limit {n}", ended) for n in range(4)},
+        **{f"new {n}": (f"ladder {n}", started) for n in range(3)},
+    }
+    docs = [
+        Document(
+            key=k,
+            title=k,
+            source="files",
+            access_group="everyone",
+            versions=[Version(blocks=[Block(text=text)], **dates)],
+        )
+        for k, (text, dates) in texts.items()
+    ]
+    load(owner, "bids", docs, Fake().passages, "fake")
+    answer = ask("ladder limit")
+    shown = [answer.sources[q.source].status for q in answer.closest]
+    assert shown == ["current", "current", "replaced", "replaced", "replaced"]
+
+
 def test_a_sentence_that_leans_on_an_old_version_and_a_new_one_is_marked(ask, owner):
     ladders(
         owner,

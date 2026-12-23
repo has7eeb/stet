@@ -1,56 +1,70 @@
 # How Stet is measured
 
-Every figure here comes from a script in this repository. The raw results are in [`docs/results`](results).
+Every figure here comes from a script in this repository, unless it says otherwise. The raw results are in [`docs/results`](results). Each file names the commit that made it.
 
 ## The questions
 
-There are 80 questions, written for this project before any result was measured. Each one names the person who asks and the exact words that answer it.
+Each question names the person who asks and the exact words that answer it.
 
 | Set | Questions | With an answer in the documents | Used for |
 |---|---|---|---|
 | Practice | 40 | 36 | Choosing the models and settings |
 | Final | 40 | 36 | The headline result. Run once, after all choices were made and all audit findings were fixed |
+| Everyday words | 10 | 10 | A test of a known weakness, written by the independent audit |
 
 They cover plain facts, old and new versions, conflicts, rules with a limited scope, near copies, rewordings, public guidance and questions that the documents do not answer.
 
-**The final set was never used to choose anything.** One mistake in its answer key was corrected before it was run: a question listed a document that does not contain the quoted words. That check only looks up the words and runs no search.
+**The final set was never used to choose anything.** It did change before it was run, and every change is listed here:
+
+- Two answer keys had a mistake and were corrected. One named a document that does not hold the quoted words.
+- An audit found that eight questions were too close to practice questions. The reviewer, an AI agent that did not build the search, wrote eight new ones (F01, F02, F06, F13, F16, F22, F23, F24) and made two answer keys more exact (F28, F31).
+- Answer keys are checked by looking up the words. No search was run with any final question before the final run.
+
+The four practice questions with no answer in the documents are **not scored**. Without a writing model, Stet shows the closest sentences and cannot say that the answer is missing.
 
 ## What each part adds
 
-The same 36 practice questions, searched six ways among 9,241 passages. "In the first ten" means that a right passage is among the first ten results.
+The same 36 practice questions, searched in six ways. There are 9,511 passages in two workspaces, and each person searches the part that they may read. "In the first ten" means that a right passage is among the first ten results. The writing model and the page read only the **first eight**.
 
-| Method | First | First five | First ten | First fifty | Mean reciprocal rank |
-|---|---|---|---|---|---|
-| Words, PostgreSQL's own ranking | 19.4% | 38.9% | 41.7% | 63.9% | not measured |
-| Words, BM25 | 52.8% | 75.0% | 77.8% | 94.4% | 0.627 |
-| Meaning (semantic) | 58.3% | 75.0% | 86.1% | 94.4% | 0.657 |
-| Both, merged (hybrid) | 52.8% | 72.2% | 83.3% | **100%** | 0.625 |
-| BM25, then reranked | 58.3% | 88.9% | 94.4% | 94.4% | 0.710 |
-| Meaning, then reranked | 55.6% | 86.1% | 94.4% | 94.4% | 0.691 |
-| **Both, then reranked (Stet)** | **58.3%** | **88.9%** | **100%** | **100%** | **0.723** |
+| Method | First | First five | First eight | First ten | First fifty | Mean reciprocal rank |
+|---|---|---|---|---|---|---|
+| Words, BM25 | 52.8% | 72.2% | 75.0% | 75.0% | 94.4% | 0.613 |
+| Meaning (semantic) | 55.6% | 72.2% | 83.3% | 86.1% | 94.4% | 0.634 |
+| Both, merged (hybrid) | 52.8% | 72.2% | 77.8% | 83.3% | 100% | 0.616 |
+| BM25, then reranked | 55.6% | 88.9% | 91.7% | 94.4% | 94.4% | 0.694 |
+| Meaning, then reranked | 52.8% | 86.1% | 88.9% | 94.4% | 94.4% | 0.672 |
+| **Both, then reranked (Stet)** | **55.6%** | **88.9%** | **94.4%** | **100%** | **100%** | **0.704** |
 
-Mean reciprocal rank gives 1 point for first place, 1/2 for second, 1/3 for third, and so on, then takes the average.
+Mean reciprocal rank gives 1 point for first place, 1/2 for second, 1/3 for third, and so on, then takes the average. Places after ten count as zero.
 
-An average can hide harm, so this counts single questions, by whether the right passage is in the first ten:
+An average can hide harm, so this counts single questions, by whether a right passage is in the first ten:
 
 | Step | Fixed | Broke |
 |---|---|---|
 | Add BM25 to the search by meaning | 2 | 3 |
-| Add the search by meaning to BM25 | 4 | 2 |
+| Add the search by meaning to BM25 | 5 | 2 |
 | Add the reranker to both | 6 | 0 |
 | Add BM25 when the reranker is there | 2 | 0 |
 | Add the search by meaning when the reranker is there | 2 | 0 |
 
+| Also measured | Result |
+|---|---|
+| All the evidence of a question in the first ten | 97.2% |
+| The right version of a document came before its other versions | 7 of 9 |
+
 **What this shows**
 
-- **The reranker helps most.** It fixed six questions and broke none.
+- **The reranker helps most.** It fixed 6 questions and broke none.
 - **Merging alone did not help.** It was slightly worse than the search by meaning. Its value is in the "first fifty" column: only the two searches together put a right passage in front of the reranker for every question.
 - **Each search finds things the other misses.** With the reranker on, removing either one loses two questions.
+- **Old versions still come first sometimes.** Search does not know which version applies. The page marks it, and Phase 3 will use the dates.
 - **These differences are small.** With 36 questions, two more or less can be luck. The 95% range for 36 of 36 is 90.4% to 100%.
+
+PostgreSQL has a ranking of its own. It was tried first and put a right passage in the first ten for 41.7% of these questions. That was measured on an earlier copy of the documents, and an audit repeated it. It is not in the raw results.
 
 ### Choosing the models
 
-First ten, on the practice questions:
+First ten, on the practice questions, with an earlier copy of the documents. `scripts/compare_models.py` repeats it.
 
 | Finds by meaning | Puts in order | First ten |
 |---|---|---|
@@ -69,24 +83,41 @@ This is the best of six pairs on the questions that were used to choose it, so i
 Not run yet.
 <!-- /final -->
 
+## Everyday words
+
+People do not use the words of a policy. The audit wrote ten questions that avoid them, such as "Can my boss say no if I need time off to look after my elderly mum?" They were written after the search was finished, and nothing was changed because of them.
+
+**A right passage was in the first ten for 6 of 10.** The 95% range is 31.3% to 83.2%, so this is a warning and not a measurement. The audit also found another passage that answers the question for two of the four that were missed. BM25 alone found 3 of 10, because it needs the same words.
+
+This is the clearest weakness of the search today. In Phase 3 a writing model can put the question into the words of the documents before the search.
+
 ## Citations
 
 Two things were measured on the practice questions, without a paid model:
 
 | Check | Result |
 |---|---|
-| Quotes on the page that were not found word for word in the document | 0 of 120 |
-| Questions where one of the three sentences shown has the right words | 26 of 36 |
-| Right drafts that the checker kept | 82 of 82 |
-| Wrong drafts that the checker removed | 409 of 409 |
+| Quotes on the page that were not found word for word in the document | 0 of 122 |
+| Questions where a sentence on the page has the right words | 27 of 36 |
+| Right drafts that the checker kept | 84 of 87 |
+| Wrong drafts that the checker removed | 423 of 423 |
 
-The drafts were made by a script, with one known mistake in each: a changed number, a word left out, a made-up quote, another passage named, a quote from a hidden document, a verdict, an added "not" and others. They show what the checker catches. They do not show how often a real model makes the mistake.
+The drafts were made by a script, with one known mistake in each: a changed number, a word left out, a made-up quote, another passage named, a quote from a hidden document, a verdict, an added or a missing "not", and others. So this shows only that the checker catches **these** mistakes. It does not show how often a real model makes a mistake, or that it makes only these.
 
 **Not measured yet:** the answers of a real writing model. That needs a paid key, and none has been used.
 
-**Known gaps in the checker:**
-- A "not" that the sentence leaves out of its quote is not caught (0 of 3 in this test).
+### What the checker does not catch
+
+The audit tried to get false sentences past the checker with true quotes. Most ways it found are now caught, and each one is a test. These still get through, and `tests/test_check.py` lists them so that nobody forgets:
+
+- A condition that is left out. "We pay small suppliers within 30 days in every case", from a sentence that goes on "once the request is agreed".
+- Two numbers from the same quote that change places. "From 51 days to 44" becomes "from 44 days to 51".
+- A different "not". "We do not have a certificate" becomes "we will never get one".
+- A rule that is turned into a verdict on a company, when the rule uses the same word. "Anyone who fails this test is left out" becomes "Halvenstow fails this test".
+- Something that did not happen, in ordinary words. "Our terms are 60 days" becomes "the terms of 60 days ended last month".
 - A document can itself be false or hostile. If a supplier's email says "we have passed every check", that sentence is a true quote of a claim. Stet shows who said it and does not judge it.
+
+This is why the whole source sentence always stands beside the answer.
 
 ## Access rules
 
@@ -95,16 +126,20 @@ Eleven combinations of a person and a workspace were attacked, with the real doc
 | Attack | Tried | Hidden passages seen |
 |---|---|---|
 | Every practice question, asked by everyone | 440 questions, 20,000 passages returned | 0 |
-| Each hidden passage, asked for with its own words and its own vector | 9,564 | 0 |
+| Each hidden passage, asked for with its own words and its own vector | 9,834 | 0 |
 | Each hidden document, by its exact name | 2,763 | 0, and the reply was the same as for a name that does not exist |
-| Hostile questions through the web API | 42 | 0, and no errors |
+| Hostile questions through the web API | 42 | 0 |
 | No person set | all passages | 0 |
 
-**Would the test notice a leak?** Yes. The same questions were asked by someone who may read the passages. The search by meaning found 8,822 of 8,822 and the search by words found 8,768 of 8,822.
+Most of the hidden passages belong to one person who may read nothing at all. The harder cases, people who may read a part, are 745 of these.
 
-**Can the time give something away?** A word that is only in hidden documents took 14.95 milliseconds, and a word that is nowhere took 14.97. Many repeated measurements over a network were not tried.
+**Would the test notice a leak?** Yes. The same questions were asked by someone who may read the passages. The search by meaning found 9,092 of 9,092 and the search by words found 9,022.
 
-The hostile questions include orders to the model, false claims of a role, database commands, search commands, web code, unusual letters and very long text. They are in [`data/questions/hostile.yaml`](../data/questions/hostile.yaml).
+**Can the time give something away?** A word that is only in hidden documents took 14.79 milliseconds, and a word that is nowhere took 14.78. Many repeated measurements over a network were not tried.
+
+The hostile questions include orders to the model, false claims of a role, database commands, search commands, web code, unusual letters and very long text. They are in [`data/questions/hostile.yaml`](../data/questions/hostile.yaml). The audit then found four kinds of broken input that gave a server error with no safety headers. No document could be seen. All four are fixed, and each one is a test.
+
+**What this does not cover:** someone who steals the login of the server. See [decision 2](decisions).
 
 ## Speed and memory
 
@@ -112,19 +147,22 @@ The real container, limited to one processor and 2 GB, with the database on the 
 
 | | |
 |---|---|
-| Ready after a start | 2.3 seconds |
-| One question at a time | 2.6 seconds (median), 3.1 seconds (95th percentile) |
-| Four people at once | 8.0 seconds (median), 9.9 seconds (95th percentile) |
-| Memory after a start | 436 MB |
-| Highest memory | 928 MB |
+| Ready after a start | 2.8 seconds |
+| One question at a time | 2.5 seconds (median), 3.5 seconds (95th percentile) |
+| Four people at once | 8.1 seconds (median), 9.9 seconds (95th percentile) |
+| Memory after a start | 443 MB |
+| Highest memory | 1,137 MB |
 
-This is without a writing model, which will add its own time. The reranker takes most of the time. Letting questions take turns on it cut the highest memory from 1,537 MB to 928 MB and the wait for four people from 10.6 to 8.0 seconds.
+This is without a writing model, which will add its own time.
 
-On a developer's computer with more processors, a question takes 1.2 seconds.
+On a developer's computer with eight processors, the search takes 1.2 seconds: words 155 milliseconds, meaning 106 and reranking 938. The slowest search by words took 538. The choice of the sentences to show comes on top.
+
+- **The reranker takes most of the time.** Questions take turns on it. During the work, that cut the highest memory from 1,537 MB to 928 MB and the wait for four people from 10.6 to 8.0 seconds. Those two raw results were not kept.
+- **It could be faster.** The audit reranked only the best 30 passages in place of 50, and the practice results stayed the same. At 20 one question was lost. We kept 50, because 36 questions are too few to be sure that 30 is safe.
 
 ## Limits of this evaluation
 
-- The documents of the invented company and the questions about them come from the same project, and AI tools helped to write both. Real questions will be messier.
+- The documents of the invented company and the questions about them come from the same project, and AI tools helped to write both. Real questions will be messier. The everyday questions show how much that matters.
 - 36 questions give a wide range. A result of 90% could be anything from about 75% to 97%.
 - Everything is in English.
 - The dates in the invented documents are around December 2026. Later, more of them will count as old.
@@ -133,8 +171,11 @@ On a developer's computer with more processors, a question takes 1.2 seconds.
 
 ```sh
 uv run python -m stet.evaluate.run practice
+uv run python -m stet.evaluate.run everyday
 uv run python scripts/measure_citations.py practice
 uv run python scripts/attack.py
-uv run python scripts/measure_server.py
+docker build -t stet . && uv run python scripts/measure_server.py
 uv run python scripts/download_models.py --compare && uv run python scripts/compare_models.py
 ```
+
+Add `--save` and a file name to keep a result. It is refused while there are changes that are not committed.

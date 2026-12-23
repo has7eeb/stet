@@ -13,21 +13,22 @@ def _git(*args: str) -> str:
     return subprocess.run(["git", *args], capture_output=True, text=True, cwd=ROOT, check=True).stdout.strip()
 
 
-def destination(args: Sequence[str]) -> Path | None:
-    """The file named after `--save`. Asked for before the work starts, because the work can take minutes."""
+def destination(args: Sequence[str]) -> tuple[Path, str] | None:
+    """The file named after `--save`, and the commit. Asked for before the work starts, because it can take minutes."""
     if args[:1] != ("--save",) or len(args) != 2:
         return None
     if _git("status", "--porcelain", "--", ".", ":!docs/results"):
         raise SystemExit("Commit your changes first. A saved result must name the code that made it.")
-    return Path(args[1])
+    return Path(args[1]), _git("rev-parse", "--short", "HEAD")
 
 
-def write(result: dict, path: Path | None) -> None:
+def write(result: dict, to: tuple[Path, str] | None) -> None:
     print(json.dumps({k: v for k, v in result.items() if k != "places"}, indent=1, ensure_ascii=False))
-    if path:
+    if to:
+        path, commit = to
         about = {
             "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
-            "commit": _git("rev-parse", "--short", "HEAD"),
+            "commit": commit,
         }
         path.parent.mkdir(parents=True, exist_ok=True)
         text = json.dumps({**about, **result}, indent=1, ensure_ascii=False)

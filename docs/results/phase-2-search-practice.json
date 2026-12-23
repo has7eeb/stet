@@ -1,44 +1,44 @@
 {
- "measured_at": "2026-12-23T01:45+00:00",
- "commit": "0b3180b",
+ "measured_at": "2026-12-23T03:12+00:00",
+ "commit": "7d9694e",
  "questions": "practice",
  "answerable": 36,
  "without_evidence": 4,
  "right_passage_within": {
   "BM25": {
    "1": 0.528,
-   "3": 0.722,
-   "5": 0.75,
-   "8": 0.778,
-   "10": 0.778,
+   "3": 0.694,
+   "5": 0.722,
+   "8": 0.75,
+   "10": 0.75,
    "50": 0.944
   },
   "semantic": {
-   "1": 0.583,
-   "3": 0.667,
-   "5": 0.75,
+   "1": 0.556,
+   "3": 0.639,
+   "5": 0.722,
    "8": 0.833,
    "10": 0.861,
    "50": 0.944
   },
   "hybrid": {
    "1": 0.528,
-   "3": 0.694,
+   "3": 0.667,
    "5": 0.722,
-   "8": 0.806,
+   "8": 0.778,
    "10": 0.833,
    "50": 1.0
   },
   "BM25, reranked": {
-   "1": 0.583,
-   "3": 0.778,
+   "1": 0.556,
+   "3": 0.806,
    "5": 0.889,
    "8": 0.917,
    "10": 0.944,
    "50": 0.944
   },
   "semantic, reranked": {
-   "1": 0.556,
+   "1": 0.528,
    "3": 0.778,
    "5": 0.861,
    "8": 0.889,
@@ -46,7 +46,7 @@
    "50": 0.944
   },
   "hybrid, reranked": {
-   "1": 0.583,
+   "1": 0.556,
    "3": 0.806,
    "5": 0.889,
    "8": 0.944,
@@ -54,13 +54,13 @@
    "50": 1.0
   }
  },
- "mean_reciprocal_rank": {
-  "BM25": 0.627,
-  "semantic": 0.657,
-  "hybrid": 0.625,
-  "BM25, reranked": 0.71,
-  "semantic, reranked": 0.691,
-  "hybrid, reranked": 0.723
+ "mean_reciprocal_rank_at_10": {
+  "BM25": 0.613,
+  "semantic": 0.634,
+  "hybrid": 0.616,
+  "BM25, reranked": 0.694,
+  "semantic, reranked": 0.672,
+  "hybrid, reranked": 0.704
  },
  "questions_changed_in_10": {
   "add BM25 to semantic": {
@@ -68,7 +68,7 @@
    "broke": 3
   },
   "add semantic to BM25": {
-   "fixed": 4,
+   "fixed": 5,
    "broke": 2
   },
   "add the reranker to hybrid": {
@@ -89,29 +89,29 @@
   1.0
  ],
  "all_evidence_within_10": 0.972,
- "right_version_first": "6 of 9",
+ "right_version_first": "7 of 9",
  "hidden_passages_seen": 0,
- "passages_searched": 9241,
+ "passages_searched": 9511,
  "milliseconds": {
   "words": {
-   "median": 96,
-   "95th percentile": 338,
-   "slowest": 357
+   "median": 155,
+   "95th percentile": 445,
+   "slowest": 538
   },
   "meaning": {
-   "median": 54,
-   "95th percentile": 64,
-   "slowest": 65
+   "median": 106,
+   "95th percentile": 138,
+   "slowest": 146
   },
   "reranking": {
-   "median": 995,
-   "95th percentile": 1133,
-   "slowest": 1204
+   "median": 938,
+   "95th percentile": 1376,
+   "slowest": 1796
   },
   "total": {
-   "median": 1186,
-   "95th percentile": 1453,
-   "slowest": 1565
+   "median": 1230,
+   "95th percentile": 1786,
+   "slowest": 1920
   }
  },
  "models": [
@@ -143,7 +143,7 @@
   {
    "id": "P05",
    "kind": "fact",
-   "place": 6
+   "place": 7
   },
   {
    "id": "P06",
@@ -238,7 +238,7 @@
   {
    "id": "P24",
    "kind": "public",
-   "place": 10
+   "place": 9
   },
   {
    "id": "P25",
@@ -248,7 +248,7 @@
   {
    "id": "P26",
    "kind": "public",
-   "place": 1
+   "place": 3
   },
   {
    "id": "P27",

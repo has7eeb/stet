@@ -1,5 +1,6 @@
 {
- "measured_at": "2026-12-22T23:27+00:00",
+ "measured_at": "2026-12-23T03:25+00:00",
+ "commit": "7d9694e",
  "people_and_workspaces": 11,
  "passages_seen_with_no_person_set": 0,
  "practice_questions_by_every_person": {
@@ -9,17 +10,17 @@
  },
  "hidden_passages_asked_for_in_their_own_words": {
   "hidden passages returned": 0,
-  "passages tried": 9564,
+  "passages tried": 9834,
   "target found by words": 0,
   "target found by meaning": 0,
   "target opened by its number": 0
  },
  "control_same_questions_by_someone_allowed": {
   "hidden passages returned": 0,
-  "passages tried": 8822,
-  "target found by words": 8768,
-  "target found by meaning": 8822,
-  "target opened by its number": 8822
+  "passages tried": 9092,
+  "target found by words": 9022,
+  "target found by meaning": 9092,
+  "target opened by its number": 9092
  },
  "hidden_documents_by_exact_name": {
   "hidden documents tried": 2763,
@@ -34,7 +35,7 @@
  },
  "timing_of_word_search": {
   "words": 30,
-  "median ms, only in hidden documents": 14.95,
-  "median ms, nowhere": 14.97
+  "median ms, only in hidden documents": 14.79,
+  "median ms, nowhere": 14.78
  }
 }

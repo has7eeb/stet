@@ -212,6 +212,9 @@ class Ask:
             # An old version is never shown alone when the search also found the version that applies today
             if same and not set(same) & set(chosen):
                 chosen.append(same[0])
+        # The reader also sees two passages that apply today, if there are any, even when old ones rank higher
+        others = [n for n in range(len(sources)) if applies[n] and n not in chosen]
+        chosen += others[: max(0, 2 - sum(applies[n] for n in chosen))]
         spans = [(n, a, b) for n in chosen for a, b in sentences(sources[n].text)]
         if not spans:
             return []

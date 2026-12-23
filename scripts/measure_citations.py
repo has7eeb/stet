@@ -28,6 +28,8 @@ from stet.models.local import Embedder, Reranker
 from stet.search.find import Search, check_model
 from stet.settings import settings
 
+# The number of a paragraph, such as "11. The notice must", is not a figure
+PARAGRAPH = re.compile(r"\(?\d+[.)]\s+")
 NUMBER = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
 WORDS = {str(v): k for k, v in WORD_VALUES.items()}
 
@@ -56,7 +58,8 @@ def drafts(quote: str, n: int, sources: list[Source], hidden: str):
     yield "right: exact words", True, quote, right
     styled = quote.replace("'", "\u2019").replace("-", "\u2013").replace(" ", "\n", 1)
     yield "right: other quotation marks, dashes and spacing", True, quote, [(n + 1, styled)]
-    figure = NUMBER.search(quote)
+    paragraph = PARAGRAPH.match(quote)
+    figure = NUMBER.search(quote, paragraph.end() if paragraph else 0)
     if figure and figure[0] in WORDS and figure[0] != "1":
         yield "right: number written as a word", True, quote.replace(figure[0], WORDS[figure[0]], 1), right
     if figure:
