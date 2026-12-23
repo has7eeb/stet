@@ -1,27 +1,32 @@
 # Stet
 
-An Enterprise Knowledge Intelligence System. It answers a question for a given person, checks which versions apply today, shows the exact words behind each statement, and says so when the evidence is old. With a writing model it also says when the documents do not answer the question.
+An Enterprise Knowledge Intelligence System. It answers a question for a given person, checks which versions apply on the day that the question is about, shows the exact words behind each statement, and warns when two documents disagree. With a writing model it also says when the documents do not answer the question.
 
 "Stet" is a proofreader's mark. It means "let it stand".
 
-**Status:** Phase 2 of 5. The core works on a developer's computer. There is no public demo yet.
+**Status:** Phase 3 of 5, in progress. Everything that needs no paid model is built and measured. Answers by the real writing model are not measured yet. There is no public demo.
 
 ## The problem
 
-Companies keep the same rule in many places: a policy, last year's copy of it, a wiki page, an email. Most AI chatbots pick one and sound sure. Stet does four things differently:
+Companies keep the same rule in many places: a policy, last year's copy of it, a wiki page, an email. Most AI chatbots pick one and sound sure. Stet does five things differently:
 
 1. **It never shows a document that the person may not open.** The database enforces this, not the code around it.
-2. **It says when a version stopped applying**, and shows it apart from the current one.
-3. **It checks every quote.** Ordinary code looks for the quote in the document, word for word. It then compares the numbers, units, names, limits and "not" in the sentence with it, and removes a sentence that fails. The code cannot tell whether a sentence understood its source, and some mistakes get through ([known gaps](docs/evaluation.md#what-the-checker-does-not-catch)). So the whole source sentence always stands beside it.
-4. **It gives no verdict that no document gives.** It will not say "you comply".
+2. **It says when a version stopped applying**, and shows it apart from the current one. A question about last May gets the rule of last May.
+3. **It warns when two documents disagree**, and says how: replaced, only for another case, not in force yet, or a real conflict.
+4. **It checks every sentence twice.** Ordinary code looks for the quote in the document, word for word, and compares numbers, names and verdicts. Then a small open model on the same server reads the source and the sentence, and removes the sentence when the source does not prove it. Some mistakes still get through ([what the checks miss](docs/answer-checks.md)). So the whole source sentence always stands beside it.
+5. **It gives no verdict that no document gives.** It will not say "you comply".
 
 ## How it works
 
-A question goes through two searches: by words (BM25) and by meaning (vectors). The results are merged, a second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code. When the writing model is off or over budget, the page shows the closest sentences instead.
+A question goes through two searches: by words (BM25) and by meaning (vectors). The results are merged, a second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code and by a local model. When the writing model is off, over budget or cannot be checked, the page shows the closest sentences instead.
 
-Everything is in one PostgreSQL database with row-level security. The search models are small, open and run on the server's processor.
+When one search is not enough, an investigator can look further with six tools that only read. It has the rights of the person who asked, at most eight steps and at most about one penny. It collects evidence and never writes the answer. It stays off until it has beaten the simple way with a real model.
+
+Facts, links between documents and disagreements are found by plain rules after each load. Everything is in one PostgreSQL database with row-level security. The search models and the checking model are small, open and run on the server's processor.
 
 ## How well it works
+
+This is the final result of Phase 2. Phase 3 has a new sealed set of questions, which is used once at the end. Until then its figures come from open questions: [Phase 3 so far](docs/evaluation.md#phase-3-so-far).
 
 On 36 questions that were kept apart until the end, Stet put a right passage in the first ten for 31: **86.1%**. With so few questions the true figure could be anywhere from 71% to 94%. No hidden passage was shown in the leak tests, and every quote on the page was found word for word.
 
@@ -32,6 +37,11 @@ It is weaker when people use everyday words that are not in the documents: 6 of 
 - [Architecture, with diagrams](docs/architecture.md)
 - [Search by words: BM25 explained](docs/bm25.md)
 - [How it was measured, and the results](docs/evaluation.md)
+- [How an answer is checked, and what gets through](docs/answer-checks.md)
+- [Facts, links and disagreements, and the GraphRAG experiment](docs/knowledge-graph.md)
+- [The investigator and its limits](docs/investigator.md)
+- [101 ways to search, compared](docs/search-phase-3.md)
+- [What the paid evaluation would cost](docs/paid-evaluation.md)
 - [Decisions and their reasons](docs/decisions)
 - [The documents and their licences](docs/data.md)
 - [Hosting and spending limits](docs/hosting.md)
@@ -58,6 +68,7 @@ uv run python -m stet.ingest migrate
 uv run python -m stet.ingest setup data/halvenstow/workspaces.yaml
 uv run python -m stet.ingest load bids cache/halvenstow/bids data/public/bids.jsonl.gz
 uv run python -m stet.ingest load hr cache/halvenstow/hr data/public/hr.jsonl.gz
+uv run python -m stet.graph.build bids hr
 cd web && npm ci && npm run build && cd ..
 uv run uvicorn --factory stet.api.server:start
 ```

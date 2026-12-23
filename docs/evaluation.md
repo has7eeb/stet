@@ -9,7 +9,7 @@ Each question names the person who asks and the exact words that answer it.
 | Set | Questions | With an answer in the documents | Used for |
 |---|---|---|---|
 | Practice | 40 | 36 | Choosing the models and settings |
-| Final | 40 | 36 | The headline result. Run once, after all choices were made and all audit findings were fixed |
+| Final | 40 | 36 | The headline result of Phase 2. Run once, after all choices were made and all audit findings were fixed |
 | Everyday words | 10 | 10 | A test of a known weakness, written by the independent audit |
 
 They cover plain facts, old and new versions, conflicts, rules with a limited scope, near copies, rewordings, public guidance and questions that the documents do not answer.
@@ -21,6 +21,27 @@ They cover plain facts, old and new versions, conflicts, rules with a limited sc
 - Answer keys are checked by looking up the words. No search was run with any final question before the final run.
 
 The four practice questions with no answer in the documents are **not scored**. Without a writing model, Stet shows the closest sentences and cannot say that the answer is missing.
+
+## Phase 3 so far
+
+**The sealed set of Phase 3 has not been opened.** It is used once, when nothing changes any more. The figures here come from questions and sentences that were open while Stet was built, so they are too kind.
+
+| Target | On open material | |
+|---|---|---|
+| A right passage in the first ten, at least 85% | 103 of 117 (88%) | met |
+| The same for everyday words, at least 75% | 6 of 10 (60%) | **missed** |
+| The right version first when a date matters, at least 90% | 21 of 23 (91%) | met |
+| A version that does not apply before the right one, at most 5% | 0 of 23 | met |
+| The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote | **missed on written sentences** |
+| The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), but 99 of 114 sentences that a model wrote (87%) | **missed on written sentences** |
+| Shown sentences that their source fully supports, at least 95% | 99 of 107 sentences of a stand-in writer (93%) | **missed** |
+| Warnings that are right, at least 80% | 20 of 22 between planted sentences (91%) | met |
+| Planted disagreements found, at least 70% | 24 of 28 (86%), of which 19 are shown as a warning (68%) | met when found is enough, **missed** when shown is asked |
+| Facts in the answer, "no answer" said, cost of an investigation | Not measured, needs the paid model | |
+
+Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What is still to be paid for: [the plan](paid-evaluation.md).
+
+Everything below is the evaluation of Phase 2, as it was measured then. The checker, for example, is another one today.
 
 ## What each part adds
 
@@ -204,7 +225,7 @@ This is without a writing model, which will add its own time.
 On a developer's computer with eight processors, the search takes 1.2 seconds: words 155 milliseconds, meaning 106 and reranking 938. The slowest search by words took 538. The choice of the sentences to show comes on top.
 
 - **The reranker takes most of the time.** Questions take turns on it. During the work, that cut the highest memory from 1,537 MB to 928 MB and the wait for four people from 10.6 to 8.0 seconds. Those two raw results were not kept.
-- **It could be faster.** The audit reranked only the best 30 passages in place of 50, and the practice results stayed the same. At 20 one question was lost. We kept 50, because 36 questions are too few to be sure that 30 is safe.
+- **It could be faster.** The audit reranked only the best 30 passages in place of 50, and the practice results stayed the same. At 20 one question was lost. We kept 50, because 36 questions are too few to be sure that 30 is safe. Phase 3 compared this again on 117 questions and went to 40.
 
 ## Limits of this evaluation
 
