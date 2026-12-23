@@ -46,14 +46,30 @@ MODELS = {
     "e5-small": ("query: ", "passage: ", True),
 }
 NOW = "words + bge-small, best 50 sorted again"
-CLOSE_CALLS = (
-    NOW,
-    "words + bge-small, best 40 sorted again",
-    "words + arctic-m, best 50 sorted again",
-    "arctic-m, best 40 sorted again",
-    "arctic-m with 5 places for the words, sorted again",
-    "words + gte-small, best 20 sorted again",
-)
+CHOSEN = "words + bge-small, best 40 sorted again"
+# Each part of the search, or change to it, with it and without it. The rule: at least three more fixed than broken,
+# or clearly cheaper and none broken (docs/plans/phase-3.md).
+PARTS = {
+    "second sort": (CHOSEN, "words + bge-small"),
+    "search by meaning": (CHOSEN, "words, best 40 sorted again"),
+    "search by words": (CHOSEN, "bge-small, best 40 sorted again"),
+    "40 passages for the second sort, not 50": (CHOSEN, NOW),
+    "30 passages, not 40": ("words + bge-small, best 30 sorted again", CHOSEN),
+    "arctic-m, not bge-small": ("words + arctic-m, best 40 sorted again", CHOSEN),
+    "arctic-m cut to 256 numbers, not bge-small": (
+        "words + arctic-m, 256 numbers, best 40 sorted again",
+        CHOSEN,
+    ),
+    "gte-small, not bge-small": ("words + gte-small, best 40 sorted again", CHOSEN),
+    "e5-small, not bge-small": ("words + e5-small, best 40 sorted again", CHOSEN),
+    "arctic-s, not bge-small": ("words + arctic-s, best 40 sorted again", CHOSEN),
+    "arctic-m alone, not words + bge-small": ("arctic-m, best 40 sorted again", CHOSEN),
+    "arctic-m alone, not Phase 2": ("arctic-m, best 40 sorted again", NOW),
+    "search by words beside arctic-m": (
+        "words + arctic-m, best 40 sorted again",
+        "arctic-m, best 40 sorted again",
+    ),
+}
 # The lists that the questions about a code are asked of. More would take hours.
 FOR_CODES = ("words", "bge-small", "arctic-m")
 SCORES = Path("cache/second-sort.json")
@@ -198,7 +214,8 @@ def ways(lists: dict, score: dict[str, dict[int, float]]) -> dict[str, dict[str,
         return {k: merge([one[k][:pool] for one in several])[:pool] for k in several[-1]}
 
     words, out = lists["words"], dict(lists)
-    out["words, best 50 sorted again"] = sort_again(words)
+    for pool in POOLS:
+        out[f"words, best {pool} sorted again"] = sort_again(words, pool)
     for name in list(lists)[1:]:
         one, both = lists[name], together(words, lists[name])
         out[f"words + {name}"] = both
@@ -248,8 +265,17 @@ def result(questions: dict, right: dict[str, set[int]], found: dict) -> dict:
             }
             for way, of in places.items()
         },
-        # Question by question for the close calls only, because the whole list has twenty thousand lines
-        "places": {way: places[way] for way in CLOSE_CALLS},
+        "parts": {
+            part: {
+                f"in_{n}": changes(
+                    [places[old][k] for k in questions], [places[new][k] for k in questions], n
+                )
+                for n in (8, 10)
+            }
+            for part, (new, old) in PARTS.items()
+        },
+        # Question by question for the parts only, because the whole list has twenty thousand lines
+        "places": {way: places[way] for way in sorted({way for pair in PARTS.values() for way in pair})},
     }
 
 

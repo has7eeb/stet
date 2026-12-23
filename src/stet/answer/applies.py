@@ -5,7 +5,6 @@ may not read does not exist here.
 """
 
 import re
-from calendar import monthrange
 from datetime import date, timedelta
 
 from psycopg import Connection
@@ -39,7 +38,7 @@ WHERE v.id <> here.version
 ORDER BY f.id <> here.document, near.distance, near.id
 """
 FINDINGS_SQL = """
-SELECT label, reason, decided_by, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
+SELECT label, reason, decided_by, from_day, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
 FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s)
 ORDER BY id
 """
@@ -71,12 +70,13 @@ def question_date(question: str, today: date) -> date | None:
     named = set(dates(PERIOD.sub(" ", question)))
     if len(named) != 1:
         return None
-    # shortcut: a month counts as its 15th day and a year as 1 July, show both versions when one changed inside it
+    # shortcut: a month counts as its 15th day and a year as 1 July, so a change inside it is only seen in the dates of
+    # the sources. Show both versions when the day of a question can be a period.
     parts = [int(p) for p in named.pop().split("-")]
     if len(parts) == 3:
         return date(*parts)
     if len(parts) == 2:
-        return date(parts[0], parts[1], min(15, monthrange(*parts)[1]))
+        return date(parts[0], parts[1], 15)
     return date(parts[0], 7, 1) if parts[0] < today.year else None
 
 
@@ -103,12 +103,11 @@ def _long(day: date) -> str:
     return f"{day.day} {day:%B %Y}"
 
 
-def _last_day(hit: Hit) -> tuple[date | None, bool]:
-    """The last day, and whether it is the day before a replacement."""
+def _last_day(hit: Hit) -> date | None:
     replaced = hit.replaced_from and hit.replaced_from > date.min and hit.replaced_from - timedelta(days=1)
     if replaced and (not hit.valid_to or replaced <= hit.valid_to):
-        return replaced, True
-    return hit.valid_to, False
+        return replaced
+    return hit.valid_to
 
 
 def why(hit: Hit, on: date, today: date) -> str:
@@ -121,8 +120,9 @@ def why(hit: Hit, on: date, today: date) -> str:
 
 def _why(hit: Hit, on: date, today: date) -> str:
     state, day = standing(hit, on, today), "today" if on == today else f"on {_long(on)}"
-    by = f" by {hit.replaced_by}" if hit.replaced_by else ""
-    start, (end, _) = _start(hit), _last_day(hit)
+    happened = not hit.replaced_from or hit.replaced_from <= on
+    by = f" by {hit.replaced_by}" if hit.replaced_by and happened else ""
+    start, end = _start(hit), _last_day(hit)
     if state == "draft":
         return "This is a draft. Nobody has approved it."
     if state == "not yet in force":
@@ -172,12 +172,14 @@ def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> l
         rows = cursor.execute(FINDINGS_SQL, {"ids": list(by_id)}).fetchall()
     for row in rows:
         one, other = by_id[row["one_passage"]], by_id[row["other_passage"]]
+        since = row.pop("from_day")
         row["label"], row["reason"] = on_the_day(
             row["label"],
             row["reason"],
             standing(one, on, today),
             standing(other, on, today),
             one_line=editions(one.title, other.title),
+            started=not since or since <= on,
         )
     pairs = (Pair(**row) for row in rows if row["label"] not in NO_WARNING)
     return sorted(pairs, key=lambda p: p.label != "real conflict")

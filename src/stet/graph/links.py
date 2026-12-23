@@ -13,7 +13,7 @@ from typing import Literal, NamedTuple
 
 from stet.answer.claims import denies
 from stet.answer.sentences import sentences
-from stet.graph.facts import DATE, dates
+from stet.graph.facts import first_day
 
 LinkKind = Literal["replaces", "refers to", "applies to", "repeats"]
 CODE = re.compile(r"\b([A-Z]{2,}?)s?\)?[ -]?(\d+(?:/\d+)?)\b")
@@ -27,7 +27,6 @@ PART = re.compile(
     r"\b(?:parts?|sections?|provisions?|paragraphs?|annex(?:es)?|appendix|chapters?|tables?|guidance on)\b",
     re.I,
 )
-FROM = re.compile(r"\b(?:from|effective|as of|starting|commencing)(?: on)?\s+$", re.I)
 APPLIES = re.compile(r"\s+(?:still |also )?appl(?:y|ies)\b", re.I)
 APPLIES_TO = re.compile(r"\bappl(?:y|ies) to (?:the |our )?$", re.I)
 UNDER = re.compile(r"\b(?:under|follows?) (?:the |our )?$", re.I)
@@ -42,8 +41,13 @@ WORDS = re.compile(r"\w+")
 SHORTEST_NAME = 3
 # So many documents may be about one job. A name with more owners than this says too little.
 MOST_FOR_ONE_JOB = 5
-# Between "replaces" and the name there may be a short list, but not another statement
+# Between "replaces" and the name there may be a short list, but not another statement: "replaces our letter and refers to"
 FARTHEST = 100
+STATEMENT = re.compile(
+    r"\b(?:refers?|relates?|appl(?:y|ies)|amends?|updates?|supplements?|complements?|extends?|follows?|builds?|cites?"
+    r"|mentions?|quotes?|explains?|describes?|supports?|see|read|should|must|may|will|can|is|are|has|have|does|do)\b",
+    re.I,
+)
 
 
 class Text(NamedTuple):
@@ -181,14 +185,6 @@ def _known(candidates: list, groups: set[int]) -> list[Mention]:
     return sorted(kept)
 
 
-def _day(text: str) -> date | None:
-    """The day after "from". Another date in the sentence can be the day on which the old document was issued."""
-    days = [
-        d for m in DATE.finditer(text) if FROM.search(text[: m.start()]) for d in dates(m[0]) if len(d) == 10
-    ]
-    return date.fromisoformat(days[0]) if len(set(days)) == 1 else None
-
-
 def _kind(
     text: str, own: int, m: Mention, mentions: list[Mention], one_series: bool
 ) -> tuple[LinkKind, bool]:
@@ -202,7 +198,14 @@ def _kind(
         whole = not PART.search(subject) and not PART.search(between)
         # "Replaced" without "by" tells about something else: "ABC 12, which replaced ABC 11"
         active = not verb[0].lower().startswith(("replaced", "superseded"))
-        if not speaks or others or not whole or denies(subject[-20:]) or len(between) > FARTHEST:
+        if (
+            not speaks
+            or others
+            or not whole
+            or denies(subject[-20:])
+            or len(between) > FARTHEST
+            or STATEMENT.search(between)
+        ):
             continue
         if passive or active:
             return "replaces", bool(passive)
@@ -220,7 +223,7 @@ def links(texts: list[Text]) -> Iterator[Link]:
     order: list[LinkKind] = ["replaces", "applies to", "refers to"]
     # The strongest kind counts, and for one kind a sentence outside a draft is the better proof
     best: dict[tuple[int, int], tuple[tuple[int, bool], Link]] = {}
-    days: dict[tuple[int, int, bool], set[date]] = defaultdict(set)
+    days: dict[tuple[int, int, bool], dict[date, Link]] = defaultdict(dict)
     group_of = {t.document_id: t.access_group for t in texts}
     outside = {t.document_id for t in texts if t.outside}
     series_of = {t.document_id: series(t.title) for t in texts}
@@ -246,12 +249,14 @@ def links(texts: list[Text]) -> Iterator[Link]:
                             bool(series_of[t.document_id] & series_of[other]),
                         )
                         pair = (other, t.document_id) if turned else (t.document_id, other)
-                        if kind == "replaces" and (day := _day(text)):
-                            days[*pair, t.draft].add(day)
+                        link = Link(kind, *pair, t.passage_id, start, end)
+                        if kind == "replaces" and (day := first_day(text)):
+                            days[*pair, t.draft].setdefault(day, link._replace(from_day=day))
                         rank = order.index(kind), t.draft
                         if pair not in best or rank < best[pair][0]:
-                            best[pair] = rank, Link(kind, *pair, t.passage_id, start, end)
+                            best[pair] = rank, link
     for pair, ((_, draft), link) in best.items():
-        # The days in a draft count only when nothing else says it. Two different days leave the day open.
+        # The days in a draft count only when nothing else says it. The sentence with the day is then the proof. Of two
+        # different days the later one counts, because only then is it sure that the old document no longer applies.
         known = days[*pair, draft]
-        yield link._replace(from_day=next(iter(known)) if len(known) == 1 else None)
+        yield known[max(known)] if known else link

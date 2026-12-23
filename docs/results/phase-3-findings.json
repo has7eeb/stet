@@ -1,11 +1,11 @@
 {
- "measured_at": "2026-12-23T08:23+00:00",
- "commit": "13594ed",
+ "measured_at": "2026-12-23T13:14+00:00",
+ "commit": "950043c",
  "listed": 28,
  "listed_about_words_only": 0,
  "found": "24 of 28 (86%)",
- "found_and_shown": "20 of 28 (71%)",
- "found_with_the_right_label": "17 of 28 (61%)",
+ "found_and_shown": "19 of 28 (68%)",
+ "found_with_the_right_label": "19 of 28 (68%)",
  "found_by_label": {
   "different scope": "3 of 5 (60%)",
   "not in force yet": "1 of 2 (50%)",
@@ -14,25 +14,26 @@
  },
  "right_label_by_label": {
   "different scope": "2 of 5 (40%)",
-  "not in force yet": "0 of 2 (0%)",
+  "not in force yet": "1 of 2 (50%)",
   "real conflict": "2 of 3 (67%)",
-  "replaced": "13 of 18 (72%)"
+  "replaced": "14 of 18 (78%)"
  },
- "warnings_between_listed_sentences_and_right": "18 of 23 (78%)",
+ "warnings_between_listed_sentences_and_right": "20 of 22 (91%)",
  "reported_in_all_documents": {
   "bids": {
-   "unclear": 1774,
-   "same meaning": 1261,
-   "different scope": 1157,
-   "replaced": 109,
+   "unclear": 1865,
+   "same meaning": 1173,
+   "different scope": 1154,
+   "replaced": 110,
    "not in force yet": 4,
-   "real conflict": 3
+   "real conflict": 2
   },
   "hr": {
    "unclear": 185,
    "same meaning": 29,
-   "different scope": 8,
-   "real conflict": 1,
+   "different scope": 6,
+   "real conflict": 2,
+   "not in force yet": 1,
    "replaced": 1
   }
  }

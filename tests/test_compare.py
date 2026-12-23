@@ -33,8 +33,9 @@ def test_two_sources_that_answer_one_question_differently_are_in_conflict():
     ("one", "other"),
     [
         (PAY.format(60), PAY.format(60)),
-        # One adds a figure to the one that they share
-        ("The wait is eight working days.", "The wait is eight working days and not 10 days as before."),
+        (PAY.format(60), "We pay every supplier within 60 days."),
+        # Several figures, and the same words
+        ("The adult fee is £40 and the child fee is £10.", "The adult fee is £40 and the  child fee is £10."),
     ],
 )
 def test_the_same_figure_is_no_conflict(one, other):
@@ -48,10 +49,28 @@ def test_the_same_figure_is_no_conflict(one, other):
         ("We confirm a complaint within one working day.", "Hold a review with the customer after 30 days."),
         # The words agree and what is counted does not
         ("Each bid needs 3 references from customers.", "Each bid needs 2 signatures from customers."),
+        # The same figures in other places. Only a reader can tell which figure belongs to what.
+        ("The adult fee is £40 and the child fee is £10.", "The adult fee is £10 and the child fee is £40."),
+        ("The child fee is £40.", "The adult fee is £40 and the child fee is £10."),
+        ("The deposit must be at least £500.", "The deposit must be at most £500."),
     ],
 )
 def test_what_may_be_two_questions_is_unclear(one, other):
     assert related(one, other) == "unclear"
+
+
+@pytest.mark.parametrize(
+    ("one", "other", "shown"),
+    [
+        ("The deposit must be at least £500.", "The deposit must be at most £300.", "real conflict"),
+        ("The deposit must be at least £300.", "The deposit must be at most £500.", "different scope"),
+        ("Reply no earlier than 1 June 2026.", "Reply no later than 1 May 2026.", "real conflict"),
+        # Which figure is the limit here?
+        ("The deposit must be at least £500, or £900 for a flat.", "The deposit must be at most £700.", "unclear"),
+    ],
+)  # fmt: skip
+def test_a_least_and_a_most_agree_only_when_something_fits_between_them(one, other, shown):
+    assert related(one, other) == shown
 
 
 def test_sentences_that_are_not_close_enough_are_unclear():
@@ -84,10 +103,11 @@ def test_two_customers_that_share_one_of_their_figures_still_differ():
     one = statement("At Harbour Mill we attend within 2 hours by day and within 4 hours at night.")
     other = statement("We attend within 4 hours, by day and at night.", document=2, title="Notes for buyers")
     assert label(one, other, 0.9, NAMES, lambda *_: False)[0] == "different scope"
+    # The same two figures. The rules do not see which one is for the day, so they do not say that both agree.
     same = statement(
         "We attend within 2 hours by day and within 4 hours at night.", document=2, title="Notes"
     )
-    assert label(one, same, 0.9, NAMES, lambda *_: False)[0] == "same meaning"
+    assert label(one, same, 0.9, NAMES, lambda *_: False)[0] == "unclear"
 
 
 def test_a_field_of_a_record_belongs_to_its_own_case():
@@ -175,6 +195,16 @@ def test_months_and_the_name_of_a_speaker_are_not_the_subject():
     assert label(a, b, 0.9, names, lambda *_: False)[0] == "real conflict"
 
 
+def test_who_wrote_and_who_got_an_email_are_not_its_subject():
+    a = statement(PAY.format(60))._replace(
+        heading="Email from Owen Mill to Dan Lane, 24 November 2026: New terms"
+    )
+    b = statement(PAY.format(45), document=2, title="Notes for buyers")
+    assert label(a, b, 0.9, NAMES, lambda *_: False)[0] == "real conflict"
+    about = a._replace(heading="Email from Dan Lane to Owen, 24 November 2026: Harbour")
+    assert label(about, b, 0.9, NAMES, lambda *_: False)[0] == "different scope"
+
+
 def test_two_texts_of_one_outside_publisher_are_left_open():
     """Its own dates and notes tell what replaced what. Two of its guides are mostly about two different things."""
     assert related(PAY.format(60), PAY.format(45), publisher=7) == "unclear"
@@ -204,6 +234,20 @@ ON = date(2026, 12, 23)
 )
 def test_the_label_on_a_day(label, states, one_line, shown):
     assert on_the_day(label, "r", *states, one_line=one_line)[0] == shown
+
+
+def test_a_figure_is_not_an_old_copy_before_the_day_on_which_it_was_replaced():
+    both = "current", "current"
+    for stored in ("replaced", "real conflict"):
+        assert on_the_day(stored, "r", *both, one_line=False, started=False)[0] == "not in force yet"
+    assert on_the_day("replaced", "r", *both, one_line=False, started=True) == ("replaced", "r")
+
+
+def test_a_conflict_with_a_source_that_gives_no_dates_does_not_say_that_both_apply():
+    assert on_the_day("real conflict", "Both seem to apply.", "current", "unknown", one_line=False) == (
+        "real conflict",
+        "They give different figures, and one of the two does not say when it applies.",
+    )
 
 
 @pytest.mark.parametrize(

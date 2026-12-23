@@ -38,7 +38,7 @@ from stet.settings import settings
 LABELS = {"conflict": "real conflict", "old copy": "replaced", "replaced": "replaced", "changed": "replaced", "scope": "different scope",
           "coming": "not in force yet", "agree": "same meaning", "not proof": "not in force yet"}  # fmt: skip
 FINDINGS = """
-SELECT f.label, f.reason, f.kind, f.one_passage, f.one_starts, f.one_ends, f.other_passage, f.other_starts, f.other_ends,
+SELECT f.label, f.reason, f.kind, f.from_day, f.one_passage, f.one_starts, f.one_ends, f.other_passage, f.other_starts, f.other_ends,
        w.key
 FROM stet.findings f JOIN stet.workspaces w ON w.id = f.workspace_id ORDER BY f.id
 """
@@ -78,9 +78,9 @@ def planted() -> list[Pair]:
 
 def reported(owner: Connection, on: date, today: date) -> list[Reported]:
     rows = owner.execute(FINDINGS).fetchall()
-    hits = {h.passage_id: h for h in details(owner, sorted({r[3] for r in rows} | {r[6] for r in rows}))}
+    hits = {h.passage_id: h for h in details(owner, sorted({r[4] for r in rows} | {r[7] for r in rows}))}
     out = []
-    for label, reason, kind, *places, workspace in rows:
+    for label, reason, kind, since, *places, workspace in rows:
         a, b = hits[places[0]], hits[places[3]]
         shown, because = on_the_day(
             label,
@@ -88,6 +88,7 @@ def reported(owner: Connection, on: date, today: date) -> list[Reported]:
             standing(a, on, today),
             standing(b, on, today),
             one_line=editions(a.title, b.title),
+            started=not since or since <= on,
         )
         out.append(Reported(shown, because, kind, tuple(places[:3]), tuple(places[3:]), workspace))
     return out
