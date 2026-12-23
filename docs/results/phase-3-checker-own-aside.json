@@ -1,9 +1,9 @@
 {
- "measured_at": "2026-12-23T08:00+00:00",
- "commit": "3c199e6",
+ "measured_at": "2026-12-23T08:13+00:00",
+ "commit": "4359be9",
  "claims": "claims-own aside",
- "right sentences kept": "81 of 93",
- "wrong sentences removed": "93 of 121",
+ "right sentences kept": "82 of 93",
+ "wrong sentences removed": "96 of 121",
  "removed by kind of mistake": {
   "condition left out": "18 of 20",
   "limit turned round": "10 of 12",
@@ -11,20 +11,18 @@
   "number changed": "6 of 6",
   "other subject": "12 of 14",
   "swapped": "11 of 13",
-  "time": "3 of 5",
-  "too general": "9 of 14",
+  "time": "5 of 5",
+  "too general": "10 of 14",
   "unit changed": "9 of 10",
   "wrong conclusion": "4 of 16"
  },
  "why right sentences were removed": {
-  "wider than the quote": 2,
+  "a condition in the quote is missing": 4,
   "number not in the quote": 2,
-  "a condition in the quote is missing": 2,
-  "a 'not' in the quote is missing": 1,
+  "wider than the quote": 1,
   "a 'not' that is not in the quote": 1,
+  "a conclusion that is not in the quote": 1,
   "a word in the quote is exchanged": 1,
-  "two things are exchanged": 1,
-  "a plan is told as done": 1,
-  "a limit or a duty is turned round": 1
+  "a plan is told as done": 1
  }
 }
