@@ -108,6 +108,12 @@ def names(title: str) -> Iterator[Name]:
     sort = title.split()[-1].lower() in SORTS if title else False
     if len(title.split()) >= SHORTEST_NAME:
         yield Name(title, not sort, 0)
+        # "Prices 2025" is also "the prices of 2025". With its year the name is no ordinary phrase.
+        if edition := re.fullmatch(r"(.+) ((?:19|20)\d\d)", title):
+            yield from (
+                Name(form.format(*edition.groups()), False, 0)
+                for form in ("{0} of {1}", "{0} for {1}", "{1} {0}")
+            )
     first, _, rest = re.sub(r" [-–] ", ": ", title).partition(": ")
     about = rest.split(",")[0].strip().removeprefix("The ")
     if not first.split() or not about:

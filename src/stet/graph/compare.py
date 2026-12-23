@@ -12,7 +12,7 @@ Which of them applies depends on the day, so that part is decided when a pair is
 import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from itertools import combinations_with_replacement
 from types import MappingProxyType
@@ -22,14 +22,16 @@ import numpy as np
 
 from stet.answer.claims import subjects
 from stet.dates import Status
-from stet.graph.facts import MONTHS, Fact, dates, first_day
+from stet.graph.facts import FROM, MONTHS, UNTIL, Fact, dates, first_day
+from stet.graph.links import codes
 from stet.models.local import Floats
 
 Label = Literal["same meaning", "replaced", "different scope", "not in force yet", "real conflict", "unclear"]
 # Set on the planted pairs of the example company, before the held-back pairs were used
 CLOSE, NEAREST = 0.73, 3
-# Two sentences answer the same question when they are this close and share this part of their words
-SURE, SHARED = 0.8, 0.5
+# Two sentences answer the same question when they are this close and share this part of their words. A sentence of at
+# least three words that all stand in the other one may be less close: the rest of the longer one pulls it away.
+SURE, SHARED, WHOLE = 0.8, 0.5, 3
 MEASURES = ("money", "percentage", "duration", "date", "number")
 DIGITS = re.compile(r"\d[\d,.]*")
 WORD = re.compile(r"[^\W\d_]+")
@@ -56,10 +58,13 @@ UNITS = re.compile(
     r"|\b(?:thousand|million|billion|within|average|least|most|before|after)\b",
     re.I,
 )
+WITHOUT_VAT = re.compile(r"\b(?:plus|excluding|excl?\.?|exclusive of|without|before) VAT\b", re.I)
 AVERAGE = re.compile(r"\baverage\b", re.I)
 # The link between two documents says this already
 REPLACES = re.compile(r"\b(?:replaces|supersedes)\b", re.I)
 CALENDAR = {*MONTHS, "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+# Words with a capital that name no customer, place or person
+NO_NAME = {*CALENDAR, "vat"}
 OPEN = "The rules cannot tell whether both answer the same question."
 BOTH = "Both seem to apply and they give different figures."
 
@@ -161,7 +166,7 @@ def _later_edition(new: str, past: str) -> bool:
 
 def _names(s: Statement, names: set[str]) -> set[str]:
     words = WORD.findall(f"{s.title} {WRITERS.sub('', s.heading)} {SPEAKER.sub('', s.sentence)}")
-    return ({w.lower() for w in words} & names) - CALENDAR
+    return ({w.lower() for w in words} & names) - NO_NAME
 
 
 def _periods(s: Statement) -> set[str]:
@@ -174,7 +179,8 @@ def _own_case(a: Statement, b: Statement) -> bool:
     """Two forms of one sort: "Rail depot: bid summary" and "Court repairs: bid summary", or a field of two records."""
     one, other = (s.title.partition(": ") for s in (a, b))
     if one[2] and other[2] and (one[0] == other[0]) != (one[2] == other[2]):
-        return True
+        # "ABC 02/23: Steel" is a later note than "ABC 11/16: Steel", not the same form for another case
+        return not (codes(one[0]) and codes(other[0]) and one[2] == other[2])
     fields = FIELD.findall(a.sentence)
     return (
         len(fields) == 1
@@ -182,6 +188,13 @@ def _own_case(a: Statement, b: Statement) -> bool:
         and a.publisher is not None
         and a.publisher == b.publisher
     )
+
+
+def _vat(s: Statement) -> str:
+    """What a price says about the tax in it. A price that says nothing cannot be held against one that does."""
+    if s.fact.kind != "money" or not re.search(r"\bVAT\b", s.sentence):
+        return ""
+    return "without" if WITHOUT_VAT.search(s.sentence) else "with"
 
 
 def _words(s: Statement) -> str:
@@ -202,7 +215,8 @@ def _same_question(a: Statement, b: Statement, close: float) -> bool:
     one, other = (subjects(UNITS.sub(" ", s.sentence)) for s in (a, b))
     if REPLACES.search(a.sentence) and REPLACES.search(b.sentence):
         return False
-    if close < SURE or not one & other or len(one & other) < SHARED * min(len(one), len(other)):
+    shared, least = len(one & other), min(len(one), len(other))
+    if (close < SURE and not shared == least >= WHOLE) or not shared or shared < SHARED * least:
         return False
     # A line without a full stop is a row of a table or a heading. Only the same row of another table answers it.
     if one != other and not all(s.sentence.rstrip().endswith((".", "?", "!")) for s in (a, b)):
@@ -249,18 +263,19 @@ def label(
         return "different scope", "One of the two is about a single case only."
     if _own_case(a, b):
         return "different scope", "Each gives this for its own case."
-    if _names(a, names) != _names(b, names):
+    one_publisher = a.publisher is not None and a.publisher == b.publisher
+    if not one_publisher and _names(a, names) != _names(b, names):
         return "different scope", "They name different customers, places or people."
     if _periods(a) and _periods(b) and _periods(a) != _periods(b):
         return "different scope", "They are about different periods."
-    if one < other or other < one:
+    if one < other or other < one or _vat(a) != _vat(b):
         return "unclear", OPEN
     if least_and_most:
         if (fits := _fits(*((b, a) if limits[0][1] else (a, b)))) is None:
             return "unclear", OPEN
         if fits:
             return "different scope", "One gives the least and the other the most, so both can be true."
-    if a.publisher is not None and a.publisher == b.publisher:
+    if one_publisher:
         return "unclear", "One publisher wrote both. Its own dates and notes tell which one applies."
     return "real conflict", BOTH
 
@@ -328,16 +343,24 @@ def compare(
             line = {(a.document_id, b.document_id), (b.document_id, a.document_id)}
             decision = label(a, b, close, names, repeats_old, replaced=not line.isdisjoint(replaced))
             by = "rules"
+            if decision[0] == "real conflict" and (last := _day_of_one(a, b, UNTIL)):
+                reason = "One of the two figures counts only until a day that it names."
+                found.append(Finding("replaced", i, j, reason, by, last + timedelta(days=1)))
+                continue
             if judge and decision[0] in ("unclear", "real conflict"):
                 decision, by = judge(a, b), judge.name
-            days = [old[y][x.fact.amounts] for x, y in ((a, b), (b, a)) if repeats_old(x, y)]
+            since = _day_of_one(a, b, FROM)
             if decision[0] == "replaced":
+                days = [old[y][x.fact.amounts] for x, y in ((a, b), (b, a)) if repeats_old(x, y)]
                 since = days[0] if days else None
-            else:
-                starts = [first_day(s.sentence) if s.fact.kind != "date" else None for s in (a, b)]
-                since = next(filter(None, starts), None) if None in starts else None
             found.append(Finding(decision[0], i, j, decision[1], by, since))
     return found
+
+
+def _day_of_one(a: Statement, b: Statement, words: re.Pattern[str]) -> date | None:
+    """The day from which, or until which, one of the two counts by its own words. Two such days give no answer."""
+    days = [first_day(s.sentence, words) if s.fact.kind != "date" else None for s in (a, b)]
+    return next(filter(None, days), None) if None in days else None
 
 
 def _comes_after(new: Statement, past: Statement, replaced: Mapping[tuple[int, int], date | None]) -> bool:

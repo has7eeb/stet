@@ -349,6 +349,15 @@ def test_a_sentence_that_says_from_which_day_it_counts_is_no_conflict_before_tha
     assert labels(pool, date(2027, 6, 1)) == ["real conflict"]
 
 
+def test_a_sentence_that_says_until_which_day_it_counts_is_no_conflict_after_that_day(world, pool):
+    add(world, "copy", 1, "Notes on paying", "Until 30 June 2026 we pay each supplier within 60 days.")
+    add(world, "new", 1, "Payment rules", "We pay each supplier within 30 days.")
+    build(world, "bids", embed)
+    assert labels(pool, date(2026, 12, 23)) == ["replaced"]
+    # The day named is the last one
+    assert labels(pool, date(2026, 6, 30)) == ["not in force yet"]
+
+
 class Scripted:
     name = "scripted"
 

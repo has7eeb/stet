@@ -77,6 +77,14 @@ def test_sentences_that_are_not_close_enough_are_unclear():
     assert related(PAY.format(60), PAY.format(45), close=0.75) == "unclear"
 
 
+def test_a_short_rule_whose_words_all_stand_in_a_longer_one_may_be_less_close():
+    """The addition pulls the longer sentence away. Two shared words are too few for that: see PAY above."""
+    short = "Urgent roof repairs: attend within 3 hours."
+    longer = "Urgent roof repairs: attend within 2 hours on term days, and within 4 hours at other times."
+    assert related(short, longer, close=0.75) == "real conflict"
+    assert related(short, longer.replace("roof", "lift"), close=0.75) == "unclear"
+
+
 @pytest.mark.parametrize(
     ("one", "other", "titles"),
     [
@@ -208,6 +216,38 @@ def test_who_wrote_and_who_got_an_email_are_not_its_subject():
 def test_two_texts_of_one_outside_publisher_are_left_open():
     """Its own dates and notes tell what replaced what. Two of its guides are mostly about two different things."""
     assert related(PAY.format(60), PAY.format(45), publisher=7) == "unclear"
+
+
+def test_a_name_does_not_part_two_notes_of_one_outside_publisher():
+    """Its notes are for everybody. A name in one of them is an example or a law, not the customer it is about."""
+    one, other = "At Harbour Mill we attend within 4 hours.", "We attend within 2 hours."
+    assert related(one, other) == "different scope"
+    assert related(one, other, publisher=7) == "unclear"
+
+
+def test_two_notes_on_one_subject_are_not_two_cases():
+    """Only the code in front differs, so the later one is a new edition and not a form for another case."""
+    figures = "Each buyer publishes contracts over £10,000.", "Each buyer publishes contracts over £12,000."
+    titles = "ABC 09/21: Publishing contracts", "ABC 019: Publishing contracts"
+    a, b = (
+        statement(s, document=n, title=t, publisher=7)
+        for n, (s, t) in enumerate(zip(figures, titles, strict=True))
+    )
+    assert label(a, b, 0.9, NAMES, lambda *_: False)[0] == "unclear"
+
+
+@pytest.mark.parametrize(
+    ("one", "other", "shown"),
+    [
+        ("The boiler costs £1,200 including VAT.", "The boiler costs £1,000.", "unclear"),
+        ("The boiler costs £1,200 including VAT.", "The boiler costs £1,000 plus VAT.", "unclear"),
+        ("The boiler costs £1,200 including VAT.", "The boiler costs £1,500 with VAT.", "real conflict"),
+        ("The boiler costs £1,200 excluding VAT.", "The boiler costs £1,000 plus VAT.", "real conflict"),
+    ],
+)
+def test_two_prices_are_compared_only_when_both_say_the_same_about_vat(one, other, shown):
+    a, b = statement(one), statement(other, document=2, title="Notes for buyers")
+    assert label(a, b, 0.9, NAMES | {"vat"}, lambda *_: False)[0] == shown
 
 
 def test_a_figure_that_the_other_side_has_replaced_is_an_old_copy():

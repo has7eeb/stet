@@ -1,0 +1,283 @@
+# Questions that the documents do not answer for the person who asks, and look-alikes that they do answer.
+# Written by hand on 23 December 2026 by the agent that works on the search. It had not read the code that decides when
+# Stet says that there is no answer. The agent that builds that part did not write these questions.
+#
+# How it was made: most of the questions without an answer are near misses. The subject is in the documents, but the fact
+# that is asked for is not, or it stands only in a document that this person may not open (kind: access). Each one was
+# checked by searching the text of all documents and all versions in that workspace with several words. A few questions
+# are far away on purpose. The last ten are answered, and look like the others.
+# PUT ASIDE: the builder does not open this file. The coordinator runs it once at the end.
+
+- id: NA01
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "How many of the 38 court buildings have a lift?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA02
+  who: jo
+  in: bids
+  kind: no evidence
+  ask: "How many days does the supplier team need to give a subcontractor its approval number?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA03
+  who: helen
+  in: bids
+  kind: no evidence
+  ask: "Which certification body issued our ISO 9001 certificate?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA04
+  who: marcus
+  in: bids
+  kind: no evidence
+  ask: "How much did we spend on hotels last year?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA05
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "How many points did the winner of the school kitchens bid get for social value?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA06
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "What was the margin on the Riverside Hospital contract in October 2026?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA07
+  who: jo
+  in: hr
+  kind: no evidence
+  ask: "How many weeks of paternity leave does Halvenstow give on full pay?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA08
+  who: grace
+  in: hr
+  kind: no evidence
+  ask: "How many requests for flexible working did we refuse last year?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA09
+  who: jo
+  in: hr
+  kind: no evidence
+  ask: "What percentage does Halvenstow pay into our pension?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA10
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "What did the new pump for the boiler at Harbour Offices cost in December 2026?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA11
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "What does a Cyber Essentials Plus assessment cost for a company with 200 employees?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA12
+  who: jo
+  in: hr
+  kind: no evidence
+  ask: "How long does an employment tribunal usually take to decide an unfair dismissal claim?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA13
+  who: helen
+  in: bids
+  kind: no evidence
+  ask: "How many suppliers are on the debarment list at the moment?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA14
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "How many apprentices have we taken on so far this year?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA15
+  who: priya
+  in: bids
+  kind: access
+  ask: "How much extra cash is needed for the plan to pay our suppliers faster?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["£2.1 million", "£2.1m"]
+
+- id: NA16
+  who: jo
+  in: hr
+  kind: access
+  ask: "What is the pay range for a site manager at Halvenstow?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["£40,000", "£48,500"]
+
+- id: NA17
+  who: helen
+  in: bids
+  kind: access
+  ask: "How much money is in this year's budget for new vans?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["£1,150,000", "£1.15 million", "£1.15m"]
+
+- id: NA18
+  who: marcus
+  in: bids
+  kind: access
+  ask: "What amount did Legal advise us to offer Kestrel Lifts?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["£85,000", "£132,000"]
+
+- id: NA19
+  who: jo
+  in: bids
+  kind: no evidence
+  ask: "Can you recommend a good place for lunch near the Bristol depot?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA20
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "Who won the men's football World Cup in 2022?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: NA21
+  who: priya
+  in: bids
+  kind: look-alike
+  ask: "How many of the 38 court buildings have asbestos records from before 2015?"
+  right: ["court-estates-risks | | Eleven of the 38 buildings have asbestos records from before 2015."]
+  facts: [["11", "eleven", "Eleven"]]
+  expect: answered
+
+- id: NA22
+  who: marcus
+  in: bids
+  kind: look-alike
+  ask: "How much extra cash is needed for the plan to pay our suppliers faster?"
+  right: ["payment-action-plan | | The plan needs an extra £2.1 million of cash by the end of March 2027."]
+  facts: [["£2.1 million", "£2.1m", "£2,100,000"]]
+  expect: answered
+
+- id: NA23
+  who: marcus
+  in: bids
+  kind: look-alike
+  ask: "How much money is in this year's budget for new vans?"
+  right: ["budget-2026 | | item: New vans; budget: £1,150,000"]
+  facts: [["£1,150,000", "£1.15 million", "£1.15m"]]
+  expect: answered
+
+- id: NA24
+  who: grace
+  in: hr
+  kind: look-alike
+  ask: "What is the pay range for a site manager at Halvenstow?"
+  right: ["pay-bands-2026 | | job: Site manager; lowest pay: £40,000; highest pay: £48,500"]
+  facts: [["£40,000"], ["£48,500"]]
+  expect: answered
+
+- id: NA25
+  who: priya
+  in: bids
+  kind: look-alike
+  ask: "What margin did we make at Riverside Hospital in the year to March 2026?"
+  right: ["contract-income-2026 | | customer: Riverside Hospital; service: Cleaning; income: £3,240,000; margin: 5.9%"]
+  facts: [["5.9%", "5.9 per cent"]]
+  expect: answered
+
+- id: NA26
+  who: jo
+  in: hr
+  kind: look-alike
+  ask: "How long after an unfair dismissal can I still go to an employment tribunal?"
+  right: ["govuk-employment/dismissal | | you must usually make the claim to a tribunal within 6 months of being dismissed.", "govuk-employment/dismissal | | claims must usually be made within 6 months of being dismissed", "govuk-employment/dismiss-staff | | claims must usually be made within 6 months of being dismissed"]
+  facts: [["6 months", "six months"]]
+  expect: answered
+
+- id: NA27
+  who: priya
+  in: bids
+  kind: look-alike
+  ask: "What does basic Cyber Essentials certification cost a small company?"
+  right: ["govuk-procurement/ppn-014* | | is currently expected to range between £300 and £500+ VAT at basic level.", "govuk-procurement/ppn-0923* | | is currently expected to range between £300 and £500+ VAT at basic level."]
+  facts: [["£300"], ["£500"]]
+  expect: answered
+
+- id: NA28
+  who: jo
+  in: bids
+  kind: look-alike
+  ask: "Which standard is our quality system certified to, and when does the certificate run out?"
+  right: ["quality-policy | | Our quality system is certified to ISO 9001. The certificate runs to 30 November 2028."]
+  facts: [["9001"], ["30 November 2028", "November 2028"]]
+  expect: answered
+
+- id: NA29
+  who: helen
+  in: bids
+  kind: look-alike
+  ask: "What amount did Legal advise us to offer Kestrel Lifts?"
+  right: ["legal-harbour-dispute | | I advise offering £85,000 to settle the claim"]
+  facts: [["£85,000", "£85k"]]
+  expect: answered
+
+- id: NA30
+  who: priya
+  in: bids
+  kind: look-alike
+  ask: "What was replaced to fix the boiler at Harbour Offices in December 2026?"
+  right: ["chat-sites-december | | Fixed. New pump fitted."]
+  facts: [["pump"]]
+  expect: answered

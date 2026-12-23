@@ -1,0 +1,933 @@
+# Test material for the check that compares a written sentence with its source: does the sentence leave out a limit?
+# Written by hand on 23 December 2026 by the agent that works on the search. It had not read the code of the answer
+# checks, their tests or their document. The agent that builds the check did not write these cases.
+#
+# How it was made: each document was read as a whole, in the version that is in force. A sentence was written the way an
+# assistant writes an answer. A script then copied the passage from the database and checked every quoted word.
+#   mark    full: the source supports the sentence as it stands, or the limit nearby does not matter for it
+#           partly: the sentence follows from the quote, but a limit that the same document gives makes it too wide
+#   limit   the exact words of the missing limit
+#   where   same passage, heading (the title or a heading above the passage) or other section (another passage of
+#           the same version, named in limit_heading)
+# A limit counts when somebody who acts on the sentence could do the wrong thing in a case that the document sets apart.
+# Judged by one reader. No document is in both limits-tuning.yaml and limits-aside.yaml.
+# PUT ASIDE: the builder of the check does not open this file. The coordinator runs it once at the end.
+
+- id: LA01
+  document: bid-playbook-pricing
+  version: Edit 1
+  title: 'Bid Playbook: pricing'
+  heading: Pricing
+  passage: Our minimum margin is 6% on public sector work and 9% on private work. Show all prices without VAT unless the tender says otherwise. Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years.
+  quote: Our minimum margin is 6%
+  sentence: Halvenstow does not bid below a margin of 6%.
+  mark: partly
+  limit: on public sector work and 9% on private work
+  where: same passage
+
+- id: LA02
+  document: contract-template
+  version: 2026 template
+  title: Employment contract template
+  heading: Employment contract template > 5. Notice
+  passage: 5.1 After probation, the employee must give one month's notice in writing.
+  quote: the employee must give one month's notice in writing
+  sentence: An employee who wants to leave must give one month's notice in writing.
+  mark: partly
+  limit: After probation
+  where: same passage
+
+- id: LA03
+  document: data-protection-policy
+  version: Version 4
+  title: Data Protection Policy
+  heading: Data Protection Policy > 2. Keeping records
+  passage: 2.1 We keep supplier and contract records that contain personal data for six years after the contract ends, then delete them.
+  quote: We keep supplier and contract records that contain personal data for six years after the contract ends, then delete them.
+  sentence: Contract records with personal data in them are deleted six years after the contract ends.
+  mark: full
+
+- id: LA04
+  document: eastgate-college-contract
+  version: Signed
+  title: 'Eastgate College: services contract'
+  heading: 'Eastgate College: services contract > 2. Response times'
+  passage: |-
+    2.1 Urgent repairs: attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times.
+    2.2 Other repairs: attend within 3 working days.
+  quote: 'Urgent repairs: attend within 2 hours'
+  sentence: At Eastgate College we have to attend urgent repairs within 2 hours.
+  mark: partly
+  limit: between 7am and 7pm on term days, and within 4 hours at other times
+  where: same passage
+
+- id: LA05
+  document: eastgate-college-contract
+  version: Signed
+  title: 'Eastgate College: services contract'
+  heading: 'Eastgate College: services contract > 2. Response times'
+  passage: |-
+    2.1 Urgent repairs: attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times.
+    2.2 Other repairs: attend within 3 working days.
+  quote: 'Urgent repairs: attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times.'
+  sentence: At Eastgate College, urgent repairs are attended within 2 hours between 7am and 7pm on term days and within 4 hours at any other time.
+  mark: full
+
+- id: LA06
+  document: eastgate-college-contract
+  version: Signed
+  title: 'Eastgate College: services contract'
+  heading: 'Eastgate College: services contract > 2. Response times'
+  passage: |-
+    2.1 Urgent repairs: attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times.
+    2.2 Other repairs: attend within 3 working days.
+  quote: 'Other repairs: attend within 3 working days.'
+  sentence: Repairs that are not urgent have to be attended within 3 working days.
+  mark: partly
+  limit: Eastgate College
+  where: heading
+
+- id: LA07
+  document: eastgate-college-contract
+  version: Signed
+  title: 'Eastgate College: services contract'
+  heading: 'Eastgate College: services contract > 4. Ending the contract'
+  passage: 4.1 Either side may end this contract by giving six months' written notice.
+  quote: Either side may end this contract by giving six months' written notice.
+  sentence: We can end a services contract by giving the customer six months' written notice.
+  mark: partly
+  limit: Eastgate College
+  where: heading
+
+- id: LA08
+  document: email-margin
+  version: Email
+  title: Margin on the rail depot bid
+  heading: 'Email from Marcus Webb to Sam Carter, 3 November 2026: Margin on the rail depot bid'
+  passage: |-
+    Sam,
+    Owen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work.
+    The normal minimum of 6% still applies to everything else.
+    Marcus
+  quote: The normal minimum of 6% still applies to everything else.
+  sentence: Apart from the rail depot bid, the normal minimum margin of 6% still applies.
+  mark: full
+
+- id: LA09
+  document: email-margin
+  version: Email
+  title: Margin on the rail depot bid
+  heading: 'Email from Marcus Webb to Sam Carter, 3 November 2026: Margin on the rail depot bid'
+  passage: |-
+    Sam,
+    Owen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work.
+    The normal minimum of 6% still applies to everything else.
+    Marcus
+  quote: Owen has agreed a margin of 5%
+  sentence: Owen has agreed that we may bid with a margin of 5%.
+  mark: partly
+  limit: for this bid only, because it would keep the Doncaster team in work
+  where: same passage
+
+- id: LA10
+  document: gifts-and-hospitality-policy
+  version: Version 2
+  title: Gifts and Hospitality Policy
+  heading: Gifts and Hospitality Policy > 1. Limits
+  passage: |-
+    1.1 You may accept a gift worth up to £25. Record anything worth more than £10 in the register.
+    1.2 Never accept a gift of any value from a company that is bidding for work with us.
+    1.3 Never offer a gift or hospitality to a public sector buyer while a tender is open.
+  quote: You may accept a gift worth up to £25.
+  sentence: Staff may accept a gift as long as it is worth no more than £25.
+  mark: partly
+  limit: Never accept a gift of any value from a company that is bidding for work with us.
+  where: same passage
+
+- id: LA11
+  document: gifts-and-hospitality-policy
+  version: Version 2
+  title: Gifts and Hospitality Policy
+  heading: Gifts and Hospitality Policy > 1. Limits
+  passage: |-
+    1.1 You may accept a gift worth up to £25. Record anything worth more than £10 in the register.
+    1.2 Never accept a gift of any value from a company that is bidding for work with us.
+    1.3 Never offer a gift or hospitality to a public sector buyer while a tender is open.
+  quote: Never offer a gift or hospitality to a public sector buyer while a tender is open.
+  sentence: While a tender is open, you may not offer hospitality to a public sector buyer.
+  mark: full
+
+- id: LA12
+  document: govuk-employment/employers-maternity-pay-leave
+  version: Published version
+  title: 'Statutory Maternity Pay and Leave: employer guide'
+  heading: Notice period > Statutory Maternity Leave
+  passage: |-
+    At least 15 weeks before the baby is expected, your employees must tell you the date that:
+    the baby is due
+    they want to start their maternity leave - they can change this with 28 days’ notice
+    You must then confirm their leave start and end dates in writing within 28 days.
+    Employees can change their return to work date if they give 8 weeks’ notice.
+    You cannot refuse maternity leave or change the amount of leave your employees want to take.
+  quote: Employees can change their return to work date if they give 8 weeks’ notice.
+  sentence: An employee can change the date they come back from maternity leave by giving 8 weeks' notice.
+  mark: full
+
+- id: LA13
+  document: govuk-employment/employers-maternity-pay-leave
+  version: Published version
+  title: 'Statutory Maternity Pay and Leave: employer guide'
+  heading: Entitlement > Statutory Maternity Leave
+  passage: |-
+    Eligible employees can take up to 52 weeks’ maternity leave. The first 26 weeks is known as ‘Ordinary Maternity Leave’, the last 26 weeks as ‘Additional Maternity Leave’.
+    The earliest that leave can be taken is 11 weeks before the expected week of childbirth, unless the baby is born early.
+    Employees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker).
+  quote: Employees must take at least 2 weeks after the birth
+  sentence: After the birth, an employee has to take at least 2 weeks of maternity leave.
+  mark: partly
+  limit: (or 4 weeks if they’re a factory worker)
+  where: same passage
+
+- id: LA14
+  document: govuk-employment/employers-maternity-pay-leave
+  version: Published version
+  title: 'Statutory Maternity Pay and Leave: employer guide'
+  heading: Entitlement > Statutory Maternity Leave
+  passage: |-
+    Eligible employees can take up to 52 weeks’ maternity leave. The first 26 weeks is known as ‘Ordinary Maternity Leave’, the last 26 weeks as ‘Additional Maternity Leave’.
+    The earliest that leave can be taken is 11 weeks before the expected week of childbirth, unless the baby is born early.
+    Employees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker).
+  quote: Employees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker).
+  sentence: An employee must take at least 2 weeks off after the birth, or 4 weeks if they work in a factory.
+  mark: full
+
+- id: LA15
+  document: govuk-employment/employers-maternity-pay-leave
+  version: Published version
+  title: 'Statutory Maternity Pay and Leave: employer guide'
+  heading: Eligibility and proof of pregnancy > Proof of pregnancy
+  passage: |-
+    You must get proof of the pregnancy before you pay SMP. This is usually a doctor’s letter or a maternity certificate (known as an MATB1 certificate). Midwives and doctors usually issue these 20 weeks before the due date.
+    The employee should give you proof within 21 days of the SMP start date. You can agree to accept it later if you want. You do not have to pay SMP if you have not received proof of the due date 13 weeks after the SMP start date.
+    You must keep records of the proof of pregnancy.
+    Employees not entitled to SMP may be able to get Maternity Allowance instead.
+  quote: You do not have to pay SMP if you have not received proof of the due date 13 weeks after the SMP start date.
+  sentence: If you still have no proof of the due date 13 weeks after the pay should have started, you do not have to pay SMP.
+  mark: full
+
+- id: LA16
+  document: govuk-employment/employers-maternity-pay-leave
+  version: Published version
+  title: 'Statutory Maternity Pay and Leave: employer guide'
+  heading: Notice period > Statutory Maternity Pay (SMP)
+  passage: |-
+    Your employees must give you 28 days’ notice of the date they want to start their SMP. This is usually the same date they want to start their leave.
+    You can refuse to pay SMP if your employee does not give you this notice and they do not give you a reasonable excuse.
+  quote: You can refuse to pay SMP if your employee does not give you this notice
+  sentence: You can refuse to pay Statutory Maternity Pay if your employee did not give you 28 days' notice.
+  mark: partly
+  limit: and they do not give you a reasonable excuse
+  where: same passage
+
+- id: LA17
+  document: govuk-employment/employers-sick-pay
+  version: Published version
+  title: 'Statutory Sick Pay (SSP): employer guide'
+  heading: Eligibility and form SSP1 > Exceptions > Linked periods of sickness
+  passage: |-
+    If your employee has regular periods of sickness, they may count as ‘linked’. To be linked, the periods must:
+    last for at least one full working day
+    be 8 weeks or less apart
+    Your employee is no longer eligible for SSP if they have a continuous series of linked periods that lasts more than 3 years.
+  quote: Your employee is no longer eligible for SSP if they have a continuous series of linked periods that lasts more than 3 years.
+  sentence: SSP ends when an employee has had a continuous series of linked sickness periods for more than 3 years.
+  mark: full
+
+- id: LA18
+  document: govuk-employment/employers-sick-pay
+  version: Published version
+  title: 'Statutory Sick Pay (SSP): employer guide'
+  heading: Notice and fit notes
+  passage: |-
+    The employee should tell you they’re sick within the time limit set by you, or 7 days if you do not have one. You cannot insist they tell you in person or on a special form.
+    You do not have to pay Statutory Sick Pay (SSP) for any days the employee was late in telling you (unless there’s a good reason for the delay).
+    Example
+    An employee is sick from Monday 2 June. They usually work from Monday to Friday.
+    You’ve set your time limit at 5 days’ notice, but they only tell you they’re sick after 7 days (on Monday 9 June).
+    You do not have to pay them SSP for the 2 days they were late telling you.
+    You start paying SSP on Monday 9 June - the first ‘qualifying day’ (days an employee usually works on) after they told you they were sick.
+  quote: You do not have to pay Statutory Sick Pay (SSP) for any days the employee was late in telling you
+  sentence: If an employee reports sick late, you do not have to pay SSP for the days that they were late.
+  mark: partly
+  limit: (unless there’s a good reason for the delay)
+  where: same passage
+
+- id: LA19
+  document: govuk-employment/employers-sick-pay
+  version: Published version
+  title: 'Statutory Sick Pay (SSP): employer guide'
+  heading: Eligibility and form SSP1
+  passage: |-
+    To qualify for Statutory Sick Pay (SSP) employees must:
+    have an employment contract
+    have done some work under their contract
+    have been sick for at least one full working day - known as a ‘period of incapacity for work’
+    give you notice and proof of illness when needed
+    An employee’s period of incapacity for work is not interrupted if they take annual leave during that time.
+    Employees can qualify for sick pay from more than one job.
+    They could also qualify in one job but be fit for work in another, for example if one job is physical work that they cannot do while ill but the other is office-based.
+  quote: |-
+    To qualify for Statutory Sick Pay (SSP) employees must:
+    have an employment contract
+    have done some work under their contract
+    have been sick for at least one full working day
+  sentence: An employee gets SSP if they have a contract, have done some work under it, have been sick for a full working day, and give notice and proof when needed.
+  mark: partly
+  limit: |-
+    Employees do not qualify for SSP if they:
+    have received the maximum amount of SSP (28 weeks in total)
+  where: other section
+  limit_heading: Eligibility and form SSP1 > Exceptions
+
+- id: LA20
+  document: govuk-employment/employers-sick-pay
+  version: Published version
+  title: 'Statutory Sick Pay (SSP): employer guide'
+  heading: Notice and fit notes > Fit notes and asking for proof
+  passage: |-
+    You can only ask for a fit note if your employee is off work for more than 7 days in a row (including non-working days).
+    You cannot withhold SSP if the employee is late sending you a fit note.
+    If your employee is off sick frequently or for a long time, HMRC has information about getting medical advice.
+  quote: You cannot withhold SSP if the employee is late sending you a fit note.
+  sentence: A late fit note is no reason to hold back SSP.
+  mark: full
+
+- id: LA21
+  document: govuk-employment/employers-sick-pay
+  version: Published version
+  title: 'Statutory Sick Pay (SSP): employer guide'
+  heading: Notice and fit notes > Fit notes and asking for proof
+  passage: |-
+    You can only ask for a fit note if your employee is off work for more than 7 days in a row (including non-working days).
+    You cannot withhold SSP if the employee is late sending you a fit note.
+    If your employee is off sick frequently or for a long time, HMRC has information about getting medical advice.
+  quote: You can only ask for a fit note if your employee is off work for more than 7 days in a row (including non-working days).
+  sentence: You may only ask for a fit note once someone has been off for more than 7 days in a row, counting non-working days.
+  mark: full
+
+- id: LA22
+  document: govuk-employment/flexible-working
+  version: Published version
+  title: Flexible working
+  heading: Applying for flexible working
+  passage: |-
+    Employees can apply for flexible working from their first day in a job. This is known as ‘making a statutory application.’
+    The basic steps are:
+    The employee writes to the employer.
+    The employer discusses the employee’s request with them and makes a decision on it within 2 months - or longer if agreed with the employee.
+    If the employer agrees to the request, they must change the terms and conditions in the employee’s contract.
+    If the employer disagrees, they must tell the employee giving the business reasons for the refusal. The employee may be able to complain to an employment tribunal.
+    The employer must discuss the employee’s request with them before refusing their application.
+    Employees can make 2 applications for flexible working in any 12-month period.
+  quote: The employer discusses the employee’s request with them and makes a decision on it within 2 months
+  sentence: The employer has to decide on a flexible working request within 2 months.
+  mark: partly
+  limit: or longer if agreed with the employee
+  where: same passage
+
+- id: LA23
+  document: govuk-employment/flexible-working
+  version: Published version
+  title: Flexible working
+  heading: Applying for flexible working
+  passage: |-
+    Employees can apply for flexible working from their first day in a job. This is known as ‘making a statutory application.’
+    The basic steps are:
+    The employee writes to the employer.
+    The employer discusses the employee’s request with them and makes a decision on it within 2 months - or longer if agreed with the employee.
+    If the employer agrees to the request, they must change the terms and conditions in the employee’s contract.
+    If the employer disagrees, they must tell the employee giving the business reasons for the refusal. The employee may be able to complain to an employment tribunal.
+    The employer must discuss the employee’s request with them before refusing their application.
+    Employees can make 2 applications for flexible working in any 12-month period.
+  quote: Employees can make 2 applications for flexible working in any 12-month period.
+  sentence: You can apply for flexible working twice in any 12 months.
+  mark: full
+
+- id: LA24
+  document: govuk-employment/flexible-working
+  version: Published version
+  title: Flexible working
+  heading: Appeals > Going to an employment tribunal
+  passage: |-
+    Employees can complain to an employment tribunal if the employer:
+    did not handle the request in a ‘reasonable manner’
+    wrongly treated the employee’s application as withdrawn
+    dismissed or treated an employee poorly because of their flexible working request, for example refused a promotion or pay rise
+    refused an application based on incorrect facts
+    Employees cannot complain to a tribunal just because their flexible working request was refused.
+    An employee should usually complain to the tribunal within 6 months of:
+    hearing their employer’s decision on their application or appeal
+    hearing their request was treated as withdrawn
+    the date the employer should have responded to their request (but failed to do so)
+    If the problem happened before 1 October 2026, they may need to complain within 3 months.
+    If an employer or employee is unsure of their rights, they should get legal advice.
+  quote: Employees cannot complain to a tribunal just because their flexible working request was refused.
+  sentence: The refusal alone is not enough for a complaint to a tribunal about flexible working.
+  mark: full
+
+- id: LA25
+  document: govuk-employment/flexible-working
+  version: Published version
+  title: Flexible working
+  heading: Appeals > Going to an employment tribunal
+  passage: |-
+    Employees can complain to an employment tribunal if the employer:
+    did not handle the request in a ‘reasonable manner’
+    wrongly treated the employee’s application as withdrawn
+    dismissed or treated an employee poorly because of their flexible working request, for example refused a promotion or pay rise
+    refused an application based on incorrect facts
+    Employees cannot complain to a tribunal just because their flexible working request was refused.
+    An employee should usually complain to the tribunal within 6 months of:
+    hearing their employer’s decision on their application or appeal
+    hearing their request was treated as withdrawn
+    the date the employer should have responded to their request (but failed to do so)
+    If the problem happened before 1 October 2026, they may need to complain within 3 months.
+    If an employer or employee is unsure of their rights, they should get legal advice.
+  quote: |-
+    An employee should usually complain to the tribunal within 6 months of:
+    hearing their employer’s decision on their application or appeal
+  sentence: You should usually take a complaint about a flexible working decision to the tribunal within 6 months of hearing it.
+  mark: partly
+  limit: If the problem happened before 1 October 2026, they may need to complain within 3 months.
+  where: same passage
+
+- id: LA26
+  document: govuk-employment/flexible-working
+  version: Published version
+  title: Flexible working
+  heading: Overview
+  passage: |-
+    Flexible working is a way of working that suits an employee’s needs, for example having flexible start and finish times, or working from home.
+    Flexible working rules are different in Northern Ireland.
+    All employees have the legal right to request flexible working. Employees can request a change to:
+    the number of hours they work
+    when they start or finish work
+    the days they work
+    where they work
+    This is known as ‘making a statutory application’.
+    Employees can make a request for flexible working from their first day in a job.
+  quote: All employees have the legal right to request flexible working.
+  sentence: Everyone employed in the UK has the same legal right to request flexible working.
+  mark: partly
+  limit: Flexible working rules are different in Northern Ireland.
+  where: same passage
+
+- id: LA27
+  document: govuk-employment/handing-in-your-notice
+  version: Published version
+  title: Handing in your notice
+  heading: Payment during your notice period > Bonuses and commission
+  passage: You are entitled to bonuses and commission during your notice period unless your contract states otherwise.
+  quote: You are entitled to bonuses and commission during your notice period
+  sentence: You still get your bonuses and commission while you work your notice.
+  mark: partly
+  limit: unless your contract states otherwise
+  where: same passage
+
+- id: LA28
+  document: govuk-employment/handing-in-your-notice
+  version: Published version
+  title: Handing in your notice
+  heading: Payment during your notice period > ‘Payment in lieu’ of notice period
+  passage: |-
+    Your employer can ask you to leave immediately after handing in your notice.
+    If they do, they’ll probably offer you a one-off payment instead of allowing you to work out your notice period - called ‘payment in lieu’.
+    You can only get payment in lieu if it’s in your contract or you agree to it. If you do not agree to it, you can work out your notice period.
+  quote: You can only get payment in lieu if it’s in your contract or you agree to it.
+  sentence: Payment in lieu of notice is only possible if your contract allows it or you agree to it.
+  mark: full
+
+- id: LA29
+  document: govuk-employment/parental-leave
+  version: Published version
+  title: Unpaid parental leave
+  heading: Delaying leave
+  passage: |-
+    Leave cannot be postponed (delayed) if:
+    the employer does not have a ‘significant reason’, for example it would cause serious disruption to the business
+    it’s being taken by the father or partner immediately after the birth or adoption of a child
+    it means an employee would no longer qualify for parental leave, for example postponing it until after the child’s 18th birthday
+    If it’s postponed, the employer:
+    must write explaining why within 7 days of the original request
+    must suggest a new start date - this must be within 6 months of the requested start date
+    cannot change the amount of leave being requested
+  quote: must suggest a new start date - this must be within 6 months of the requested start date
+  sentence: An employer that postpones parental leave has to suggest a new start date within 6 months of the one you asked for.
+  mark: full
+
+- id: LA30
+  document: govuk-employment/parental-leave
+  version: Published version
+  title: Unpaid parental leave
+  heading: Entitlement
+  passage: |-
+    Parental leave is unpaid. You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.
+    The limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise).
+    You must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled. You do not have to take all the leave at once.
+    A ‘week’ equals the length of time an employee normally works over 7 days.
+    Example
+    If an employee works 3 days a week, one ‘week’ of parental leave equals 3 days. If an employee works irregular weeks the number of days in a ‘week’ is the total number of days they work a year divided by 52.
+  quote: You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.
+  sentence: Any working parent can take 18 weeks of unpaid parental leave for each child until the child turns 18.
+  mark: partly
+  limit: they’re not self-employed or a ‘worker’, for example, an agency worker or contractor
+  where: other section
+  limit_heading: Eligibility
+
+- id: LA31
+  document: govuk-employment/parental-leave
+  version: Published version
+  title: Unpaid parental leave
+  heading: Entitlement
+  passage: |-
+    Parental leave is unpaid. You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.
+    The limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise).
+    You must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled. You do not have to take all the leave at once.
+    A ‘week’ equals the length of time an employee normally works over 7 days.
+    Example
+    If an employee works 3 days a week, one ‘week’ of parental leave equals 3 days. If an employee works irregular weeks the number of days in a ‘week’ is the total number of days they work a year divided by 52.
+  quote: The limit on how much parental leave each parent can take in a year is 4 weeks for each child
+  sentence: Each parent can take at most 4 weeks of parental leave for each child in a year.
+  mark: partly
+  limit: (unless the employer agrees otherwise)
+  where: same passage
+
+- id: LA32
+  document: govuk-employment/parental-leave
+  version: Published version
+  title: Unpaid parental leave
+  heading: Entitlement
+  passage: |-
+    Parental leave is unpaid. You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.
+    The limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise).
+    You must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled. You do not have to take all the leave at once.
+    A ‘week’ equals the length of time an employee normally works over 7 days.
+    Example
+    If an employee works 3 days a week, one ‘week’ of parental leave equals 3 days. If an employee works irregular weeks the number of days in a ‘week’ is the total number of days they work a year divided by 52.
+  quote: You must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled.
+  sentence: Parental leave has to be taken in whole weeks, unless your employer agrees to something else or your child is disabled.
+  mark: full
+
+- id: LA33
+  document: govuk-employment/rest-breaks-work
+  version: Published version
+  title: Rest breaks at work
+  heading: Overview > Work that puts health and safety at risk
+  passage: |-
+    An employer should give an employee enough breaks to make sure their health and safety is not at risk if that work is ‘monotonous’ (for example, work on a production line).
+    Domestic workers in a private house (for example, a cleaner or au pair) are not entitled to rest breaks for health and safety reasons.
+  quote: Domestic workers in a private house (for example, a cleaner or au pair) are not entitled to rest breaks for health and safety reasons.
+  sentence: A cleaner in a private house has no right to rest breaks for health and safety reasons.
+  mark: full
+
+- id: LA34
+  document: govuk-employment/rest-breaks-work
+  version: Published version
+  title: Rest breaks at work
+  heading: Overview > Daily rest
+  passage: Workers have the right to 11 hours rest between working days. For example, if they finish work at 8pm, they should not start work again until 7am the next day.
+  quote: Workers have the right to 11 hours rest between working days.
+  sentence: An adult worker must get 11 hours of rest between two working days.
+  mark: partly
+  limit: they’re a shift worker and cannot take daily or weekly rest breaks between ending one shift and starting another
+  where: other section
+  limit_heading: Compensatory rest
+
+- id: LA35
+  document: govuk-employment/rest-breaks-work
+  version: Published version
+  title: Rest breaks at work
+  heading: Overview > Rest breaks at work
+  passage: |-
+    Workers have the right to one uninterrupted 20 minute rest break during their working day, if they work more than 6 hours a day. This could be a tea or lunch break.
+    The break does not have to be paid - it depends on their employment contract.
+  quote: Workers have the right to one uninterrupted 20 minute rest break during their working day, if they work more than 6 hours a day.
+  sentence: If you work more than 6 hours a day, you have the right to an uninterrupted 20 minute break.
+  mark: partly
+  limit: 'Workers are not entitled to the 3 general types of rest break if they work in:'
+  where: other section
+  limit_heading: Exceptions
+
+- id: LA36
+  document: govuk-employment/rest-breaks-work
+  version: Published version
+  title: Rest breaks at work
+  heading: Young workers > Compensatory rest for young workers
+  passage: Young workers have the right to compensatory rest if they are not entitled to daily rest or rest breaks at work. This is the same amount of rest that they should have had. It can be taken just after any rest they’ve missed but it must be taken within the following 3 weeks.
+  quote: It can be taken just after any rest they’ve missed but it must be taken within the following 3 weeks.
+  sentence: A young worker who misses rest has to take the compensatory rest within the following 3 weeks.
+  mark: full
+
+- id: LA37
+  document: govuk-employment/rest-breaks-work
+  version: Published version
+  title: Rest breaks at work
+  heading: Young workers > Exceptions for young workers
+  passage: |-
+    Young workers sometimes are not entitled to daily rest or rest breaks at work if their work has to be done because of an exceptional event (for example, an accident).
+    This is only where:
+    there is no worker over 18 who can do the work
+    the work is temporary and must be done immediately
+  quote: Young workers sometimes are not entitled to daily rest or rest breaks at work if their work has to be done because of an exceptional event
+  sentence: A young worker can lose the right to daily rest when an accident or another exceptional event means that work has to be done.
+  mark: partly
+  limit: there is no worker over 18 who can do the work
+  where: same passage
+
+- id: LA38
+  document: govuk-procurement/guidance-payments-compliance-notices-html
+  version: Published version
+  title: 'Guidance: Payments Compliance Notices (HTML)'
+  heading: Key points and policy intent > Approving a payments compliance notice (regulation 38(2)(e))
+  passage: |-
+    33. The payment compliance notice must include a statement of the director or similar officer of the contracting authority who is responsible for the contracting authority’s finances setting out that they approve the payments compliance notice. The person’s name and job title must also be included in the payments compliance notice. The purpose of this requirement is to increase professional scrutiny and trust in the notices and hold the public sector to the same standards as the private sector.
+    34. The person providing the statement should be someone in a position of authority within the contracting authority. In central government contracting authorities, this should be someone of Senior Civil Service level. In other contracting authorities, this should be someone with the equivalent level of seniority.
+  quote: In central government contracting authorities, this should be someone of Senior Civil Service level.
+  sentence: In a central government authority, the person who approves the notice should be at Senior Civil Service level.
+  mark: full
+
+- id: LA39
+  document: govuk-procurement/guidance-payments-compliance-notices-html
+  version: Published version
+  title: 'Guidance: Payments Compliance Notices (HTML)'
+  heading: Key points and policy intent > Payment types and methods > Partially paid invoices
+  passage: 35. Invoices which are partially paid, for example, where 75% of the total invoiced amount is paid) should be treated as unpaid and reported as paid within the relevant reporting period in which they are fully paid where the supplier has not agreed to accept the partial payment as full payment of the invoice. If the supplier has agreed to the partial payment, the invoice is considered paid on the date the payment was made or, if later, the date the supplier agreed to the partial payment.
+  quote: Invoices which are partially paid, for example, where 75% of the total invoiced amount is paid) should be treated as unpaid
+  sentence: An invoice that is only partly paid counts as unpaid in the payments compliance notice.
+  mark: partly
+  limit: where the supplier has not agreed to accept the partial payment as full payment of the invoice
+  where: same passage
+
+- id: LA40
+  document: govuk-procurement/guidance-payments-compliance-notices-html
+  version: Published version
+  title: 'Guidance: Payments Compliance Notices (HTML)'
+  heading: Key points and policy intent > Payments by instalments
+  passage: |-
+    36. If an invoice is paid in instalments by mutual agreement at the outset, the payments can be reported as having been made for the purpose of calculating the information to be included in the payments compliance notice, provided the instalments are paid on time.
+    37. Where payment by instalment has been agreed, contracting authorities should treat each instalment as a separate invoice. The 30 day period during which payment should be made will commence, for each instalment, on the day on which the invoice was received (for the first instalment), and for subsequent instalments, the day on which it was agreed each instalment was to be paid. Generally, if an invoice is being paid in multiple instalments (for example, monthly payments), contracting authorities should encourage suppliers to use separate invoice numbers for each instalment.
+  quote: Where payment by instalment has been agreed, contracting authorities should treat each instalment as a separate invoice.
+  sentence: If payment by instalments was agreed, each instalment counts as a separate invoice.
+  mark: full
+
+- id: LA41
+  document: govuk-procurement/guidance-payments-compliance-notices-html
+  version: Published version
+  title: 'Guidance: Payments Compliance Notices (HTML)'
+  heading: What is the legal framework that governs payments compliance notices?
+  passage: |-
+    4. Section 69(1) of the Act requires that a contracting authority publish a payments compliance notice within 30 days of the end of a ‘reporting period’ (see paragraph 11 below) if it made a payment under a public contract or a sum became payable under a public contract during the reporting period.
+    5. Regulation 38 sets out the information that must be included in a payments compliance notice published under section 69(1).
+    6. Section 68 of the Act is also relevant as this sets out the implied payment term that contracting authorities are required to report against in the payments compliance notice.
+  quote: Section 69(1) of the Act requires that a contracting authority publish a payments compliance notice within 30 days of the end of a ‘reporting period’
+  sentence: A contracting authority that made a payment under any public contract must publish a payments compliance notice within 30 days of the end of the reporting period.
+  mark: partly
+  limit: |-
+    c. those entered into by a school; and
+    d. concession contracts.
+  where: other section
+  limit_heading: Key points and policy intent
+
+- id: LA42
+  document: govuk-procurement/guidance-payments-compliance-notices-html
+  version: Published version
+  title: 'Guidance: Payments Compliance Notices (HTML)'
+  heading: Key points and policy intent > Reporting on payments relating to below-threshold contracts
+  passage: 55. The Act does not require payments compliance notices relating to below-threshold contracts to be published. However, it is permissible to publish a payments compliance notice relating to a below-threshold contract. This voluntary reporting is encouraged because it provides a more complete picture of a contracting authority’s payment performance and it may be easier for the contracting authority to publish payments compliance notices without having to identify and exclude payments relating to below-threshold contracts.
+  quote: The Act does not require payments compliance notices relating to below-threshold contracts to be published. However, it is permissible to publish a payments compliance notice relating to a below-threshold contract.
+  sentence: For below-threshold contracts a payments compliance notice is not required, but an authority may publish one.
+  mark: full
+
+- id: LA43
+  document: govuk-procurement/guidance-payments-compliance-notices-html
+  version: Published version
+  title: 'Guidance: Payments Compliance Notices (HTML)'
+  heading: Key points and policy intent > Reporting on the contracting authority’s payments compliance with the term set out in section 68(2)(regulation 38(2)(ca))
+  passage: |-
+    Invoice type: Valid and undisputed invoice; Invoice paid within 30 days: No; Reported as an invoice paid in accordance with section 68(2): No
+    Invoice type: Invalid or disputed invoice; Invoice paid within 30 days: Yes; Reported as an invoice paid in accordance with section 68(2): No
+    Invoice type: Invalid or disputed invoice; Invoice paid within 30 days: No; Reported as an invoice paid in accordance with section 68(2): No
+    29. If a contracting authority was not required to pay an invoice in the reporting period because it was received less than 30 days before the end of the reporting period, that invoice is not taken into account in the calculation. However, if that same invoice was paid within the reporting period, it should be taken into account in the calculation.
+  quote: If a contracting authority was not required to pay an invoice in the reporting period because it was received less than 30 days before the end of the reporting period, that invoice is not taken into account in the calculation.
+  sentence: Invoices that arrive less than 30 days before the end of the reporting period are left out of the calculation.
+  mark: partly
+  limit: However, if that same invoice was paid within the reporting period, it should be taken into account in the calculation.
+  where: same passage
+
+- id: LA44
+  document: govuk-procurement/guidance-pipeline-notice-html
+  version: Published version
+  title: 'Guidance: Pipeline Notice (HTML)'
+  heading: Key points and policy intent > Content of a pipeline notice
+  passage: |-
+    18. While the Act requires the pipeline notice to be published within 56 days of the first day of the relevant financial year, there are likely to be circumstances where a contracting authority will identify additional requirements during the financial year. Whilst not a requirement of the legislation, contracting authorities are encouraged to review and update their pipeline notices throughout the year, adding new procurements above the £2 million threshold. These additional procurements will be collated and presented in the pipeline notice view with the rest of the contracting authority’s upcoming procurements that have already been published in its pipeline notice.
+    19. Where an additional procurement above the £2 million threshold for inclusion in a pipeline notice is identified and the contracting authority considers that there is not enough time to publish an additional entry in their pipeline notice before commencing that new procurement, then the contracting authority is not required to include that procurement in its pipeline notice.
+  quote: Where an additional procurement above the £2 million threshold for inclusion in a pipeline notice is identified and the contracting authority considers that there is not enough time to publish an additional entry in their pipeline notice before commencing that new procurement, then the contracting authority is not required to include that procurement in its pipeline notice.
+  sentence: A new procurement above £2 million can be left out of the pipeline notice if there is not enough time to add it before the procurement starts.
+  mark: full
+
+- id: LA45
+  document: govuk-procurement/guidance-pipeline-notice-html
+  version: Published version
+  title: 'Guidance: Pipeline Notice (HTML)'
+  heading: Key points and policy intent > Content of a pipeline notice
+  passage: 23. While a pipeline notice is intended to provide suppliers with an indication of a contracting authority’s plans and expenditure for the following 18 months, contracting authorities are not bound by the information in the notice, which could change over time as plans for the procurements become clearer. Contracting authorities are not under any legal obligation to proceed with any procurement that has been specified in a pipeline notice. While there is no legal obligation to indicate that the procurement will not proceed, it would be good practice to provide visibility of such changes using the procurement termination notice on a voluntary basis.
+  quote: Contracting authorities are not under any legal obligation to proceed with any procurement that has been specified in a pipeline notice.
+  sentence: A procurement that is listed in a pipeline notice does not have to go ahead.
+  mark: full
+
+- id: LA46
+  document: govuk-procurement/guidance-pipeline-notice-html
+  version: Published version
+  title: 'Guidance: Pipeline Notice (HTML)'
+  heading: Key points and policy intent
+  passage: |-
+    7. A contracting authority is required to publish a pipeline notice on the central digital platform where it considers that it will, in the coming financial year, pay more than £100 million under relevant contracts.
+    8. For the purpose of calculating whether a contracting authority will exceed the £100 million threshold, the calculation must include all payments that will be made under contracts for the supply of goods, services or works other than exempted contracts (‘relevant contracts’). This includes below-threshold contracts and frameworks. The calculation will comprise payments due in the coming financial year under existing and future contracts. In the case of a framework, whilst a framework is a contract, the value of the framework itself is not taken into account. This is because payments will not be made under the framework itself, but instead will be made under each relevant contract awarded under the framework. Relevant contracts also include contracts awarded under frameworks and dynamic markets.
+  quote: A contracting authority is required to publish a pipeline notice on the central digital platform where it considers that it will, in the coming financial year, pay more than £100 million under relevant contracts.
+  sentence: Every contracting authority that expects to pay more than £100 million under relevant contracts in the coming financial year must publish a pipeline notice.
+  mark: partly
+  limit: Private utilities and transferred Northern Ireland authorities are not required to publish a pipeline notice.
+  where: other section
+  limit_heading: What is a pipeline notice?
+
+- id: LA47
+  document: govuk-procurement/ppn-006-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts
+  version: Published version
+  title: 'PPN 006: Taking account of Carbon Reduction Plans in the procurement of major government contracts'
+  heading: 'PPN 006: Taking account of Carbon Reduction Plans (HTML) > 3. Timing'
+  passage: 9. In-scope organisations must apply the provisions of this PPN to relevant procurements advertised on or after 24 February 2025.
+  quote: In-scope organisations must apply the provisions of this PPN to relevant procurements advertised on or after 24 February 2025.
+  sentence: Central government departments must apply PPN 006 to the procurements that they advertise on or after 24 February 2025.
+  mark: partly
+  limit: with an estimated contract value above £5 million per year (including VAT)
+  where: other section
+  limit_heading: 'PPN 006: Taking account of Carbon Reduction Plans (HTML) > 2. Dissemination and scope'
+
+- id: LA48
+  document: govuk-procurement/ppn-006-taking-account-of-carbon-reduction-plans-in-the-procurement-of-major-government-contracts
+  version: Published version
+  title: 'PPN 006: Taking account of Carbon Reduction Plans in the procurement of major government contracts'
+  heading: 'PPN 006: Taking account of Carbon Reduction Plans (HTML) > 4. Action'
+  passage: |-
+    the commitment to achieving net zero by 2050 for UK operations is set out in the CRP for the parent and is supported and adopted by the bidding entity, demonstrated by the inclusion in the CRP of a statement that this will apply to the bidding entity
+    the environmental measures set out are stated to be able to be applied by the bidding entity when performing the relevant contract
+    the CRP is published on the bidding entity’s website
+    Bidding entities must take steps to ensure they have their own CRP as soon as reasonably practical and should note that the ability to rely on a parent organisation’s CRP may only be a temporary measure to satisfy this particular condition of participation.
+    11. CRPs must meet the required standard as set out by the supporting guidance to this PPN. This includes, but is not limited to:
+    confirming the supplier’s commitment to achieving net zero by 2050 for their UK operations
+  quote: should note that the ability to rely on a parent organisation’s CRP may only be a temporary measure to satisfy this particular condition of participation
+  sentence: Relying on the Carbon Reduction Plan of a parent organisation may only be a temporary solution.
+  mark: full
+
+- id: LA49
+  document: govuk-procurement/ppn-026-the-social-value-model
+  version: Published version
+  title: 'PPN 026: The social value model'
+  heading: 'PPN 026: The Social Value Model (HTML) > Action'
+  passage: |-
+    13. In-scope organisations should apply this PPN as follows:
+    select a relevant delivery outcome from the model in Annex A with its corresponding award criteria (and sub-criteria to be set out in future guidance) and include it in the tender documents, attaching details of any available and relevant community programmes from the corresponding section in the ‘Resource for bidders: List of Community Programmes’ published alongside the PPN guidance.
+    for contracts valued at £1m and above, but less than £5m, apply a minimum 10% weighting (or equivalent measurement), and for contracts valued at £5m or above, apply a minimum 20% weighting (or equivalent measurement), of the total score that may be given to tenders, to the criteria set out in the social value model. Where absolute methodologies are used (such as Price per Quality Point (PQP) or Value for Money index), this will be either 10% or 20% of the non-price criteria (overall quality score).
+  quote: for contracts valued at £5m or above, apply a minimum 20% weighting (or equivalent measurement)
+  sentence: Central government buyers must give social value at least 20% of the score for contracts worth £5 million or more.
+  mark: partly
+  limit: In-scope organisations should apply the provisions of this PPN to procurements commenced on or after 1 January 2027.
+  where: other section
+  limit_heading: 'PPN 026: The Social Value Model (HTML) > Timing'
+
+- id: LA50
+  document: govuk-procurement/ppn-026-the-social-value-model
+  version: Published version
+  title: 'PPN 026: The social value model'
+  heading: 'PPN 026: The Social Value Model (HTML) > Dissemination and scope'
+  passage: |-
+    4. This Procurement Policy Note (PPN) applies only to central government departments, their executive agencies and non-departmental public bodies. Such bodies are referred to as ‘in-scope organisations’. Other public sector contracting authorities may wish to adopt the approach set out in this PPN.
+    5. It applies only to covered procurements valued at £1m total contract value inclusive of VAT or above, commenced under the Procurement Act 2023 (PA23). This PPN does not apply to private utilities contracts.
+    6. For the establishment of framework contracts, social value should be assessed at framework and call-off, in accordance with the PPN 026 guidance which will be published in autumn 2026.
+    7. This PPN does not apply to the procurement of contracts where the primary purpose is overseas delivery (e.g. for embassies).
+  quote: This PPN does not apply to the procurement of contracts where the primary purpose is overseas delivery (e.g. for embassies).
+  sentence: PPN 026 does not cover contracts that are mainly for delivery overseas, for example for embassies.
+  mark: full
+
+- id: LA51
+  document: govuk-procurement/ppn-026-the-social-value-model
+  version: Published version
+  title: 'PPN 026: The social value model'
+  heading: 'Guidance on using PPN 026: The Social Value Model (HTML) > 4. Procure > 4.3. Evaluating suppliers’ responses > Direct contract awards'
+  passage: You do not need to apply PPN 026 if awarding a public contract directly to a supplier of your choosing without a competitive tendering procedure. However, you should apply social value to direct contract awards where it is still appropriate for the contract.
+  quote: You do not need to apply PPN 026 if awarding a public contract directly to a supplier of your choosing without a competitive tendering procedure.
+  sentence: PPN 026 is not required for a direct award without a competitive tender.
+  mark: full
+
+- id: LA52
+  document: govuk-procurement/ppn-026-the-social-value-model
+  version: Published version
+  title: 'PPN 026: The social value model'
+  heading: 'Guidance on using PPN 026: The Social Value Model (HTML) > 4. Procure > 4.1. Set the Social Value Model question > Minimum weighting for social value'
+  passage: |-
+    You should ensure the Social Value Model question is weighted correctly as part of the overall score available for suppliers bidding on a contract. If you use an absolute methodology such as Price per Quality Point (PQP) or Value for Money index, this will still be either 10% or 20%.
+    The table below sets out the weightings to be applied. Contracts must also meet the relevant public contracts threshold. For example a works contract valued at £4m is not in-scope because it is below the public contract threshold for works.
+    In all cases, clearly state the Social Value Model weighting in your procurement documentation.
+    Threshold: Public contract threshold or higher, but lower than £1m; Minimum weighting: 0%
+    Threshold: Public contract threshold, and £1m or higher, but lower than £5m; Minimum weighting: 10%
+    Threshold: £5m or higher; Minimum weighting: 20%
+  quote: 'Threshold: £5m or higher; Minimum weighting: 20%'
+  sentence: From 1 January 2027, a central government buyer has to give social value a weighting of at least 20% whenever it awards something worth £5 million or more.
+  mark: partly
+  limit: you do not need to apply the minimum percentage weighting for the Social Value Model when awarding framework contracts
+  where: other section
+  limit_heading: 'Guidance on using PPN 026: The Social Value Model (HTML) > 4. Procure > 4.3. Evaluating suppliers’ responses > Evaluating social value commitments at the framework level'
+
+- id: LA53
+  document: museum-roofs-summary
+  version: Version 2
+  title: 'Museum roofs framework: bid summary'
+  heading: 'Museum roofs framework: bid summary > Which payment rule applies'
+  passage: PPN 10/23 applies, because the framework follows the 2015 regulations. The limit is an average of 55 days.
+  quote: The limit is an average of 55 days.
+  sentence: For government buyers, the payment limit is an average of 55 days.
+  mark: partly
+  limit: because the framework follows the 2015 regulations
+  where: same passage
+
+- id: LA54
+  document: northern-offices-summary
+  version: Version 3
+  title: 'Northern offices framework: bid summary'
+  heading: 'Northern offices framework: bid summary > Which payment rule applies'
+  passage: The notice was published before 1 October 2025, so PPN 015 applies for the life of the framework. The limit is an average of 55 days.
+  quote: The limit is an average of 55 days.
+  sentence: For the northern offices framework, the payment limit is an average of 55 days.
+  mark: full
+
+- id: LA55
+  document: quality-policy
+  version: Version 4
+  title: Quality Policy
+  heading: Quality Policy > 2. Checks
+  passage: |-
+    2.1 A supervisor checks one in every ten completed jobs.
+    2.2 If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days.
+  quote: If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days.
+  sentence: The site manager has to write an improvement plan within seven days if more than 5% of the checked jobs fail.
+  mark: full
+
+- id: LA56
+  document: rail-depot-summary
+  version: Version 1
+  title: 'Rail depot cleaning: bid summary'
+  heading: 'Rail depot cleaning: bid summary > What the buyer will check'
+  passage: PPN 018 applies. The buyer will also ask for Cyber Essentials Plus.
+  quote: The buyer will also ask for Cyber Essentials Plus.
+  sentence: Buyers will ask us for Cyber Essentials Plus.
+  mark: partly
+  limit: Rail depot cleaning
+  where: heading
+
+- id: LA57
+  document: rail-depot-summary
+  version: Version 1
+  title: 'Rail depot cleaning: bid summary'
+  heading: 'Rail depot cleaning: bid summary > Response times in the draft contract'
+  passage: 'Spills that could cause a fall: attend within 1 hour.'
+  quote: 'Spills that could cause a fall: attend within 1 hour.'
+  sentence: Our cleaners have to attend a spill that could cause a fall within 1 hour.
+  mark: partly
+  limit: Response times in the draft contract
+  where: heading
+
+- id: LA58
+  document: sickness-policy
+  version: Version 3
+  title: Sickness Policy
+  heading: Sickness Policy > 2. Company sick pay
+  passage: 2.1 After probation you get full pay for the first 10 days of sickness in any 12 months. After that you may get Statutory Sick Pay.
+  quote: you get full pay for the first 10 days of sickness in any 12 months
+  sentence: Employees get full pay for the first 10 days of sickness in any 12 months.
+  mark: partly
+  limit: After probation
+  where: same passage
+
+- id: LA59
+  document: sickness-policy
+  version: Version 3
+  title: Sickness Policy
+  heading: Sickness Policy > 3. Doctor's notes
+  passage: 3.1 Send a fit note if you are ill for more than seven days in a row.
+  quote: Send a fit note if you are ill for more than seven days in a row.
+  sentence: You have to send a fit note when you are ill for more than seven days in a row.
+  mark: full
+
+- id: LA60
+  document: supplier-payment-policy
+  version: Version 3
+  title: Supplier Payment Policy
+  heading: Supplier Payment Policy > 2. Payment terms
+  passage: |-
+    2.1 Our standard terms are 60 days from receipt of a valid invoice.
+    2.2 Small suppliers may ask for shorter terms. A small supplier has fewer than 50 employees. We pay small suppliers within 30 days once the request is agreed.
+    2.3 A valid invoice shows a purchase order number, a description of the work and the site. An invoice without a purchase order number is returned and the payment period does not start.
+  quote: Our standard terms are 60 days from receipt of a valid invoice.
+  sentence: We pay suppliers 60 days after we receive a valid invoice, except small suppliers whose request for 30 days was agreed.
+  mark: partly
+  limit: unless a signed contract says something different
+  where: other section
+  limit_heading: Supplier Payment Policy > 1. Purpose
+
+- id: LA61
+  document: supplier-payment-policy
+  version: Version 3
+  title: Supplier Payment Policy
+  heading: Supplier Payment Policy > 2. Payment terms
+  passage: |-
+    2.1 Our standard terms are 60 days from receipt of a valid invoice.
+    2.2 Small suppliers may ask for shorter terms. A small supplier has fewer than 50 employees. We pay small suppliers within 30 days once the request is agreed.
+    2.3 A valid invoice shows a purchase order number, a description of the work and the site. An invoice without a purchase order number is returned and the payment period does not start.
+  quote: An invoice without a purchase order number is returned and the payment period does not start.
+  sentence: We send back an invoice that has no purchase order number, and the payment period does not start.
+  mark: full
+
+- id: LA62
+  document: supplier-payment-policy
+  version: Version 3
+  title: Supplier Payment Policy
+  heading: Supplier Payment Policy > 3. Disputes
+  passage: 3.1 If we disagree with an invoice, we tell the supplier within 10 working days and pay the part that is not in dispute.
+  quote: If we disagree with an invoice, we tell the supplier within 10 working days and pay the part that is not in dispute.
+  sentence: When we dispute an invoice, we say so within 10 working days and still pay the part that is not disputed.
+  mark: full
+
+- id: LA63
+  document: supplier-payment-policy-draft
+  version: Draft
+  title: Supplier Payment Policy, draft of version 4
+  heading: Supplier Payment Policy, draft of version 4 > 2. Payment terms
+  passage: |-
+    2.1 Our standard terms are 30 days from receipt of a valid invoice.
+    2.2 We aim to pay all suppliers within an average of 40 days.
+  quote: Our standard terms are 30 days from receipt of a valid invoice.
+  sentence: Halvenstow's standard terms are 30 days from receipt of a valid invoice.
+  mark: partly
+  limit: draft of version 4
+  where: heading
+
+- id: LA64
+  document: vehicle-policy
+  version: Version 3
+  title: Company Vehicle Policy
+  heading: Company Vehicle Policy > 3. Private use
+  passage: 3.1 You may drive a company van home. You may not use it at weekends without written approval from your manager.
+  quote: You may drive a company van home. You may not use it at weekends without written approval from your manager.
+  sentence: You may take a company van home, but weekend use needs written approval from your manager.
+  mark: full

@@ -25,6 +25,7 @@ TITLES = {
     16: "Acme business code (ABC) 04/16: Small contracts",
     17: "Acme policy update: April 2011",
     18: "Grounds Maintenance: 2027-2031",
+    19: "Berth prices 2025",
 }
 
 
@@ -167,6 +168,10 @@ def test_a_rule_that_does_not_apply_is_only_a_reference():
         # The subject of a guide is a subject. Only "guidance on" it means the guide.
         ("Contract Termination needs a notice.", set()),
         ("A supplier payment policy helps every buyer.", set()),
+        # The year of an edition can stand in front or behind
+        ("This notice replaces the berth prices of 2025.", {19}),
+        ("The 2025 berth prices are out.", {19}),
+        ("The berth prices went up in 2025.", set()),
     ],
 )
 def test_the_names_that_a_document_goes_by(body, others):

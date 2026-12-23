@@ -37,6 +37,7 @@ DATE = re.compile(
     re.I | re.A,
 )
 FROM = re.compile(r"\b(?:from|effective|as of|starting|commencing)(?: on)?\s+$", re.I)
+UNTIL = re.compile(r"\b(?:until|till)(?: and including)?\s+$", re.I)
 YEAR = re.compile(r"\b(?:by|in|to|until|from|since) ((?:19|20)\d\d)\b", re.I | re.A)
 ADDRESS = re.compile(r"\S*(?:://|www\.|%[0-9A-F]{2})\S*")
 CLOCK = re.compile(r"\b\d{1,2}(?:[:.]\d{2})? ?[ap]\.?m\b", re.I)
@@ -118,12 +119,13 @@ def dates(text: str) -> list[str]:
     return found + YEAR.findall(DATE.sub(" ", text))
 
 
-def first_day(sentence: str) -> date | None:
-    """The day after "from". Another date in the sentence can be the day on which something was issued."""
+def first_day(sentence: str, words: re.Pattern[str] = FROM) -> date | None:
+    """The day after "from", or after `words`. Another date in the sentence can be the day on which something was
+    issued."""
     days = {
         d
         for m in DATE.finditer(sentence)
-        if FROM.search(sentence[: m.start()])
+        if words.search(sentence[: m.start()])
         for d in dates(m[0])
         if len(d) == 10
     }
@@ -137,6 +139,7 @@ def _value(words: str | None) -> int:
 
 def _in_digits(text: str) -> str:
     """ "One hundred and twenty days" as "120 days". Without this only the "twenty days" would be read."""
+    text = re.sub(r"\ba fortnight\b", "14 days", text, flags=re.I)
     text = HUNDREDS.sub(lambda m: str(100 * _value(m[1]) + _value(m[2])), text)
     return THOUSANDS.sub(lambda m: str(1000 * _value(m[1]) + _value(m[2])), text)
 
