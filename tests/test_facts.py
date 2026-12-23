@@ -24,6 +24,15 @@ from stet.graph.facts import dates, facts
         ("It starts on 1 October 2025.", "date", ("2025-10-01",)),
         ("Net zero by 2040.", "date", ("2040",)),
         ("You must not share a password.", "duty", ("must not",)),
+        ("The annual return was −5%.", "percentage", ("-5 %",)),
+        ("The balance was -£5k in the end.", "money", ("-5000 £",)),
+        ("A charge of 5-10% is usual.", "percentage", ("10 %",)),
+        ("The deadline is one hundred and twenty days.", "duration", ("120 day",)),
+        ("Pay within a hundred days.", "duration", ("100 day",)),
+        ("It lasts between one hundred and two hundred days.", "duration", ("200 day",)),
+        ("The limit is two hundred and fifty thousand pounds.", "money", ("250000 £",)),
+        ("It takes one thousand two hundred and five days.", "duration", ("1205 day",)),
+        ("The bid covers one hundred and five depots.", "number", ("105 depots",)),
     ],
 )
 def test_facts_are_found_in_a_form_that_can_be_compared(text, kind, amounts):

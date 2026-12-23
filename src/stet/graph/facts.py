@@ -7,7 +7,7 @@ import re
 from datetime import date
 from typing import Literal, NamedTuple
 
-from stet.answer.claims import WORD_VALUES, plain, quantities
+from stet.answer.claims import TENS, UNITS, WORD_VALUES, below_zero, plain, quantities
 from stet.answer.sentences import sentences
 
 Kind = Literal["money", "percentage", "duration", "date", "number", "duty"]
@@ -84,6 +84,13 @@ DUTY = (
 )
 
 
+SMALL = rf"(?:(?:{'|'.join(TENS)})(?:[ -](?:{'|'.join(UNITS[:9])}))?|{'|'.join(UNITS)})"
+HUNDREDS = re.compile(rf"\b(a|{SMALL}) hundred(?:(?: and)? ({SMALL})(?! hundred))?\b", re.I)
+THOUSANDS = re.compile(
+    rf"\b(a|{SMALL}|\d+) thousand(?: and)? (\d{{1,3}}|{SMALL})\b(?! (?:hundred|thousand))", re.I
+)
+
+
 class Fact(NamedTuple):
     kind: Kind
     # The amounts in a form that can be compared: "£15k" and "£15,000" are both "15000 £"
@@ -110,6 +117,17 @@ def dates(text: str) -> list[str]:
     return found + YEAR.findall(DATE.sub(" ", text))
 
 
+def _value(words: str | None) -> int:
+    parts = re.split(r"[ -]", (words or "").lower())
+    return sum(int(w) if w.isdigit() else WORD_VALUES.get(w, w == "a") for w in parts)
+
+
+def _in_digits(text: str) -> str:
+    """ "One hundred and twenty days" as "120 days". Without this only the "twenty days" would be read."""
+    text = HUNDREDS.sub(lambda m: str(100 * _value(m[1]) + _value(m[2])), text)
+    return THOUSANDS.sub(lambda m: str(1000 * _value(m[1]) + _value(m[2])), text)
+
+
 def _kind(units: frozenset[str]) -> Kind | None:
     if units & {"£", "$", "€", "pence"}:
         return "money"
@@ -132,15 +150,19 @@ def _counts(text: str) -> set[str]:
 def facts(body: str) -> list[Fact]:
     found = []
     for start, end in sentences(body):
-        text = ADDRESS.sub(" ", NUMBERING.sub("", body[start:end]))
+        text = _in_digits(ADDRESS.sub(" ", NUMBERING.sub("", body[start:end])))
         if "£" in text:
             text = re.sub(r"£\d{1,3}(?:, \d{3})+\b", lambda m: m[0].replace(" ", ""), text)
         by_kind: dict[Kind, set[str]] = {}
         if days := dates(text):
             by_kind["date"] = set(days)
         rest = CLOCK.sub(" ", YEAR.sub(" ", DATE.sub(" ", text)))
+        # shortcut: "from -5% to 5%" keeps only the negative one, read each amount at its place when that matters
+        negative = below_zero(rest)
         for quantity in quantities(rest):
             value, units = plain(quantity)
+            if plain((quantity[0], "", frozenset()))[0] in negative:
+                value = f"-{value}"
             if "£" in units:
                 units = frozenset({"£"})  # "£5m p.a." is not in pence
             if kind := _kind(units):
