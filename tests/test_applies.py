@@ -1,12 +1,13 @@
 """The version that applies on the day of the question comes first, with a reason for each one that does not."""
 
+from dataclasses import fields
 from datetime import date
 
 import pytest
 
 from stet.answer.applies import bring_applicable, disagreements, question_date, standing, why
 from stet.db.session import user_session
-from stet.search.find import details
+from stet.search.find import Hit, details
 
 TODAY = date(2026, 12, 22)
 
@@ -412,3 +413,12 @@ def test_the_reason_does_not_say_replaced_before_the_day_of_the_replacement(pool
         == "This ended on 31 December 2025, so it does not apply on 1 June 2026."
     )
     assert "was replaced by Title 11" in why(hit, date(2027, 6, 1), TODAY)
+
+
+def test_a_document_that_ended_is_not_called_replaced_before_the_next_one_starts():
+    empty = dict.fromkeys(f.name for f in fields(Hit))
+    dates = {"valid_from": date(2025, 1, 1), "valid_to": date(2026, 1, 31), "replaced_from": date(2026, 7, 1)}
+    ended = Hit(**empty | dates | {"replaced_by": "New travel policy"})
+    in_the_gap = why(ended, date(2026, 3, 1), date(2026, 12, 23))
+    assert "ended on 31 January 2026" in in_the_gap and "replaced" not in in_the_gap
+    assert "replaced by New travel policy" in why(ended, date(2026, 8, 1), date(2026, 12, 23))
