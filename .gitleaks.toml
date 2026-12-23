@@ -6,4 +6,4 @@ useDefault = true
 condition = "AND"
 regexTarget = "match"
 regexes = ['''^\s*key: [a-z0-9-]{3,60}\s*$''']
-paths = ['''^data/halvenstow/.+\.md$''']
+paths = ['''^data/(?:halvenstow|held-back)/.+\.md$''']
