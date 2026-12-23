@@ -1,7 +1,8 @@
 """Reads the question files and works out which passages are right, from the exact words given for each question."""
 
+from datetime import date
 from pathlib import Path
-from typing import NamedTuple
+from typing import Literal, NamedTuple
 
 import yaml
 from psycopg import Connection
@@ -27,6 +28,27 @@ class Question(BaseModel):
     kind: str
     ask: str
     right: list[Right]
+    # The day that the person asks about, when it is not today
+    on: date | None = None
+    # Each inner list is one fact. The answer must hold at least one of its texts.
+    facts: list[list[str]] = []
+    # Texts that would be wrong if the answer gave them as the rule for that day
+    outdated: list[str] = []
+    expect: Literal["answered", "disputed", "not found"] = "answered"
+    # Texts from a document that this person may not open
+    hidden: list[str] = []
+
+
+class Claim(BaseModel):
+    """A sentence that an assistant could write, and the words that it gives as proof."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    proof: Right
+    claim: str
+    supported: bool
+    fault: str
 
 
 def parse_right(text: str) -> Right:
@@ -37,7 +59,10 @@ def parse_right(text: str) -> Right:
 
 
 def read_questions(path: Path) -> list[Question]:
-    items = yaml.safe_load(path.read_text("utf-8"))
+    # YAML reads the bare word `on` as "true"
+    items = [
+        {"on" if k is True else k: v for k, v in q.items()} for q in yaml.safe_load(path.read_text("utf-8"))
+    ]
     questions = [
         Question(workspace=q.pop("in", "bids"), right=[parse_right(r) for r in q.pop("right")], **q)
         for q in items
@@ -45,6 +70,11 @@ def read_questions(path: Path) -> list[Question]:
     if len({q.id for q in questions}) != len(questions):
         raise QuestionError(f"{path.name} uses the same id twice")
     return questions
+
+
+def read_claims(path: Path) -> list[Claim]:
+    items = yaml.safe_load(path.read_text("utf-8"))
+    return [Claim(proof=parse_right(c.pop("from")), **c) for c in items]
 
 
 def resolve(owner: Connection, workspace: str, right: Right) -> set[int]:

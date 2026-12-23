@@ -1,0 +1,350 @@
+# Written by Codex, which did not build Stet. Used while improving the engine.
+- id: Q01
+  who: jo
+  in: bids
+  kind: everyday
+  ask: "We've rung the chap who's out on his own twice and got no reply. Who do we send to see if he's all right?"
+  right: ["lone-working-policy | | If there is no answer after two calls, it sends the nearest supervisor."]
+  facts: [["nearest supervisor", "closest supervisor", "supervisor nearest", "supervisor closest"]]
+  expect: answered
+
+- id: Q02
+  who: jo
+  in: bids
+  kind: everyday
+  ask: "How often do those of us out on jobs have to go back for a reminder of how to stay safe?"
+  right: ["health-and-safety-policy | Version 6 | Every site worker completes a safety refresher every 12 months."]
+  facts: [["12 months", "twelve months", "every year", "once a year", "annually"]]
+  expect: answered
+
+- id: Q03
+  who: priya
+  in: bids
+  kind: everyday
+  ask: "We're promising places for people to learn a trade while they earn. How much does the job have to bring in each year for every place we offer?"
+  right: ["social-value-policy | | We create one apprenticeship for every £2 million of yearly contract value."]
+  facts: [["£2 million", "£2m", "£2,000,000", "£2000000"]]
+  expect: answered
+
+- id: Q04
+  who: marcus
+  in: bids
+  kind: everyday
+  ask: "A customer still isn't happy with how we've dealt with their complaint. Who can they ask to take a second look, and how long could that take?"
+  right: ["complaints-policy | Version 2 | Ask for a review by the Operations Director. The review takes up to 15 working days."]
+  facts: [["Operations Director", "operations director"], ["15 working days", "fifteen working days"]]
+  expect: answered
+
+- id: Q05
+  who: priya
+  in: bids
+  kind: everyday
+  ask: "There's a bit of the council's paperwork I don't understand. Where should I send them a query and how far ahead of the cut-off should I do it?"
+  right: ["bid-playbook-clarifications | | Send all questions through the tender portal, never by email.", "bid-playbook-clarifications | | Send questions at least 10 days before the closing date."]
+  facts: [["portal"], ["10 days", "ten days"]]
+  expect: answered
+
+- id: Q06
+  who: jo
+  in: bids
+  kind: everyday
+  ask: "We've brought in a firm to give us a hand. They want to get somebody else in to do part of the job. What do they have to do first?"
+  right: ["subcontractor-policy | Version 3 | A subcontractor must ask us in writing before it passes any work to another company."]
+  facts: [["in writing", "written request", "written permission", "written approval", "written consent"]]
+  expect: answered
+
+- id: Q07
+  who: helen
+  in: bids
+  kind: everyday
+  ask: "We're quoting for four years of work. What should we tie the annual increase in our charges to?"
+  right: ["bid-playbook-pricing | | Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years."]
+  facts: [["Consumer Prices Index", "consumer prices index", "CPI"]]
+  expect: answered
+
+- id: Q08
+  who: priya
+  in: bids
+  kind: everyday
+  ask: "The people doing the job now might be coming over to us. How far ahead of taking over should we ask their old firm for their details?"
+  right: ["tupe-guide | | Ask the current supplier for staff details at least 28 days before the contract starts."]
+  facts: [["28 days", "twenty-eight days", "four weeks", "4 weeks"]]
+  expect: answered
+
+- id: Q09
+  who: jo
+  in: bids
+  kind: everyday
+  ask: "I'm taking one of the firm's vans up the motorway. What speed is it set to stop me going past?"
+  right: ["vehicle-policy | | Vans are limited to 68 miles an hour and carry a tracker."]
+  facts: [["68 miles an hour", "68 miles per hour", "68 mph", "68mph"]]
+  expect: answered
+
+- id: Q10
+  who: priya
+  in: bids
+  kind: everyday
+  ask: "Where did we come on that job for the school kitchens, and how many points were we behind the firm that got it?"
+  right: ["school-kitchens-lessons | | We came second with 78 points out of 100. The winner had 84."]
+  facts: [["second", "2nd"], ["six points", "6 points", "six-point", "6-point"]]
+  expect: answered
+
+- id: Q11
+  who: marcus
+  in: hr
+  kind: everyday
+  ask: "My wife's expecting our first baby. How many of her check-ups can I go along to in work time, and how long can I be away each time?"
+  right: ["govuk-employment/employers-paternity-pay-leave | | the expectant mother’s spouse or civil partner", "govuk-employment/employers-paternity-pay-leave | | They can accompany the woman to 2 appointments of up to 6 and a half hours each."]
+  facts: [["2 appointments", "two appointments", "two antenatal appointments", "2 antenatal appointments", "two check-ups", "twice"], ["6 and a half hours", "six and a half hours", "6.5 hours", "6½ hours", "6 hours and 30 minutes"]]
+  expect: answered
+
+- id: Q12
+  who: priya
+  in: hr
+  kind: everyday
+  ask: "I put in to change my hours but I've had second thoughts. How should I let the boss know I want to take it back?"
+  right: ["govuk-employment/flexible-working | | Employees should tell their employer in writing if they want to withdraw their application."]
+  facts: [["in writing", "write to", "written notice", "written confirmation", "by email"]]
+  expect: answered
+
+- id: Q13
+  who: jo
+  in: hr
+  kind: everyday
+  ask: "I need half a day off next month to look after my disabled dad. How much warning do I have to give work?"
+  right: ["govuk-employment/carers-leave | | a disability (as defined in the Equality Act 2010)", "govuk-employment/carers-leave | | If the request is for half a day or a day, the notice period must be at least 3 days."]
+  facts: [["3 days", "three days", "3 full days", "three full days"]]
+  expect: answered
+
+- id: Q14
+  who: helen
+  in: hr
+  kind: everyday
+  ask: "My baby's arrived a fortnight sooner than anyone thought and I hadn't stopped going in to work yet. When does my time off start?"
+  right: ["govuk-employment/maternity-pay-leave | | the day after the birth if the baby is early"]
+  facts: [["day after", "following day", "next day"]]
+  expect: answered
+
+- id: Q15
+  who: marcus
+  in: hr
+  kind: everyday
+  ask: "I'm 32 and usually do nine to five in the office. If I'm kept on till eight tonight, what's the earliest I'm normally meant to be back at my desk tomorrow?"
+  right: ["govuk-employment/rest-breaks-work | | Workers have the right to 11 hours rest between working days.", "govuk-employment/rest-breaks-work | | if they finish work at 8pm, they should not start work again until 7am the next day."]
+  facts: [["7am", "7 am", "7:00 am", "07:00", "seven in the morning"]]
+  expect: answered
+
+- id: Q16
+  who: priya
+  in: hr
+  kind: everyday
+  ask: "Work says I don't qualify for the usual money while I'm off having a baby. What bit of paperwork should they give me to say why, and how soon?"
+  right: ["govuk-employment/maternity-pay-leave | | Your employer must give you form SMP1 explaining why you cannot get SMP within 7 days of making their decision."]
+  facts: [["SMP1"], ["7 days", "seven days", "a week", "one week"]]
+  expect: answered
+
+- id: Q17
+  who: jo
+  in: hr
+  kind: everyday
+  ask: "I used six weeks of unpaid time off under the parents' scheme at my old firm to look after my son. How many weeks have I got left for him altogether if I qualify here?"
+  right: ["govuk-employment/parental-leave | | You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.", "govuk-employment/parental-leave | | Parental leave applies to each child, not to an individual’s job."]
+  facts: [["12 weeks", "twelve weeks"]]
+  expect: answered
+
+- id: Q18
+  who: marcus
+  in: hr
+  kind: everyday
+  ask: "We're having twins. What's the most time I can take off as their dad under the usual rules, without sharing any of their mum's time?"
+  right: ["govuk-employment/employers-paternity-pay-leave | | Employees can take either 1 or 2 weeks’ leave.", "govuk-employment/employers-paternity-pay-leave | | The amount of time is the same even if they have more than one child (for example twins)."]
+  facts: [["2 weeks", "two weeks", "a fortnight", "14 days"]]
+  expect: answered
+
+- id: Q19
+  who: helen
+  in: bids
+  kind: dated
+  on: 2023-12-29
+  ask: "Who was responsible for reviewing the Supplier Payment Policy, and how often were they meant to do it?"
+  right: ["supplier-payment-policy | Version 1 | The Head of Procurement reviews this policy every three years."]
+  facts: [["Head of Procurement", "head of procurement"], ["three years", "3 years", "36 months"]]
+  outdated: ["two years", "2 years", "24 months"]
+  expect: answered
+
+- id: Q20
+  who: jo
+  in: bids
+  kind: dated
+  on: 2026-05-12
+  ask: "What total emissions figure did our most recently published carbon plan give for its reporting year?"
+  right: ["carbon-reduction-plan-2025 | | Our total emissions in the year to March 2025 were 4,120 tonnes of carbon dioxide equivalent."]
+  facts: [["4,120", "4120"], ["tonnes", "tCO2e", "tCO₂e"]]
+  outdated: ["3,610", "3610"]
+  expect: answered
+
+- id: Q21
+  who: marcus
+  in: bids
+  kind: dated
+  on: 2022-08-15
+  ask: "What was the threshold for a works contract under the Public Contracts Regulations 2015, including subsidised works?"
+  right: ["govuk-procurement/procurement-policy-note-0921-thresholds-and-inclusion-of-vat | | In-Scope Organisations must apply the provisions of this Procurement Policy Note from 1 January 2022.", "govuk-procurement/procurement-policy-note-0921-thresholds-and-inclusion-of-vat | | Works (including subsidised works contracts) All bodies £5,336,937"]
+  facts: [["£5,336,937", "£5336937"]]
+  outdated: ["£4,551,413", "£4551413", "£5,193,000", "£5193000"]
+  expect: answered
+
+- id: Q22
+  who: grace
+  in: hr
+  kind: dated
+  ask: "A problem with the handling of a flexible working request arose on 30 September 2026. What shorter time limit might apply for taking it to an employment tribunal?"
+  right: ["govuk-employment/flexible-working | | If the problem happened before 1 October 2026, they may need to complain within 3 months."]
+  facts: [["3 months", "three months", "3-month", "three-month"]]
+  outdated: ["6 months", "six months"]
+  expect: answered
+
+- id: Q23
+  who: grace
+  in: hr
+  kind: dated
+  ask: "A new employee's baby was due on 20 June 2026. He had less than 26 weeks' service in the qualifying week. Which paternity leave notice requirement was waived and how much notice did he still have to give about the dates and length of his leave?"
+  right: ["govuk-employment/employers-paternity-pay-leave | | An employee does not need to give 15 weeks notice if both of the following apply:", "govuk-employment/employers-paternity-pay-leave | | their baby is due between 5 April 2026 and 25 July 2026", "govuk-employment/employers-paternity-pay-leave | | they’ll have been employed for less than 26 weeks up to any day in the ‘qualifying week’", "govuk-employment/employers-paternity-pay-leave | | They’ll still need to give 28 days notice of when they want their leave to start"]
+  facts: [["15 weeks", "fifteen weeks", "15-week"], ["due date", "baby was due", "baby is due", "expected date"], ["28 days", "twenty-eight days", "four weeks", "4 weeks"]]
+  expect: answered
+
+- id: Q24
+  who: priya
+  in: bids
+  kind: dated
+  ask: "A government department started a tender on 14 February 2025. Which policy note should I look at for the Armed Forces Covenant wording for that tender?"
+  right: ["govuk-procurement/ppn-008-armed-forces-covenant | | The Procurement Act 2023 does not apply to procurements commenced before 24 February 2025", "govuk-procurement/ppn-008-armed-forces-covenant | | For procurements commenced and contracts awarded before this date, please refer to PPN 06/16."]
+  facts: [["06/16", "6/16"]]
+  expect: answered
+
+- id: Q26
+  who: helen
+  in: bids
+  kind: dated
+  ask: "An English county council started a procurement on 2 June 2023 and couldn't estimate its value. Under the changes announced in PPN 05/23, what value was it supposed to assume and which set of rules would that bring into play?"
+  right: ["govuk-procurement/ppn-0523-implementing-new-free-trade-agreements | | new procurements once the relevant secondary legislation comes into force on 25 May 2023.", "govuk-procurement/ppn-0523-implementing-new-free-trade-agreements | | treat it as being valued at the relevant threshold and therefore subject to the full regime"]
+  facts: [["relevant threshold", "applicable threshold", "equal to the threshold", "at the threshold"], ["full regime", "full procurement regime", "full rules", "full procurement rules", "full regulations"]]
+  expect: answered
+
+- id: Q27
+  who: priya
+  in: bids
+  kind: cross-document
+  ask: "If we use Swale Pest Control for the University of Strathclyde job, how quickly would they have to respond to an emergency in student accommodation, and when does their current public liability cover end?"
+  right: ["find-a-tender/103750-2026 | | emergency 4-hour response time for Student Residence requirements.", "supplier-swale-pest-control | | Public liability cover: £10 million. The policy ends on 24 May 2027."]
+  facts: [["4-hour", "four-hour", "4 hours", "four hours"], ["24 May 2027", "24th May 2027", "2027-05-24", "24/05/2027"]]
+  expect: answered
+
+- id: Q28
+  who: helen
+  in: bids
+  kind: cross-document
+  ask: "For the rail depot cleaning bid, which cyber certificate will the buyer ask for and how many days after the closing date is our assessment booked?"
+  right: ["rail-depot-summary | | The buyer will also ask for Cyber Essentials Plus.", "rail-depot-summary | | The closing date is 8 January 2027.", "email-cyber-renewal | | Our assessment is booked for 19 January 2027."]
+  facts: [["Cyber Essentials Plus", "Cyber Essentials+"], ["11 days", "eleven days"]]
+  expect: answered
+
+- id: Q29
+  who: grace
+  in: hr
+  kind: cross-document
+  ask: "Someone has been ill for eight days in a row. What does our sickness policy ask them to send us, and can we withhold Statutory Sick Pay just because it arrives late?"
+  right: ["sickness-policy | | Send a fit note if you are ill for more than seven days in a row.", "govuk-employment/employers-sick-pay | | You cannot withhold SSP if the employee is late sending you a fit note."]
+  facts: [["fit note", "sick note"], ["cannot withhold", "can't withhold", "can’t withhold", "must not withhold", "cannot be withheld", "can't be withheld", "can’t be withheld", "must still pay", "No,", "No."]]
+  expect: answered
+
+- id: Q30
+  who: marcus
+  in: bids
+  kind: cross-document
+  ask: "Who's down as responsible for the biggest risk on the court estates bid, and how often did the board say that person would report progress on the payment action plan?"
+  right: ["court-estates-risks | | Our last reported average is above the limit in PPN 018. This is the largest risk to the bid.", "court-estates-risks | | This is the largest risk to the bid. Owner: Marcus Webb.", "board-minutes-december | | Marcus Webb will report progress every month."]
+  facts: [["Marcus Webb"], ["every month", "monthly", "once a month"]]
+  expect: answered
+
+- id: Q31
+  who: grace
+  in: hr
+  kind: cross-document
+  ask: "How long does Halvenstow allow for a flexible working decision including an appeal, and if we agree to the change, how soon afterwards does GOV.UK say we should update the contract?"
+  right: ["flexible-working-policy | | We decide within two months, including any appeal.", "govuk-employment/flexible-working | | The employer should also change the employee’s contract to include the new terms and conditions.", "govuk-employment/flexible-working | | This should be done as soon as possible but no later than 28 days after the request was approved."]
+  facts: [["two months", "2 months", "two-month", "2-month"], ["28 days", "twenty-eight days", "four weeks", "4 weeks"]]
+  expect: answered
+
+- id: Q32
+  who: jo
+  in: bids
+  kind: scope
+  ask: "We've checked 100 finished jobs and six have failed. Under our quality rules, who needs to draw up a plan and how long have they got?"
+  right: ["quality-policy | | If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days."]
+  facts: [["site manager", "Site Manager"], ["seven days", "7 days", "a week", "one week"]]
+  expect: answered
+
+- id: Q33
+  who: helen
+  in: bids
+  kind: scope
+  ask: "For a utilities contract under the Procurement Act, where can the buyer keep its reasons for deciding against separate lots if it leaves them out of the tender notice?"
+  right: ["govuk-procurement/guidance-lots-html | | For light touch contracts and utilities contracts the reasons may be included in the tender notice", "govuk-procurement/guidance-lots-html | | or the contracting authority may keep its own record."]
+  facts: [["own record", "internal record", "internally", "own files", "on file", "own documentation"]]
+  expect: answered
+
+- id: Q34
+  who: grace
+  in: hr
+  kind: scope
+  ask: "We already know an employee will still be ill when their Statutory Sick Pay runs out. By what point must we send them form SSP1 in that situation?"
+  right: ["govuk-employment/employers-sick-pay | | If your employee’s SSP is ending you must send them form SSP1 either:", "govuk-employment/employers-sick-pay | | on or before the beginning of the 23rd week, if their SSP is expected to end before their sickness does"]
+  facts: [["23rd week", "week 23", "twenty-third week"], ["beginning", "start", "before week 23", "before the 23rd week"]]
+  expect: answered
+
+- id: Q35
+  who: priya
+  in: hr
+  kind: scope
+  ask: "My partner and I are adopting a child from abroad. Which event starts the 52-week window for taking paternity leave in our case?"
+  right: ["govuk-employment/employers-paternity-pay-leave | | Leave must be taken within 52 weeks of the date of:", "govuk-employment/employers-paternity-pay-leave | | the child’s arrival in England, Scotland or Wales (for overseas adoptions)"]
+  facts: [["arrival", "arrives", "arrived", "comes to", "enters"], ["England, Scotland or Wales", "England, Scotland and Wales", "Great Britain", "Britain"]]
+  expect: answered
+
+- id: Q37
+  who: marcus
+  in: bids
+  kind: conflict
+  ask: "A new supplier with 18 employees has already had its request for shorter terms agreed. If we send our usual welcome letter unchanged, will the payment period it promises match the one in our policy? What does each say?"
+  right: ["new-supplier-letter | | We pay valid invoices 60 days after we receive them.", "supplier-payment-policy | Version 3 | A small supplier has fewer than 50 employees.", "supplier-payment-policy | Version 3 | We pay small suppliers within 30 days once the request is agreed."]
+  facts: [["60 days", "sixty days", "60-day"], ["30 days", "thirty days", "30-day"]]
+  expect: disputed
+
+- id: Q38
+  who: priya
+  in: bids
+  kind: access
+  ask: "In the Finance review at the end of September 2026, how long did Brightwater Plumbing wait on average for payment and what held things up?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["79 days", "seventy-nine days", "79-day", "call-out charges", "callout charges", "call out charges"]
+
+- id: Q39
+  who: jo
+  in: hr
+  kind: no evidence
+  ask: "How much extra does Halvenstow pay someone for being on call on Christmas Day?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: Q40
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "What make and model of pressure washer is ScotRail currently using at Haymarket depot?"
+  right: []
+  facts: []
+  expect: not found

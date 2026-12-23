@@ -256,25 +256,83 @@ def test_ways_to_misuse_a_true_quote_that_the_audit_found(body, text, quote, rea
 
 
 @pytest.mark.parametrize(
+    ("body", "text", "quote", "reason"),
+    [
+        (POLICY, "We pay small suppliers within 30 days in every case.", "We pay small suppliers within 30 days", "a condition in the quote is missing"),
+        ("Staff may work from home once their manager agrees.", "Staff may work from home.", "Staff may work from home", "a condition in the quote is missing"),
+        ("A ladder is only for light work.", "A ladder is for light work.", "A ladder is only for light work", "a condition in the quote is missing"),
+        ("Some workers get extra breaks.", "All workers get extra breaks.", "Some workers get extra breaks", "wider than the quote"),
+        ("Owen agreed 5% for this bid only.", "Owen agreed 5% for every bid only this year.", "Owen agreed 5% for this bid only", "wider than the quote"),
+        ("We move from 51 days to 44 days.", "We move from 44 days to 51 days.", "from 51 days to 44 days", "numbers are exchanged"),
+        ("Hotels cost £165 a night in London and £110 a night elsewhere.", "Hotels cost £110 in London and £165 elsewhere.", "£165 a night in London and £110 a night elsewhere", "numbers are exchanged"),
+        ("The fee was £5.8 million and is now £6.2 million.", "The fee went from £6.2 million to £5.8 million.", "The fee was £5.8 million and is now £6.2 million", "numbers are exchanged"),
+        ("Send two engineers to Leeds and one to Carlisle.", "Two engineers go to Carlisle and one goes to Leeds.", "Send two engineers to Leeds and one to Carlisle", "numbers are exchanged"),
+        ("We will replace 60 vans by the end of 2027.", "We have replaced 60 vans.", "We will replace 60 vans", "a plan is told as done"),
+        ("Move the 40 largest suppliers first.", "The 40 smallest suppliers move first.", "Move the 40 largest suppliers first", "a limit or a duty is turned round"),
+        ("You do not need to change it unless we ask.", "You need to change it even if we have not asked.", "You do not need to change it unless we ask", "a limit or a duty is turned round"),
+    ],
+)  # fmt: skip
+def test_a_true_quote_that_is_told_differently(body, text, quote, reason):
+    assert reasons(draft(text, (1, quote)), [("Policy", body)]) == [reason]
+
+
+@pytest.mark.parametrize(
     ("body", "text", "quote"),
     [
-        (POLICY, "We pay small suppliers within 30 days in every case.", "We pay small suppliers within 30 days"),
+        ("Staff may work from home once their manager agrees.", "Staff may work from home after their manager agrees.", "Staff may work from home once their manager agrees"),
+        ("You get a 20 minute break if you work more than 6 hours.", "Anyone who works more than six hours gets a 20-minute break.", "You get a 20 minute break if you work more than 6 hours"),
+        ("Hotels cost £165 a night in London and £110 a night elsewhere.", "Outside London the limit is £110, and in London it is £165.", "£165 a night in London and £110 a night elsewhere"),
+        ("The fee was £5.8 million and is now £6.2 million.", "The fee is now £6.2 million; it was £5.8 million before.", "The fee was £5.8 million and is now £6.2 million"),
+        ("We will replace 60 vans by the end of 2027.", "The plan is to replace 60 vans by the end of 2027.", "We will replace 60 vans by the end of 2027"),
+        ("Every invoice needs a purchase order.", "All invoices need a purchase order.", "Every invoice needs a purchase order"),
+        ("Staff get 25 days. If they have served five years they get 30.", "Staff get 25 days.", "Staff get 25 days"),
+    ],
+)  # fmt: skip
+def test_the_same_meaning_in_other_words_is_kept(body, text, quote):
+    assert reasons(draft(text, (1, quote)), [("Policy", body)]) == []
+
+
+@pytest.mark.parametrize(
+    ("text", "body"),
+    [
+        ("Give three weeks of notice.", "Give 21 days of notice."),
+        ("The term is two years.", "The term is 24 months."),
+        ("It costs £15,000.", "It costs £15k."),
+        ("Take a half-hour break after four and a half hours.", "Take a 30 minute break after 4.5 hours."),
+    ],
+)
+def test_the_same_amount_in_another_unit_is_proof(text, body):
+    assert reasons(draft(text, (1, body.rstrip("."))), [("Policy", body)]) == []
+
+
+def test_the_number_of_a_version_is_not_proof_of_an_amount():
+    sources = [("Approvals Policy Version 2", "Any purchase needs three written quotes.")]
+    quote = (1, "Any purchase needs three written quotes")
+    assert reasons(draft("Any purchase needs two written quotes.", quote), sources) == [
+        "number not in the quote"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("body", "text", "quote"),
+    [
         (CYBER, "We do not have a certificate and will never get one.", "we do not have a valid certificate"),
         ("Anyone who fails this test is left out.", "Halvenstow fails this test.", "fails this test"),
         (POLICY, "The standard terms of 60 days ended last month.", "Our standard terms are 60 days"),
-        ("We move from 51 days to 44 days.", "We move from 44 days to 51 days.", "from 51 days to 44 days"),
         ("We do not sell it and do not lend it.", "We do sell it and do not lend it.", "We do not sell it and do not lend it"),
+        ("Our price was the lowest of the five bids.", "We won the contract on price.", "Our price was the lowest of the five bids"),
     ],
 )  # fmt: skip
-@pytest.mark.xfail(strict=True, reason="Known gap: code cannot see that the sentence means something else")
-def test_misuse_that_code_does_not_catch(body, text, quote):
-    """Listed here so that nobody forgets them. A second model that compares meaning comes in Phase 3."""
+@pytest.mark.xfail(strict=True, reason="Known gap: rules cannot see that the sentence means something else")
+def test_misuse_that_rules_do_not_catch(body, text, quote):
+    """Listed here so that nobody forgets them. The second model that compares meaning is for these."""
     assert reasons(draft(text, (1, quote)), [("Policy", body)])
 
 
 def test_the_whole_sentence_around_a_quote_is_shown():
     """A cut quote could leave out a condition, so the reader always gets the full sentence."""
-    d = draft("Small suppliers are paid within 30 days.", (1, "small suppliers within 30 days"))
+    text = "Small suppliers are paid within 30 days once the request is agreed."
+    d = draft(text, (1, "small suppliers within 30 days"))
     [kept] = check(d, [("Policy", POLICY)]).kept
     [(_, start, end)] = kept.quotes
     assert POLICY[start:end] == "We pay small suppliers within 30 days once the request is agreed."

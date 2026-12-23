@@ -4,6 +4,7 @@ points. These are plain rules for English. They notice many false sentences and 
 
 import re
 import unicodedata
+from decimal import Decimal
 
 UNITS = [
     "one",
@@ -45,11 +46,10 @@ VERDICTS = {
     "breach": "breach|breaches|breached|breaching",
     "illegal": "illegal|illegally|unlawful|unlawfully",
     "lawful": "lawful|lawfully|legal|legally",
-    "eligible": "eligible",
+    "eligible": "eligible|qualify|qualifies|qualified",
     "ineligible": "ineligible",
     "pass": "pass|passes|passed",
     "fail": "fail|fails|failed",
-    "qualify": "qualify|qualifies|qualified",
     "satisfy": "satisfy|satisfies|satisfied",
     "violate": "violate|violates|violated|violating",
     "meet": "meet|meets|met",
@@ -79,8 +79,18 @@ OPPOSITES = [
             + _NEAR.format("under|below|within"),
         ),
         (r"\bbefore\b|\bno later than\b|\buntil\b", r"\bafter\b|\bno earlier than\b|\bsince\b"),
+        (r"\b(?:larg|high|bigg)est\b", r"\b(?:small|low|few)est\b"),
+        (
+            r"\bincreas\w+|\br(?:ise[sn]?|ose|ais\w+)\b",
+            r"\bdecreas\w+|\breduc\w+|\bf(?:alls?|ell|allen)\b|\bcut\b",
+        ),
     )
 ]
+NOT_NEEDED = re.compile(r"\b(?:do|does|did)(?:n['’]t| not) (?:need|have) to\b|\bneed(?:n['’]t| not)\b", re.I)
+NEEDED = re.compile(r"\b(?:needs?|ha(?:s|ve)) to\b|\bmust\b", re.I)
+SIZES = {"thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
+LONGER = {"week": (7, "day"), "year": (12, "month"), "hour": (60, "minute")}
+HALF = re.compile(rf"\b(\d+|{'|'.join(UNITS)}) and a half\b", re.I)
 # Words of four letters or more that say nothing about the subject
 EMPTY = {"about", "also", "been", "does", "each", "every", "from", "have", "here", "into", "must", "only", "shall",
          "some", "such", "than", "that", "their", "them", "then", "there", "these", "they", "this", "those", "were",
@@ -90,9 +100,15 @@ EMPTY = {"about", "also", "been", "does", "each", "every", "from", "have", "here
 Quantity = tuple[str, str, frozenset[str]]
 
 
+def _halves(text: str) -> str:
+    text = re.sub(r"\bhalf(?:[\s-]| an )hour\b", "30 minutes", text, flags=re.I)
+    return HALF.sub(lambda m: f"{WORD_VALUES.get(m[1].lower(), m[1])}.5", text)
+
+
 def quantities(text: str) -> set[Quantity]:
     """Each number with its size, such as "million", and its units, such as "£" or "day"."""
     found = set()
+    text = _halves(text)
     for m in QUANTITY.finditer(text):
         unit = " ".join((m["unit"] or "").lower().split()).removeprefix("calendar ")
         unit = SAME_UNIT.get(unit, SAME_UNIT.get(unit.removesuffix("s"), unit.removesuffix("s")))
@@ -109,14 +125,26 @@ def quantities(text: str) -> set[Quantity]:
     return found
 
 
+def plain(quantity: Quantity) -> tuple[str, frozenset[str]]:
+    """The same amount without a size and in the smaller unit: "£15k" is "£15,000" and "3 weeks" is "21 days"."""
+    value, size, units = quantity
+    amount = Decimal(value) * SIZES.get(size, 1)
+    for unit in units & LONGER.keys():
+        amount, units = amount * LONGER[unit][0], units - {unit} | {LONGER[unit][1]}
+    return f"{amount.normalize():f}", units
+
+
 def proven(quantity: Quantity, proof: set[Quantity]) -> bool:
     """The proof may leave the unit out, as a table does. It may not have another unit or another size."""
     value, size, units = quantity
-    return any(v == value and s == size and (units <= u or not u) for v, s, u in proof)
+    if any(v == value and s == size and (units <= u or not u) for v, s, u in proof):
+        return True
+    amount, unit = plain(quantity)
+    return any(amount == a and (unit <= u or not u) for a, u in map(plain, proof))
 
 
 def loose_amounts(text: str) -> set[str]:
-    return {m[0].lower() for m in LOOSE.finditer(text)}
+    return {m[0].lower() for m in LOOSE.finditer(_halves(text))}
 
 
 def verdicts(text: str) -> set[str]:
@@ -131,6 +159,8 @@ def denies(text: str) -> bool:
 
 def turned_round(text: str, proof: str) -> bool:
     """The sentence says "must" or "at least" where its proof only says "may" or "at most", or the other way."""
+    if NOT_NEEDED.search(proof) and NEEDED.search(text) and not NOT_NEEDED.search(text):
+        return True
     # "Must not" and "may not" forbid the same thing
     for a, b in OPPOSITES[1:] if denies(text) and denies(proof) else OPPOSITES:
         for one, other in ((a, b), (b, a)):

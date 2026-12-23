@@ -8,6 +8,7 @@ because a cut quote can leave out a "not" or a condition. The sentence of the mo
 - gives a verdict, such as "you comply", that the quote does not give,
 - says "not" where the source does not, or leaves out a "not" that the source has,
 - turns a limit or a duty round, such as "at most" for "at least" or "must" for "may",
+- leaves out a condition, says "all" for "some", exchanges two numbers or tells a plan as done,
 - uses a name that is not in the source, or shares no subject with it,
 - is more than one sentence, or has letters or links that do not belong there.
 
@@ -31,8 +32,11 @@ from stet.answer.claims import (
 )
 from stet.answer.draft import Draft
 from stet.answer.sentences import lead_in, sentences, whole_sentence
+from stet.answer.twists import drops_condition, exchanges_amounts, tells_plan_as_done, widens
 
 SAME = ("'‘’ʼ`´", '"“”„', "-‐‑‒–—−")
+# The numbers of a version and of a heading, such as "Version 2" and "> 4.1 Payment"
+LABEL = re.compile(r"\bversion \d+(?:\.\d+)*|(?:^|[>|] ?)\d+(?:\.\d+)*\.? (?=[^\W\d_])", re.I)
 LINK = re.compile(r"\S*(?:@|://|www\.)\S*")
 
 
@@ -74,7 +78,9 @@ def locate(body: str, quote: str) -> tuple[int, int] | None:
 
 def problem(text: str, quoted: str, source: str, titles: str) -> str | None:
     """Why a sentence cannot be shown. `quoted` is the quote itself and `source` the whole sentences around it."""
-    amounts, known, in_titles = quantities(text), quantities(quoted), quantities(titles)
+    amounts, known = quantities(text), quantities(quoted)
+    # The "2" of "Version 2" proves nothing about an amount
+    in_titles = quantities(titles if re.search(r"\bversion \d", text, re.I) else LABEL.sub(" ", titles))
     if has_strange_letters(text) or not all(link in source for link in LINK.findall(text)):
         return "letters or links that are not allowed"
     if len(sentences(text)) > 1:
@@ -91,6 +97,14 @@ def problem(text: str, quoted: str, source: str, titles: str) -> str | None:
         return "a 'not' in the quote is missing"
     if turned_round(text, source):
         return "a limit or a duty is turned round"
+    if exchanges_amounts(text, source):
+        return "numbers are exchanged"
+    if widens(text, source):
+        return "wider than the quote"
+    if tells_plan_as_done(text, source):
+        return "a plan is told as done"
+    if drops_condition(text, source):
+        return "a condition in the quote is missing"
     # A sentence with a proven number is already tied to its quote
     if not amounts and (about := subjects(text)) and not about & subjects(f"{source} {titles}"):
         return "not about the quote"
@@ -119,8 +133,6 @@ def check(draft: Draft, sources: list[tuple[str, str]]) -> Checked:
         elif len(spans) < len(statement.quotes):
             reason = "quote not found"
         else:
-            # shortcut: a true quote with a sentence that says something else in ordinary words is not caught, add
-            # a second model that compares the two in Phase 3
             reason = problem(text, " | ".join(quoted), " | ".join(source), " | ".join(titles))
         if reason:
             result.removed.append(Removed(reason))
