@@ -73,23 +73,44 @@ An open model on our own server. It gets two texts and says how sure it is that 
 |---|---|---|
 | Target | 90% | 85% |
 | Rules alone | 129 of 145 (89%) | 134 of 172 (78%) |
-| Local model alone | 145 of 145 (100%) | 144 of 172 (84%) |
-| **Rules and local model** | **134 of 145 (92%)** | **163 of 172 (95%)** |
+| Local model, one reading | 145 of 145 (100%) | 144 of 172 (84%) |
+| Local model, with the second reading | 145 of 145 (100%) | 162 of 172 (94%) |
+| **The same with the hard rules, as Stet runs it** | **142 of 145 (98%)** | **162 of 172 (94%)** |
 
-| Kind of mistake, pairs put aside | Rules alone | Model alone | Both |
+| Kind of mistake, pairs put aside | Rules alone | Model, one reading | As Stet runs it |
 |---|---|---|---|
 | A conclusion that does not follow | 9 of 26 | 22 of 26 | 22 of 26 |
 | **A condition left out** | 25 of 30 | **8 of 30** | 26 of 30 |
-| Told as more general than it is | 15 of 20 | 18 of 20 | 19 of 20 |
+| Told as more general than it is | 15 of 20 | 18 of 20 | 18 of 20 |
 | Two facts exchanged | 16 of 19 | 19 of 19 | 19 of 19 |
 | About somebody or something else | 16 of 19 | 19 of 19 | 19 of 19 |
 | A limit turned round | 15 of 18 | 18 of 18 | 18 of 18 |
 | A unit changed | 12 of 14 | 14 of 14 | 14 of 14 |
 | A "not", a number or a time changed | 26 of 26 | 26 of 26 | 26 of 26 |
 
-**Why both are needed.** "Staff may work from home" does follow from "Staff may work from home when their manager agrees", in the sense that the model has learned. For an employee it is wrong. The model misses 22 of 30 such sentences, and the rule finds most of them.
+**Why it reads twice.** "Staff may work from home" does follow from "Staff may work from home when their manager agrees", in the sense that the model has learned. For an employee it is wrong. With one reading the model misses 22 of 30 such sentences. The other way round the two kinds come apart: on the open pairs, right sentences scored 1.00 and wrong ones 0.05 or less, with one exception at 0.74.
 
-**How far to trust this.** The pairs put aside were not used to write rules or to set the limit, but they were looked at while the models were compared. So the last word belongs to the sealed pairs, which are measured once at the end. All pairs were also written on purpose. Sentences of a real writing model make other mistakes, and fewer of them.
+**Why the hard rules stay.** On these pairs they find nothing that the model misses, and they cost three right sentences. They stay because of what they promise: a number, a name or a verdict that is not in the source is never shown, whatever a model thinks. That is a promise that can be explained and tested, and a score is not.
+
+### Sentences that a model wrote
+
+The pairs above were written on purpose, each with one planted mistake. A writing model makes other mistakes, and fewer. So Codex, through ChatGPT, answered 80 open questions from the real prompt of Stet, as a free stand-in for the paid model. That gave 126 sentences. An agent that had not built the checks marked them without seeing what the checks said. It was the only one, so the marks are not certain.
+
+| 126 written sentences | Fully supported ones kept | Others removed | Fully supported, of what is shown |
+|---|---|---|---|
+| Target | 90% | 85% | 95% |
+| No check | 114 of 114 | 0 of 12 | 114 of 126 (90%) |
+| Rules alone | 82 of 114 (72%) | 5 of 12 | 82 of 89 (92%) |
+| **As Stet runs it** | **99 of 114 (87%)** | **4 of 12** | **99 of 107 (93%)** |
+
+**All three targets are missed here.** The first time these sentences were checked, before anything was corrected, 96 of 114 were kept (84%). That is the only figure from sentences that nobody had looked at.
+
+- **What gets through is one kind of mistake.** In 11 of the 12 sentences a limit is missing that stands in another line of the document: a rule only for contracts over £5 million, or an exception for staff with long service. The checks read the quoted sentence and the two before it, so they cannot know. The writer now gets the instruction to look for such a limit. Whether that helps is not measured yet.
+- **What is removed by mistake** is often a sentence that needs the title to be understood. "The customer gave us 8 out of 10" stands in a review by one college, and the model is not sure that this college is the customer.
+
+The sentences and marks are in [`written.json`](../data/questions/written.json).
+
+**How far to trust all this.** The pairs put aside were not used to write rules or to set the limit, but they were looked at while the models were compared, and the second reading was added after that. The written sentences come from another model than the one Stet will use. So two measurements still count: the sealed pairs, once at the end, and sentences of the real writing model.
 
 ### What a document can do to it
 
@@ -136,7 +157,7 @@ Three things that this taught:
 
 ### The paid one
 
-`PaidCheck` is one more call to the paid model for each answer. It has not been measured, because no money may be spent yet. A dry run over all 828 pairs gives 220 calls, at most $0.21, and probably about $0.08. The last figure is a guess.
+`PaidCheck` is one more call to the paid model for each answer. It has not been measured, because no money may be spent yet. A dry run over all 828 pairs and the 126 written sentences gives 252 calls, at most $0.26, and probably about $0.09. The last figure is a guess. [Decision 12](decisions/0012-a-local-model-checks-the-answers.md) says what it would have to show.
 
 ```
 uv run python scripts/measure_checker.py data/questions/claims-own.yaml aside --second local
