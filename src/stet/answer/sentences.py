@@ -4,7 +4,7 @@ import re
 from itertools import pairwise
 
 _STOP = re.compile(r"[.!?](?=\s|$)|\n(?![a-z])")
-_SHORT = {"approx", "art", "cf", "dr", "e.g", "i.e", "mr", "mrs", "ms", "st", "vs"}
+_SHORT = {"approx", "art", "cf", "dr", "e.g", "etc", "i.e", "mr", "mrs", "ms", "st", "vs"}
 # These end a sentence too, so they only count as short forms when a number follows
 _BEFORE_NUMBER = {"art", "no", "nos", "p", "para", "paras", "pp", "reg", "s"}
 _LIST_NUMBER = re.compile(r"\s*\(?(?:\d{1,3}|[a-z]|[ivx]{1,4})", re.I)
@@ -38,6 +38,12 @@ def sentences(body: str) -> list[tuple[int, int]]:
     return [(a, b) for a, b in (_trim(body, *pair) for pair in pairwise(edges)) if a < b]
 
 
+def more_than_one(text: str) -> bool:
+    """Stricter than `sentences`, for a text that a model wrote: a small letter after a full stop hides nothing."""
+    hidden = re.finditer(r"(\S+)[.!?]\s+(?=[a-z])", text)
+    return len(sentences(text)) > 1 or any(m[1].lower().lstrip("(") not in _SHORT for m in hidden)
+
+
 def whole_sentence(body: str, start: int, end: int) -> tuple[int, int]:
     """The sentence, or the sentences, that a part of the text belongs to."""
     ends = _ends(body)
@@ -52,6 +58,6 @@ def lead_in(body: str, start: int) -> str:
     """The line above a list, such as "You must not:". It belongs to every item of the list."""
     lines, here = body.split("\n"), body[:start].count("\n")
     n = here
-    while n > 0 and _LIST_ITEM.match(lines[n]):
+    while n > 0 and (_LIST_ITEM.match(lines[n]) or not lines[n].strip()):
         n -= 1
     return lines[n].strip() if n < here and lines[n].rstrip().endswith(":") else ""

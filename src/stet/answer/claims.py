@@ -4,7 +4,7 @@ points. These are plain rules for English. They notice many false sentences and 
 
 import re
 import unicodedata
-from decimal import Decimal
+from decimal import Context, Decimal
 
 UNITS = [
     "one",
@@ -57,11 +57,15 @@ VERDICTS = {
 }
 # "No later than" and similar words set a limit, they do not deny anything
 DENIAL = re.compile(
-    r"\b(?:not|never|cannot|none|nobody|nothing|neither|nor|without|no(?! (?:later|longer|more|less|fewer|earlier) than))\b"
+    r"\b(?:not|never|cannot|rather than|none|nobody|nothing|neither|nor|without|no(?! (?:later|longer|more|less|fewer|earlier) than))\b"
     r"|n['’]t\b"
     r"|\b(?:refuse[sd]?|forbid(?:s|den)?|prohibit(?:s|ed)?|banned|excluded|unable)\b",
     re.I,
 )
+NO_DENIAL = re.compile(
+    r"\bnot\b[^,;.]{1,40}\bbut\b|\b(?:not|never)\b(?: \w+){0,3} (?:prevent|stop|exclude|rule out)\b", re.I
+)
+ONLY_IF = re.compile(r"\bonly (?:if|when|after|once|with|some)\b|\b(?:if|when|after|once|with) only\b", re.I)
 # Two words for amounts that the list above cannot turn into a number
 LOOSE = re.compile(r"\b(?:half|quarter|hundred|dozen|twice|double|triple)\b", re.I)
 _NEAR = r"\b(?:{}) (?:the )?[£$€]?\d"
@@ -91,6 +95,15 @@ NEEDED = re.compile(r"\b(?:needs?|ha(?:s|ve)) to\b|\bmust\b", re.I)
 SIZES = {"thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
 LONGER = {"week": (7, "day"), "year": (12, "month"), "hour": (60, "minute")}
 HALF = re.compile(rf"\b(\d+|{'|'.join(UNITS)}) and a half\b", re.I)
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+_MONTH = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+WHOLE_DATE = re.compile(
+    r"\b(?P<y>\d{4})-(?P<m>\d\d)-(?P<d>\d\d)\b"
+    rf"|\b(?P<day>\d{{1,2}})(?:st|nd|rd|th)? (?:of )?(?P<month>{_MONTH})\b,?(?: (?P<year>\d{{4}}))?"
+    rf"|\b(?P<first>{_MONTH}) (?P<second>\d{{1,2}})(?:st|nd|rd|th)?\b,?(?: (?P<last>\d{{4}}))?"
+    r"|\b(?P<e>\d{1,2})[/.](?P<n>\d{1,2})[/.](?P<z>\d{4}|\d\d)\b",
+    re.I,
+)
 # Words of four letters or more that say nothing about the subject
 EMPTY = {"about", "also", "been", "does", "each", "every", "from", "have", "here", "into", "must", "only", "shall",
          "some", "such", "than", "that", "their", "them", "then", "there", "these", "they", "this", "those", "were",
@@ -128,10 +141,12 @@ def quantities(text: str) -> set[Quantity]:
 def plain(quantity: Quantity) -> tuple[str, frozenset[str]]:
     """The same amount without a size and in the smaller unit: "£15k" is "£15,000" and "3 weeks" is "21 days"."""
     value, size, units = quantity
-    amount = Decimal(value) * SIZES.get(size, 1)
+    # With room for every digit, or two very long numbers are rounded to the same one
+    exact = Context(prec=len(value) + 12)
+    amount = exact.multiply(Decimal(value), SIZES.get(size, 1))
     for unit in units & LONGER.keys():
-        amount, units = amount * LONGER[unit][0], units - {unit} | {LONGER[unit][1]}
-    return f"{amount.normalize():f}", units
+        amount, units = exact.multiply(amount, LONGER[unit][0]), units - {unit} | {LONGER[unit][1]}
+    return f"{amount.normalize(exact):f}", units
 
 
 def proven(quantity: Quantity, proof: set[Quantity]) -> bool:
@@ -141,6 +156,28 @@ def proven(quantity: Quantity, proof: set[Quantity]) -> bool:
         return True
     amount, unit = plain(quantity)
     return any(amount == a and (unit <= u or not u) for a, u in map(plain, proof))
+
+
+def below_zero(text: str) -> set[str]:
+    """The amounts with a minus sign. A dash between two numbers or at the start of a list item is not one."""
+    return {
+        plain(q)[0]
+        for m in re.finditer(
+            r"(?:(?<![\w%.,)\]])[-−–](?=[£$€]?\d)|(?<=[£$€])[-−–]|\bminus )[£$€]?\d[\d,.]*", text
+        )
+        for q in quantities(m[0])
+    }
+
+
+def whole_dates(text: str) -> set[tuple[int, ...]]:
+    """Dates with a day and a month, as (month, day) or (month, day, year). "03/04" is read as 3 April."""
+    found = set()
+    for m in WHOLE_DATE.finditer(text):
+        month = m["m"] or m["month"] or m["first"] or m["n"]
+        number = int(month) if month.isdigit() else MONTHS.index(month[:3].lower()) + 1
+        day, year = m["d"] or m["day"] or m["second"] or m["e"], m["y"] or m["year"] or m["last"] or m["z"]
+        found.add((number, int(day), *([int(year) % 100] if year else [])))
+    return found
 
 
 def loose_amounts(text: str) -> set[str]:
@@ -157,6 +194,16 @@ def denies(text: str) -> bool:
     return bool(DENIAL.search(text))
 
 
+def adds_denial(text: str, source: str) -> bool:
+    """ "Do not visit but stay at home" says no more than "stay at home", and "does not prevent" is no denial."""
+    return denies(NO_DENIAL.sub(" ", text)) and not denies(source)
+
+
+def drops_denial(text: str, source: str) -> bool:
+    """ "Only when it is dry" can be right for "not when it rains"."""
+    return denies(source) and not (denies(text) or ONLY_IF.search(text))
+
+
 def turned_round(text: str, proof: str) -> bool:
     """The sentence says "must" or "at least" where its proof only says "may" or "at most", or the other way."""
     if NOT_NEEDED.search(proof) and NEEDED.search(text) and not NOT_NEEDED.search(text):
@@ -170,8 +217,9 @@ def turned_round(text: str, proof: str) -> bool:
 
 
 def names(text: str) -> set[str]:
-    """Words with a capital letter, months included. The first word is left out, because it always has one."""
-    words = re.findall(r"[^\W\d_]+", text)[1:]
+    """Words with a capital letter. The first word is left out, because it always has one. So is a month in a whole
+    date, because dates are compared on their own."""
+    words = re.findall(r"[^\W\d_]+", WHOLE_DATE.sub(" x ", text))[1:]
     return {w.lower() for w in words if w[0].isupper() and len(w) > 1}
 
 
@@ -181,9 +229,10 @@ def subjects(text: str) -> set[str]:
 
 
 def has_strange_letters(text: str) -> bool:
-    """Letters that only look like English ones, and marks that nobody can see."""
+    """Letters and digits that only look like English ones, and marks that nobody can see."""
     return any(
         unicodedata.category(c) == "Cf"
         or (c.isalpha() and ("LATIN" not in unicodedata.name(c, "") or unicodedata.normalize("NFKC", c) != c))
+        or (c.isdecimal() and not c.isascii())
         for c in text
     )
