@@ -14,6 +14,7 @@ from stet.graph.facts import dates, facts
         ("2.1 A site manager can approve up to £5,000.", "money", ("5000 £",)),
         ("At least 95% of invoices are paid.", "percentage", ("95 %",)),
         ("Give three weeks of notice.", "duration", ("21 day",)),
+        ("Bring it back within a fortnight.", "duration", ("14 day",)),
         ("Use at least 14 characters.", "number", ("14 characters",)),
         ("We would maintain 38 court buildings in the north.", "number", ("38 buildings",)),
         ("The bid covers fourteen rail depots and 1,200 staff.", "number", ("1200 staff", "14 depots")),
