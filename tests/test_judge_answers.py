@@ -187,3 +187,21 @@ def test_an_answer_with_one_weak_sentence_is_not_right(folder):
     rows = script.read(answers(folder))
     marks = {script.name(claim(1)): {"support": "partly", "why": ""}}
     assert script.right(rows, marks)["simple"] == "0 of 1"
+
+
+def test_the_judge_is_compared_with_the_readers_who_marked_the_same_sentences(paid, folder):
+    """Nobody had tested the judge, and it decides whether a target is reached."""
+    told = {"sources": {"a": ["Title", "Text one."]}, "claims": [
+        {"id": str(n), "mark": m, "sentence": f"Sentence {n}.", "quotes": [["a", "Text"], ["a", "one"]]}
+        for n, m in enumerate(("full", "partly", "full"))]}  # fmt: skip
+    second = {"written": [{"sentence": f"Sentence {n}.", "mark": "full"} for n in range(3)]}
+    (folder / "written.json").write_text(json.dumps(told), "utf-8")
+    (folder / "marks-second-reader.json").write_text(json.dumps(second), "utf-8")
+    paid(Service(said("full", "partly", "partly")))
+    script.main([str(folder / "written.json"), "--spend", "0.1", "--save", str(folder / "marks-out.json")])
+    out = json.loads((folder / "marks-out.json").read_text("utf-8"))
+    assert out["the judge and the readers"] == {
+        "first reader": {"the same": "2 of 3", "full, judge full": 1, "full, judge partly": 1, "partly, judge partly": 1},
+        "second reader": {"the same": "1 of 3", "full, judge full": 1, "full, judge partly": 2},
+    }  # fmt: skip
+    assert out["each sentence"]["written"][0]["support"] == "full"

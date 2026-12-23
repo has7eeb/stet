@@ -3,7 +3,8 @@
 uv run python scripts/judge_answers.py docs/results/ANSWERS.json --dry-run
 uv run python scripts/judge_answers.py docs/results/ANSWERS.json --spend 0.30 [--save docs/results/MARKS.json]
 
-The file comes from scripts/measure_answers.py. The judge is Sonnet 5.6, a model from another size class than the
+The file comes from scripts/measure_answers.py. With data/questions/written.json the judge marks the sentences that two
+readers have marked, and the result says how often they agree. The judge is Sonnet 5.6, a model from another size class than the
 writer. It reads the whole passage, so it can also see a limit that stands in another line than the quote. The sentences
 go out in batches at half the price, which can take hours. Each batch fits in --spend and in what the database still
 allows today. Marks are kept in cache/judged, so a sentence is paid for once, and the same command goes on after a stop.
@@ -13,6 +14,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from functools import partial
 from pathlib import Path
 
 import anthropic
@@ -47,6 +49,32 @@ def read(file: Path) -> list[Row]:
     if why := held.get("stopped early"):
         raise SystemExit(f"The run in {file.name} did not end: {why} Marks for a part of it would mislead.")
     return [Row.model_validate(r) for r in held["answers"]]
+
+
+def read_marked(file: Path) -> tuple[list[Claim], dict[str, list[str]]]:
+    """Sentences with the marks of two readers, in the same order."""
+    held = json.loads(file.read_text("utf-8"))
+    other = json.loads((file.parent / "marks-second-reader.json").read_text("utf-8"))["written"]
+    second = {c["sentence"]: c["mark"] for c in other}
+    claims = [
+        Claim(c["sentence"], tuple(dict.fromkeys(tuple(held["sources"][key]) for key, _ in c["quotes"])))
+        for c in held["claims"]
+    ]
+    return claims, {
+        "first reader": [c["mark"] for c in held["claims"]],
+        "second reader": [second[c["sentence"]] for c in held["claims"]],
+    }
+
+
+def agreement(claims: list[Claim], readers: dict[str, list[str]], marks: dict[str, dict]) -> dict:
+    said = [marks.get(name(c), {}).get("support") or "no mark" for c in claims]
+    return {
+        reader: {
+            "the same": f"{sum(a == b for a, b in zip(given, said, strict=True))} of {len(said)}",
+            **{f"{a}, judge {b}": n for (a, b), n in sorted(Counter(zip(given, said, strict=True)).items())},
+        }
+        for reader, given in readers.items()
+    }
 
 
 def sentences(rows: list[Row]) -> dict[str, list[Claim]]:
@@ -145,8 +173,15 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--save")
     args = parser.parse_args(argv)
-    rows = read(args.file)
-    of, marks = sentences(rows), saved()
+    marks = saved()
+    if args.file.name == "written.json":
+        claims, readers = read_marked(args.file)
+        of, about = {"written": claims}, partial(agreement, claims, readers)
+        title = "the judge and the readers"
+    else:
+        rows = read(args.file)
+        of, about = sentences(rows), partial(right, rows)
+        title = "right answers with every sentence fully supported"
     todo = [c for c in dict.fromkeys(c for claims in of.values() for c in claims) if name(c) not in marks]
     if args.dry_run:
         most = {"sentences to mark": len(todo), "requests": len(groups(todo)), "highest cost in dollars": round(cost(todo) / MICROS, 4)}  # fmt: skip
@@ -170,7 +205,7 @@ def main(argv: list[str] | None = None) -> None:
     each = {path: [{"sentence": c.sentence, **marks.get(name(c), {})} for c in claims] for path, claims in of.items()}  # fmt: skip
     found = {
         "judge": MODEL,
-        "right answers with every sentence fully supported": right(rows, marks),
+        title: about(marks),
         "paths": report(of, marks),
     } | ({"stopped early": why} if why else {})
     write(found | {"each sentence": each}, to)
