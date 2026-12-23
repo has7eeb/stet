@@ -21,7 +21,8 @@ PRICES = {"claude-haiku-5-5": (100_000, 500_000), "claude-sonnet-5-6": (2_000_00
 MAX_PROMPT_BYTES = 60_000
 MAX_OUTPUT_TOKENS = 2_000
 # The API adds the schema of the reply to the prompt, and some words around it that it does not publish. This is for
-# those words. The schema itself is counted byte by byte.
+# those words. The schema itself is counted byte by byte. The free token count says that schema and words together take
+# 669 tokens at most, for every shape and both models (23 December 2026).
 FORMAT_TOKENS = 2_000
 
 
