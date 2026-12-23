@@ -39,7 +39,7 @@ from stet.answer.evidence import (
 )
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
-from stet.answer.sentences import in_context, sentences
+from stet.answer.sentences import before, in_context, sentences
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
@@ -47,6 +47,11 @@ from stet.search.find import PassageScorer, Search, details
 
 log = logging.getLogger(__name__)
 INSTRUCTIONS = files("stet.answer").joinpath("instructions.txt").read_text("utf-8")
+# Every file that decides what an answer says. A saved answer is used only while all of them are the same.
+# shortcut: a new model under the name of an old one is not noticed before the next day, give it a name of its own
+REVISION = hashlib.sha256(
+    b"".join(f.read_bytes() for f in sorted(files("stet.answer").iterdir(), key=str) if f.is_file())
+).hexdigest()
 # The server stops a request after 60 seconds. An investigation has to end early enough to write, to check and to
 # reply: 35 seconds, then at most 12 for the answer and 5 for the second check.
 STEPS_END = 35.0
@@ -66,7 +71,10 @@ class Line(BaseModel):
 class Answer(BaseModel):
     # "passages only" means that no answer was written. `why` says what stopped it.
     state: Literal["answered", "answered in part", "not in the documents", "passages only"]
-    why: Literal["switched off", "limit", "unavailable", "unusable", "nothing passed the check"] | None = None
+    why: (
+        Literal["switched off", "limit", "unavailable", "unusable", "not checked", "nothing passed the check"]
+        | None
+    ) = None
     # The day that the answer is about
     on: date
     lines: list[Line] = []
@@ -81,7 +89,7 @@ class Answer(BaseModel):
     trail: list[Done] = []
     removed: dict[str, int] = {}
     # Whether a second checker read the sentences that passed the rules
-    second_check: Literal["off", "done", "did not run"] = "off"
+    second_check: Literal["off", "done"] = "off"
     checked_on: date
     milliseconds: int
 
@@ -113,10 +121,11 @@ class Asked(NamedTuple):
 
 
 class Saved(BaseModel):
-    """A draft, and for each sentence why the second checker refused it. The rules check it again each time."""
+    """A draft, and why the second checker refused each sentence that passed the rules, in the same order. It judged a
+    sentence together with its quotes, so the same words with other quotes are another sentence."""
 
     draft: Draft
-    judged: dict[str, str] | None = None
+    judged: list[str] | None = None
 
 
 def prompt(question: str, sources: list[Source], on: date, today: date, known: list[Disagreement]) -> str:
@@ -293,7 +302,7 @@ class Ask:
             row = conn.execute("SELECT stet.readable_groups()").fetchone()
         parts = [
             writer.name,
-            INSTRUCTIONS,
+            REVISION,
             self._second.name if self._second else None,
             asked.workspace_id,
             sorted(row[0] or []) if row else [],
@@ -312,30 +321,29 @@ class Ask:
         texts = [(full_title(s), s.text) for s in sources]
         checked = check(draft, texts, self._second.rules if self._second else None)
         judged = saved.judged if saved else self._judged(asked, checked.kept, sources)
-        missed = bool(self._second and checked.kept and judged is None)
-        if missed:
-            # Without the second check every rule counts
-            checked = check(draft, texts)
+        if self._second and checked.kept and judged is None:
+            return {"state": "passages only", "why": "not checked"}
         # It can only remove, and it is asked only about what the rules let through
-        refused = {} if judged is None else {k.text: judged.get(k.text, NOT_CONFIRMED) for k in checked.kept}
+        refused = judged or [""] * len(checked.kept)
         lines = [
             Line(
                 text=k.text,
-                quotes=[quote(sources, *place) for place in k.quotes],
+                quotes=[
+                    Quote(source=s, start=a, end=b, lead=before(sources[s].text, a)) for s, a, b in k.quotes
+                ],
                 standing=max((sources[s].status for s, _, _ in k.quotes), key=ORDER.index),
             )
-            for k in checked.kept
-            if not refused.get(k.text)
+            for k, reason in zip(checked.kept, refused, strict=True)
+            if not reason
         ]
-        removed = Counter(r.reason for r in checked.removed) + Counter(r for r in refused.values() if r)
+        removed = Counter(r.reason for r in checked.removed) + Counter(filter(None, refused))
         if lines:
             state, why = ("answered" if draft.covers == "all" and not removed else "answered in part"), None
         elif removed:
             state, why = "passages only", "nothing passed the check"
         else:
             state, why = "not in the documents", None
-        # An answer without its second check is not saved, so the next person gets another try
-        if lines and not saved and not missed:
+        if lines and not saved:
             record = Jsonb(Saved(draft=draft, judged=judged).model_dump())
             with self._pool.connection() as conn:
                 conn.execute("SELECT stet.save_answer(%s, %s)", (key, record))
@@ -344,10 +352,10 @@ class Ask:
             "why": why,
             "lines": lines,
             "removed": dict(removed),
-            "second_check": "did not run" if missed else "off" if judged is None else "done",
+            "second_check": "off" if judged is None else "done",
         }
 
-    def _judged(self, asked: Asked, kept: list[Kept], sources: list[Source]) -> dict[str, str] | None:
+    def _judged(self, asked: Asked, kept: list[Kept], sources: list[Source]) -> list[str] | None:
         """Why the second checker refuses each sentence, or nothing. None when it is off or did not run."""
         if not self._second or not kept:
             return None
@@ -361,7 +369,7 @@ class Ask:
         said = self._second.judge(claims, asked.question_id).judgements
         if said is None or len(said) != len(kept):
             return None
-        return {k.text: "" if j.keep else j.reason or NOT_CONFIRMED for k, j in zip(kept, said, strict=True)}
+        return ["" if j.keep else j.reason or NOT_CONFIRMED for j in said]
 
     def _closest(self, question: str, sources: list[Source]) -> list[Quote]:
         """What applies on the day already stands first in the sources, so old versions only fill the places left."""

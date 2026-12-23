@@ -22,6 +22,11 @@ def start() -> FastAPI:
     config = settings()
     if not config.app_url:
         raise SystemExit("Set STET_APP_URL first. See .env.example.")
+    if config.anthropic_key and config.proxies > 0 and not config.visitor_secret:
+        # Without it every start of the server, and every second server, would count each visitor from zero again
+        raise SystemExit(
+            "Set STET_VISITOR_SECRET first. It keeps the daily limit of a visitor after a restart."
+        )
     pool = ConnectionPool[Connection](
         config.app_url.get_secret_value(),
         min_size=0,
@@ -42,7 +47,12 @@ def start() -> FastAPI:
         client = anthropic.Anthropic(api_key=config.anthropic_key.get_secret_value(), auth_token=None)
         writer = Claude(client, pool)
         if config.second_check == "local":
-            second = LocalCheck(Entailment())
+            try:
+                second = LocalCheck(Entailment())
+            except Exception as error:
+                raise SystemExit(
+                    f"The model that checks answers could not be loaded: {error}. Run scripts/shrink_model.py first."
+                ) from error
         elif config.second_check == "paid":
             second = PaidCheck(writer)
     site = Path(os.environ.get("STET_SITE", Path(__file__).resolve().parents[3] / "web/dist"))

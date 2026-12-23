@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, Source } from "./types";
-import { cut, message, onDay, proofs, removed, standing } from "./words";
+import { cut, lead, message, onDay, proofs, removed, standing } from "./words";
 
 const none = { valid_from: null, valid_to: null, published_on: null, file_changed_on: null, publisher_note: null };
 const answer = (part: Partial<Answer>): Answer => ({
@@ -24,6 +24,19 @@ const q = (source: number) => ({ source, start: 0, end: 1, lead: "" });
 describe("cut", () => {
   it("counts an emoji as one character, as the server does", () => {
     expect(cut("🙂🙂 pay in 60 days now", 3, 17)).toEqual(["🙂🙂 ", "pay in 60 days", " now"]);
+  });
+});
+
+describe("what stands in front of a quote", () => {
+  const text = "You must not:\n- run. They fall.\nRules\n- They must sign.";
+  const at = (words: string, before: string) => lead(text, { source: 0, start: text.indexOf(words), end: text.length, lead: before });
+  it("runs on when nothing is left out, whatever the line breaks", () => {
+    expect(at("Rules", "- run. They fall.")).toBe("- run. They fall. ");
+  });
+  it("shows a gap when something is left out", () => {
+    expect(at("- They must", "You must not:")).toBe("You must not: … ");
+    expect(at("They fall", "")).toBe("… ");
+    expect(at("You must", "")).toBe("");
   });
 });
 

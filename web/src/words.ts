@@ -6,6 +6,14 @@ export function cut(text: string, start: number, end: number): [string, string, 
   return [all.slice(0, start).join(""), all.slice(start, end).join(""), all.slice(end).join("")];
 }
 
+/** What the server gives as context for a quote, with a gap when something between the two is left out. */
+export function lead(text: string, quote: Quote): string {
+  const flat = (t: string) => t.split(/\s+/).join(" ").trim();
+  const before = flat(cut(text, quote.start, quote.end)[0]);
+  if (!quote.lead) return before && "… ";
+  return before.endsWith(flat(quote.lead)) ? `${quote.lead} ` : `${quote.lead} … `;
+}
+
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const longDate = (iso: string) => day.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
 
@@ -40,6 +48,7 @@ const WHY: Record<NonNullable<Answer["why"]>, string> = {
   limit: `The budget for written answers is used up for now. ${CLOSEST}`,
   unavailable: `The writing model cannot be reached. ${CLOSEST}`,
   unusable: `The written answer could not be used. ${CLOSEST}`,
+  "not checked": `An answer was written, but it could not be checked, so it is not shown. ${CLOSEST}`,
   "nothing passed the check":
     `An answer was written, but no sentence passed the check, so it is not shown. ${CLOSEST}`,
 };

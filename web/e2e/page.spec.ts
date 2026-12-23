@@ -95,8 +95,8 @@ test("a busy host is not reported as the limit of the day, and an error goes awa
 test("an answer about another day shows its reasons, a disagreement, what is not known and the steps", async ({ page }) => {
   const quote = (source: number, start: number, end: number) => ({ source, start, end, lead: "" });
   const reply = {
-    ...(REPLIES.ask as object), state: "answered", why: null, closest: [], on: "2025-03-01", second_check: "did not run",
-    lines: [{ text: "The Commercial Director signs.", quotes: [quote(0, 0, NOW.length)], standing: "current" }],
+    ...(REPLIES.ask as object), state: "answered", why: null, closest: [], on: "2025-03-01", second_check: "done",
+    lines: [{ text: "The Commercial Director signs.", quotes: [quote(0, 0, NOW.length), { ...quote(1, AT, AT + QUOTE.length), lead: "Once it was 1,100,000 pounds." }], standing: "replaced" }],
     disagreements: [{ state: "conflicting", reason: "Both apply and the amounts differ.", one: quote(0, 0, NOW.length), other: quote(1, AT, AT + QUOTE.length) }],
     notes: ["The investigation ran out of time, so there may be more in the documents."],
     trail: [{ did: "Searched for", asked: "“sign bid”", found: "2 passages" }, { did: "Read", asked: "Approvals Policy, Version 1", found: "nothing" }],
@@ -110,7 +110,10 @@ test("an answer about another day shows its reasons, a disagreement, what is not
   const answer = page.getByRole("article");
   await expect(answer.getByText("Dates checked for 1 March 2025")).toBeVisible();
   await expect(page.getByLabel("Versions that do not apply on 1 March 2025")).toBeVisible();
-  await expect(answer.getByText("The second check of these sentences did not run.")).toBeVisible();
+  // What the second check read in front of a quote can be read here too
+  await expect(answer.getByText("Once it was 1,100,000 pounds.")).toBeVisible();
+  await expect(answer.getByText("Partly from a version that does not apply on 1 March 2025")).toBeVisible();
+  await expect(answer.getByText("Sentences checked a second time")).toBeVisible();
   await expect(answer.getByText("ran out of time")).toBeVisible();
   const differ = page.getByRole("region", { name: "Known differences between the documents" });
   await expect(differ).toContainText("The documents do not agree");

@@ -276,7 +276,8 @@ def test_the_reason_of_a_second_check_is_never_the_words_of_its_model(ask, falco
 
     draft = Model((NEW, 1, "The ladder limit is 4 metres"))
     answer = ask("ladder limit", Agent(drafts=[draft]), second=PaidCheck(Broken()))
-    assert (answer.second_check, [line.text for line in answer.lines]) == ("did not run", [NEW])
+    assert (answer.why, answer.lines) == ("not checked", [])
+    assert ask("ladder limit", Agent(drafts=[draft])).lines
 
 
 def test_a_second_check_gets_only_sources_that_this_person_can_read(ask, falcon):

@@ -17,11 +17,13 @@ class Settings(BaseSettings):
     # Without this key no paid model is ever called. It is never read from any other place, so nobody pays by accident.
     anthropic_key: SecretStr | None = None
     # A second checker that can only remove sentences. "local" is the open model of scripts/shrink_model.py, which is
-    # free and needs about 600 MB of memory. "paid" is one more call for each answer.
-    second_check: Literal["off", "local", "paid"] = "off"
+    # free and needs about 600 MB of memory. "paid" is one more call for each answer. The rules alone let too many
+    # wrong sentences through (docs/answer-checks.md), so "off" is for tests and comparisons.
+    second_check: Literal["off", "local", "paid"] = "local"
     # Looks further when the first answer does not cover the question. Costs up to one penny. Off until it is measured.
     investigations: bool = False
-    # Keeps the daily count of a visitor's questions right when the server restarts. Any long random text.
+    # Keeps the daily count of a visitor's questions right when the server restarts. Any long random text. A server
+    # behind another one does not start with a key and without this.
     visitor_secret: SecretStr | None = None
     # How many servers stand between the visitor and this one. Cloud Run is one. It decides which address is believed.
     proxies: int = 0

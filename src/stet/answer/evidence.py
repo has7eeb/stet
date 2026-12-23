@@ -25,7 +25,7 @@ class Quote(BaseModel):
     source: int
     start: int
     end: int
-    # The line above a list, such as "You must not:", when the quote is an item of that list
+    # The line above a list, such as "You must not:". For a sentence of the answer also the two sentences before it.
     lead: str = ""
 
 

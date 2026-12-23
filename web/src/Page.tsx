@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Place } from "./DocumentReader";
 import type { Answer, Quote } from "./types";
-import { cut, DIFFERENCE, longDate, message, onDay, type Proof, proofs, removed, standing } from "./words";
+import { cut, DIFFERENCE, lead, longDate, message, onDay, type Proof, proofs, removed, standing } from "./words";
 
 const OUTDATED = new Set(["replaced", "draft", "not yet in force"]);
 
@@ -44,10 +44,10 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
         </b>
         <span className="version">{proof.source.version}</span>
         {proof.quotes.map((quote) => {
-          const [before, words, after] = cut(proof.source.text, quote.start, quote.end);
+          const [, words, after] = cut(proof.source.text, quote.start, quote.end);
           return (
             <q key={`${quote.start}-${quote.end}`}>
-              {quote.lead ? `${quote.lead} … ` : before.trim() && "… "}
+              <span className="lead">{lead(proof.source.text, quote)}</span>
               {words}
               {after.trim() && " …"}
             </q>
@@ -117,9 +117,6 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
                 </div>
               ))}
             </section>
-          )}
-          {answer.second_check === "did not run" && (
-            <p className="note red">The second check of these sentences did not run. Only the first check was made.</p>
           )}
           {answer.notes.map((note) => (
             <p key={note} className="note">
