@@ -29,6 +29,8 @@ $runner = "stet-run@$Project.iam.gserviceaccount.com"
 $secrets = [ordered]@{ STET_APP_URL = 'stet-app-url'; STET_VISITOR_SECRET = 'stet-visitor-secret' }
 # Without this key the server starts too. It then shows passages and writes no answers, so nothing can be spent.
 if ($WithModel) { $secrets.STET_ANTHROPIC_KEY = 'stet-anthropic-key' }
+# Written answers are checked by the open model too. It is part of the image only then.
+$check = if ($WithModel) { 'yes', 'local' } else { 'no', 'off' }
 
 Invoke-Step 'Turn on the three services' @('gcloud', 'services', 'enable', 'run.googleapis.com', 'artifactregistry.googleapis.com', 'secretmanager.googleapis.com', "--project=$Project")
 $there = $Go -and (gcloud artifacts repositories list "--project=$Project" "--location=$Region" '--format=value(name)' | Select-String '/stet$')
@@ -43,11 +45,11 @@ if (-not $there) {
 foreach ($name in $secrets.Values) {
   Invoke-Step "Let the server read $name and nothing else" @('gcloud', 'secrets', 'add-iam-policy-binding', $name, "--member=serviceAccount:$runner", '--role=roles/secretmanager.secretAccessor', "--project=$Project", '--format=none')
 }
-Invoke-Step 'Build the image' @('docker', 'build', '--platform=linux/amd64', '-t', $image, '.')
+Invoke-Step 'Build the image' @('docker', 'build', '--platform=linux/amd64', "--build-arg=LOCAL_CHECK=$($check[0])", '-t', $image, '.')
 Invoke-Step 'Let Docker sign in through gcloud' @('gcloud', 'auth', 'configure-docker', "$Region-docker.pkg.dev", '--quiet')
 Invoke-Step 'Send the image' @('docker', 'push', $image)
 $pairs = ($secrets.GetEnumerator() | ForEach-Object { "$($_.Key)=$($_.Value):latest" }) -join ','
-Invoke-Step 'Start the server, closed to the public' @('gcloud', 'run', 'deploy', 'stet', "--image=$image", "--region=$Region", "--project=$Project", "--service-account=$runner", '--no-allow-unauthenticated', '--cpu=1', '--memory=2Gi', '--min-instances=0', '--max=1', '--concurrency=4', '--timeout=60', '--cpu-throttling', '--set-env-vars=STET_PROXIES=1', "--set-secrets=$pairs", '--quiet')
+Invoke-Step 'Start the server, closed to the public' @('gcloud', 'run', 'deploy', 'stet', "--image=$image", "--region=$Region", "--project=$Project", "--service-account=$runner", '--no-allow-unauthenticated', '--cpu=1', '--memory=2Gi', '--min-instances=0', '--max=1', '--concurrency=4', '--timeout=60', '--cpu-throttling', "--set-env-vars=STET_PROXIES=1,STET_SECOND_CHECK=$($check[1])", "--set-secrets=$pairs", '--quiet')
 
 if (-not $Go) { Write-Host "`nNothing was changed. Add -Go to do it."; return }
 $who = gcloud run services get-iam-policy stet "--region=$Region" "--project=$Project" --format=json
