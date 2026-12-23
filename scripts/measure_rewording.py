@@ -24,14 +24,14 @@ from psycopg import Connection
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel
 
-from compare_search import MODELS, Candidate, material, result, second_sort
+from compare_search import MODELS, candidate, material, result, second_sort
 from stet.answer.gateway import Bounds, Writer, finish
 from stet.db.session import user_session
 from stet.evaluate.questions import Question
 from stet.evaluate.results import ROOT, destination, write
 from stet.evaluate.spend import DryRun, paid
-from stet.ingest.__main__ import CachedEmbedder
-from stet.search.find import by_words
+from stet.models.local import EMBEDDING_MODEL
+from stet.search.find import CLOSENESS, by_words
 from stet.search.merge import merge
 from stet.settings import settings
 
@@ -52,16 +52,18 @@ People ask in everyday words, and the documents use formal ones. Give up to two 
 in the words that a policy, a contract or official guidance would use. Keep the meaning. Copy every name, number, date
 and code exactly. Do not answer the question and do not add facts. Give an empty list when the question already uses
 such words."""
-TODAY, ARCTIC, MORE = "today's search", "arctic-m alone", " + rewording"
+TODAY, ALONE, MORE = "today's search", "the search by meaning alone", " + rewording"
 # The rule is the one in docs/plans/phase-3.md: at least three more fixed than broken in the first eight
 PARTS = {
     "rewording, with today's search": (TODAY + MORE, TODAY),
-    "rewording, with arctic-m alone": (ARCTIC + MORE, ARCTIC),
-    "arctic-m alone, not today's search": (ARCTIC, TODAY),
-    "arctic-m alone with the rewording, not today's search": (ARCTIC + MORE, TODAY),
+    "rewording, with the search by meaning alone": (ALONE + MORE, ALONE),
+    "the search by meaning alone, not today's search": (ALONE, TODAY),
+    "the search by meaning alone with the rewording, not today's search": (ALONE + MORE, TODAY),
 }
 # Gives the best passages for a text, among those that the asker of the question with this key may read
 Part = Callable[[str, str], list[int]]
+# Gives how close each passage is to a text
+Near = Callable[[str], dict[int, float]]
 
 
 class Rewording(BaseModel):
@@ -123,6 +125,7 @@ def search(
     more: dict[str, list[str]],
     searches: dict[str, tuple[Part, ...]],
     text_of: dict[int, str],
+    near: Near,
 ) -> dict[str, dict[str, list[int]]]:
     """The passages for each question in their final order, for each way to search, without and with the rewordings."""
     pools = {}
@@ -135,15 +138,21 @@ def search(
                 for key, q in questions.items()
             }
     score = second_sort(questions, pools, text_of, tuple(pools))
+    close = {key: near(q.ask) for key, q in questions.items()}
     return {
-        way: {key: sorted(found, key=lambda p: -score[key][p]) for key, found in of.items()}
+        way: {
+            key: sorted(found, key=lambda p: -(score[key][p] + CLOSENESS * close[key][p]))
+            for key, found in of.items()
+        }
         for way, of in pools.items()
     }
 
 
-def by_model(name: str, rows: list, text_of: dict[int, str], allowed: dict[str, np.ndarray]) -> Part:
-    embed = CachedEmbedder(name)
-    model = embed.model = Candidate(name)
+def by_model(
+    name: str, rows: list, text_of: dict[int, str], allowed: dict[str, np.ndarray]
+) -> tuple[Part, Near]:
+    embed = candidate(name)
+    model = embed.model
     ids = np.array([r[0] for r in rows])
     passages = embed([MODELS[name][1] + text_of[i] for i in ids.tolist()])
 
@@ -152,7 +161,7 @@ def by_model(name: str, rows: list, text_of: dict[int, str], allowed: dict[str, 
         close = np.where(allowed[key], passages @ model.question(text), -2)
         return ids[(-close).argsort(kind="stable")[:POOL]].tolist()
 
-    return part
+    return part, lambda text: dict(zip(ids.tolist(), (passages @ model.question(text)).tolist(), strict=True))
 
 
 def words(owner: Connection, pool: ConnectionPool[Connection], questions: dict[str, Question]) -> Part:
@@ -211,13 +220,10 @@ def main(argv: list[str] | None = None) -> None:
                 spent = {"paid calls": purse.calls, "cost in dollars": round(purse.spent / 1_000_000, 4)}
                 print(spent, flush=True)
         text_of = {r[0]: f"{r[1]}\n{r[2]}" for r in rows}
-        meaning = {name: by_model(name, rows, text_of, allowed) for name in ("bge-small", "arctic-m")}
-        searches = {
-            TODAY: (words(owner, pool, questions), meaning["bge-small"]),
-            ARCTIC: (meaning["arctic-m"],),
-        }
+        meaning, near = by_model(EMBEDDING_MODEL, rows, text_of, allowed)
+        searches = {TODAY: (words(owner, pool, questions), meaning), ALONE: (meaning,)}
         more = others(questions, done)
-        found = search(questions, more, searches, text_of)
+        found = search(questions, more, searches, text_of, near)
     about = {
         "model": MODEL,
         **spent,

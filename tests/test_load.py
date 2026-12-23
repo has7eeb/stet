@@ -13,7 +13,7 @@ from stet.ingest.passages import make_passages
 
 
 def fake_embed(texts):
-    return np.ones((len(texts), 384), dtype=np.float32) / np.sqrt(384)
+    return np.ones((len(texts), 768), dtype=np.float32) / np.sqrt(768)
 
 
 def doc(key="pay", text="Pay in 60 days.", group="everyone", source="files"):

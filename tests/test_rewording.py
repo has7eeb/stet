@@ -13,7 +13,7 @@ import measure_rewording as script
 from stet.answer.gateway import Reply
 from stet.db.session import user_session
 from stet.evaluate.questions import Question
-from stet.search.find import Search, by_meaning, by_words
+from stet.search.find import Search, by_meaning, by_words, closeness
 from test_search import Fake, searchable  # noqa: F401
 
 ASK = "how soon do we settle an invoice"
@@ -147,13 +147,15 @@ def test_both_searches_get_the_rewordings_and_the_second_sort_only_the_question(
     def part(name, found):
         return lambda key, text: seen[name].append(text) or found[text]
 
+    # The second sort prefers passage 1 to passage 2, and closeness turns that round, as in the real search
+    near = lambda _text: {1: 0.1, 2: 0.3, 3: 0.1}  # noqa: E731
     parts = (
         part("words", {ASK: [1], "Payment terms": [2]}),
         part("meaning", {ASK: [1], "Payment terms": [3]}),
     )
     texts = {1: "an invoice", 2: "soon", 3: "how soon do we settle an invoice"}
-    found = script.search({"q": question(ASK)}, {"q": ["Payment terms"]}, {"today": parts}, texts)
-    assert found == {"today": {"q": [1]}, "today + rewording": {"q": [3, 1, 2]}}
+    found = script.search({"q": question(ASK)}, {"q": ["Payment terms"]}, {"today": parts}, texts, near)
+    assert found == {"today": {"q": [1]}, "today + rewording": {"q": [3, 2, 1]}}
     assert {*seen["words"]} == {*seen["meaning"]} == {ASK, "Payment terms"}
     assert {*Sorter.asked} == {ASK}
 
@@ -173,8 +175,12 @@ def test_a_reply_without_a_usable_rewording_gives_exactly_the_search_of_today(se
         with as_priya() as conn:
             return by_meaning(conn, fake.question(text), script.POOL)
 
+    def near(text):
+        with as_priya() as conn:
+            return closeness(conn, fake.question(text), list(texts))
+
     texts = dict(searchable.execute("SELECT id, context || E'\\n' || body FROM stet.passages").fetchall())
-    found = script.search(questions, script.others(questions, done), {"today": (words, meaning)}, texts)
+    found = script.search(questions, script.others(questions, done), {"today": (words, meaning)}, texts, near)
     now = {a: [h.passage_id for h in Search(fake, fake)(as_priya(), a, keep=40).kept] for a in asks}
     assert found["today"] == found["today + rewording"] == now
     assert all(now.values())

@@ -20,9 +20,10 @@ import onnxruntime as ort
 MODELS = Path(os.environ.get("STET_MODELS", Path(__file__).resolve().parents[3] / "models"))
 Floats = NDArray[np.float32]
 # The loader and the live server must use the same model, so the name is written once
-EMBEDDING_MODEL = "bge-small"
-# This model was trained with a fixed sentence in front of each question, and none in front of a passage
-QUESTION_PREFIX = {"bge-small": "Represent this sentence for searching relevant passages: "}
+EMBEDDING_MODEL = "arctic-m"
+# Both models were trained with a fixed sentence in front of each question, and none in front of a passage
+SEARCHING = "Represent this sentence for searching relevant passages: "
+QUESTION_PREFIX = {"arctic-m": SEARCHING, "bge-small": SEARCHING}
 
 
 class _Model:
@@ -73,12 +74,11 @@ class _Model:
 
 
 class Embedder(_Model):
-    """Turns text into 384 numbers. Texts with a similar meaning get similar numbers."""
+    """Turns text into a vector, 768 numbers long. Texts with a similar meaning get similar numbers."""
 
-    size = 384
-
-    def __init__(self, name: str = EMBEDDING_MODEL, max_tokens: int = 512, batch: int = 16) -> None:
+    def __init__(self, name: str = EMBEDDING_MODEL, max_tokens: int = 512, batch: int = 1) -> None:
         super().__init__(name, max_tokens, batch)
+        self.size: int = self._session.get_outputs()[0].shape[-1]
 
     def passages(self, texts: list[str]) -> Floats:
         vectors = self._run(texts, self.size)

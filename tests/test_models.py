@@ -10,7 +10,7 @@ from stet.models.local import MODELS, Embedder, Entailment, Reranker
 
 pytestmark = [
     pytest.mark.models,
-    pytest.mark.skipif(not (MODELS / "bge-small").exists(), reason="run scripts/download_models.py first"),
+    pytest.mark.skipif(not (MODELS / "arctic-m").exists(), reason="run scripts/download_models.py first"),
 ]
 QUESTION = "How quickly do we pay our suppliers?"
 RIGHT = "Our standard terms are 60 days from receipt of a valid invoice."
@@ -24,7 +24,7 @@ def embedder():
 
 def test_vectors_have_length_one_and_the_same_text_gives_the_same_vector(embedder):
     a, b = embedder.passages([RIGHT, RIGHT])
-    assert a.shape == (384,)
+    assert a.shape == (768,)
     assert np.linalg.norm(a) == pytest.approx(1, abs=1e-5)
     assert np.allclose(a, b)
 
@@ -93,7 +93,7 @@ def test_two_people_at_once_take_turns(embedder, monkeypatch):
 
 
 def test_no_text_gives_no_vectors(embedder):
-    assert embedder.passages([]).shape == (0, 384)
+    assert embedder.passages([]).shape == (0, 768)
 
 
 def test_the_model_library_does_not_report_to_its_maker():
