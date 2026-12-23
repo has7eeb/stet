@@ -23,7 +23,13 @@ def destination(args: Sequence[str]) -> tuple[Path, str] | None:
 
 
 def write(result: dict, to: tuple[Path, str] | None) -> None:
-    print(json.dumps({k: v for k, v in result.items() if k != "places"}, indent=1, ensure_ascii=False))
+    print(
+        json.dumps(
+            {k: v for k, v in result.items() if k not in ("places", "each sentence")},
+            indent=1,
+            ensure_ascii=False,
+        )
+    )
     if to:
         path, commit = to
         about = {

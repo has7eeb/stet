@@ -1,4 +1,4 @@
-"""Lets a measurement ask more questions than one visitor may ask in a day. Works on a local database only."""
+"""For measurements on a local database: what may still be spent, and more questions than one visitor has in a day."""
 
 from collections.abc import Iterator
 from contextlib import contextmanager
@@ -25,3 +25,16 @@ def without_daily_limit(owner: Connection) -> Iterator[None]:
             " (SELECT 1 FROM stet.calls WHERE question_id = q.id)",
             last,
         )
+
+
+def limits(owner: Connection) -> tuple[int, int]:
+    """The most that one question can cost, and what the day and the month still allow."""
+    row = owner.execute(
+        "SELECT question_micros, least("
+        " day_micros - (SELECT coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls WHERE reserved_at >= date_trunc('day', now(), 'UTC')),"
+        " month_micros - (SELECT coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls WHERE reserved_at >= date_trunc('month', now(), 'UTC')))"
+        " FROM stet.limits"
+    ).fetchone()
+    if not row:
+        raise SystemExit("The database holds no limits.")
+    return int(row[0]), int(row[1])

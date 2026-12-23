@@ -54,7 +54,7 @@ class DryRun:
         }
 
 
-def paid(pool: ConnectionPool[Connection], dollars: float | None) -> Purse:
+def service(dollars: float | None) -> anthropic.Anthropic:
     """Refuses to start without both the key and an amount, so nothing is spent by accident."""
     key = settings().anthropic_key
     if not (dollars and dollars > 0):
@@ -62,5 +62,9 @@ def paid(pool: ConnectionPool[Connection], dollars: float | None) -> Purse:
     if not (key and key.get_secret_value()):
         raise SystemExit("There is no key for the paid model, so nothing was started.")
     # Both values are given, so the client never looks for another sign-in on this computer
-    client = anthropic.Anthropic(api_key=key.get_secret_value(), auth_token=None)
-    return Purse(Claude(client, pool), dollars)
+    return anthropic.Anthropic(api_key=key.get_secret_value(), auth_token=None)
+
+
+def paid(pool: ConnectionPool[Connection], dollars: float | None) -> Purse:
+    client = service(dollars)
+    return Purse(Claude(client, pool), dollars or 0)

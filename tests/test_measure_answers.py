@@ -124,6 +124,13 @@ def test_an_answer_is_kept_as_claims_with_whole_sentences(ask, ladder):  # noqa:
     assert isinstance(row.claims[0], Claim)
 
 
+def test_the_judge_reads_the_whole_passage_and_not_only_the_quote(ask, owner):  # noqa: F811
+    limit = "This page is only about roofs."
+    put(owner, {"rule": f"The ladder limit is 4 metres. {'Check it each day. ' * 3}{limit}"})
+    row = answers.row(question(), "simple", ask("ladder limit", Model(("The ladder limit is 4 metres.", 1, "ladder limit is 4 metres"))), 1, 500)  # fmt: skip
+    assert limit in row.claims[0].sources[0][1]
+
+
 def test_the_comparison_names_the_questions(ask, ladder):  # noqa: F811
     good = answers.row(question(), "simple", ask("ladder limit", Model((NEW, 1, "The ladder limit is 4 metres"))), 1, 1)  # fmt: skip
     bad = answers.row(question(), "simple", ask("ladder limit"), 1, 1)

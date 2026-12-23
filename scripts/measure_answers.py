@@ -38,7 +38,7 @@ from stet.answer.gateway import FULL, Bounds, Reply, Writer
 from stet.answer.second import PaidCheck, SecondCheck, checker
 from stet.evaluate import answers
 from stet.evaluate.answers import Row, Way, compare, summary
-from stet.evaluate.local import without_daily_limit
+from stet.evaluate.local import limits, without_daily_limit
 from stet.evaluate.questions import Question, read_questions
 from stet.evaluate.results import destination
 from stet.evaluate.spend import MICROS, DryRun, paid
@@ -136,19 +136,6 @@ class Run:
             (self.visitor,),
         ).fetchone()
         return (int(row[0]), int(row[1])) if row else (0, 0)
-
-
-def limits(owner: Connection) -> tuple[int, int]:
-    """The most that one question can cost, and what the day and the month still allow."""
-    row = owner.execute(
-        "SELECT question_micros, least("
-        " day_micros - (SELECT coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls WHERE reserved_at >= date_trunc('day', now(), 'UTC')),"
-        " month_micros - (SELECT coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls WHERE reserved_at >= date_trunc('month', now(), 'UTC')))"
-        " FROM stet.limits"
-    ).fetchone()
-    if not row:
-        raise SystemExit("The database holds no limits.")
-    return int(row[0]), int(row[1])
 
 
 def dry_run(run: Run, rehearsal: Rehearsal, second: str | None) -> dict:
