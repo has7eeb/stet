@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-23T12:59+00:00",
- "commit": "05784f4",
+ "measured_at": "2026-12-23T13:42+00:00",
+ "commit": "313ce7c",
  "documents": 100,
  "questions": {
   "all": 36,
@@ -257,6 +257,6 @@
    "12, version": "4 of 6"
   }
  },
- "seconds to build the graph of shared names for one person": 0.12,
- "milliseconds for one question, all ways together, without the reranker": 3.0
+ "seconds to build the graph of shared names for one person": 0.16,
+ "milliseconds for one question, all ways together, without the reranker": 1.9
 }
