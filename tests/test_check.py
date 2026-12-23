@@ -276,6 +276,26 @@ def test_a_true_quote_that_is_told_differently(body, text, quote, reason):
     assert reasons(draft(text, (1, quote)), [("Policy", body)]) == [reason]
 
 
+LINKED = "Send it to https://records.example.org/a, or write to pay@example.org."
+
+
+@pytest.mark.parametrize(
+    ("link", "kept"),
+    [
+        ("https://records.example.org/a", True),
+        ("pay@example.org", True),
+        ("https://records.example.org", False),
+        ("https://records.example", False),
+        ("ay@example.org", False),
+        ("pay@example.or", False),
+    ],
+)
+def test_a_link_must_be_the_whole_link_of_the_source(link, kept):
+    """A part of an address is another address."""
+    found = reasons(draft(f"Send it to {link}.", (1, "or write to pay@example.org")), [("T", LINKED)])
+    assert ("letters or links that are not allowed" not in found) == kept
+
+
 @pytest.mark.parametrize(
     ("body", "text", "quote"),
     [
