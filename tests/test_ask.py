@@ -289,3 +289,43 @@ def test_an_item_of_a_list_is_shown_with_the_line_above_the_list(ask, owner):
     answer = ask("ladder")
     quote = next(q for q in answer.closest if answer.sources[q.source].document == "h")
     assert quote.lead == "You must not:"
+
+
+LADDERS = Version(
+    blocks=[
+        Block(
+            heading="Ladders > Use",
+            text="A ladder ladder may be 9 metres high. Near power lines the limit is 4 metres.",
+        ),
+        Block(heading="Ladders > Use", text="This applies to trained staff only."),
+        Block(heading="Ladders > Scope", text="This guide applies to staff only."),
+    ]
+)
+HIGH = ("A ladder may be 9 metres high.", 1, "A ladder ladder may be 9 metres high")
+
+
+def limits(line):
+    return [(limit.heading, limit.text) for limit in line.limits]
+
+
+def test_the_lines_that_limit_a_sentence_are_shown_with_it_word_for_word(ask, owner):
+    ladders(owner, LADDERS)
+    answer = ask("ladder", Model(HIGH))
+    [line] = answer.lines
+    assert limits(line) == [
+        ("", "This applies to trained staff only."),
+        ("Ladders > Scope", "This guide applies to staff only."),
+    ]
+    assert {answer.sources[limit.source].document for limit in line.limits} == {"h"}
+    # Nothing is removed because of it, so a false limit in a document cannot push a sentence out
+    assert (answer.state, answer.removed) == ("answered", {})
+
+
+def test_a_limit_is_shown_once_and_not_when_the_answer_tells_or_quotes_it(ask, owner):
+    ladders(owner, LADDERS)
+    again = ("Ladders may be 9 metres high.", 1, "A ladder ladder may be 9 metres high")
+    first, second = ask("ladder", Model(HIGH, again)).lines
+    assert (len(first.limits), second.limits) == (2, [])
+    scope = ("This applies to trained staff only.", 1, "This applies to trained staff only.")
+    first, second = ask("ladder height", Model(HIGH, scope)).lines
+    assert limits(first) == [("Ladders > Scope", "This guide applies to staff only.")]

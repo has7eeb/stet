@@ -26,6 +26,7 @@ from stet.agent.investigate import Ended, investigate, needs_more
 from stet.agent.tools import Done, Tools
 from stet.answer.applies import DOES_NOT_APPLY, conflicts, question_date
 from stet.answer.check import Kept, check
+from stet.answer.compare import content_and_numbers
 from stet.answer.draft import Draft
 from stet.answer.evidence import (
     Disagreement,
@@ -39,12 +40,14 @@ from stet.answer.evidence import (
     quote,
 )
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
+from stet.answer.nearby import nearby
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
 from stet.answer.sentences import before, in_context, sentences
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
 from stet.search.find import Hit, PassageScorer, Search, details
+from stet.search.limits import limits_elsewhere
 
 log = logging.getLogger(__name__)
 INSTRUCTIONS = files("stet.answer").joinpath("instructions.txt").read_text("utf-8")
@@ -62,11 +65,21 @@ LAST = Bounds(seconds=12.0)
 LONGEST, FOR_THE_ANSWER = 24_000, 4_000
 
 
+class Limit(BaseModel):
+    """A line of the same document that limits a sentence, word for word. No model chose it."""
+
+    source: int
+    # Empty when the line stands in the quoted passage itself
+    heading: str = ""
+    text: str
+
+
 class Line(BaseModel):
     text: str
     quotes: list[Quote]
     # The weakest standing among the versions it is quoted from
     standing: Status
+    limits: list[Limit] = []
 
 
 class Answer(BaseModel):
@@ -220,6 +233,7 @@ class Ask:
                 same = look(conn, still, asked.on, today) == evidence
                 answer.trail = tools.trail(conn)
                 if same:
+                    _add_limits(conn, evidence.passages, answer)
                     _add_conflicts(conn, asked, still, answer)
             if not same:
                 # Then nothing is shown of the old answer or its steps
@@ -446,6 +460,27 @@ def _known(answer: Answer, evidence: Evidence) -> list[Disagreement]:
         for d in evidence.disagreements
         if any(_overlap(q, side) for q in shown for side in (d.one, d.other))
     ]
+
+
+def _add_limits(conn: Connection, passages: list[int], answer: Answer) -> None:
+    """What the same document says about when a sentence does not hold. Each line is given once, and not when the answer
+    tells it or quotes it. It never removes a sentence, so a false limit in a document can only show itself."""
+    quotes = [q for line in answer.lines for q in line.quotes]
+    if not quotes:
+        return
+    elsewhere = limits_elsewhere(conn, list({passages[q.source] for q in quotes}))
+    given = {answer.sources[q.source].text[q.start : q.end] for q in quotes}
+    for line in answer.lines:
+        for n in dict.fromkeys(q.source for q in line.quotes):
+            text = answer.sources[n].text
+            near = nearby(line.text, text, [(q.start, q.end) for q in line.quotes if q.source == n])
+            found = [Limit(source=n, text=text[a:b]) for a, b in near]
+            found += [Limit(source=n, heading=f.heading, text=f.text) for f in elsewhere.get(passages[n], [])]
+            for limit in found:
+                told = content_and_numbers(limit.text) <= content_and_numbers(line.text)
+                if limit.text not in given and not told:
+                    given.add(limit.text)
+                    line.limits.append(limit)
 
 
 def _add_conflicts(conn: Connection, asked: Asked, hits: list[Hit], answer: Answer) -> None:
