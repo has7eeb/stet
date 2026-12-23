@@ -15,7 +15,11 @@ A language model writes a draft. Nobody ever sees the draft. Code takes it apart
 
 **No model can bring a sentence back.** The second check gets only what the rules in front of it let through. The set `HARD` in `check.py` names the rules that stay absolute whatever model is used later. The others are judgements about words, so a better judge may take their place.
 
-**The page says which checks were made.** The field `second_check` is "off", "done" or "did not run". When it is switched on and does not run, the page says so in red, and the answer is not saved for the next person.
+**Nothing unchecked is shown.** When the second check is switched on and does not run, for example because the budget is used up, the reader gets the closest passages and a line that says why. Nothing that the model wrote is shown or saved.
+
+**A decision belongs to one sentence and its quotes.** The same words with another quote are judged on their own, also in a saved answer. A saved answer is used only while every file that decides about answers is the same.
+
+**Code says whether a source applies, and the model does not.** The writing model states only the fact. Beside each sentence whose source is replaced, a draft, not yet in force or without a date, the page says so. An answer in which no source applies on the day is never called complete.
 
 **Words of a model are never shown as a reason.** Each reason comes from a fixed list.
 
@@ -53,16 +57,16 @@ The figures are in `docs/results/phase-3-checker-*.json`, one file for each half
 
 ## The second check
 
-`SecondCheck` in `second.py` is one function: it gets the sentences with their sources, and gives back for each one whether to keep it, a reason, and what it cost. `STET_SECOND_CHECK` chooses "local", "paid" or "off". Without a key for the writing model there is nothing to check, so nothing is loaded.
+`SecondCheck` in `second.py` is one function: it gets the sentences with their sources, and gives back for each one whether to keep it, a reason, and what it cost. `STET_SECOND_CHECK` chooses "local", "paid" or "off", and "local" is the default. Without a key for the writing model there is nothing to check, so nothing is loaded.
 
 ### The local one
 
 An open model on our own server. It gets two texts and says how sure it is that the second follows from the first. This task is called natural language inference, and the model has learned it from 885,242 marked pairs. No text leaves the server and an answer costs nothing more.
 
-- **What it reads:** the title of the document, the two sentences before the quoted one, and the quoted sentence. The two before it say what "they" or "this work" means.
+- **What it reads:** the title of the document, the two sentences before the quoted one, and the quoted sentence. The two before it say what "they" or "this work" means. The page shows them too, in front of the quote and in grey, so the reader sees what the model has read.
 - **What it decides:** a sentence stays when the model is at least 80% sure. That was the highest limit that kept nine of ten right sentences in every set used for tuning. Between 50% and 95% the result hardly changes, so the exact number matters little.
 - **Which rules stay beside it:** all hard rules, and one soft rule, "a condition in the quote is missing". The other soft rules are not used then, because the model reads meaning better than they do.
-- **When it does not run:** all rules count again, and the page says so.
+- **When its files are missing:** a server with a key for the writing model does not start.
 
 | 23 December 2026, pairs put aside | Right sentences kept | Wrong sentences removed |
 |---|---|---|

@@ -24,7 +24,7 @@ from pydantic import BaseModel
 
 from stet.agent.investigate import Ended, investigate, needs_more
 from stet.agent.tools import Done, Tools
-from stet.answer.applies import question_date
+from stet.answer.applies import DOES_NOT_APPLY, question_date
 from stet.answer.check import Kept, check
 from stet.answer.draft import Draft
 from stet.answer.evidence import (
@@ -35,6 +35,7 @@ from stet.answer.evidence import (
     Source,
     full_title,
     gather,
+    look,
     quote,
 )
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
@@ -198,36 +199,53 @@ class Ask:
         try:
             evidence = gather(asked.session, self._search(asked.session(), question).kept, asked.on, today)
             answer, outcome = self._written(asked, evidence, FULL)
+            tools = Tools(asked.session, self._search, asked.on, today)
             if self._writer and self._investigations and needs_more(question, answer.state, answer.why):
                 until = started + STEPS_END
                 try:
                     evidence, answer, outcome = self._look_further(
-                        self._writer, asked, evidence, answer, outcome, until
+                        self._writer, tools, asked, evidence, answer, outcome, until
                     )
                 except psycopg.Error:
                     # The first answer is ready, so a fault while looking further must not take it away
                     log.exception("an investigation stopped")
                     answer.notes.append(ENDED["stopped"])
+            # Everything is read once more, because a document can move or change while the model works. A sentence
+            # about one document can name another one, so the same passages are not enough.
             with asked.session() as conn:
                 still = details(conn, evidence.passages)
-            if len(still) < len(evidence.passages):
-                # The rights of this person changed while the model was working, so nothing of the old answer is shown
+                same = look(conn, still, asked.on, today) == evidence
+                answer.trail = tools.trail(conn)
+            if not same:
+                # Then nothing is shown of the old answer or its steps
                 evidence = gather(asked.session, still, asked.on, today)
                 answer, outcome = self._unwritten(asked, evidence, "unusable"), "passages only"
-            if not on and answer.on == today and len(set(dates(question))) > 1:
+            named = set(dates(question))
+            if not on and answer.on == today and len(named) > 1:
                 answer.notes.append("The question names more than one date, so this answer is about today.")
+            elif not on and any(len(d) == 4 and int(d) > today.year for d in named):
+                # shortcut: a later year is often a goal and no day to ask about, ask the reader when that is measured
+                answer.notes.append(
+                    "The question names a later year. This answer is about today. Choose a day to see what applies then."
+                )
             answer.milliseconds = round((time.monotonic() - started) * 1000)
         finally:
             finish(self._pool, asked.question_id, outcome, round((time.monotonic() - started) * 1000))
         return answer
 
     def _look_further(
-        self, writer: Writer, asked: Asked, evidence: Evidence, first: Answer, outcome: str, until: float
+        self,
+        writer: Writer,
+        tools: Tools,
+        asked: Asked,
+        evidence: Evidence,
+        first: Answer,
+        outcome: str,
+        until: float,
     ) -> tuple[Evidence, Answer, str]:
         with asked.session() as conn:
             hits = details(conn, evidence.passages)
         # shortcut: the steps are not saved, so the same question costs them again, save them when many people ask the same
-        tools = Tools(asked.session, self._search, asked.on, asked.today)
         found = investigate(
             writer,
             tools,
@@ -249,8 +267,15 @@ class Ask:
             # The first answer stays when the second one says less
             if STATES.index(longer.state) <= STATES.index(first.state):
                 evidence, best, outcome = more, longer, its_outcome
-        # Read last, because a document can move while the model writes
-        best.trail = tools.trail()
+        # What is known against a sentence counts whichever answer won, also when the other side was too long to send
+        with asked.session() as conn:
+            hits = details(conn, list(dict.fromkeys(evidence.passages + more.passages + ids)))
+            wider = look(conn, hits, asked.on, asked.today)
+        if wider.sources[: len(evidence.sources)] == evidence.sources and all(
+            d in wider.disagreements for d in evidence.disagreements
+        ):
+            evidence = wider
+            best.sources, best.disagreements = wider.sources, _known(best, wider)
         if note := ENDED[found.ended]:
             best.notes.append(note)
         return evidence, best, outcome
@@ -275,13 +300,9 @@ class Ask:
         answer = Answer(on=asked.on, sources=sources, checked_on=asked.today, milliseconds=0, **found)
         if not answer.lines:
             answer.closest = self._closest(asked.question, sources)
-        shown = [q for line in answer.lines for q in line.quotes] + answer.closest
-        answer.disagreements = [
-            d
-            for d in evidence.disagreements
-            if any(_overlap(q, side) for q in shown for side in (d.one, d.other))
-        ]
-        if shown and all(ORDER.index(sources[q.source].status) > 1 for q in shown):
+        answer.disagreements = _known(answer, evidence)
+        shown = _shown(answer)
+        if shown and all(sources[q.source].status in DOES_NOT_APPLY for q in shown):
             answer.notes.append("Nothing that is quoted here applies on the day of the question.")
         return answer
 
@@ -337,8 +358,11 @@ class Ask:
             if not reason
         ]
         removed = Counter(r.reason for r in checked.removed) + Counter(filter(None, refused))
+        # What no longer applies, or does not yet, is no full answer, whatever the model says
+        applies = any(sources[q.source].status not in DOES_NOT_APPLY for line in lines for q in line.quotes)
         if lines:
-            state, why = ("answered" if draft.covers == "all" and not removed else "answered in part"), None
+            whole = draft.covers == "all" and applies and not removed
+            state, why = ("answered" if whole else "answered in part"), None
         elif removed:
             state, why = "passages only", "nothing passed the check"
         else:
@@ -382,6 +406,20 @@ class Ask:
             if n not in best or scores[i] > scores[best[n]]:
                 best[n] = i
         return [quote(sources, *spans[i]) for i in best.values()]
+
+
+def _shown(answer: Answer) -> list[Quote]:
+    return [q for line in answer.lines for q in line.quotes] + answer.closest
+
+
+def _known(answer: Answer, evidence: Evidence) -> list[Disagreement]:
+    """The known disagreements about a sentence that the reader sees."""
+    shown = _shown(answer)
+    return [
+        d
+        for d in evidence.disagreements
+        if any(_overlap(q, side) for q in shown for side in (d.one, d.other))
+    ]
 
 
 def _overlap(a: Quote, b: Quote) -> bool:

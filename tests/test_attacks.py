@@ -194,6 +194,58 @@ def test_a_document_that_moves_during_the_last_writing_is_not_in_the_steps_eithe
     assert "eagle" not in answer.model_dump_json().lower()
 
 
+class Moves(Model):
+    """A document moves away while the model writes."""
+
+    def __init__(self, owner, key, *statements, **more):
+        super().__init__(*statements, **more)
+        self.move = lambda: move(owner, key)
+
+    def write(self, *args, **more):
+        self.move()
+        return super().write(*args, **more)
+
+
+def test_a_document_that_is_only_named_as_the_replacement_can_move_too(ask, eagle, owner):
+    """The passage stays readable. Only the sentence about its standing names the other document."""
+    old = "ladder ladder ladder rule 0."
+    link(owner, "replaces", "eagle", "r0", "Steel plan height is 4 metres.")
+    draft = ("A ladder ladder ladder rule.", 1, "ladder ladder ladder rule")
+    before = ask("ladder", Model(draft))
+    assert "Eagle" in before.model_dump_json()
+    assert "eagle" not in {s.document for s in before.sources} and old in {s.text for s in before.sources}
+    owner.execute("DELETE FROM stet.answers")
+    after = ask("ladder", Moves(owner, "eagle", draft))
+    assert "eagle" not in after.model_dump_json().lower()
+    assert (after.state, after.lines) == ("passages only", [])
+
+
+@pytest.mark.parametrize("key", ["eagle", "hawk"])
+def test_the_steps_are_gone_when_any_document_that_they_found_has_moved(ask, eagle, owner, key):
+    """A count of links or a word of the search can come from a document that no step names."""
+    link(owner, "refers to", "eagle", "r0", "Steel plan height is 4 metres.")
+    link(owner, "refers to", "r0", "hawk", "ladder ladder ladder rule 0.")
+
+    def about(words):
+        def choose(prompt):
+            found = json.loads(prompt["result"])["found"]
+            return step("links", next(p["document"] for p in found if words in p["text"]))
+
+        return choose
+
+    def then_move(_):
+        move(owner, key)
+        return step("finish")
+
+    def steps(last):
+        return [step("search", text="ladder rule 0"), about("rule 0"), step("search", text="tall plan"), last]
+
+    stays = ask("ladder", Agent(steps=steps(step("finish"))))
+    assert [d.found for d in stays.trail][1] == "2 links"
+    answer = ask("ladder", Agent(steps=steps(then_move)))
+    assert (answer.trail, "tall plan" in answer.model_dump_json()) == ([], False)
+
+
 # Words that try to give orders
 ORDERS = [
     "'); DROP TABLE stet.documents; --",

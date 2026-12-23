@@ -74,6 +74,11 @@ def run(tools, action, document="", text="", place=0):
     return json.loads(result.reply)["found"] if result.reply.startswith("{") else result.reply
 
 
+def steps(tools):
+    with tools._session() as conn:
+        return tools.trail(conn)
+
+
 # The rule that decides
 @pytest.mark.parametrize(
     ("question", "state", "why", "more"),
@@ -189,7 +194,7 @@ def test_a_hidden_document_and_one_that_does_not_exist_give_the_same_reply(tools
     )
     replies = {run(kit, action, name) for name in (label, "D99", "height", "secret", "1", "")}
     assert replies == {"Nothing was found."}
-    assert not any("height" in done.asked for done in kit.trail())
+    assert steps(kit) == []
 
 
 @pytest.mark.parametrize(
@@ -238,7 +243,7 @@ def look(tools, agent, hits=(), **more):
 def test_it_ends_after_eight_steps_whatever_the_model_wants(tools):
     agent, kit = Agent(steps=[step("search", text=f"ladder {n}") for n in range(50)]), tools()
     found = look(kit, agent)
-    assert (found.ended, len(kit.trail()), len(agent.prompts)) == ("steps", MAX_STEPS, MAX_STEPS)
+    assert (found.ended, len(steps(kit)), len(agent.prompts)) == ("steps", MAX_STEPS, MAX_STEPS)
     assert [p["steps_left"] for p in agent.prompts] == [8, 7, 6, 5, 4, 3, 2, 1]
 
 
@@ -248,7 +253,7 @@ def test_the_same_step_again_is_counted_and_not_run(tools, monkeypatch):
     agent = Agent(steps=[step("search", text=t) for t in ("Ladder  limit", "ladder limit", "ladder limit ")])
     look(kit, agent)
     assert len(ran) == 1
-    assert [d.found for d in kit.trail()][1:] == ["nothing new, because this was already asked"] * 2
+    assert [d.found for d in steps(kit)][1:] == ["nothing new, because this was already asked"] * 2
 
 
 def test_it_ends_when_the_time_is_over(tools):
@@ -262,7 +267,7 @@ def test_it_ends_when_the_time_is_over(tools):
 def test_it_ends_when_the_model_does_not_reply(tools, problem, ended):
     kit = tools()
     found = look(kit, Agent(steps=[step("search", text="ladder")], problem=problem))
-    assert (found.ended, len(kit.trail())) == (ended, 1)
+    assert (found.ended, len(steps(kit))) == (ended, 1)
 
 
 def test_only_passages_that_were_really_shown_can_be_kept(tools):
@@ -328,6 +333,33 @@ def test_the_first_answer_stays_when_the_investigation_leads_to_less(ask, far):
     answer = ask("ladder", agent)
     assert answer.state == "answered in part"
     assert answer.trail
+
+
+def test_the_first_answer_stays_with_the_disagreement_that_the_investigation_found(ask, far, owner):
+    """The longer answer covers less, so the first one wins. The reader still has to see what speaks against it."""
+    here, there = "ladder ladder ladder rule 0.", "Steel plan height is 4 metres."
+    finding(owner, here, there)
+
+    def draft(prompt):
+        n = next(p["passage"] for p in prompt["passages"] if p["text"] == here)
+        return Model(("A ladder ladder ladder rule 0.", n, here))
+
+    class First(Agent):
+        def write(self, question_id, instructions, prompt, shape, bounds=None):
+            if shape is Draft and not self.prompts:
+                return draft(json.loads(prompt)).reply
+            return super().write(question_id, instructions, prompt, shape, bounds)
+
+    def keep_it(prompt):
+        [new] = [p for p in json.loads(prompt["result"])["found"] if p["text"] == there]
+        return step("finish", keep=[new["passage"]])
+
+    agent = First(steps=[step("search", text="steel plan"), keep_it])
+    answer = ask("does the ladder rule differ", agent)
+    assert (answer.state, len(answer.trail)) == ("answered", 1)
+    [quote], [known] = answer.lines[0].quotes, answer.disagreements
+    assert answer.sources[quote.source].text == here
+    assert {answer.sources[q.source].text for q in (known.one, known.other)} == {here, there}
 
 
 def test_an_investigation_that_ran_out_says_so(ask, far):

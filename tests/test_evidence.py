@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from stet.answer.ask import Ask
+from stet.answer.ask import INSTRUCTIONS, Ask
 from stet.answer.check import HARD
 from stet.answer.second import Judged, Judgement
 from stet.db.session import user_session
@@ -123,10 +123,35 @@ def test_the_model_gets_the_day_and_the_reasons(ask, ladder):
     assert sent["passages"][0]["why"].startswith("This applies from 1 January 2024")
 
 
+def test_the_writer_leaves_the_standing_of_a_source_to_the_page():
+    """No quote can prove a remark such as "it is not clear if this still applies", so the check removes the whole
+    sentence, with the fact in it."""
+    assert "Never write about the age, the status or the version of a source" in INSTRUCTIONS
+    for order in ("say that in the statement", "say that the document does not"):
+        assert order not in INSTRUCTIONS
+
+
 def test_a_question_with_two_dates_is_answered_for_today_and_says_so(ask, ladder):
     answer = ask("ladder limit on 1 March 2025 and on 1 March 2026")
     assert answer.on == TODAY
     assert answer.notes == ["The question names more than one date, so this answer is about today."]
+
+
+@pytest.mark.parametrize(
+    ("question", "on", "notes"),
+    [
+        ("ladder limit in 2027", None, 1),
+        ("ladder limit in 2027", date(2027, 7, 1), 0),
+        ("ladder limit in 2026", None, 0),
+        ("ladder limit in 2025", None, 0),
+    ],
+)
+def test_a_question_about_a_later_year_is_answered_for_today_and_says_so(ask, ladder, question, on, notes):
+    """A later year is often a goal, as in "zero by 2040", so it does not choose the day by itself."""
+    answer = ask(question, on=on)
+    assert len(answer.notes) == notes
+    if notes:
+        assert answer.on == TODAY and "later year" in answer.notes[0]
 
 
 def test_it_says_when_nothing_that_is_quoted_applies(ask, owner):
@@ -137,6 +162,8 @@ def test_it_says_when_nothing_that_is_quoted_applies(ask, owner):
     answer = ask("ladder ladder rule", Model(("A ladder ladder rule.", last, "A ladder ladder rule")))
     assert answer.lines[0].standing == "replaced"
     assert answer.notes == ["Nothing that is quoted here applies on the day of the question."]
+    # The model said that this covers everything
+    assert answer.state == "answered in part"
 
 
 @pytest.mark.parametrize(

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, Source } from "./types";
-import { cut, lead, message, onDay, proofs, removed, standing } from "./words";
+import { cut, flag, lead, message, onDay, proofs, removed, standing } from "./words";
 
 const none = { valid_from: null, valid_to: null, published_on: null, file_changed_on: null, publisher_note: null };
 const answer = (part: Partial<Answer>): Answer => ({
@@ -61,6 +61,20 @@ describe("the day of the answer", () => {
   it("is named when it is not today", () => {
     expect(onDay(answer({}))).toBe("today");
     expect(onDay(answer({ on: "2025-03-01" }))).toBe("on 1 March 2025");
+  });
+});
+
+describe("what the page says about a sentence whose source may not apply", () => {
+  const states = ["current", "unknown", "replaced", "draft", "not yet in force"] as const;
+  const sources = states.map((status) => ({ status })) as Source[];
+  const line = (...n: number[]) => ({ text: "", quotes: n.map(q), standing: states[Math.max(...n)]! });
+  it("covers every standing but current", () => {
+    expect(flag(line(0), answer({ sources }))).toBeNull();
+    expect(flag(line(1), answer({ sources }))).toBe("The document does not say if this still applies");
+    for (const n of [2, 3, 4]) expect(flag(line(n), answer({ sources }))).toBe("From a version that does not apply today");
+  });
+  it("says when only a part of the proof is old, and names the day", () => {
+    expect(flag(line(0, 2), answer({ sources, on: "2025-03-01" }))).toBe("Partly from a version that does not apply on 1 March 2025");
   });
 });
 

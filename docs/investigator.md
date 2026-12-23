@@ -10,7 +10,7 @@ It is off by default (`STET_INVESTIGATIONS`). It has to beat the simple path on 
 2. `needs_more` decides whether to look further. It says yes when the first answer does not cover the question, or when the question is about several documents ("which contracts", "what is the difference"). It is one short function, so it can be measured on its own.
 3. In each step the model gets the question, what it kept, and the last result. It replies with one step in a fixed format. Code runs the step.
 4. When it ends, the model has chosen passages and nothing else. **It never writes the answer.** The answer is written and checked in the same way as every other one.
-5. The second answer is shown only when it covers at least as much as the first.
+5. The second answer is shown only when it covers at least as much as the first. When the first one stays, it still gets every known disagreement that the investigation found about its sentences.
 
 ## The six tools
 
@@ -50,7 +50,9 @@ It ends in one of five ways: finished, steps, money, time or stopped. Every way 
 
 **A document cannot give it orders that matter.** A text can try to make the model search for something silly. The worst result is a wasted step. The tests in `tests/test_attacks.py` use a pretend model that obeys every such text.
 
-**What moves is gone.** When somebody loses a right while the model works, the passages are read again at the end. If one is missing, nothing of the written answer is shown.
+**What moves is gone.** At the end everything is read from the database once more: the passages, the reason beside each one, the known disagreements, and every passage that a step has read. If anything about the answer is different, the person gets the closest passages and nothing of the old answer. If anything that a step read is different, all steps are left out, because a count or a search word can give away a document that no step names.
+
+**The total time of a request is not hidden.** An answer that was thrown away still took its time, and a saved answer is faster than a new one. The person can measure both. This says that something changed, and not what.
 
 ## What the reader sees
 
