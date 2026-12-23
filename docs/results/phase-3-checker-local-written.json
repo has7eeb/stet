@@ -1,0 +1,45 @@
+{
+ "measured_at": "2026-12-23T13:46+00:00",
+ "commit": "5eb5540",
+ "claims": "written",
+ "second checker": "local",
+ "rules alone": {
+  "right sentences kept": "82 of 114",
+  "wrong sentences removed": "5 of 12",
+  "removed by kind of mistake": {
+   "partly": "5 of 12"
+  },
+  "why right sentences were removed": {
+   "a word in the quote is exchanged": 14,
+   "a condition in the quote is missing": 11,
+   "numbers are exchanged": 3,
+   "wider than the quote": 1,
+   "a conclusion that is not in the quote": 1,
+   "verdict not in the quote": 1,
+   "a 'not' in the quote is missing": 1
+  }
+ },
+ "second checker alone": {
+  "right sentences kept": "100 of 114",
+  "wrong sentences removed": "4 of 12",
+  "removed by kind of mistake": {
+   "partly": "4 of 12"
+  },
+  "why right sentences were removed": {
+   "a second check did not confirm it": 10,
+   "a condition in the quote is missing": 4
+  }
+ },
+ "both together": {
+  "right sentences kept": "99 of 114",
+  "wrong sentences removed": "4 of 12",
+  "removed by kind of mistake": {
+   "partly": "4 of 12"
+  },
+  "why right sentences were removed": {
+   "a second check did not confirm it": 10,
+   "a condition in the quote is missing": 4,
+   "verdict not in the quote": 1
+  }
+ }
+}

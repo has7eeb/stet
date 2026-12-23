@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-23T09:11+00:00",
- "commit": "83c8e48",
+ "measured_at": "2026-12-23T13:52+00:00",
+ "commit": "e7209c2",
  "claims": "claims-own tuning",
  "second checker": "local",
  "rules alone": {
@@ -24,9 +24,9 @@
  },
  "second checker alone": {
   "right sentences kept": "111 of 111",
-  "wrong sentences removed": "130 of 142",
+  "wrong sentences removed": "139 of 142",
   "removed by kind of mistake": {
-   "condition left out": "7 of 16",
+   "condition left out": "16 of 16",
    "limit turned round": "21 of 22",
    "negation": "15 of 15",
    "number changed": "10 of 10",

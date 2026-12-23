@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-23T08:13+00:00",
- "commit": "4359be9",
+ "measured_at": "2026-12-23T13:54+00:00",
+ "commit": "e7209c2",
  "claims": "claims-own-2 tuning",
  "right sentences kept": "69 of 71",
  "wrong sentences removed": "55 of 69",
