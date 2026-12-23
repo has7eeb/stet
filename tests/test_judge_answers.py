@@ -29,12 +29,15 @@ def folder(tmp_path, monkeypatch):
     return tmp_path
 
 
-def answers(folder, **more) -> Path:
+def answers(folder, refused={}, **more) -> Path:  # noqa: B006
     """A file as scripts/measure_answers.py writes it."""
     rows = [
-        Row.model_construct(id="A", path=path, claims=[claim(1)]).model_dump(mode="json", warnings=False)
+        Row(id="A", kind="k", path=path, state="answered", why=None, on="2026-12-22", claims=[claim(1)],
+            marks={"holds every fact": True}, removed={}, second_check="done", disagreements=[], notes=[],
+            investigation=None, steps=[], calls=1, micros=1, milliseconds=1, refused=refused.get(path, [])
+            ).model_dump(mode="json")
         for path in ("simple", "investigator")
-    ]
+    ]  # fmt: skip
     file = folder / "answers.json"
     file.write_text(json.dumps({"answers": rows, **more}), "utf-8")
     return file
@@ -100,7 +103,7 @@ def test_a_sentence_without_a_usable_mark_is_counted_apart_and_not_asked_again(c
 
 def test_the_file_of_answers_gives_the_sentences_of_each_path(tmp_path):
     file = answers(tmp_path)
-    assert script.sentences(file) == {"simple": [claim(1)], "investigator": [claim(1)]}
+    assert script.sentences(script.read(file)) == {"simple": [claim(1)], "investigator": [claim(1)]}
 
 
 @pytest.fixture
@@ -160,10 +163,27 @@ def test_a_batch_belongs_to_the_database_that_set_the_money_aside(clean, folder)
 def test_answers_of_a_run_that_did_not_end_are_not_marked(folder):
     file = answers(folder, **{"stopped early": "The model could not be used."})
     with pytest.raises(SystemExit, match="did not end"):
-        script.sentences(file)
+        script.read(file)
 
 
 def test_the_request_asks_for_the_normal_price(clean, pool, tmp_path):  # noqa: F811
     service = Service()
     judge.send(service, pool, [[claim(1)]], 1.0, tmp_path / "batch.json")
     assert service.sent[0]["params"]["inference_geo"] == "global"
+
+
+def test_removed_sentences_are_marked_as_well_and_a_question_needs_every_sentence(paid, folder):
+    """A sentence that the check removed and the judge calls right shows a check that is too strict."""
+    paid(Service(said("full", "partly", "full")))
+    file = answers(folder, {"simple": [claim(2)], "investigator": [claim(3)]})
+    script.main([str(file), "--spend", "0.1", "--save", str(folder / "marks-out.json")])
+    out = json.loads((folder / "marks-out.json").read_text("utf-8"))
+    assert set(out["paths"]) == {"simple", "investigator", "simple, removed by the second check", "investigator, removed by the second check"}  # fmt: skip
+    assert out["right answers with every sentence fully supported"] == {
+        "simple": "1 of 1", "investigator": "1 of 1", "only simple": [], "only investigator": []}  # fmt: skip
+
+
+def test_an_answer_with_one_weak_sentence_is_not_right(folder):
+    rows = script.read(answers(folder))
+    marks = {script.name(claim(1)): {"support": "partly", "why": ""}}
+    assert script.right(rows, marks)["simple"] == "0 of 1"

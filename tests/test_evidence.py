@@ -396,6 +396,17 @@ def test_the_reader_sees_what_the_second_check_read(ask, owner):
     assert shown == claim.sources[0][1] == "Ladder parking is free. Ladder parking is outdoors."
 
 
+@pytest.mark.parametrize("said", ["null", "[]", '["", ""]'])
+def test_a_saved_answer_without_a_judgement_for_each_sentence_is_not_shown(ask, owner, said):
+    """Found by review: a record without judgements passed as one in which nothing was removed."""
+    second = Second("")
+    draft = Model(GOOD)
+    assert ask(INVOICE, draft, second=second).lines
+    owner.execute("UPDATE stet.answers SET reply = jsonb_set(reply, '{judged}', %s::jsonb)", (said,))
+    answer = ask(INVOICE, draft, second=second)
+    assert (answer.lines, answer.why) == ([], "not checked")
+
+
 def test_a_saved_answer_keeps_what_the_second_check_said(ask):
     said = "a second check found another subject"
     second, model = Second("", said), Model(GOOD, ("We have standard terms of 60 days.", 1, "Our standard terms are 60 days"))  # fmt: skip

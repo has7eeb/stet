@@ -19,9 +19,9 @@ import anthropic
 import psycopg
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
-from pydantic import TypeAdapter
 
 from stet.answer.second import Claim
+from stet.evaluate.answers import Row
 from stet.evaluate.judge import INSTRUCTIONS, MODEL, aside, fetch, groups, send
 from stet.evaluate.local import limits, without_daily_limit
 from stet.evaluate.results import ROOT, destination, write
@@ -30,7 +30,6 @@ from stet.settings import settings
 
 FOLDER = ROOT / "cache/judged"
 SUPPORT = ("full", "partly", "none")
-CLAIMS = TypeAdapter(list[Claim])
 
 
 def name(claim: Claim) -> str:
@@ -43,13 +42,35 @@ def saved() -> dict[str, dict]:
     return json.loads(file.read_text("utf-8")) if file.exists() else {}
 
 
-def sentences(file: Path) -> dict[str, list[Claim]]:
-    held, out = json.loads(file.read_text("utf-8")), {}
+def read(file: Path) -> list[Row]:
+    held = json.loads(file.read_text("utf-8"))
     if why := held.get("stopped early"):
         raise SystemExit(f"The run in {file.name} did not end: {why} Marks for a part of it would mislead.")
-    for row in held["answers"]:
-        out.setdefault(row["path"], []).extend(CLAIMS.validate_python(row["claims"]))
+    return [Row.model_validate(r) for r in held["answers"]]
+
+
+def sentences(rows: list[Row]) -> dict[str, list[Claim]]:
+    """The sentences that each path shows, and the ones that the second check removed."""
+    out = {}
+    for of, more in (("claims", ""), ("refused", ", removed by the second check")):
+        for row in rows:
+            if claims := getattr(row, of):
+                out.setdefault(row.path + more, []).extend(claims)
     return out
+
+
+def right(rows: list[Row], marks: dict[str, dict]) -> dict:
+    """An answer is right when the question file finds nothing wrong and the judge supports every sentence."""
+    good: dict[str, set[str]] = {}
+    all_of = Counter(r.path for r in rows)
+    for r in rows:
+        supported = all(marks.get(name(c), {}).get("support") == "full" for c in r.claims)
+        good.setdefault(r.path, set()).update([r.id] if r.good and supported else [])
+    of: dict = {path: f"{len(good[path])} of {n}" for path, n in all_of.items()}
+    if len(good) == 2:
+        for path, other in (("simple", "investigator"), ("investigator", "simple")):
+            of[f"only {path}"] = sorted(good[path] - good[other])
+    return of
 
 
 def batch_of(owner: Connection) -> Path:
@@ -124,7 +145,8 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--save")
     args = parser.parse_args(argv)
-    of, marks = sentences(args.file), saved()
+    rows = read(args.file)
+    of, marks = sentences(rows), saved()
     todo = [c for c in dict.fromkeys(c for claims in of.values() for c in claims) if name(c) not in marks]
     if args.dry_run:
         most = {"sentences to mark": len(todo), "requests": len(groups(todo)), "highest cost in dollars": round(cost(todo) / MICROS, 4)}  # fmt: skip
@@ -146,7 +168,11 @@ def main(argv: list[str] | None = None) -> None:
             with without_daily_limit(owner):
                 marks, why = mark(client, pool, owner, todo, args.spend or 0, marks)
     each = {path: [{"sentence": c.sentence, **marks.get(name(c), {})} for c in claims] for path, claims in of.items()}  # fmt: skip
-    found = {"judge": MODEL, "paths": report(of, marks)} | ({"stopped early": why} if why else {})
+    found = {
+        "judge": MODEL,
+        "right answers with every sentence fully supported": right(rows, marks),
+        "paths": report(of, marks),
+    } | ({"stopped early": why} if why else {})
     write(found | {"each sentence": each}, to)
 
 

@@ -66,12 +66,22 @@ def own(path: Path, part: str) -> list[Case]:
     ]
 
 
+# What the marks say about a sentence. "none" is the name of no fault here, and of no support in the files.
+MARKS = {"full": "none", "none": "no support"}
+
+
+def fault(claim: Claim) -> str:
+    if claim.supported:
+        return "none"
+    return claim.fault if claim.fault != "none" else "not supported"
+
+
 def written(path: Path) -> list[Case]:
     told = json.loads(path.read_text("utf-8"))
     return [
         Case(
             c["id"],
-            {"full": "none"}.get(c["mark"], c["mark"]),
+            MARKS.get(c["mark"], c["mark"]),
             c["sentence"],
             tuple((words, tuple(told["sources"][key])) for key, words in c["quotes"]),
         )
@@ -105,7 +115,7 @@ def practice(path: Path) -> list[Case]:
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
     with psycopg.connect(url.get_secret_value()) as owner:
         sources = passages(owner, claims)
-    return [Case(c.id, c.fault, c.claim, ((c.proof.words, sources[c.id]),)) for c in claims]
+    return [Case(c.id, fault(c), c.claim, ((c.proof.words, sources[c.id]),)) for c in claims]
 
 
 def left_out(path: Path) -> tuple[list[Case], list[dict]]:
@@ -113,7 +123,7 @@ def left_out(path: Path) -> tuple[list[Case], list[dict]]:
     cases = [
         Case(
             c["id"],
-            {"full": "none"}.get(c["mark"], c["mark"]),
+            MARKS.get(c["mark"], c["mark"]),
             c["sentence"],
             ((c["quote"], (f"{c['title']} {c['version']} {c['heading']}", c["passage"])),),
         )

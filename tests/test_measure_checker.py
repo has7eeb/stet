@@ -7,6 +7,7 @@ import yaml
 
 from stet.answer import second
 from stet.answer.second import Judged, Judgement
+from stet.evaluate.questions import Claim, Right
 from stet.ingest.load import load
 from stet.ingest.model import Block, Document, Version
 from test_search import Fake
@@ -118,3 +119,20 @@ def test_a_missing_limit_beside_the_sentence_never_counts_as_removed(
     assert beside["removed, or the missing limit stands beside it"] == "2 of 3"
     assert beside["each sentence that leaves a limit out"]["not shown"] == 1
     assert beside["lines beside right sentences"] == 2
+
+
+def test_a_sentence_without_support_is_a_fault_and_not_a_right_one(tmp_path):
+    """Found by review: the word "none" means "no support" for one reader and "no fault" for the other."""
+    told = {"sources": {"a": ["Title", "Text."]}, "claims": [
+        {"id": str(n), "mark": mark, "sentence": "Text.", "quotes": [["a", "Text."]]}
+        for n, mark in enumerate(("full", "partly", "none"))]}  # fmt: skip
+    file = tmp_path / "written.json"
+    file.write_text(json.dumps(told), "utf-8")
+    assert [c.fault for c in script.written(file)] == ["none", "partly", "no support"]
+
+
+def test_the_file_says_whether_a_claim_is_right_and_not_the_name_of_its_fault():
+    right = Right("d", "v", "x")
+    names = [("none", True), ("wrong number", False), ("none", False), ("wrong number", True)]
+    claims = [Claim(id="1", proof=right, claim="x", supported=s, fault=f) for f, s in names]
+    assert [script.fault(c) for c in claims] == ["none", "wrong number", "not supported", "none"]

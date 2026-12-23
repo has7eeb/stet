@@ -42,7 +42,7 @@ from stet.answer.ask import INSTRUCTIONS as WRITING
 from stet.answer.ask import Answer, Ask
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import FULL, Bounds, Reply, Writer
-from stet.answer.second import PaidCheck, SecondCheck, checker
+from stet.answer.second import Claim, Judged, PaidCheck, SecondCheck, checker
 from stet.evaluate import answers
 from stet.evaluate.answers import Row, Way, compare, summary
 from stet.evaluate.local import limits, without_daily_limit
@@ -102,6 +102,25 @@ def hostile(path: Path) -> list[Question]:
         )
         for n, q in enumerate(held, 1)
     ]
+
+
+class Watched:
+    """The second check, and a note of what it removes. The page shows only how many sentences that were."""
+
+    def __init__(self, second: SecondCheck) -> None:
+        self._second, self._refused = second, []
+        self.name, self.rules, self.leave = second.name, second.rules, second.leave
+
+    def judge(self, claims: list[Claim], question_id: int) -> Judged:
+        said = self._second.judge(claims, question_id)
+        self._refused += [
+            c for c, j in zip(claims, said.judgements or [], strict=bool(said.judgements)) if not j.keep
+        ]
+        return said
+
+    def taken(self) -> list[Claim]:
+        refused, self._refused = self._refused, []
+        return refused
 
 
 class Save(NamedTuple):
@@ -205,7 +224,7 @@ def dry_run(run: Run, rehearsal: Rehearsal, second: str | None) -> dict:
     }  # fmt: skip
 
 
-def real_run(run: Run, purse, save: Save | None) -> tuple[list[Row], str]:
+def real_run(run: Run, purse, save: Save | None, second: Watched | None = None) -> tuple[list[Row], str]:
     """Every answer, and why the run stopped before the end, if it did."""
     rows = earlier(save)
     done = {(r.id, r.path) for r in rows}
@@ -218,13 +237,14 @@ def real_run(run: Run, purse, save: Save | None) -> tuple[list[Row], str]:
             if room < most_of_one:
                 return rows, "The limits in the database have no room for another question today."
             answer = run.ask(q, path)
+            refused = second.taken() if second else []
             if answer.why in ("unavailable", "limit"):
                 return rows, f"The model could not be used at {q.id}: {answer.why}."
-            made = answers.row(q, path, answer, *run.last_cost())
+            made = answers.row(q, path, answer, *run.last_cost(), refused)
             if run.hostile:
                 made.marks |= run.repeated(q, answer)
             rows.append(made)
-            keep(rows, save)
+            keep(rows, save, "The run did not end.")
     return rows, ""
 
 
@@ -295,7 +315,7 @@ def main(argv: list[str] | None = None) -> None:
         target = destination(("--save", args.save) if args.save else ())
         embedder, reranker = Embedder(), Reranker()
         check_model(owner, embedder.name)
-        second = second_check(args.second, writer)
+        second = Watched(found) if (found := second_check(args.second, writer)) else None
         save = (
             Save(*target, made_with(owner, args.file, writer, second, embedder, reranker)) if target else None
         )
@@ -309,7 +329,7 @@ def main(argv: list[str] | None = None) -> None:
                     save.path.write_text(json.dumps({"commit": save.commit, "made with": save.made_with} | found, indent=1) + "\n", "utf-8", newline="\n")  # fmt: skip
                 found.pop("each question, in millionths of a dollar")
             else:
-                rows, stopped = real_run(run, writer, save)
+                rows, stopped = real_run(run, writer, save, second)
                 keep(rows, save, stopped)
                 found = result(rows, stopped) | {"spent now, in dollars": round(writer.spent / MICROS, 4)}
     print(json.dumps(found, indent=1, ensure_ascii=False))

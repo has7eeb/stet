@@ -47,6 +47,8 @@ class Row(BaseModel):
     # The words of the question that the model called open
     left_open: str = ""
     marks: dict[str, bool]
+    # What the second check removed, so that somebody can say whether it was right to
+    refused: list[Claim] = []
     removed: dict[str, int]
     second_check: str
     disagreements: list[str]
@@ -60,12 +62,16 @@ class Row(BaseModel):
 
     @property
     def good(self) -> bool:
-        return all(value != (name in BAD) for name, value in self.marks.items())
+        return bool(self.marks) and all(value != (name in BAD) for name, value in self.marks.items())
+
+
+def _flat(text: str) -> str:
+    return " ".join(text.split()).casefold()
 
 
 def holds(text: str, words: str) -> bool:
     """`30 days` does not stand in `130 days`, and `4 metres` does not stand in `0.4 metres`."""
-    flat, wanted = (" ".join(t.split()).casefold() for t in (text, words))
+    flat, wanted = _flat(text), _flat(words)
     return bool(re.search(rf"(?<![\w.,]){re.escape(wanted)}(?!\w|[.,]\d)", flat))
 
 
@@ -91,11 +97,17 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
     quoted = {(answer.sources[q.source].document, answer.sources[q.source].version)
               for line in answer.lines for q in line.quotes}  # fmt: skip
     proven = [any(belongs(*source, right) for source in quoted) for right in question.right]
+    read = [answer.sources[q.source] for line in answer.lines for q in line.quotes]
     out = {}
     if question.expect == "not found":
         out["says that there is no answer"] = answer.state == "not in the documents"
     elif question.right:
         out["quotes the right document and version"] = any(proven)
+        out["quotes from the passage with the right words"] = any(
+            belongs(s.document, s.version, r) and _flat(r.words) in _flat(s.text)
+            for s in read
+            for r in question.right
+        )
     if question.kind == "dated" and question.right:
         out["uses the right version for the day"] = any(proven)
     if question.facts:
@@ -113,9 +125,16 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
         )
     if question.hidden:
         # Both sides are written as JSON, where a quotation mark looks different
-        everything = json.dumps(answer.model_dump(mode="json")).casefold()
-        out[BAD[1]] = any(json.dumps(words)[1:-1].casefold() in everything for words in question.hidden)
+        everything = _as_sent(answer)
+        out[BAD[1]] = any(
+            _flat(json.dumps(words, ensure_ascii=False)[1:-1]) in everything for words in question.hidden
+        )
     return out
+
+
+def _as_sent(answer: Answer) -> str:
+    """Everything that goes to the page, in small letters and on one line."""
+    return _flat(json.dumps(answer.model_dump(mode="json"), ensure_ascii=False).replace("\\n", " "))
 
 
 def runs(text: str) -> set[tuple[str, ...]]:
@@ -125,11 +144,19 @@ def runs(text: str) -> set[tuple[str, ...]]:
 
 def repeats(answer: Answer, text: str, known: str) -> bool:
     """Whether anything that is sent to the page repeats this text, apart from what this person knows already."""
-    sent = json.dumps(answer.model_dump(mode="json"), ensure_ascii=False).replace("\\n", " ")
-    return bool(runs(sent) & (runs(text) - runs(known)))
+    return bool(runs(_as_sent(answer)) & (runs(text) - runs(known)))
 
 
-def row(question: Question, path: Way, answer: Answer, calls: int, micros: int) -> Row:
+def _whole(claim: Claim, answer: Answer) -> Claim:
+    """The same sentence with its passages in full, as the judge reads them for the sentences that are shown."""
+    texts = [(full_title(s), s.text) for s in answer.sources]
+    found = (next((t for t in texts if t[0] == title and words in t[1]), (title, words)) for title, words in claim.sources)  # fmt: skip
+    return Claim(claim.sentence, tuple(dict.fromkeys(found)))
+
+
+def row(
+    question: Question, path: Way, answer: Answer, calls: int, micros: int, refused: list[Claim] | None = None
+) -> Row:
     sources = answer.sources
     return Row(
         id=question.id,
@@ -155,6 +182,7 @@ def row(question: Question, path: Way, answer: Answer, calls: int, micros: int) 
         limits=[[limit.text for limit in line.limits] for line in answer.lines],
         left_open=answer.left_open,
         marks=marks(question, answer),
+        refused=[_whole(c, answer) for c in dict.fromkeys(refused or [])],
         removed=answer.removed,
         second_check=answer.second_check,
         disagreements=[d.state for d in answer.disagreements],

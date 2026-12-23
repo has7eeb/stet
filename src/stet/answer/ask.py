@@ -377,7 +377,7 @@ class Ask:
         texts = [(full_title(s), s.text) for s in sources]
         checked = check(draft, texts, self._second.rules if self._second else None)
         judged = saved.judged if saved else self._judged(asked, checked.kept, sources)
-        if self._second and checked.kept and judged is None:
+        if self._second and len(judged or []) != len(checked.kept):
             return {"state": "passages only", "why": "not checked"}
         # It can only remove, and it is asked only about what the rules let through
         refused = judged or [""] * len(checked.kept)
