@@ -4,13 +4,13 @@
 
 Four ways are compared on questions that need several documents:
   search        passages by meaning, as the live search does it
-  typed links   the search, plus the best passage of each document that is linked to the first ones found
+  typed links   the search, plus the best passage of each document that the live graph links to the first ones found
   names         the search, plus a walk over a graph of passages and the names and codes that they share
   model graph   the same walk over names and relations that a paid model took out of each document. It only runs when
                 scripts/extract_graph.py has made its file
 
-The graph is built from what the person may read and nothing else, so this experiment cannot show hidden documents.
-It is not part of the live server.
+Every graph holds only what the person may read, so this experiment cannot show hidden documents. It is not part of the
+live server. Run `python -m stet.graph.build bids` first.
 """
 
 import json
@@ -25,14 +25,26 @@ import psycopg
 from stet.evaluate.questions import Question, read_questions
 from stet.evaluate.results import ROOT, destination, write
 from stet.evaluate.run import answer_key, readable
-from stet.graph.compare import always_capital
-from stet.graph.links import Text, codes, links
+from stet.graph.compare import Words
+from stet.graph.links import codes
 from stet.models.local import Embedder, Floats
 from stet.search.merge import merge
 from stet.settings import settings
 
 DOCUMENTS = ROOT / "data/questions/graph-documents.txt"
 EXTRACTED = ROOT / "cache/graph-extraction.json"
+PASSAGES = """
+SELECT p.id, v.document_id, p.body, p.embedding::text, d.key FROM stet.passages p
+JOIN stet.document_versions v ON v.id = p.version_id JOIN stet.documents d ON d.id = v.document_id
+WHERE d.key = ANY(%(keys)s) AND p.access_group_id = ANY(%(groups)s) ORDER BY p.id
+"""
+# The links of the live server, as this person sees them: both documents and the proof can be opened
+LINKS = """
+SELECT DISTINCT k.from_document, k.to_document FROM stet.links k JOIN stet.passages p ON p.id = k.passage_id
+JOIN stet.documents a ON a.id = k.from_document JOIN stet.documents b ON b.id = k.to_document
+WHERE a.key = ANY(%(keys)s) AND b.key = ANY(%(keys)s) AND a.access_group_id = ANY(%(groups)s)
+  AND b.access_group_id = ANY(%(groups)s) AND p.access_group_id = ANY(%(groups)s)
+"""
 WORD = re.compile(r"[^\W\d_]{3,}")
 FIRST, SEEDS, STAY = (8, 12), 10, 0.5
 
@@ -61,28 +73,28 @@ def shared(names: list[set[str]]) -> Floats:
 class Corpus:
     """The passages of the 100 documents that one person may read."""
 
-    def __init__(self, rows: list[tuple], extracted: dict[str, list[str]] | None) -> None:
+    def __init__(
+        self, rows: list[tuple], linked: list[tuple[int, int]], extracted: dict[str, list[str]] | None
+    ) -> None:
         self.ids, self.documents = [r[0] for r in rows], [r[1] for r in rows]
-        self.vectors = np.stack([np.array(json.loads(r[4]), dtype=np.float32) for r in rows])
-        self.place = {p: n for n, p in enumerate(self.ids)}
-        start = time.perf_counter()
-        texts = [Text(r[0], r[1], r[2], r[3]) for r in rows]
+        self.vectors = np.stack([np.array(json.loads(r[3]), dtype=np.float32) for r in rows])
         self.near: dict[int, set[int]] = defaultdict(set)
-        for k in links(texts):
-            self.near[k.from_document].add(k.to_document)
-            self.near[k.to_document].add(k.from_document)
-        capital = always_capital([r[3] for r in rows])
+        for one, other in linked:
+            self.near[one].add(other)
+            self.near[other].add(one)
+        start = time.perf_counter()
+        words = Words(r[2] for r in rows)
+        capital = words.always_capital(words)
         self.names = shared(
             [
-                {c for c, _, _ in codes(t.body)} | ({w.lower() for w in WORD.findall(t.body)} & capital)
-                for t in texts
+                {c for c, _, _ in codes(r[2])} | ({w.lower() for w in WORD.findall(r[2])} & capital)
+                for r in rows
             ]
         )
         self.seconds = time.perf_counter() - start
         self.model = None
         if extracted:
-            low = {str(r[0]): r[3].lower() for r in rows}
-            self.model = shared([{n for n in extracted.get(r[5], []) if n in low[str(r[0])]} for r in rows])
+            self.model = shared([{n for n in extracted.get(r[4], []) if n in r[2].lower()} for r in rows])
 
     def ranks(self, question: Floats) -> dict[str, list[int]]:
         score = self.vectors @ question
@@ -112,13 +124,9 @@ def measure(owner: psycopg.Connection, questions: list[Question], embedder: Embe
     whole, parts, needed, took = defaultdict(Counter), defaultdict(Counter), Counter(), []
     for q in questions:
         if q.who not in people:
-            rows = owner.execute(
-                "SELECT p.id, d.id, d.title, p.body, p.embedding::text, d.key FROM stet.passages p"
-                " JOIN stet.document_versions v ON v.id = p.version_id JOIN stet.documents d ON d.id = v.document_id"
-                " WHERE d.key = ANY(%s) AND p.access_group_id = ANY(%s) ORDER BY p.id",
-                (keys, list(readable(owner, q.who))),
-            ).fetchall()
-            people[q.who] = Corpus(rows, extracted)
+            who = {"keys": keys, "groups": list(readable(owner, q.who))}
+            rows = owner.execute(PASSAGES, who).fetchall()
+            people[q.who] = Corpus(rows, owner.execute(LINKS, who).fetchall(), extracted)
         vector, start = embedder.question(q.ask), time.perf_counter()
         ranks = people[q.who].ranks(vector)
         took.append(time.perf_counter() - start)
