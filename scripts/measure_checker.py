@@ -7,8 +7,8 @@ The files claims-own.yaml and claims-own-2.yaml hold their own sources and need 
 in two by a fingerprint of their text, so nobody can choose which ones are easy: "tuning" was used to improve the
 rules and "aside" was not.
 
-With --second the rules, the second checker and both together are reported on the same claims. "paid" is the paid one
-and needs a key and --spend DOLLARS. With --dry-run it only prints how many calls it would make and what they could
+With --second the rules, the second checker and both together are reported on the same claims. "local" is the open
+model on this computer, together with the rules that count beside it. "paid" is the paid one and needs a key and --spend DOLLARS. With --dry-run it only prints how many calls it would make and what they could
 cost. Any other checker is named as "package.module:Class", and that class has to fit `SecondCheck`.
 """
 
@@ -26,11 +26,12 @@ from psycopg_pool import ConnectionPool
 from stet.answer.check import check, locate
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import finish
-from stet.answer.second import Claim, PaidCheck, SecondCheck
-from stet.answer.sentences import in_full, whole_sentence
+from stet.answer.second import Claim, LocalCheck, PaidCheck, SecondCheck
+from stet.answer.sentences import in_context, whole_sentence
 from stet.evaluate.questions import QuestionError, read_claims, resolve
 from stet.evaluate.results import destination, write
 from stet.evaluate.spend import DryRun, paid
+from stet.models.local import Entailment
 from stet.settings import settings
 
 IN_ONE_CALL = 4
@@ -82,12 +83,12 @@ def practice(path: Path) -> list[Case]:
     return [Case(c.id, c.fault, c.claim, c.proof.words, sources[c.id]) for c in claims]
 
 
-def by_rules(cases: list[Case]) -> list[str]:
-    """Why the rules remove each claim. Nothing means that they keep it."""
+def by_rules(cases: list[Case], only: frozenset[str] | None = None) -> list[str]:
+    """Why the rules, or some of them, remove each claim. Nothing means that they keep it."""
     out = []
     for c in cases:
         statement = Statement(text=c.claim, quotes=[Quote(passage=1, words=c.words)])
-        removed = check(Draft(covers="all", statements=[statement]), [c.source]).removed
+        removed = check(Draft(covers="all", statements=[statement]), [c.source], only).removed
         out.append(removed[0].reason if removed else "")
     return out
 
@@ -114,7 +115,7 @@ def by_second(cases: list[Case], second: SecondCheck, start=lambda: 0, done=lamb
             title, body = c.source
             if not (found := locate(body, c.words)):
                 raise SystemExit(f"{c.id}: the words of the proof are not in the source")
-            claims.append(Claim(c.claim, ((title, in_full(body, *whole_sentence(body, *found))),)))
+            claims.append(Claim(c.claim, ((title, in_context(body, *whole_sentence(body, *found))),)))
         question = start()
         judged = second.judge(claims, question).judgements
         done(question)
@@ -167,7 +168,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("file", type=Path)
     parser.add_argument("part", nargs="?", choices=["tuning", "aside"])
     parser.add_argument("--list", action="store_true", help="print each claim that was judged wrongly")
-    parser.add_argument("--second", metavar="paid|MODULE:CLASS")
+    parser.add_argument("--second", metavar="local|paid|MODULE:CLASS")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--spend", type=float, metavar="DOLLARS")
     parser.add_argument("--save")
@@ -184,9 +185,13 @@ def main(argv: list[str] | None = None) -> None:
     if args.second:
         if args.second == "paid":
             second, about = with_paid(cases, args.spend)
+            beside = rules
         else:
-            second, about = by_second(cases, pkgutil.resolve_name(args.second)()), {}
-        both = [a or b for a, b in zip(rules, second, strict=True)]
+            named = args.second != "local"
+            checker = pkgutil.resolve_name(args.second)() if named else LocalCheck(Entailment())
+            second, about = by_second(cases, checker), {}
+            beside = by_rules(cases, checker.rules)
+        both = [a or b for a, b in zip(beside, second, strict=True)]
         ways = {"rules alone": rules, "second checker alone": second, "both together": both}
         result = {
             **name,

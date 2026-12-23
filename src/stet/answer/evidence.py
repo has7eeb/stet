@@ -10,7 +10,7 @@ from typing import Literal
 from psycopg import Connection
 from pydantic import BaseModel
 
-from stet.answer.applies import Pair, bring_applicable, disagreements, standing, why
+from stet.answer.applies import bring_applicable, disagreements, standing, why
 from stet.answer.sentences import lead_in
 from stet.dates import Status
 from stet.search.find import Hit
@@ -91,11 +91,6 @@ def full_title(source: Source) -> str:
     return f"{source.title} {source.version} {source.heading}"
 
 
-def known_pairs(conn: Connection, hits: list[Hit], on: date, today: date) -> list[Pair]:
-    # The one place that calls `disagreements`. With its new form this line becomes (conn, hits, on, today).
-    return disagreements(conn, hits)
-
-
 def quote(sources: list[Source], n: int, start: int, end: int) -> Quote:
     return Quote(source=n, start=start, end=end, lead=lead_in(sources[n].text, start))
 
@@ -103,7 +98,7 @@ def quote(sources: list[Source], n: int, start: int, end: int) -> Quote:
 def differences(conn: Connection, hits: list[Hit], on: date, today: date) -> list[Disagreement]:
     sources, place = [show(h, on, today) for h in hits], {h.passage_id: n for n, h in enumerate(hits)}
     found = []
-    for pair in known_pairs(conn, hits, on, today):
+    for pair in disagreements(conn, hits, on, today):
         sides = (
             (pair.one_passage, pair.one_starts, pair.one_ends),
             (pair.other_passage, pair.other_starts, pair.other_ends),

@@ -1,14 +1,16 @@
 """A second check, for what the plain rules cannot see: a conclusion that does not follow, or another subject.
 
 It gets only the sentences that passed the rules, and it can only remove. It cannot add a sentence, change one, or
-bring one back. It is off until it has been measured (STET_SECOND_CHECK). Any checker that fits `SecondCheck` can
-take the place, whether it runs on this computer or is paid for.
+bring one back. There are two: an open model on our own server, which is free, and one more call to the paid model.
+The local one reads the meaning better than most of the soft rules, so it takes their place (`rules`). The hard rules
+always count. STET_SECOND_CHECK chooses one or none.
 """
 
 import json
 from importlib.resources import files
 from typing import Literal, NamedTuple, Protocol
 
+from stet.answer.check import HARD
 from stet.answer.draft import Part
 from stet.answer.gateway import Bounds, Writer
 
@@ -26,7 +28,7 @@ NOT_CONFIRMED = "a second check did not confirm it"
 
 class Claim(NamedTuple):
     sentence: str
-    # The title of each document and the whole sentence that was quoted from it
+    # The title of each document and the whole sentence that was quoted from it, with the two before it
     sources: tuple[tuple[str, str], ...]
 
 
@@ -43,6 +45,8 @@ class Judged(NamedTuple):
 
 class SecondCheck(Protocol):
     name: str
+    # The rules that still count beside this checker. None means all of them.
+    rules: frozenset[str] | None
 
     def judge(self, claims: list[Claim], question_id: int) -> Judged: ...
 
@@ -71,6 +75,8 @@ def prompt(claims: list[Claim]) -> str:
 class PaidCheck:
     """One call for all sentences of an answer, under the same limits as every other call."""
 
+    rules: frozenset[str] | None = None
+
     def __init__(self, writer: Writer) -> None:
         self._writer, self.name = writer, writer.name
 
@@ -91,3 +97,33 @@ class PaidCheck:
         if problems == {"none"}:
             return Judgement(True)
         return Judgement(False, next((REASONS[p] for p in REASONS if p in problems), NOT_CONFIRMED))
+
+
+class Meaning(Protocol):
+    name: str
+
+    def proves(self, pairs: list[tuple[str, str]]) -> list[float]: ...
+
+
+class LocalCheck:
+    """An open model on our own server. No text leaves it and no answer costs more."""
+
+    # The one soft rule that finds what this model misses: a condition that was left out
+    rules: frozenset[str] | None = HARD | {"a condition in the quote is missing"}
+    # The highest limit that kept nine of ten right sentences in each set that was used for tuning
+    LIMIT = 0.8
+
+    def __init__(self, model: Meaning) -> None:
+        self._model, self.name = model, f"{model.name} {self.LIMIT}"
+
+    def judge(self, claims: list[Claim], question_id: int) -> Judged:
+        if not claims:
+            return Judged([], 0)
+        pairs = [
+            (" ".join(f"{title.replace(' > ', ', ')}. {text}" for title, text in c.sources), c.sentence)
+            for c in claims
+        ]
+        sure = self._model.proves(pairs)
+        return Judged(
+            [Judgement(True) if s >= self.LIMIT else Judgement(False, NOT_CONFIRMED) for s in sure], 0
+        )

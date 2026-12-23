@@ -16,7 +16,7 @@ OWN = str(ROOT / "data/questions/claims-own.yaml")
 class Strict:
     """Stands in for a second checker that removes every sentence with "all" in it."""
 
-    name = "strict"
+    name, rules = "strict", None
 
     def judge(self, claims, question_id):
         return Judged([Judgement(" all " not in c.sentence, "it says all") for c in claims], 0)

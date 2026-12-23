@@ -37,7 +37,7 @@ from stet.answer.evidence import (
 )
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
-from stet.answer.sentences import in_full, sentences
+from stet.answer.sentences import in_context, sentences
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
@@ -298,8 +298,13 @@ class Ask:
     def _checked(self, asked: Asked, evidence: Evidence, draft: Draft, saved: Saved | None, key: str) -> dict:
         """The parts of the answer that come from the draft, after both checks."""
         sources = evidence.sources
-        checked = check(draft, [(full_title(s), s.text) for s in sources])
+        texts = [(full_title(s), s.text) for s in sources]
+        checked = check(draft, texts, self._second.rules if self._second else None)
         judged = saved.judged if saved else self._judged(asked, checked.kept, sources)
+        missed = bool(self._second and checked.kept and judged is None)
+        if missed:
+            # Without the second check every rule counts
+            checked = check(draft, texts)
         # It can only remove, and it is asked only about what the rules let through
         refused = {} if judged is None else {k.text: judged.get(k.text, NOT_CONFIRMED) for k in checked.kept}
         lines = [
@@ -318,7 +323,6 @@ class Ask:
             state, why = "passages only", "nothing passed the check"
         else:
             state, why = "not in the documents", None
-        missed = bool(self._second and checked.kept and judged is None)
         # An answer without its second check is not saved, so the next person gets another try
         if lines and not saved and not missed:
             record = Jsonb(Saved(draft=draft, judged=judged).model_dump())
@@ -339,7 +343,7 @@ class Ask:
         claims = [
             Claim(
                 k.text,
-                tuple((full_title(sources[s]), in_full(sources[s].text, a, b)) for s, a, b in k.quotes),
+                tuple((full_title(sources[s]), in_context(sources[s].text, a, b)) for s, a, b in k.quotes),
             )
             for k in kept
         ]

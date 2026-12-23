@@ -10,10 +10,10 @@ from psycopg_pool import ConnectionPool
 
 from stet.answer.ask import Ask
 from stet.answer.gateway import Claude
-from stet.answer.second import PaidCheck
+from stet.answer.second import LocalCheck, PaidCheck
 from stet.api.app import create_app
 from stet.db.session import check_login
-from stet.models.local import Embedder, Reranker
+from stet.models.local import Embedder, Entailment, Reranker
 from stet.search.find import Search, check_model
 from stet.settings import settings
 
@@ -41,7 +41,10 @@ def start() -> FastAPI:
         # Both values are given, so the client never looks for another sign-in on this computer
         client = anthropic.Anthropic(api_key=config.anthropic_key.get_secret_value(), auth_token=None)
         writer = Claude(client, pool)
-        second = PaidCheck(writer) if config.second_check == "paid" else None
+        if config.second_check == "local":
+            second = LocalCheck(Entailment())
+        elif config.second_check == "paid":
+            second = PaidCheck(writer)
     site = Path(os.environ.get("STET_SITE", Path(__file__).resolve().parents[3] / "web/dist"))
     secret = config.visitor_secret.get_secret_value().encode() if config.visitor_secret else None
     return create_app(

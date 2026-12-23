@@ -59,3 +59,13 @@ def test_the_second_check_and_investigations_are_off_until_somebody_switches_the
     assert (ask._second, ask._investigations) == (None, False)
     ask = start(anthropic_key=SecretStr("not-a-key"), second_check="paid", investigations=True)[1]["ask"]
     assert (ask._second.name, ask._investigations) == (ask._writer.name, True)
+
+
+def test_the_local_check_loads_its_model_only_when_there_are_answers_to_check(start, monkeypatch):
+    class Loaded:
+        name = "local model"
+
+    monkeypatch.setattr(server, "Entailment", Loaded)
+    ask = start(anthropic_key=SecretStr("not-a-key"), second_check="local")[1]["ask"]
+    assert ask._second.name.startswith("local model")
+    assert start(second_check="local")[1]["ask"]._second is None

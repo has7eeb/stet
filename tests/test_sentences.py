@@ -1,4 +1,4 @@
-from stet.answer.sentences import sentences, whole_sentence
+from stet.answer.sentences import in_context, sentences, whole_sentence
 
 
 def cut(body):
@@ -30,3 +30,11 @@ def test_a_quote_over_two_sentences_gets_both():
     body = "One. Two is here. Three is there. Four."
     a, b = whole_sentence(body, body.index("is here"), body.index("is there"))
     assert body[a:b] == "Two is here. Three is there."
+
+
+def test_a_sentence_in_context_has_the_two_before_it_and_the_line_above_its_list():
+    body = "One. Two. Three. They must sign it."
+    assert in_context(body, body.index("They"), len(body)) == "Two. Three. They must sign it."
+    assert in_context(body, 0, 4) == "One."
+    body = "Zero. One. Two.\nYou must not:\n- smoke\n- run"
+    assert in_context(body, body.index("- run"), len(body)) == "One. Two. You must not: - run"

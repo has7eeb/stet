@@ -24,8 +24,8 @@ class Second:
 
     name = "pretend second"
 
-    def __init__(self, *answers):
-        self.answers, self.claims = answers, []
+    def __init__(self, *answers, rules=None):
+        self.answers, self.rules, self.claims = answers, rules, []
 
     def judge(self, claims, question_id):
         self.claims.append(claims)
@@ -146,7 +146,6 @@ def test_it_says_when_nothing_that_is_quoted_applies(ask, owner):
         ("replaced", "outdated"),
         ("different scope", "different scope"),
         ("not in force yet", "not in force yet"),
-        ("unclear", "unclear"),
     ],
 )
 def test_a_known_disagreement_is_shown_with_both_sentences(ask, owner, label, state):
@@ -157,6 +156,12 @@ def test_a_known_disagreement_is_shown_with_both_sentences(ask, owner, label, st
     assert (shown.state, shown.reason) == (state, "Rules say so.")
     texts = {answer.sources[q.source].text[q.start : q.end] for q in (shown.one, shown.other)}
     assert texts == {OLD, NEW}
+
+
+def test_a_difference_that_nobody_can_explain_is_no_warning(ask, owner):
+    put(owner, {"one": OLD, "two": NEW})
+    finding(owner, OLD, NEW, "unclear")
+    assert ask("ladder limit").disagreements == []
 
 
 def test_the_words_of_a_model_about_a_finding_are_never_shown(ask, owner):
@@ -315,3 +320,26 @@ def test_a_draft_with_a_zero_character_never_reaches_the_database(ask, pool):
         assert conn.execute("SELECT 1").fetchone()
     with pytest.raises(ValueError, match="zero character"):
         Model(("a\x00b", 1, "c d"))
+
+
+# Only a soft rule removes this one: it is wider than its source
+SOFT = ("All of our terms are 60 days.", 1, "Our standard terms are 60 days")
+
+
+def test_a_second_check_can_take_the_place_of_the_soft_rules(ask):
+    assert ask(INVOICE, Model(SOFT)).lines == []
+    answer = ask(INVOICE, Model(SOFT), second=Second("", rules=HARD))
+    assert ([line.text for line in answer.lines], answer.second_check) == ([SOFT[0]], "done")
+
+
+def test_all_rules_apply_when_that_second_check_does_not_run(ask, owner):
+    answer = ask(INVOICE, Model(GOOD, SOFT), second=Second("did not run", rules=HARD))
+    assert ([line.text for line in answer.lines], answer.second_check) == ([GOOD[0]], "did not run")
+    assert owner.execute("SELECT count(*) FROM stet.answers").fetchone()[0] == 0
+
+
+def test_a_saved_answer_with_that_second_check_is_the_same_the_second_time(ask):
+    second, model = Second("", rules=HARD), Model(SOFT)
+    first, again = (ask(INVOICE, model, second=second) for _ in range(2))
+    assert len(model.prompts) == len(second.claims) == 1
+    assert first.lines == again.lines and again.lines

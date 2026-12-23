@@ -66,3 +66,11 @@ def lead_in(body: str, start: int) -> str:
 def in_full(body: str, start: int, end: int) -> str:
     """A whole sentence as a reader needs it, with the line above the list when it is an item of one."""
     return f"{lead_in(body, start)} {body[start:end]}".strip()
+
+
+def in_context(body: str, start: int, end: int) -> str:
+    """With the two sentences before it, which say what a word such as "they" is about."""
+    lead = lead_in(body, start)
+    first = body.rfind(lead, 0, start) if lead else start
+    before = [body[a:b] for a, b in sentences(body) if b <= first][-2:]
+    return " ".join([*before, in_full(body, start, end)])

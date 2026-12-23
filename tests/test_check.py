@@ -2,7 +2,7 @@
 
 import pytest
 
-from stet.answer.check import check, locate
+from stet.answer.check import HARD, check, locate
 from stet.answer.draft import Draft, Quote, Statement
 
 PAY = "2.1 Our standard terms are 60 days from receipt\nof a valid invoice.\n2.2 Small suppliers are paid within 30 days."
@@ -444,3 +444,16 @@ def test_two_large_numbers_that_differ_only_at_the_end_are_different():
         "The code is £123456789012345678901234567891.", (1, "The code is £123456789012345678901234567890")
     )
     assert reasons(d, [("Notes", body)]) == ["number not in the quote"]
+
+
+def test_with_only_the_hard_rules_a_soft_reason_no_longer_hides_a_hard_one():
+    body = "Staff may work from home on two days each week."
+    soft = Statement(
+        text="Staff work from home on two days each week.", quotes=[Quote(passage=1, words=body)]
+    )
+    both = Statement(text="Staff at Ripon work from home on two days each week.", quotes=soft.quotes)
+    draft, source = Draft(covers="all", statements=[soft, both]), [("Home working", body)]
+    assert [r.reason for r in check(draft, source).removed] == ["a possibility is told as certain"] * 2
+    result = check(draft, source, only=HARD)
+    assert [k.text for k in result.kept] == [soft.text]
+    assert [r.reason for r in result.removed] == ["name not in the quote"]

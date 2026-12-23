@@ -19,6 +19,7 @@ source correctly, so the page always shows the whole source sentence next to it.
 """
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from stet.answer.claims import (
@@ -54,7 +55,7 @@ from stet.answer.twists import (
 )
 
 # These compare words, numbers, dates, names and verdicts with the source, and no model may overrule them. Every other
-# reason in `problem` comes from a softer rule about the meaning of a sentence.
+# reason in `problems` comes from a softer rule about the meaning of a sentence.
 HARD = frozenset(
     {
         "no quote",
@@ -139,48 +140,48 @@ def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> boo
     )
 
 
-def problem(text: str, quoted: str, source: str, titles: str) -> str | None:
-    """Why a sentence cannot be shown. `quoted` is the quote itself and `source` the whole sentences around it."""
+def problems(text: str, quoted: str, source: str, titles: str) -> Iterator[str]:
+    """Every reason why a sentence cannot be shown. `quoted` is the quote itself and `source` the whole sentences around it."""
     if has_strange_letters(text) or not all(link in source for link in LINK.findall(text)):
-        return "letters or links that are not allowed"
+        yield "letters or links that are not allowed"
     if more_than_one(text):
-        return "more than one sentence"
+        yield "more than one sentence"
     if not _numbers_are_proven(text, quoted, source, titles):
-        return "number not in the quote"
+        yield "number not in the quote"
     if verdicts(text) - verdicts(source):
-        return "verdict not in the quote"
+        yield "verdict not in the quote"
     if adds_denial(text, source):
-        return "a 'not' that is not in the quote"
+        yield "a 'not' that is not in the quote"
     if drops_denial(text, source):
-        return "a 'not' in the quote is missing"
+        yield "a 'not' in the quote is missing"
     if turned_round(text, source) or turns_direction(text, source) or turns_condition(text, source):
-        return "a limit or a duty is turned round"
+        yield "a limit or a duty is turned round"
     if exchanges_amounts(text, source):
-        return "numbers are exchanged"
+        yield "numbers are exchanged"
     if exchanges_things(text, source):
-        return "two things are exchanged"
+        yield "two things are exchanged"
     if widens(text, source):
-        return "wider than the quote"
+        yield "wider than the quote"
     if tells_plan_as_done(text, source):
-        return "a plan is told as done"
+        yield "a plan is told as done"
     if tells_as_certain(text, source):
-        return "a possibility is told as certain"
+        yield "a possibility is told as certain"
     if drops_condition(text, source) or leaves_out_limit(text, source, parts(source)):
-        return "a condition in the quote is missing"
+        yield "a condition in the quote is missing"
     if adds_conclusion(text, source):
-        return "a conclusion that is not in the quote"
+        yield "a conclusion that is not in the quote"
     if {root(n) for n in names(text)} - {root(w) for w in re.findall(r"[^\W\d_]+", f"{source} {titles}")}:
-        return "name not in the quote"
+        yield "name not in the quote"
     if exchanged_word(text, source):
-        return "a word in the quote is exchanged"
+        yield "a word in the quote is exchanged"
     # A sentence with a proven number is already tied to its quote
     if not quantities(text) and (about := subjects(text)) and not about & subjects(f"{source} {titles}"):
-        return "not about the quote"
-    return None
+        yield "not about the quote"
 
 
-def check(draft: Draft, sources: list[tuple[str, str]]) -> Checked:
-    """`sources` holds the title and the text of each passage, in the order the model saw them."""
+def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | None = None) -> Checked:
+    """`sources` holds the title and the text of each passage, in the order the model saw them. `only` names the rules
+    that count when something better than the others looks at the meaning. The rules about the quote always count."""
     result = Checked()
     for statement in draft.statements:
         quoted, source, titles, spans = [], [], [], []
@@ -199,7 +200,8 @@ def check(draft: Draft, sources: list[tuple[str, str]]) -> Checked:
         elif len(spans) < len(statement.quotes):
             reason = "quote not found"
         else:
-            reason = problem(text, " | ".join(quoted), " | ".join(source), " | ".join(titles))
+            reasons = problems(text, " | ".join(quoted), " | ".join(source), " | ".join(titles))
+            reason = next((r for r in reasons if only is None or r in only), None)
         if reason:
             result.removed.append(Removed(reason))
         else:

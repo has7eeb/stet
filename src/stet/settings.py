@@ -16,8 +16,9 @@ class Settings(BaseSettings):
     app_url: SecretStr | None = None
     # Without this key no paid model is ever called. It is never read from any other place, so nobody pays by accident.
     anthropic_key: SecretStr | None = None
-    # A second checker that can only remove sentences. "paid" is one more call for each answer. Off until it is measured.
-    second_check: Literal["off", "paid"] = "off"
+    # A second checker that can only remove sentences. "local" is the open model of scripts/shrink_model.py, which is
+    # free and needs about 600 MB of memory. "paid" is one more call for each answer.
+    second_check: Literal["off", "local", "paid"] = "off"
     # Looks further when the first answer does not cover the question. Costs up to one penny. Off until it is measured.
     investigations: bool = False
     # Keeps the daily count of a visitor's questions right when the server restarts. Any long random text.

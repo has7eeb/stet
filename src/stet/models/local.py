@@ -1,6 +1,7 @@
-"""The two open models that run on our own server: one finds passages by meaning, one puts them in order.
+"""The open models that run on our own server: one finds passages by meaning, one puts them in order, and one says
+whether a source proves a sentence.
 
-Both run on the processor with ONNX Runtime, so there is no charge for each question and no text leaves the server.
+They run on the processor with ONNX Runtime, so there is no charge for each question and no text leaves the server.
 """
 
 import os
@@ -100,3 +101,19 @@ class Reranker(_Model):
 
     def score(self, question: str, passages: list[str]) -> Floats:
         return self._run([(question, p) for p in passages], 1)[:, 0]
+
+
+class Entailment(_Model):
+    """Says how sure it is, from 0 to 1, that a source proves a sentence.
+
+    It was trained on pairs of texts that were marked as "follows", "does not follow" or "says the opposite".
+    """
+
+    def __init__(self, name: str = "nli-large", max_tokens: int = 512) -> None:
+        # Few at a time: this is the largest model on the server
+        super().__init__(name, max_tokens, batch=4)
+
+    def proves(self, pairs: list[tuple[str, str]]) -> list[float]:
+        scores = self._run(pairs, 3)
+        sure = np.exp(scores - scores.max(axis=1, keepdims=True))
+        return (sure[:, 0] / sure.sum(axis=1)).tolist()
