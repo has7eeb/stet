@@ -32,20 +32,21 @@ The four practice questions with no answer in the documents are **not scored**. 
 | The same for everyday words, at least 75% | 6 of 10 (60%) | **missed** |
 | The right version first when a date matters, at least 90% | 21 of 23 (91%) | met |
 | A version that does not apply before the right one, at most 5% | 0 of 23 | met |
-| The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote | **missed on written sentences** |
-| The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), but 99 of 114 sentences that a model wrote (87%) | **missed on written sentences** |
-| Shown sentences that their source fully supports, at least 95% | 99 of 107 sentences of a stand-in writer (93%) | **missed** |
+| The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote, and 12 of 32 that leave out a limit (38%) | **missed on written sentences** |
+| The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), 103 of 114 sentences that a model wrote (90%), 27 of 31 in the file about limits (87%) | met on two of three |
+| Shown sentences that their source fully supports, at least 95% | 103 of 111 sentences of a stand-in writer (93%) | **missed** |
 | Warnings that are right, at least 80% | 20 of 22 between planted sentences (91%) | met |
 | Planted disagreements found, at least 70% | 24 of 28 (86%), of which 19 are shown as a warning (68%) | met when found is enough, **missed** when shown is asked |
 | Hidden passages, titles, links or findings shown, 0 | 0 in every attack | met |
 | Highest memory of the server, below 2 GB | 1,372 MB | met |
 | Quotes on the page that are not in the document word for word (no target) | 0 of 160 | |
 | One simple answer on one processor, at most 6 seconds | 3.8 seconds without the time of the writing model | not decided |
-| Facts in the answer, "no answer" said, cost of an investigation | Not measured, needs the paid model | |
+| "No answer" said when there is none, at least 80% | Without a writer Stet cannot tell. [Four ways were tried](answer-checks.md#when-the-documents-hold-no-answer) | needs the paid model |
+| Facts in the answer, cost of an investigation | Not measured, needs the paid model | |
 
 The citation drafts of Phase 2 were run again: 87 of 87 right ones are kept and 433 of 434 wrong ones are removed by the rules alone. The one that gets past them leaves a "not" out of a long sentence. The local model removes it.
 
-Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What is still to be paid for: [the plan](paid-evaluation.md).
+Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What is still to be paid for: [the plan](paid-evaluation.md). What these figures can and cannot show: [a sceptical look](evaluation-review.md).
 
 Everything below is the evaluation of Phase 2, as it was measured then. The checker, for example, is another one today.
 
