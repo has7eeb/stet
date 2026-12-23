@@ -190,3 +190,62 @@ def test_a_longer_hidden_title_does_not_cover_a_shorter_one():
         == seen
         == [("refers to", 2, 1, None)]
     )
+
+
+@pytest.mark.parametrize(
+    "odd",
+    [
+        "",
+        " ",
+        ": terms of the works",
+        "* * *",
+        "Guide: , notes",
+        "Guide:  and more",
+        " - ",
+        ": ",
+        "(HTML)",
+        "The: The ",
+    ],
+)
+def test_an_odd_title_does_not_stop_the_other_documents(odd):
+    """One badly titled document once stopped the build of a whole workspace."""
+    body = "See the supplier payment policy and the guide on paying, notes * * * and more."
+    assert made(4, body, titles={**TITLES, 99: odd}) == [("refers to", 4, 3, None)]
+
+
+NEW, OLD = "Travel rules 2025", "Travel and expenses policy 2023"
+SAYS = f"This replaces the {OLD} from 1 June {{}}."
+
+
+def with_draft(*texts):
+    return [
+        (k.kind, k.passage_id, k.from_day)
+        for k in links(
+            [Text(1, 1, OLD, ""), *(Text(n, 2, NEW, b, draft=d) for n, (b, d) in enumerate(texts, 2))]
+        )
+    ]
+
+
+def test_the_proof_and_the_day_come_from_the_approved_version_and_not_from_its_draft():
+    draft, approved = (SAYS.format(2030), True), (SAYS.format(2025), False)
+    assert with_draft(draft, approved) == [("replaces", 3, date(2025, 6, 1))]
+    assert with_draft(approved, draft) == [("replaces", 2, date(2025, 6, 1))]
+    # The approved version gives no day, so nobody approved one
+    assert with_draft(draft, (f"This replaces the {OLD}.", False)) == [("replaces", 3, None)]
+    # Only the draft says it. The link stays, and its proof shows that it is a claim.
+    assert with_draft(draft) == [("replaces", 2, date(2030, 6, 1))]
+
+
+def test_an_outside_publisher_does_not_know_the_papers_of_the_organisation():
+    """Its ordinary words can be a title here: "a statement of health and safety policy", "schemes like ISO 14001"."""
+    own = [
+        Text(1, 1, "Health and safety policy", "ABC 018 applies to this site."),
+        Text(2, 2, "ISO 14001 certificate", ""),
+    ]
+    public = "Send a statement of health and safety policy. Schemes like ISO14001 help. It replaces ISO 14001. See ABC 015."
+    outside = [
+        Text(3, 3, "ABC 018: Buying", public, outside=True),
+        Text(4, 4, "ABC 015: Selling", "", outside=True),
+    ]
+    # The organisation can name an outside document, and one outside document can name another
+    assert sorted(k[:3] for k in links([*own, *outside])) == [("applies to", 3, 1), ("refers to", 3, 4)]

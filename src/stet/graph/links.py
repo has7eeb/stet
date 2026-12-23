@@ -52,6 +52,9 @@ class Text(NamedTuple):
     title: str
     body: str
     access_group: int = 0
+    draft: bool = False
+    # Written by an outside publisher and not by the organisation
+    outside: bool = False
 
 
 class Link(NamedTuple):
@@ -102,9 +105,9 @@ def names(title: str) -> Iterator[Name]:
     if len(title.split()) >= SHORTEST_NAME:
         yield Name(title, not sort, 0)
     first, _, rest = re.sub(r" [-–] ", ": ", title).partition(": ")
-    if not rest:
+    about = rest.split(",")[0].strip().removeprefix("The ")
+    if not first.split() or not about:
         return
-    about = rest.split(",")[0].removeprefix("The ")
     capitals = len(about.split()) > 1 and all(w[0].isupper() for w in about.split())
     last = first.split()[-1].lower()
     if any(start < 40 for _, start, _ in codes(first)):
@@ -141,7 +144,9 @@ class Names:
                 if start < 40:
                     self._codes[code].add((document, group))
             for name in names(title):
-                self._names[WORDS.findall(name.text.lower())[0]][name].add((document, group))
+                # A title such as "* * *" has no word to look for
+                for word in WORDS.findall(name.text.lower())[:1]:
+                    self._names[word][name].add((document, group))
 
     def candidates(self, text: str) -> list[tuple[int, int, int, set[tuple[int, int]]]]:
         """Every name that stands in the text, with all its owners. Who may know it is decided afterwards."""
@@ -213,9 +218,11 @@ def links(texts: list[Text]) -> Iterator[Link]:
     everyone = Names(texts)
     groups = sorted({t.access_group for t in texts})
     order: list[LinkKind] = ["replaces", "applies to", "refers to"]
-    best: dict[tuple[int, int], Link] = {}
-    days: dict[tuple[int, int], set[date]] = defaultdict(set)
+    # The strongest kind counts, and for one kind a sentence outside a draft is the better proof
+    best: dict[tuple[int, int], tuple[tuple[int, bool], Link]] = {}
+    days: dict[tuple[int, int, bool], set[date]] = defaultdict(set)
     group_of = {t.document_id: t.access_group for t in texts}
+    outside = {t.document_id for t in texts if t.outside}
     series_of = {t.document_id: series(t.title) for t in texts}
     for t in texts:
         for start, end in sentences(t.body):
@@ -228,6 +235,9 @@ def links(texts: list[Text]) -> Iterator[Link]:
                     for other in sorted(m.documents):
                         if other == t.document_id or t.document_id in m.documents or group_of[other] != group:
                             continue
+                        # An outside publisher does not know the papers of the organisation. The words only look alike.
+                        if t.outside and other not in outside:
+                            continue
                         kind, turned = _kind(
                             text,
                             t.document_id,
@@ -237,11 +247,11 @@ def links(texts: list[Text]) -> Iterator[Link]:
                         )
                         pair = (other, t.document_id) if turned else (t.document_id, other)
                         if kind == "replaces" and (day := _day(text)):
-                            days[pair].add(day)
-                        known = best.get(pair)
-                        if not known or order.index(kind) < order.index(known.kind):
-                            best[pair] = Link(kind, *pair, t.passage_id, start, end)
-    for pair, link in best.items():
-        # Two sentences that give two different days leave the day open
-        day = days[pair].copy().pop() if len(days[pair]) == 1 else None
-        yield link._replace(from_day=day)
+                            days[*pair, t.draft].add(day)
+                        rank = order.index(kind), t.draft
+                        if pair not in best or rank < best[pair][0]:
+                            best[pair] = rank, Link(kind, *pair, t.passage_id, start, end)
+    for pair, ((_, draft), link) in best.items():
+        # The days in a draft count only when nothing else says it. Two different days leave the day open.
+        known = days[*pair, draft]
+        yield link._replace(from_day=next(iter(known)) if len(known) == 1 else None)

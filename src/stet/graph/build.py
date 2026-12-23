@@ -27,7 +27,8 @@ from stet.settings import settings
 
 READ = """
 SELECT p.id, d.id, p.access_group_id, d.title, v.label, p.heading, p.body, coalesce(v.valid_from, v.published_on),
-       v.publisher_status IS NOT DISTINCT FROM 'draft', CASE WHEN s.kind IN ('web', 'api') THEN s.id END
+       v.publisher_status IS NOT DISTINCT FROM 'draft',
+       CASE WHEN s.kind IN ('web', 'api') THEN s.id END -- the outside publisher, if there is one
 FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id JOIN stet.documents d ON d.id = v.document_id
 JOIN stet.sources s ON s.id = d.source_id WHERE p.workspace_id = %s ORDER BY p.id
 """
@@ -75,7 +76,7 @@ def build(
     texts = defaultdict(list)
     for p in passages:
         texts[p[2]].append(p[6])
-    made = list(links([Text(p[0], p[1], p[3], p[6], p[2]) for p in passages]))
+    made = list(links([Text(p[0], p[1], p[3], p[6], p[2], p[8], p[9] is not None) for p in passages]))
     with conn.transaction():
         for table in ("facts", "links", "findings"):
             conn.execute(

@@ -1,6 +1,7 @@
 """The build job: what it keeps, what a person sees of it, and that hidden documents never show through."""
 
 import hashlib
+from datetime import date
 
 import numpy as np
 import psycopg
@@ -21,15 +22,15 @@ def embed(texts):
     return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
 
-def add(owner, key, group, title, *bodies, label="v1", start=None, status=None, authority=3):
-    [source] = owner.execute(
-        "INSERT INTO stet.sources (workspace_id, key, name, kind, authority) VALUES (1, %s, 'S', 'files', %s) RETURNING id",
-        (f"source-{key}", authority),
+def add(owner, key, group, title, *bodies, label="v1", start=None, status=None, authority=3, source="files"):
+    [source_id] = owner.execute(
+        "INSERT INTO stet.sources (workspace_id, key, name, kind, authority) VALUES (1, %s, 'S', %s, %s) RETURNING id",
+        (f"source-{key}", source, authority),
     ).fetchone()
     [document] = owner.execute(
         "INSERT INTO stet.documents (workspace_id, source_id, access_group_id, key, title) VALUES (1, %s, %s, %s, %s)"
         " RETURNING id",
-        (source, group, key, title),
+        (source_id, group, key, title),
     ).fetchone()
     add_version(owner, document, group, label, start, status, *bodies)
     return document
@@ -136,6 +137,44 @@ def test_what_replaces_what_is_hidden_with_its_documents(world, pool):
             assert conn.execute("SELECT count(*) FROM stet.replacements WHERE confirmed").fetchone() == (
                 known,
             )
+
+
+def test_an_approved_version_confirms_what_its_draft_said_first(world, pool):
+    """The draft is loaded before the approved version and gives another day."""
+    says = "This replaces the Travel and expenses policy 2023 from 1 June {}."
+    add(world, "old", 1, "Travel and expenses policy 2023", "Old words.")
+    new = add(world, "new", 1, "Travel rules 2025", says.format(2030), label="draft", status="draft")
+    build(world, "bids", embed)
+    claim = "SELECT confirmed, from_day FROM stet.replacements"
+    assert world.execute(claim).fetchall() == [(False, date(2030, 6, 1))]
+
+    add_version(world, new, 1, "v1", "2025-06-01", None, says.format(2025))
+    build(world, "bids", embed)
+    with user_session(pool, user_id=PRIYA, workspace_id=1) as conn:
+        assert conn.execute(claim).fetchall() == [(True, date(2025, 6, 1))]
+
+
+def test_one_odd_title_does_not_stop_the_build(world, pool):
+    add(world, "odd", 1, ": terms of the works", PAY.format(60))
+    visible(world)
+    build(world, "bids", embed)
+    assert seen(pool, PRIYA)["links"]
+
+
+def test_a_public_page_cannot_replace_a_paper_of_the_organisation(world, pool):
+    """Public pages have the strongest source, so a chance match of words would count as confirmed."""
+    add(world, "own", 1, "Health and safety policy", "Own words.")
+    add(
+        world,
+        "page",
+        1,
+        "Public advice",
+        "This replaces the health and safety policy.",
+        authority=1,
+        source="web",
+    )
+    build(world, "bids", embed)
+    assert world.execute("SELECT count(*) FROM stet.links").fetchone() == (0,)
 
 
 def rows(owner):
