@@ -541,3 +541,35 @@ def test_a_sentence_that_tells_the_condition_gives_no_doubt():
     quotes = [Quote(passage=1, words=body)]
     draft = Draft(covers="all", statements=[Statement(text="The match is moved if it rains.", quotes=quotes)])
     assert [k.doubt for k in check(draft, [("Club", body)], only=HARD).kept] == [""]
+
+
+@pytest.mark.parametrize(
+    ("body", "text", "reasons"),
+    [
+        ("I advise offering £85,000.", "Legal advised offering £85,000.", []),
+        ("The notice is a qualifying notice if it is early.", "The notice qualifies if it is early.", []),
+        ("The clause is in every contract.", "The clause is legal.", ["verdict not in the quote"]),
+        ("We may use this clause.", "It is legal to use this clause.", ["verdict not in the quote"]),
+        ("We sent the form.", "We qualify for the form.", ["verdict not in the quote"]),
+    ],
+)
+def test_the_name_of_a_department_is_no_verdict(body, text, reasons):
+    draft = Draft(covers="all", statements=[Statement(text=text, quotes=[Quote(passage=1, words=body)])])
+    assert [r.reason for r in check(draft, [("Note from Legal", body)], only=HARD).removed] == reasons
+
+
+@pytest.mark.parametrize(
+    ("quotes", "text", "kept"),
+    [
+        # The condition stands in a sentence that says nothing more about this than the other one
+        (["You can take one week every year.", "You can only take leave in one week."], "You can take one week every year.", True),
+        (["A permit lasts for one shift. Someone must watch the area after the work ends."], "Someone must watch the area after the work finishes.", True),
+        (["The buyer may, if it chooses to, shorten the period to ten days."], "The buyer may shorten the period to ten days.", True),
+        (["You can only take leave in one week.", "Leave is paid."], "You can take leave in one week.", False),
+        (["The buyer may, if it is urgent, shorten the period to ten days."], "The buyer may shorten the period to ten days.", False),
+    ],
+)  # fmt: skip
+def test_a_condition_counts_only_where_the_sentence_comes_from(quotes, text, kept):
+    sources = [("Rules", q) for q in quotes]
+    draft = Draft(covers="all", statements=[Statement(text=text, quotes=[Quote(passage=n, words=q) for n, q in enumerate(quotes, 1)])])  # fmt: skip
+    assert bool(check(draft, sources).kept) == kept

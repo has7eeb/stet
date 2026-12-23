@@ -22,7 +22,7 @@ import psycopg
 import yaml
 from psycopg_pool import ConnectionPool
 
-from stet.answer.check import check, clause, leaves_condition_out, locate
+from stet.answer.check import check, clause, leaves_condition_out, locate, needed
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import finish
 from stet.answer.second import Claim, PaidCheck, SecondCheck, checker
@@ -113,8 +113,9 @@ def by_second(cases: list[Case], second: SecondCheck, start=lambda: 0, done=lamb
             title, body = c.source
             if not (found := locate(body, c.words)):
                 raise SystemExit(f"{c.id}: the words of the proof are not in the source")
-            near = clause(body, *found)
-            doubt = near if second.rules is not None and leaves_condition_out(c.claim, near) else ""
+            near = [clause(body, *found)]
+            missing = second.rules is not None and leaves_condition_out(c.claim, near)
+            doubt = " ".join(needed(c.claim, near)) if missing else ""
             claims.append(Claim(c.claim, ((title, in_context(body, *whole_sentence(body, *found))),), doubt))
         question = start()
         judged = second.judge(claims, question).judgements

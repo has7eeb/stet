@@ -38,9 +38,9 @@ from stet.answer.claims import (
     verdicts,
     whole_dates,
 )
-from stet.answer.compare import exchanged_word, leaves_out_limit, root
+from stet.answer.compare import content_and_numbers, exchanged_word, leaves_out_limit, root
 from stet.answer.draft import Draft
-from stet.answer.sentences import lead_in, more_than_one, whole_sentence
+from stet.answer.sentences import lead_in, more_than_one, sentences, whole_sentence
 from stet.answer.twists import (
     adds_conclusion,
     drops_condition,
@@ -158,11 +158,19 @@ def clause(body: str, start: int, end: int) -> str:
     ).strip()
 
 
-def leaves_condition_out(text: str, clauses: str) -> bool:
-    return drops_condition(text, clauses) or leaves_out_limit(text, clauses, parts(clauses))
+def needed(text: str, clauses: list[str]) -> list[str]:
+    """The quoted sentences that a sentence rests on. One is not needed when another one has all that the two share."""
+    each = list(dict.fromkeys(c[a:b] for c in clauses for a, b in sentences(c)))
+    shared = [content_and_numbers(text) & content_and_numbers(c) for c in each]
+    return [c for n, c in enumerate(each) if not any(shared[n] < s for s in shared)]
 
 
-def problems(text: str, quoted: str, source: str, titles: str, clauses: str) -> Iterator[str]:
+def leaves_condition_out(text: str, clauses: list[str]) -> bool:
+    source = " | ".join(needed(text, clauses))
+    return drops_condition(text, source) or leaves_out_limit(text, source, parts(source))
+
+
+def problems(text: str, quoted: str, source: str, titles: str, clauses: list[str]) -> Iterator[str]:
     """Every reason why a sentence cannot be shown. `quoted` is the quote itself, `source` the whole sentences around
     it, and `clauses` the parts of them that the quote belongs to."""
     if has_strange_letters(text) or _links(text) - _links(source):
@@ -225,13 +233,11 @@ def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | N
         elif len(spans) < len(statement.quotes):
             reason = "quote not found"
         else:
-            reasons = problems(
-                text, " | ".join(quoted), " | ".join(source), " | ".join(titles), " | ".join(near)
-            )
+            reasons = problems(text, " | ".join(quoted), " | ".join(source), " | ".join(titles), near)
             reason = next((r for r in reasons if only is None or r in only), None)
         if reason:
             result.removed.append(Removed(reason))
         else:
-            doubt = only is not None and leaves_condition_out(text, " | ".join(near))
-            result.kept.append(Kept(text, tuple(spans), " ".join(dict.fromkeys(near)) if doubt else ""))
+            doubt = only is not None and leaves_condition_out(text, near)
+            result.kept.append(Kept(text, tuple(spans), " ".join(needed(text, near)) if doubt else ""))
     return result

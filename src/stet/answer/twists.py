@@ -23,7 +23,7 @@ from stet.answer.compare import (
 )
 
 CONDITION = re.compile(
-    r"\b(?:if(?! (?:possible|necessary|needed)\b)|unless|once (?!an? (?:hour|day|week|month|year))(?:the|an?|we|you|they|it|all|your|their|our)|only|except"
+    r"\b(?:if(?! (?:possible|necessary|needed|(?:it|we|you|they) (?:choose|wish|want|like)s?)\b)|unless|once (?!an? (?:hour|day|week|month|year))(?:the|an?|we|you|they|it|all|your|their|our)|only|except"
     r"|until(?! then| now)|provided|subject to|(?:as|so) long as)\b[^,;.|]*",
     re.I,
 )
@@ -62,7 +62,7 @@ A_SHARE = re.compile(
     rf"\b(?:\d+|{'|'.join(WORD_VALUES)}|some|most|few|several|half) of (?:the |our |all )*(?:\d+ )?(\w+)|^(?:some|most|few) (\w+)",
     re.I,
 )
-PART = re.compile(r"[,;:]\s+|\s\|\s|\s+(?:and|but|while|or)\s+", re.I)
+PART = re.compile(r"[,;:]\s+|(?<=[a-z][.!?])\s+(?=[A-Z])|\s\|\s|\s+(?:and|but|while|or)\s+", re.I)
 RANGE = re.compile(r"\bbetween\s+\S+\s+and\s+\S+|\bfrom\s+\S*\d\S*\s+to\s+\S*\d\S*", re.I)
 # "A1" and "3rd" are names and places in a row, not amounts
 _CODE = re.compile(r"\b(?:[A-Za-z]+\d+|\d+(?:st|nd|rd|th))\b")
