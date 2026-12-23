@@ -17,7 +17,7 @@ from pydantic import BaseModel, ValidationError
 log = logging.getLogger(__name__)
 # Millionths of a dollar for one million tokens: input, output. Checked on 22 December 2026.
 # Prompts above 100,000 tokens cost more, and MAX_PROMPT_BYTES keeps every prompt far below that.
-PRICES = {"claude-haiku-5-5": (100_000, 500_000)}
+PRICES = {"claude-haiku-5-5": (100_000, 500_000), "claude-sonnet-5-6": (2_000_000, 10_000_000)}
 MAX_PROMPT_BYTES = 60_000
 MAX_OUTPUT_TOKENS = 2_000
 # The API adds the schema of the reply to the prompt, and some words around it that it does not publish. This is for
