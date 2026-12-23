@@ -72,6 +72,27 @@ def read_questions(path: Path) -> list[Question]:
     return questions
 
 
+class Pair(BaseModel):
+    """Two statements about the same thing, and how they relate."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    label: Literal[
+        "same meaning", "replaced", "different scope", "not in force yet", "real conflict", "unclear"
+    ]
+    measure: Literal["money", "percentage", "duration", "date", "number", "text"]
+    about: str
+    a: Right
+    b: Right
+    why: str
+
+
+def read_pairs(path: Path) -> list[Pair]:
+    items = yaml.safe_load(path.read_text("utf-8"))
+    return [Pair(a=parse_right(p.pop("a")), b=parse_right(p.pop("b")), **p) for p in items]
+
+
 def read_claims(path: Path) -> list[Claim]:
     items = yaml.safe_load(path.read_text("utf-8"))
     return [Claim(proof=parse_right(c.pop("from")), **c) for c in items]

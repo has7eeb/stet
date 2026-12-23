@@ -1,0 +1,22 @@
+# Skellmorrow Ferries is an invented company. All the people and places in these files are invented.
+workspaces:
+  ferries:
+    name: "Skellmorrow Ferries"
+    groups:
+      f-all: "All employees"
+      f-operations: "Ships, ports and reservations"
+      f-finance: "Finance"
+      f-directors: "Directors"
+    sources:
+      company-rules: {name: "Company policies and conditions of carriage", kind: files, authority: 1}
+      signed-agreements: {name: "Signed contracts and service agreements", kind: files, authority: 1}
+      management-papers: {name: "Directors' papers and financial records", kind: files, authority: 2}
+      operating-records: {name: "Port and vessel records", kind: files, authority: 3}
+      staff-messages: {name: "Staff email and channels", kind: files, authority: 4}
+      ferry-handbook: {name: "Staff handbook online", kind: wiki, authority: 5}
+people:
+  nell: {name: "Nell Gorran", role: "Reservations adviser", demo: true, groups: ["f-all", "f-operations"]}
+  colin: {name: "Colin Vey", role: "Port supervisor", demo: true, groups: ["f-all", "f-operations"]}
+  ruth: {name: "Ruth Pell", role: "Finance manager", demo: true, groups: ["f-all", "f-operations", "f-finance"]}
+  malcolm: {name: "Malcolm Trewin", role: "Managing director", demo: true, groups: ["f-all", "f-operations", "f-finance", "f-directors"]}
+  ivy: {name: "Ivy Senn", role: "Catering assistant", demo: true, groups: ["f-all"]}

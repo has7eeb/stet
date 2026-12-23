@@ -9,7 +9,7 @@ from pathlib import Path
 
 import psycopg
 
-from stet.evaluate.questions import Question, QuestionError, read_claims, read_questions, resolve
+from stet.evaluate.questions import Question, QuestionError, read_claims, read_pairs, read_questions, resolve
 from stet.evaluate.run import readable
 from stet.settings import settings
 
@@ -34,7 +34,7 @@ def fault(owner: psycopg.Connection, q: Question) -> str | None:
     return None
 
 
-def main(*files: str) -> None:
+def main(*files: str, workspace: str = "ferries") -> None:
     url = settings().owner_url
     if not url:
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
@@ -51,6 +51,14 @@ def main(*files: str) -> None:
                             resolve(owner, "hr", c.proof)
                         except QuestionError:
                             bad[c.id] = "words not found"
+            elif "disagreements" in name:
+                items = read_pairs(Path(name))
+                for p in items:
+                    try:
+                        for side in (p.a, p.b):
+                            resolve(owner, workspace, side)
+                    except QuestionError:
+                        bad[p.id] = "words not found"
             else:
                 items = read_questions(Path(name))
                 bad = {q.id: why for q in items if (why := fault(owner, q))}
