@@ -39,8 +39,11 @@ The four practice questions with no answer in the documents are **not scored**. 
 | Planted disagreements found, at least 70% | 24 of 28 (86%), of which 19 are shown as a warning (68%) | met when found is enough, **missed** when shown is asked |
 | Hidden passages, titles, links or findings shown, 0 | 0 in every attack | met |
 | Highest memory of the server, below 2 GB | 1,372 MB | met |
+| Quotes on the page that are not in the document word for word (no target) | 0 of 160 | |
 | One simple answer on one processor, at most 6 seconds | 3.8 seconds without the time of the writing model | not decided |
 | Facts in the answer, "no answer" said, cost of an investigation | Not measured, needs the paid model | |
+
+The citation drafts of Phase 2 were run again: 87 of 87 right ones are kept and 433 of 434 wrong ones are removed by the rules alone. The one that gets past them leaves a "not" out of a long sentence. The local model removes it.
 
 Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What is still to be paid for: [the plan](paid-evaluation.md).
 
