@@ -6,14 +6,37 @@
 
 | Part | Service | Plan | Expected cost a month |
 |---|---|---|---|
-| Server | Google Cloud Run in `europe-west1`, one small instance that is off when nobody uses it. London is in a dearer price group | Free monthly allowance | £0. Without the allowance, 6,000 simple answers would cost about £0.98 |
-| Image and secrets | Artifact Registry and Secret Manager | 0.5 GB and 6 secret versions are free. The image is 283 MB compressed, and only the newest one is kept | £0 |
-| Database | Neon, PostgreSQL 17, London | Free, no card, 1 GB. The data takes 74 MB | £0 |
+| Server | Google Cloud Run in `europe-west1`, one small instance that is off when nobody uses it. London is in a dearer price group | Free monthly allowance | £0. Without the allowance, 6,000 checked answers would cost about £1.14 |
+| Image and secrets | Artifact Registry and Secret Manager | 0.5 GB and 6 secret versions are free. With the checking model the image is 845 MB compressed, and only the newest one is kept | £0.03. Without written answers the image is 283 MB and free |
+| Database | Neon, PostgreSQL 17, London | Free, no card, 1 GB. The data takes 81 MB | £0 |
 | Written answers | Claude API, Haiku 5.5 | Prepaid credit, automatic top-up off | At most £3.75, the limit in our own database |
 
-Highest total: £0.98 + £3.75 = £4.73. The target is under £5.
+Highest total: £1.14 + £0.03 + £3.75 = £4.92. The target is under £5.
 
-How the £0.98 was worked out: 200 answers a day is our own limit, so 6,000 a month, at 6 seconds each. That is 36,000 processor seconds at $0.000024 ($0.864) and 72,000 GiB-seconds at $0.0000025 ($0.18). Together $1.04, divided by 1.2786, plus 20% tax.
+How the £1.14 was worked out: 200 answers a day is our own limit, so 6,000 a month, at 7 seconds each. That is 42,000 processor seconds at $0.000024 ($1.008) and 84,000 GiB-seconds at $0.0000025 ($0.21). Together $1.22, divided by 1.2786, plus 20% tax. The 7 seconds are 3.8 measured ones and 3 for the writing model, which is a guess. Above 7.4 seconds the highest total would pass £5, so this is measured again with the real model.
+
+How the £0.03 was worked out: 0.845 GB less the free 0.5 GB is 0.345 GB, at $0.10 a month.
+
+## What the server needs
+
+Measured in the real container with one processor and 2 GB, and a pretend writing model that replies at once. The checked sentences were the longest of their passages, so real ones should take less time.
+
+| | Without the checking model (Phase 2) | With it |
+|---|---|---|
+| Ready after a start | 2.9 s | 14 s |
+| Memory after a start | 443 MB | 1,251 MB |
+| Highest memory | 1,137 MB | 1,372 MB |
+| One answer at a time, median | 2.5 s | 3.8 s |
+| One answer at a time, 95 of 100 are faster than | 3.5 s | 7.5 s |
+| Four people at once, median | 8.1 s | 10.6 s |
+| Image, compressed | 283 MB | 845 MB |
+
+- **2 GB is enough**, and 1 GB is not.
+- **The first visitor after a quiet time waits** about 14 seconds more, because the server is off when nobody uses it.
+- **The target of 6 seconds for one answer** leaves 2.2 seconds for the writing model. That is not measured yet.
+- The first measurement gave 1,835 MB and 5.2 seconds. Reading the texts one at a time, and not in groups, brought both down. The scores stayed the same.
+
+The raw results are in [phase-2-server.json](results/phase-2-server.json) and [phase-3-server.json](results/phase-3-server.json).
 
 Prices checked on 23 December 2026: [Cloud Run](https://cloud.google.com/run/pricing), [Artifact Registry](https://cloud.google.com/artifact-registry/pricing), [Secret Manager](https://cloud.google.com/secret-manager/pricing), [Neon](https://neon.com/pricing). Check them again on the day.
 

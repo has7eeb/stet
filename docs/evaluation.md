@@ -37,6 +37,9 @@ The four practice questions with no answer in the documents are **not scored**. 
 | Shown sentences that their source fully supports, at least 95% | 99 of 107 sentences of a stand-in writer (93%) | **missed** |
 | Warnings that are right, at least 80% | 20 of 22 between planted sentences (91%) | met |
 | Planted disagreements found, at least 70% | 24 of 28 (86%), of which 19 are shown as a warning (68%) | met when found is enough, **missed** when shown is asked |
+| Hidden passages, titles, links or findings shown, 0 | 0 in every attack | met |
+| Highest memory of the server, below 2 GB | 1,372 MB | met |
+| One simple answer on one processor, at most 6 seconds | 3.8 seconds without the time of the writing model | not decided |
 | Facts in the answer, "no answer" said, cost of an investigation | Not measured, needs the paid model | |
 
 Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What is still to be paid for: [the plan](paid-evaluation.md).

@@ -37,7 +37,7 @@ $there = $Go -and (gcloud artifacts repositories list "--project=$Project" "--lo
 if (-not $there) {
   Invoke-Step 'Make a place for the image' @('gcloud', 'artifacts', 'repositories', 'create', 'stet', '--repository-format=docker', "--location=$Region", "--project=$Project")
 }
-Invoke-Step 'Keep only the newest image, so storage stays inside the free 0.5 GB' @('gcloud', 'artifacts', 'repositories', 'set-cleanup-policies', 'stet', '--policy=scripts/keep-newest-image.json', '--no-dry-run', "--location=$Region", "--project=$Project")
+Invoke-Step 'Keep only the newest image. With the checking model it takes 0.85 GB, and 0.5 GB is free' @('gcloud', 'artifacts', 'repositories', 'set-cleanup-policies', 'stet', '--policy=scripts/keep-newest-image.json', '--no-dry-run', "--location=$Region", "--project=$Project")
 $there = $Go -and (gcloud iam service-accounts list "--project=$Project" '--format=value(email)' | Select-String $runner -SimpleMatch)
 if (-not $there) {
   Invoke-Step 'Make an account for the server, with no rights' @('gcloud', 'iam', 'service-accounts', 'create', 'stet-run', "--project=$Project")
