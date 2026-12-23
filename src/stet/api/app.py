@@ -25,9 +25,11 @@ from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel, ConfigDict, Field
 
+from stet.answer.applies import standing, why
 from stet.answer.ask import Answer, Ask, TooManyQuestions
-from stet.dates import Status, status
+from stet.dates import Status
 from stet.db.session import user_session
+from stet.search.find import details
 
 log = logging.getLogger(__name__)
 NOTICE = "Signing in is simulated. These people are invented, and anyone can choose any of them."
@@ -54,6 +56,8 @@ class Question(BaseModel):
     person: Key
     workspace: Key
     question: str = Field(min_length=3, max_length=300, pattern=r"^[^\x00-\x1f\x7f]+$")
+    # The day that the question is about, when it is not today and the question does not name it
+    on: date | None = Field(default=None, ge=date(1900, 1, 1), le=date(2100, 12, 31))
 
 
 class WorkspaceName(BaseModel):
@@ -91,6 +95,7 @@ class PassageText(BaseModel):
 class VersionText(BaseModel):
     label: str
     status: Status
+    reason: str
     published_on: date | None
     file_changed_on: date | None
     valid_from: date | None
@@ -233,7 +238,7 @@ def create_app(
         user_id, workspace_id = identify(body.person, body.workspace)
         visitor = visitor_code(request, code_secret, proxies, today())
         try:
-            return ask(body.question, user_id=user_id, workspace_id=workspace_id, visitor=visitor)
+            return ask(body.question, user_id=user_id, workspace_id=workspace_id, visitor=visitor, on=body.on)
         except TooManyQuestions:
             raise HTTPException(
                 429, "The limit for today has been reached. Please try again tomorrow."
@@ -252,25 +257,29 @@ def create_app(
         ):
             rows = cursor.execute(
                 "SELECT d.key, d.title, s.name AS source_name, d.owner, d.url, d.licence, d.synthetic, v.id, v.label,"
-                " v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,"
+                " v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_note, p.id AS passage,"
                 " p.ordinal, p.heading, p.page, p.body FROM stet.documents d"
                 " JOIN stet.sources s ON s.id = d.source_id JOIN stet.document_versions v ON v.document_id = d.id"
                 " JOIN stet.passages p ON p.version_id = v.id WHERE d.key = %s"
                 " ORDER BY v.published_on DESC NULLS LAST, v.id DESC, p.ordinal",
                 (key,),
             ).fetchall()
-        if not rows:
-            raise Missing
-        grouped = defaultdict(list)
-        for row in rows:
-            grouped[row["id"]].append(row)
-        versions = []
+            grouped = defaultdict(list)
+            for row in rows:
+                grouped[row["id"]].append(row)
+            # The same function as for an answer, so the reader never sees another standing here than there
+            hits = {
+                h.passage_id: h for h in details(conn, [group[0]["passage"] for group in grouped.values()])
+            }
+        versions, day = [], today()
         for group in grouped.values():
             v = group[0]
-            dates = {k: v[k] for k in ("valid_from", "valid_to", "publisher_status")}
+            if not (hit := hits.get(v["passage"])):
+                continue  # a load replaced this version between the two queries
             versions.append(
                 VersionText(
-                    status=status(on=today(), **dates),
+                    status=standing(hit, day, day),
+                    reason=why(hit, day, day),
                     passages=[
                         PassageText(place=r["ordinal"], heading=r["heading"], page=r["page"], text=r["body"])
                         for r in group
@@ -278,6 +287,8 @@ def create_app(
                     **{k: v[k] for k in VersionText.model_fields if k in v},
                 )
             )
+        if not versions:
+            raise Missing
         return DocumentText(
             versions=versions, **{k: rows[0][k] for k in DocumentText.model_fields if k in rows[0]}
         )

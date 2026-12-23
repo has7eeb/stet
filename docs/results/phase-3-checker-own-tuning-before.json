@@ -1,0 +1,24 @@
+{
+ "measured_at": "2026-12-23T07:44+00:00",
+ "commit": "e453ece",
+ "claims": "claims-own tuning",
+ "right sentences kept": "107 of 111",
+ "wrong sentences removed": "71 of 142",
+ "removed by kind of mistake": {
+  "condition left out": "7 of 16",
+  "limit turned round": "14 of 22",
+  "negation": "14 of 15",
+  "number changed": "10 of 10",
+  "other subject": "1 of 16",
+  "swapped": "7 of 16",
+  "time": "5 of 7",
+  "too general": "6 of 17",
+  "unit changed": "3 of 5",
+  "wrong conclusion": "4 of 18"
+ },
+ "why right sentences were removed": {
+  "a 'not' that is not in the quote": 2,
+  "a plan is told as done": 1,
+  "numbers are exchanged": 1
+ }
+}

@@ -8,7 +8,9 @@ because a cut quote can leave out a "not" or a condition. The sentence of the mo
 - gives a verdict, such as "you comply", that the quote does not give,
 - says "not" where the source does not, or leaves out a "not" that the source has,
 - turns a limit or a duty round, such as "at most" for "at least" or "must" for "may",
-- leaves out a condition, says "all" for "some", exchanges two numbers or tells a plan as done,
+- leaves out a condition or a limit, says "all" for "some", exchanges two numbers or two things, or puts another word
+  in the place of one in the quote,
+- tells a plan as done or a possibility as certain, or draws a conclusion that the quote does not give,
 - uses a name that is not in the source, or shares no subject with it,
 - is more than one sentence, or has letters or links that do not belong there.
 
@@ -17,26 +19,63 @@ source correctly, so the page always shows the whole source sentence next to it.
 """
 
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from stet.answer.claims import (
-    denies,
+    Quantity,
+    adds_denial,
+    below_zero,
+    drops_denial,
     has_strange_letters,
     loose_amounts,
     names,
+    plain,
     proven,
     quantities,
     subjects,
     turned_round,
     verdicts,
+    whole_dates,
 )
+from stet.answer.compare import exchanged_word, leaves_out_limit, root
 from stet.answer.draft import Draft
-from stet.answer.sentences import lead_in, sentences, whole_sentence
-from stet.answer.twists import drops_condition, exchanges_amounts, tells_plan_as_done, widens
+from stet.answer.sentences import lead_in, more_than_one, whole_sentence
+from stet.answer.twists import (
+    adds_conclusion,
+    drops_condition,
+    exchanges_amounts,
+    exchanges_things,
+    parts,
+    tells_as_certain,
+    tells_plan_as_done,
+    turns_condition,
+    turns_direction,
+    widens,
+)
 
+# These compare words, numbers, dates, names and verdicts with the source, and no model may overrule them. Every other
+# reason in `problems` comes from a softer rule about the meaning of a sentence.
+HARD = frozenset(
+    {
+        "no quote",
+        "quote not found",
+        "letters or links that are not allowed",
+        "more than one sentence",
+        "number not in the quote",
+        "numbers are exchanged",
+        "name not in the quote",
+        "verdict not in the quote",
+        "a 'not' that is not in the quote",
+        "a 'not' in the quote is missing",
+    }
+)
 SAME = ("'‘’ʼ`´", '"“”„', "-‐‑‒–—−")
 # The numbers of a version and of a heading, such as "Version 2" and "> 4.1 Payment"
+VERSION = re.compile(r"\bversion \d+(?:\.\d+)*", re.I)
 LABEL = re.compile(r"\bversion \d+(?:\.\d+)*|(?:^|[>|] ?)\d+(?:\.\d+)*\.? (?=[^\W\d_])", re.I)
+# The number of a rule, such as "2.1 " in front of its text, is not an amount
+NUMBERING = re.compile(r"\A\(?\d+(?:\.\d+)*[.)]? (?=[^\W\d_]{2,} )")
 LINK = re.compile(r"\S*(?:@|://|www\.)\S*")
 
 
@@ -76,45 +115,73 @@ def locate(body: str, quote: str) -> tuple[int, int] | None:
     return found.span() if found else None
 
 
-def problem(text: str, quoted: str, source: str, titles: str) -> str | None:
-    """Why a sentence cannot be shown. `quoted` is the quote itself and `source` the whole sentences around it."""
-    amounts, known = quantities(text), quantities(quoted)
-    # The "2" of "Version 2" proves nothing about an amount
-    in_titles = quantities(titles if re.search(r"\bversion \d", text, re.I) else LABEL.sub(" ", titles))
+def _part_of_date(quantity: Quantity, day: tuple[int, ...]) -> bool:
+    """A date is compared as one, so its numbers are not looked up one by one."""
+    value, size, units = quantity
+    return not size and not units and value.isdigit() and int(value) in {*day, 2000 + day[-1]}
+
+
+def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> bool:
+    # "Version 2" in a sentence names the document, when a title has the same words. The "2" proves nothing else.
+    named = {label.lower() for label in VERSION.findall(titles)}
+    said = VERSION.sub(lambda m: " " if m[0].lower() in named else m[0], text)
+    in_titles = quantities(LABEL.sub(" ", titles))
+    # The unit may stand just outside the quote, so it is taken from the whole sentence
+    numbers = {q[:2] for q in quantities(quoted)}
+    known = {q for q in quantities(source) if q[:2] in numbers} | quantities(quoted)
+    known = {q for q in known if q[2] or not any(k[:2] == q[:2] and k[2] for k in known)}
+    dates = whole_dates(source) | whole_dates(titles)
+    amounts = {q for q in quantities(said) if not any(_part_of_date(q, day) for day in whole_dates(said))}
+    return (
+        all(proven(q, known) or q in in_titles for q in amounts)
+        and not loose_amounts(text) - loose_amounts(quoted)
+        and all(any(day[:3] == d[: len(day)] for d in dates) for day in whole_dates(said))
+        and below_zero(text) == below_zero(source) & {plain(q)[0] for q in amounts}
+    )
+
+
+def problems(text: str, quoted: str, source: str, titles: str) -> Iterator[str]:
+    """Every reason why a sentence cannot be shown. `quoted` is the quote itself and `source` the whole sentences around it."""
     if has_strange_letters(text) or not all(link in source for link in LINK.findall(text)):
-        return "letters or links that are not allowed"
-    if len(sentences(text)) > 1:
-        return "more than one sentence"
-    if not all(proven(q, known) or q in in_titles for q in amounts):
-        return "number not in the quote"
-    if loose_amounts(text) - loose_amounts(quoted):
-        return "number not in the quote"
+        yield "letters or links that are not allowed"
+    if more_than_one(text):
+        yield "more than one sentence"
+    if not _numbers_are_proven(text, quoted, source, titles):
+        yield "number not in the quote"
     if verdicts(text) - verdicts(source):
-        return "verdict not in the quote"
-    if denies(text) and not denies(source):
-        return "a 'not' that is not in the quote"
-    if denies(source) and not denies(text):
-        return "a 'not' in the quote is missing"
-    if turned_round(text, source):
-        return "a limit or a duty is turned round"
+        yield "verdict not in the quote"
+    if adds_denial(text, source):
+        yield "a 'not' that is not in the quote"
+    if drops_denial(text, source):
+        yield "a 'not' in the quote is missing"
+    if turned_round(text, source) or turns_direction(text, source) or turns_condition(text, source):
+        yield "a limit or a duty is turned round"
     if exchanges_amounts(text, source):
-        return "numbers are exchanged"
+        yield "numbers are exchanged"
+    if exchanges_things(text, source):
+        yield "two things are exchanged"
     if widens(text, source):
-        return "wider than the quote"
+        yield "wider than the quote"
     if tells_plan_as_done(text, source):
-        return "a plan is told as done"
-    if drops_condition(text, source):
-        return "a condition in the quote is missing"
+        yield "a plan is told as done"
+    if tells_as_certain(text, source):
+        yield "a possibility is told as certain"
+    if drops_condition(text, source) or leaves_out_limit(text, source, parts(source)):
+        yield "a condition in the quote is missing"
+    if adds_conclusion(text, source):
+        yield "a conclusion that is not in the quote"
+    if {root(n) for n in names(text)} - {root(w) for w in re.findall(r"[^\W\d_]+", f"{source} {titles}")}:
+        yield "name not in the quote"
+    if exchanged_word(text, source):
+        yield "a word in the quote is exchanged"
     # A sentence with a proven number is already tied to its quote
-    if not amounts and (about := subjects(text)) and not about & subjects(f"{source} {titles}"):
-        return "not about the quote"
-    if names(text) - {w.lower() for w in re.findall(r"[^\W\d_]+", f"{source} {titles}")}:
-        return "name not in the quote"
-    return None
+    if not quantities(text) and (about := subjects(text)) and not about & subjects(f"{source} {titles}"):
+        yield "not about the quote"
 
 
-def check(draft: Draft, sources: list[tuple[str, str]]) -> Checked:
-    """`sources` holds the title and the text of each passage, in the order the model saw them."""
+def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | None = None) -> Checked:
+    """`sources` holds the title and the text of each passage, in the order the model saw them. `only` names the rules
+    that count when something better than the others looks at the meaning. The rules about the quote always count."""
     result = Checked()
     for statement in draft.statements:
         quoted, source, titles, spans = [], [], [], []
@@ -124,7 +191,7 @@ def check(draft: Draft, sources: list[tuple[str, str]]) -> Checked:
                 break
             start, end = whole_sentence(body, *found)
             quoted.append(body[slice(*found)])
-            source.append(f"{lead_in(body, start)} {body[start:end]}")
+            source.append(f"{lead_in(body, start)} {NUMBERING.sub('', body[start:end])}".strip())
             titles.append(title)
             spans.append((q.passage - 1, start, end))
         text = statement.text.strip()
@@ -133,7 +200,8 @@ def check(draft: Draft, sources: list[tuple[str, str]]) -> Checked:
         elif len(spans) < len(statement.quotes):
             reason = "quote not found"
         else:
-            reason = problem(text, " | ".join(quoted), " | ".join(source), " | ".join(titles))
+            reasons = problems(text, " | ".join(quoted), " | ".join(source), " | ".join(titles))
+            reason = next((r for r in reasons if only is None or r in only), None)
         if reason:
             result.removed.append(Removed(reason))
         else:

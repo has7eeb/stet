@@ -52,3 +52,20 @@ def test_the_number_of_proxies_and_the_secret_reach_the_application(start):
     """Without the first, every visitor behind Cloud Run would share one limit of 20 questions."""
     _, seen = start(proxies=1, visitor_secret=SecretStr("long random text"))
     assert (seen["proxies"], seen["secret"]) == (1, b"long random text")
+
+
+def test_the_second_check_and_investigations_are_off_until_somebody_switches_them_on(start):
+    ask = start(anthropic_key=SecretStr("not-a-key"))[1]["ask"]
+    assert (ask._second, ask._investigations) == (None, False)
+    ask = start(anthropic_key=SecretStr("not-a-key"), second_check="paid", investigations=True)[1]["ask"]
+    assert (ask._second.name, ask._investigations) == (ask._writer.name, True)
+
+
+def test_the_local_check_loads_its_model_only_when_there_are_answers_to_check(start, monkeypatch):
+    class Loaded:
+        name = "local model"
+
+    monkeypatch.setattr(server, "Entailment", Loaded)
+    ask = start(anthropic_key=SecretStr("not-a-key"), second_check="local")[1]["ask"]
+    assert ask._second.name.startswith("local model")
+    assert start(second_check="local")[1]["ask"]._second is None

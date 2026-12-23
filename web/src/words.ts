@@ -11,26 +11,28 @@ export const longDate = (iso: string) => day.format(new Date(`${iso.slice(0, 10)
 
 type Dated = Pick<
   Source & VersionText,
-  "status" | "valid_from" | "valid_to" | "published_on" | "file_changed_on" | "publisher_note"
+  "status" | "reason" | "valid_from" | "valid_to" | "published_on" | "file_changed_on" | "publisher_note"
 >;
 
-/** What the dates say about a version, or else the note that came with it. It never says more than these do. */
+/** The reason from the server, then the note that came with the document or its only date. */
 export function standing(v: Dated): string {
-  switch (v.status) {
-    case "current":
-      return v.valid_from ? `In force since ${longDate(v.valid_from)}` : (v.publisher_note ?? "Marked as current");
-    case "replaced":
-      return v.valid_to ? `Ended on ${longDate(v.valid_to)}` : (v.publisher_note ?? "Marked as out of date");
-    case "not yet in force":
-      return v.valid_from ? `Starts on ${longDate(v.valid_from)}` : "Not yet in force";
-    case "draft":
-      return "Draft, not approved";
-    default:
-      if (v.published_on) return `Published on ${longDate(v.published_on)}. It does not say if it still applies`;
-      if (v.file_changed_on) return `Last changed on ${longDate(v.file_changed_on)}. It does not say if it still applies`;
-      return "It gives no date";
-  }
+  const more = [];
+  if (!v.valid_from && !v.valid_to && v.publisher_note) more.push(v.publisher_note.replace(/\.?$/, "."));
+  if (v.status === "unknown" && v.published_on) more.push(`It was published on ${longDate(v.published_on)}.`);
+  else if (v.status === "unknown" && v.file_changed_on) more.push(`It was last changed on ${longDate(v.file_changed_on)}.`);
+  return [v.reason, ...more].join(" ");
 }
+
+/** The day that the answer is about, as it stands at the end of a sentence. */
+export const onDay = (answer: Answer) => (answer.on === answer.checked_on ? "today" : `on ${longDate(answer.on)}`);
+
+export const DIFFERENCE: Record<Answer["disagreements"][number]["state"], string> = {
+  conflicting: "The documents do not agree",
+  outdated: "One of these is out of date",
+  "not in force yet": "One of these does not apply yet",
+  "different scope": "These are about different cases",
+  unclear: "These differ, and it is not clear which one applies",
+};
 
 const CLOSEST = "These are the closest sentences in the documents. They may not answer the question.";
 const WHY: Record<NonNullable<Answer["why"]>, string> = {
@@ -63,12 +65,21 @@ const REMOVED: Record<string, string> = {
   "more than one sentence": "it was more than one sentence with one quote",
   "a limit or a duty is turned round": "it turns a limit or a duty in the quote round",
   "numbers are exchanged": "it gives a number in the quote to something else",
+  "two things are exchanged": "it exchanges two things in the quote",
   "wider than the quote": "it says more than the quote does",
   "a plan is told as done": "it tells a plan in the quote as something that has happened",
+  "a possibility is told as certain": "it is certain about something that the quote only calls possible",
+  "a conclusion that is not in the quote": "it draws a conclusion that the quote does not give",
+  "a word in the quote is exchanged": "it puts something else in the place of a word in the quote",
   "a condition in the quote is missing": "it leaves out a condition in the quote",
   "not about the quote": "the quote is about something else",
   "name not in the quote": "a name is not in the quote or the title",
   "letters or links that are not allowed": "it had letters or a link that do not belong there",
+  "a second check found something that was added": "a second check found something that the quote does not say",
+  "a second check found a missing condition": "a second check found that it leaves out a condition",
+  "a second check found another subject": "a second check found that the quote is about something else",
+  "a second check found a wrong conclusion": "a second check found that it does not follow from the quote",
+  "a second check did not confirm it": "a second check did not confirm it",
 };
 
 export function removed(answer: Answer): string[] {
@@ -88,6 +99,11 @@ export function proofs(answer: Answer): Proof[] {
   const order = new Map<number, Quote[]>();
   for (const quote of [...answer.lines.flatMap((l) => l.quotes), ...answer.closest]) {
     order.set(quote.source, [...(order.get(quote.source) ?? []), quote]);
+  }
+  for (const quote of answer.disagreements.flatMap((d) => [d.one, d.other])) {
+    const known = order.get(quote.source) ?? [];
+    // The answer often quotes one side of a disagreement already
+    if (!known.some((k) => k.start === quote.start && k.end === quote.end)) order.set(quote.source, [...known, quote]);
   }
   return [...order].map(([index, quotes], i) => ({ number: i + 1, source: answer.sources[index]!, quotes }));
 }

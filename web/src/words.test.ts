@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, Source } from "./types";
-import { cut, message, proofs, removed, standing } from "./words";
+import { cut, message, onDay, proofs, removed, standing } from "./words";
 
 const none = { valid_from: null, valid_to: null, published_on: null, file_changed_on: null, publisher_note: null };
 const answer = (part: Partial<Answer>): Answer => ({
   state: "answered",
   why: null,
   lines: [],
+  on: "2026-12-22",
   closest: [],
+  disagreements: [],
+  notes: [],
+  trail: [],
+  second_check: "off",
   sources: [{ title: "A" }, { title: "B" }, { title: "C" }] as Source[],
   removed: {},
   checked_on: "2026-12-22",
@@ -23,25 +28,26 @@ describe("cut", () => {
 });
 
 describe("standing", () => {
-  it("uses the dates of the document first", () => {
-    expect(standing({ ...none, status: "current", valid_from: "2026-02-02" })).toBe("In force since 2 February 2026");
-    expect(standing({ ...none, status: "replaced", valid_to: "2023-12-31" })).toBe("Ended on 31 December 2023");
+  const reason = "The server says why.";
+  it("repeats the reason of the server when there are dates", () => {
+    expect(standing({ ...none, reason, status: "current", valid_from: "2026-02-02", publisher_note: "A note" })).toBe(reason);
   });
-  it("does not guess when the document gives nothing", () => {
-    expect(standing({ ...none, status: "unknown" })).toBe("It gives no date");
-    expect(standing({ ...none, status: "replaced" })).toBe("Marked as out of date");
+  it("adds the note that says who marked it", () => {
+    const wiki = { ...none, reason, status: "replaced" as const, file_changed_on: "2024-05-01", publisher_note: "Replaced by a later edit" };
+    expect(standing(wiki)).toBe("The server says why. Replaced by a later edit.");
+  });
+  it("adds the only date when it is not known whether it applies", () => {
+    expect(standing({ ...none, reason, status: "unknown", file_changed_on: "2024-05-01" })).toBe(
+      "The server says why. It was last changed on 1 May 2024.",
+    );
+    expect(standing({ ...none, reason, status: "unknown" })).toBe(reason);
   });
 });
 
-describe("where the standing comes from", () => {
-  it("repeats the note that says who marked it, and claims nothing more", () => {
-    const wiki = { ...none, status: "replaced" as const, file_changed_on: "2024-05-01", publisher_note: "Replaced by a later edit" };
-    expect(standing(wiki)).toBe("Replaced by a later edit");
-  });
-  it("shows the date of the last change when it is the only date", () => {
-    expect(standing({ ...none, status: "unknown", file_changed_on: "2024-05-01" })).toBe(
-      "Last changed on 1 May 2024. It does not say if it still applies",
-    );
+describe("the day of the answer", () => {
+  it("is named when it is not today", () => {
+    expect(onDay(answer({}))).toBe("today");
+    expect(onDay(answer({ on: "2025-03-01" }))).toBe("on 1 March 2025");
   });
 });
 
@@ -54,6 +60,14 @@ describe("proofs", () => {
     expect(proofs(answer({ lines })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
       [1, "C", 2],
       [2, "A", 1],
+    ]);
+  });
+  it("gives both sides of a disagreement a number, and no sentence twice", () => {
+    const lines = [{ text: "1", quotes: [q(1)], standing: "current" as const }];
+    const disagreements = [{ state: "conflicting" as const, reason: "", one: q(1), other: q(2) }];
+    expect(proofs(answer({ lines, disagreements })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
+      [1, "B", 1],
+      [2, "C", 1],
     ]);
   });
 });

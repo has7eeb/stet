@@ -70,7 +70,9 @@ export function DocumentReader({ reader, place, close }: { reader: Reader; place
               <span>{standing(version)}</span>
               <span>{doc.source_name}</span>
               {doc.owner && <span>Owner: {doc.owner}</span>}
-              {version.publisher_note && version.publisher_note !== standing(version) && <span>{version.publisher_note}</span>}
+              {version.publisher_note && !standing(version).includes(version.publisher_note.replace(/\.$/, "")) && (
+                <span>{version.publisher_note}</span>
+              )}
               {doc.synthetic && <span>Invented for this demonstration</span>}
               {doc.url?.startsWith("https://") && (
                 <a href={doc.url} target="_blank" rel="noreferrer">

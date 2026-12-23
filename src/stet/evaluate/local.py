@@ -20,4 +20,8 @@ def without_daily_limit(owner: Connection) -> Iterator[None]:
     finally:
         owner.execute("UPDATE stet.limits SET visitor_questions = %s, day_questions = %s", limits)
         # A question that cost money keeps its record, even one that somebody asked while this was running
-        owner.execute("DELETE FROM stet.questions WHERE id > %s AND reserved_at IS NULL", last)
+        owner.execute(
+            "DELETE FROM stet.questions q WHERE id > %s AND NOT EXISTS"
+            " (SELECT 1 FROM stet.calls WHERE question_id = q.id)",
+            last,
+        )

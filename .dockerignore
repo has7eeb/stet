@@ -5,6 +5,7 @@
 !src
 !scripts/download_models.py
 !scripts/models.sha256
+!scripts/shrink_model.py
 !web
 web/node_modules
 web/dist

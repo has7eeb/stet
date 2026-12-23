@@ -2,7 +2,7 @@
 
 import pytest
 
-from stet.answer.check import check, locate
+from stet.answer.check import HARD, check, locate
 from stet.answer.draft import Draft, Quote, Statement
 
 PAY = "2.1 Our standard terms are 60 days from receipt\nof a valid invoice.\n2.2 Small suppliers are paid within 30 days."
@@ -233,11 +233,11 @@ POLICY = "Our standard terms are 60 days. We pay small suppliers within 30 days 
     [
         (CYBER, "We have a valid certificate to attach to a bid.", "have a valid certificate to attach to a bid", "a 'not' in the quote is missing"),
         (LIST, "Staff may put client data into a public tool.", "put client data into a public tool", "a 'not' in the quote is missing"),
-        (APPROVALS, "All staff may take every Friday off with full pay.", "of up to", "not about the quote"),
+        (APPROVALS, "All staff may take every Friday off with full pay.", "of up to", "name not in the quote"),
         (APPROVALS, "A Bid Manager can approve a bid of £900,000.", "can approve a bid of up to £250,000", "number not in the quote"),
         (POLICY, "The terms are half a year.", "Our standard terms are 60 days", "number not in the quote"),
         (POLICY, "We pay within 3 days.", "Our standard terms are 60 days", "number not in the quote"),
-        (CYBER, "The certificate is due on 14 December 2026.", "The certificate is due again on 14 September 2026", "name not in the quote"),
+        (CYBER, "The certificate is due on 14 December 2026.", "The certificate is due again on 14 September 2026", "number not in the quote"),
         (APPROVALS, "Over £250,000 the Finance Director must sign.", "Over £250,000 the Commercial Director must sign", "name not in the quote"),
         (COVER, "A subcontractor needs insurance of at most £10 million.", "insurance of at least £10 million", "a limit or a duty is turned round"),
         (APPROVALS, "A Bid Manager must approve a bid of up to £250,000.", "A Bid Manager can approve a bid of up to £250,000", "a limit or a duty is turned round"),
@@ -320,7 +320,6 @@ def test_the_number_of_a_version_is_not_proof_of_an_amount():
         ("Anyone who fails this test is left out.", "Halvenstow fails this test.", "fails this test"),
         (POLICY, "The standard terms of 60 days ended last month.", "Our standard terms are 60 days"),
         ("We do not sell it and do not lend it.", "We do sell it and do not lend it.", "We do not sell it and do not lend it"),
-        ("Our price was the lowest of the five bids.", "We won the contract on price.", "Our price was the lowest of the five bids"),
     ],
 )  # fmt: skip
 @pytest.mark.xfail(strict=True, reason="Known gap: rules cannot see that the sentence means something else")
@@ -359,3 +358,102 @@ def test_every_kind_of_not_needs_one_in_the_quote(word):
     assert reasons(draft(f"The average {word} matters.", (2, "an average of 45 days"))) == [
         "a 'not' that is not in the quote"
     ]
+
+
+@pytest.mark.parametrize(
+    ("body", "quotes", "text"),
+    [
+        ("The rate is 25 percent.", ["The rate is 25"], "The rate is £25."),
+        ("The balance is −£50.", ["The balance is −£50"], "The balance is £50."),
+        ("The policy allows refunds.", ["The policy allows refunds"], "Version 2 allows 2 refunds."),
+        ("The budget is £50.", ["The budget is £50"], "The penalty is £50."),
+        ("Staff may apply without a receipt.", ["Staff may apply without a receipt"], "Staff must apply without a receipt."),
+        ("Teams may export records. Teams must retain invoices.", ["Teams may export records", "Teams must retain invoices"], "Teams must export records."),
+        ("If the invoice is approved, the invoice must be paid.", ["the invoice must be paid"], "The invoice must be paid."),
+        ("If licensed, drivers may park.", ["If licensed, drivers may park"], "Unless licensed, drivers may park."),
+        ("Standard delivery costs £10 and express delivery costs £20.", ["Standard delivery costs £10 and express delivery costs £20"], "Standard delivery costs £20."),
+        ("The deadline is 2025-03-04.", ["The deadline is 2025-03-04"], "The deadline is 2025-04-03."),
+        ("You must not:\n\n- share records.", ["share records"], "You must share records."),
+        ("Some workers receive £5 per day.", ["Some workers receive £5 per day"], "All workers receive £5 per day."),
+        ("Acme pays suppliers.", ["Acme pays suppliers"], "Beta pays suppliers."),
+        ("The charge is £10.", ["The charge is £10"], "The charge is £９９."),
+        ("Payments are due.", ["Payments are due"], "Payments are due. refunds are guaranteed."),
+    ],
+)  # fmt: skip
+def test_false_sentences_that_the_second_review_got_through(body, quotes, text):
+    assert reasons(draft(text, *((1, q) for q in quotes)), [("Policy Version 2", body)])
+
+
+@pytest.mark.parametrize(
+    ("body", "text", "reason"),
+    [
+        ("Pilots check the rudder twice.", "Passengers check the rudder twice.", "a word in the quote is exchanged"),
+        ("The fee covers the locker.", "The fee covers a towel.", "a word in the quote is exchanged"),
+        ("The refund takes 9 days.", "The refund takes 9 weeks.", "number not in the quote"),
+        ("Rinse the filter for 20 seconds.", "Rinse the filter for 20 minutes.", "a word in the quote is exchanged"),
+        ("Lamb sells better than beef.", "Beef sells better than lamb.", "two things are exchanged"),
+        ("The owner, not the tenant, pays the bill.", "The tenant, not the owner, pays the bill.", "two things are exchanged"),
+        ("The date moved from March to May.", "The date moved from May to March.", "two things are exchanged"),
+        ("Tea is served on Tuesday and soup on Friday.", "Tea is served on Friday.", "numbers are exchanged"),
+        ("We wash red shirts, but the client irons blue ones.", "We wash blue shirts, but the client irons red ones.", "two things are exchanged"),
+        ("Four of the nine lamps work.", "Every lamp works.", "wider than the quote"),
+        ("Diesel vans need a permit.", "All vans need a permit.", "wider than the quote"),
+        ("Dogs are banned from May to July.", "Dogs are banned.", "a condition in the quote is missing"),
+        ("Guests who booked online can check in early.", "Guests can check in early.", "a condition in the quote is missing"),
+        ("Orders cost 30% more at night.", "Orders cost 30% less at night.", "a limit or a duty is turned round"),
+        ("Everyone finished in under four hours.", "Everyone finished in over four hours.", "a limit or a duty is turned round"),
+        ("Clean the tank before you fill it.", "Clean the tank after you fill it.", "a limit or a duty is turned round"),
+        ("Drivers may take a guest, but they do not get a room.", "Drivers must take a guest, but they do not get a room.", "a limit or a duty is turned round"),
+        ("The crew is painting the hull.", "The crew has painted the hull.", "a plan is told as done"),
+        ("The parts are due in June.", "The parts arrived in June.", "a plan is told as done"),
+        ("Fares may change after June.", "Fares will go up after June.", "a possibility is told as certain"),
+        ("Two gates did not open.", "The hall failed the drill because two gates did not open.", "verdict not in the quote"),
+        ("Our price was the lowest of the five bids.", "We won the contract on price.", "a conclusion that is not in the quote"),
+        ("Two gates did not open.", "The visit ended early because two gates did not open.", "a conclusion that is not in the quote"),
+        ("We do not wash rugs that you repaired unless you ask.", "We wash rugs that you repaired even if you do not ask.", "a limit or a duty is turned round"),
+    ],
+)  # fmt: skip
+def test_each_way_to_twist_a_quote_has_its_own_reason(body, text, reason):
+    assert reasons(draft(text, (1, body.rstrip("."))), [("Notes", body)]) == [reason]
+
+
+@pytest.mark.parametrize(
+    ("body", "text"),
+    [
+        ("Lamb sells better than beef.", "Beef sells worse than lamb."),
+        ("The owner, not the tenant, pays the bill.", "The bill is paid by the owner and not by the tenant."),
+        ("The date moved from March to May.", "The date moved to May from March."),
+        ("Tea is served on Tuesday and soup on Friday.", "On Friday there is soup."),
+        ("Diesel vans need a permit.", "Every diesel van needs a permit."),
+        ("Guests who booked online can check in early.", "Guests can check in early if they booked online."),
+        ("The shop closes at 5pm.", "The shop shuts at 5pm."),
+        ("The crew is painting the hull.", "The hull is being painted by the crew."),
+        ("The temperature fell to -4 degrees.", "It was minus 4 degrees at the lowest point of the temperature."),
+        ("The deadline is 2025-03-04.", "The deadline is 4 March 2025."),
+        ("Everyone finished in under four hours.", "It took everyone less than four hours to finish."),
+    ],
+)  # fmt: skip
+def test_a_right_rewording_passes_the_new_rules(body, text):
+    assert reasons(draft(text, (1, body.rstrip("."))), [("Notes", body)]) == []
+
+
+def test_two_large_numbers_that_differ_only_at_the_end_are_different():
+    """Found by review: both were rounded to 28 digits before they were compared."""
+    body = "The code is £123456789012345678901234567890."
+    d = draft(
+        "The code is £123456789012345678901234567891.", (1, "The code is £123456789012345678901234567890")
+    )
+    assert reasons(d, [("Notes", body)]) == ["number not in the quote"]
+
+
+def test_with_only_the_hard_rules_a_soft_reason_no_longer_hides_a_hard_one():
+    body = "Staff may work from home on two days each week."
+    soft = Statement(
+        text="Staff work from home on two days each week.", quotes=[Quote(passage=1, words=body)]
+    )
+    both = Statement(text="Staff at Ripon work from home on two days each week.", quotes=soft.quotes)
+    draft, source = Draft(covers="all", statements=[soft, both]), [("Home working", body)]
+    assert [r.reason for r in check(draft, source).removed] == ["a possibility is told as certain"] * 2
+    result = check(draft, source, only=HARD)
+    assert [k.text for k in result.kept] == [soft.text]
+    assert [r.reason for r in result.removed] == ["name not in the quote"]

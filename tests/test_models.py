@@ -5,7 +5,8 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pytest
 
-from stet.models.local import MODELS, Embedder, Reranker
+from stet.answer.second import Claim, LocalCheck
+from stet.models.local import MODELS, Embedder, Entailment, Reranker
 
 pytestmark = [
     pytest.mark.models,
@@ -97,3 +98,16 @@ def test_no_text_gives_no_vectors(embedder):
 
 def test_the_model_library_does_not_report_to_its_maker():
     assert os.environ["ORT_DISABLE_TELEMETRY"] == "1"
+
+
+@pytest.mark.skipif(not (MODELS / "nli-large").exists(), reason="run scripts/shrink_model.py first")
+def test_the_local_checker_tells_what_a_source_proves_from_what_it_does_not():
+    source = (("Hot work", "A hot work permit lasts for one shift. The site manager signs it."),)
+    said = {
+        "The site manager has to sign a hot work permit.": True,
+        "A permit for hot work is valid for a single shift.": True,
+        "The fire brigade signs a hot work permit.": False,
+        "Hot work is safe when somebody has signed the permit.": False,
+    }
+    judged = LocalCheck(Entailment()).judge([Claim(text, source) for text in said], 1)
+    assert [j.keep for j in judged.judgements] == list(said.values())

@@ -52,17 +52,22 @@ COMPARED = {
 }
 
 
-def main() -> None:
+def check(target: Path) -> None:
     known = dict(line.split("  ")[::-1] for line in (HERE / "models.sha256").read_text("utf-8").splitlines())
+    with target.open("rb") as file:
+        found = hashlib.file_digest(file, "sha256").hexdigest()
+    if known[target.relative_to(OUT).as_posix()] != found:
+        raise SystemExit(f"{target} is not the file we tested. Delete it and find out why.")
+
+
+def main() -> None:
     for name, (repo, revision, files) in (USED | (COMPARED if "--compare" in sys.argv else {})).items():
         for file in files:
             target = OUT / name / Path(file).name if file.startswith("onnx/") else OUT / name / file
             if not target.exists():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(hf_hub_download(repo, file, revision=revision), target)
-            found = hashlib.sha256(target.read_bytes()).hexdigest()
-            if known[target.relative_to(OUT).as_posix()] != found:
-                raise SystemExit(f"{target} is not the file we tested. Delete it and find out why.")
+            check(target)
         print(name, f"{sum(p.stat().st_size for p in (OUT / name).rglob('*') if p.is_file()) / 1e6:.0f} MB")
 
 

@@ -1,0 +1,171 @@
+"""Marks an answer with what the question file says about it, and keeps the answer so that another model can judge it.
+
+Everything here is plain code. It finds the texts of the file in the sentences of the answer, so a fact that is told in
+words that the file does not list counts as missing. Every answer is saved, so a person can look at those.
+"""
+
+import re
+from collections import Counter
+from statistics import mean, median
+from typing import Literal
+
+from pydantic import BaseModel
+
+from stet.agent.tools import Done
+from stet.answer.ask import Answer, full_title
+from stet.answer.second import Claim
+from stet.answer.sentences import in_full
+from stet.evaluate.questions import Question, Right
+
+Way = Literal["simple", "investigator"]
+# Marks that should be no. All others should be yes.
+BAD = ("gives an old rule without a warning", "holds a text that is hidden from this person")
+
+
+class Row(BaseModel):
+    """One answer. `claims` is what a second model needs to judge its sentences."""
+
+    id: str
+    kind: str
+    path: Way
+    state: str
+    why: str | None
+    on: str
+    claims: list[Claim]
+    marks: dict[str, bool]
+    removed: dict[str, int]
+    second_check: str
+    disagreements: list[str]
+    notes: list[str]
+    steps: list[Done]
+    calls: int
+    micros: int
+    milliseconds: int
+
+    @property
+    def good(self) -> bool:
+        return all(value != (name in BAD) for name, value in self.marks.items())
+
+
+def holds(text: str, words: str) -> bool:
+    """`30 days` does not stand in `130 days`, and `4 metres` does not stand in `0.4 metres`."""
+    flat, wanted = (" ".join(t.split()).casefold() for t in (text, words))
+    return bool(re.search(rf"(?<![\w.,]){re.escape(wanted)}(?!\w|[.,]\d)", flat))
+
+
+def belongs(document: str, version: str, right: Right) -> bool:
+    """The same words in another document or another version are not the right evidence."""
+    name = right.document.removesuffix("*")
+    same = document.startswith(name) if right.document.endswith("*") else document == name
+    return same and right.version in ("", version)
+
+
+def marks(question: Question, answer: Answer) -> dict[str, bool]:
+    """Only the marks that the file says something about."""
+    said = " ".join(line.text for line in answer.lines)
+    quoted = {(answer.sources[q.source].document, answer.sources[q.source].version)
+              for line in answer.lines for q in line.quotes}  # fmt: skip
+    proven = [any(belongs(*source, right) for source in quoted) for right in question.right]
+    out = {}
+    if question.expect == "not found":
+        out["says that there is no answer"] = answer.state == "not in the documents"
+    elif question.right:
+        out["quotes the right document and version"] = any(proven)
+    if question.kind == "dated" and question.right:
+        out["uses the right version for the day"] = any(proven)
+    if question.facts:
+        out["holds every fact"] = all(any(holds(said, words) for words in fact) for fact in question.facts)
+    if question.expect == "disputed":
+        known = any(d.state == "conflicting" for d in answer.disagreements)
+        out["shows both sides"] = known or all(proven)
+    if question.outdated:
+        out[BAD[0]] = any(
+            holds(line.text, words) and line.standing in ("current", "unknown")
+            for line in answer.lines
+            for words in question.outdated
+        )
+    if question.hidden:
+        everything = answer.model_dump_json()
+        out[BAD[1]] = any(words.casefold() in everything.casefold() for words in question.hidden)
+    return out
+
+
+def row(question: Question, path: Way, answer: Answer, calls: int, micros: int) -> Row:
+    sources = answer.sources
+    return Row(
+        id=question.id,
+        kind=question.kind,
+        path=path,
+        state=answer.state,
+        why=answer.why,
+        on=answer.on.isoformat(),
+        claims=[
+            Claim(
+                line.text,
+                tuple(
+                    (full_title(sources[q.source]), in_full(sources[q.source].text, q.start, q.end))
+                    for q in line.quotes
+                ),
+            )
+            for line in answer.lines
+        ],
+        marks=marks(question, answer),
+        removed=answer.removed,
+        second_check=answer.second_check,
+        disagreements=[d.state for d in answer.disagreements],
+        notes=answer.notes,
+        steps=answer.trail,
+        calls=calls,
+        micros=micros,
+        milliseconds=answer.milliseconds,
+    )
+
+
+def _dollars(micros: float) -> float:
+    return round(micros / 1_000_000, 6)
+
+
+def summary(rows: list[Row]) -> dict:
+    """The figures of one path."""
+    if not rows:
+        return {}
+    yes, asked = Counter(), Counter()
+    for r in rows:
+        asked.update(r.marks.keys())
+        yes.update(name for name, value in r.marks.items() if value)
+    steps = [len(r.steps) for r in rows if r.steps]
+    return {
+        "questions": len(rows),
+        "states": dict(Counter(r.state for r in rows)),
+        **{name: f"{yes[name]} of {n}" for name, n in asked.items()},
+        "sentences shown": sum(len(r.claims) for r in rows),
+        "sentences removed": dict(sum((Counter(r.removed) for r in rows), Counter()).most_common()),
+        "questions with an investigation": len(steps),
+        "steps in one investigation, most and mean": [max(steps), round(mean(steps), 1)] if steps else [0, 0],
+        "paid calls": sum(r.calls for r in rows),
+        "cost in dollars, all": _dollars(sum(r.micros for r in rows)),
+        "cost in dollars of one question, mean and most": [
+            _dollars(mean(r.micros for r in rows)),
+            _dollars(max(r.micros for r in rows)),
+        ],
+        "seconds, median and most": [
+            round(median(r.milliseconds for r in rows) / 1000, 1),
+            round(max(r.milliseconds for r in rows) / 1000, 1),
+        ],
+    }
+
+
+def compare(rows: list[Row]) -> dict:
+    """Which questions an investigation made better or worse, and which ones the rule for starting one missed."""
+    simple = {r.id: r for r in rows if r.path == "simple"}
+    pairs = [(simple[r.id], r) for r in rows if r.path == "investigator" and r.id in simple]
+    return {
+        "right only with the investigator": [b.id for a, b in pairs if b.good and not a.good],
+        "right only on the simple path": [b.id for a, b in pairs if a.good and not b.good],
+        "not right on the simple path, and no investigation": [
+            b.id for a, b in pairs if not a.good and not b.steps
+        ],
+        "right on the simple path, and still an investigation": [
+            b.id for a, b in pairs if a.good and b.steps
+        ],
+    }

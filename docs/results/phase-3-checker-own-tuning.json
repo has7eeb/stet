@@ -1,0 +1,22 @@
+{
+ "measured_at": "2026-12-23T08:13+00:00",
+ "commit": "4359be9",
+ "claims": "claims-own tuning",
+ "right sentences kept": "110 of 111",
+ "wrong sentences removed": "135 of 142",
+ "removed by kind of mistake": {
+  "condition left out": "15 of 16",
+  "limit turned round": "21 of 22",
+  "negation": "15 of 15",
+  "number changed": "10 of 10",
+  "other subject": "16 of 16",
+  "swapped": "16 of 16",
+  "time": "7 of 7",
+  "too general": "16 of 17",
+  "unit changed": "5 of 5",
+  "wrong conclusion": "14 of 18"
+ },
+ "why right sentences were removed": {
+  "a word in the quote is exchanged": 1
+ }
+}

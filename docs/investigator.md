@@ -1,0 +1,72 @@
+# The investigator
+
+Most questions need one search and one answer. Some need more: the first passages name another document, an old version hides the new one, or two contracts have to be compared. For these there is one small agent that looks further.
+
+It is off by default (`STET_INVESTIGATIONS`). It has to beat the simple path on the same questions before it is switched on, and that needs a real model.
+
+## What it does
+
+1. The simple path always runs first: one search, one draft, the checks.
+2. `needs_more` decides whether to look further. It says yes when the first answer does not cover the question, or when the question is about several documents ("which contracts", "what is the difference"). It is one short function, so it can be measured on its own.
+3. In each step the model gets the question, what it kept, and the last result. It replies with one step in a fixed format. Code runs the step.
+4. When it ends, the model has chosen passages and nothing else. **It never writes the answer.** The answer is written and checked in the same way as every other one.
+5. The second answer is shown only when it covers at least as much as the first.
+
+## The six tools
+
+| Tool | What comes back |
+|---|---|
+| search | Up to 5 passages for some words |
+| open | A document from a given place |
+| versions | The versions of a document, and which one applies on the day |
+| links | Documents that replace it, are replaced by it, refer to it or apply to it, with the sentence that proves it |
+| disagreements | Known sentences that do not agree with it |
+| facts | Amounts, dates and duties in it, with their sentences |
+
+All six only read. There is no tool that writes, sends, opens a web page or runs code.
+
+## What stops it
+
+| Limit | Value | Who holds it |
+|---|---|---|
+| Steps | 8 | The loop |
+| Money for one question, everything included | $0.012 | The database, before each call |
+| Calls for one question | 12 | The database |
+| Money kept back for the answer and its second check | $0.004 and $0.0017 | The database, as part of each step |
+| Time | No step starts after 35 seconds, and each one gets at most 8 | The loop |
+| The same step again | Counted, and not run | The loop |
+| Size of one result | About 5,000 characters | The tools |
+| Passages kept | 10 | The loop |
+
+It ends in one of five ways: finished, steps, money, time or stopped. Every way except "finished" puts a sentence on the page that there may be more in the documents. When something breaks while it looks further, the first answer is still given.
+
+## What it cannot do
+
+**It cannot see more than the person.** Each tool opens its own session for the person who asked, so the row rules of the database decide. The model does not choose the person, the workspace, the day or the limits. There is no place for them in a step.
+
+**It cannot name a document that it was not shown.** It uses labels such as "D3" that code gave out. A label that was never given, a document that is hidden by now, and an empty result give the same reply: "Nothing was found."
+
+**It cannot speak to the reader.** The steps are shown in fixed words of the system. The search words are the only words of the model, and they are left out when they look like a link, an address or a verdict, or when they are long.
+
+**A document cannot give it orders that matter.** A text can try to make the model search for something silly. The worst result is a wasted step. The tests in `tests/test_attacks.py` use a pretend model that obeys every such text.
+
+**What moves is gone.** When somebody loses a right while the model works, the passages are read again at the end. If one is missing, nothing of the written answer is shown.
+
+## What the reader sees
+
+Under the answer there is a line such as "Looked further in 3 steps". It opens a list: what was done, with which document, and how much was found.
+
+## Known limits
+
+- An investigation is not saved. The final answer is, for the same evidence. The same question by the next person costs the steps again.
+- The text of a passage is cut after 700 characters in a step. The answer itself uses the whole passage.
+- It has only been run with a pretend model. That proves the limits and the access rules. It says nothing about whether a real model chooses good steps.
+
+## Measuring it
+
+```
+uv run python scripts/measure_answers.py data/questions/practice-2.yaml --dry-run
+uv run python scripts/measure_answers.py data/questions/practice-2.yaml --spend 0.20 --save docs/results/FILE.json
+```
+
+Both paths get the same questions. The result names the questions that are right only with the investigator, those that are right only without it, and those where the rule in `needs_more` did not start one although the first answer was not right.

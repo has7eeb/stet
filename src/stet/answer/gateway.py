@@ -4,7 +4,9 @@ Order of work: set aside the most the call could cost, make one call with no aut
 real cost. If anything is unclear, for example a timeout, the full amount stays counted.
 """
 
+import json
 import logging
+from functools import lru_cache
 from typing import NamedTuple, Protocol
 
 import anthropic
@@ -15,10 +17,11 @@ from pydantic import BaseModel, ValidationError
 log = logging.getLogger(__name__)
 # Millionths of a dollar for one million tokens: input, output. Checked on 22 December 2026.
 # Prompts above 100,000 tokens cost more, and MAX_PROMPT_BYTES keeps every prompt far below that.
-PRICES = {"claude-haiku-5-5": (100_000, 500_000)}
+PRICES = {"claude-haiku-5-5": (100_000, 500_000), "claude-sonnet-5-6": (2_000_000, 10_000_000)}
 MAX_PROMPT_BYTES = 60_000
 MAX_OUTPUT_TOKENS = 2_000
-# The reply format is added to the prompt by the API and is charged as input
+# The API adds the schema of the reply to the prompt, and some words around it that it does not publish. This is for
+# those words. The schema itself is counted byte by byte.
 FORMAT_TOKENS = 2_000
 
 
@@ -26,13 +29,26 @@ class Reply[T: BaseModel](NamedTuple):
     draft: T | None
     # Why there is no draft: "limit", "unavailable" or "unusable"
     problem: str | None = None
+    # What the call cost, or the most that it could have cost when that is not known
+    micros: int = 0
+
+
+class Bounds(NamedTuple):
+    """The room for one call: tokens of output, thinking included, seconds, and money to leave for later calls."""
+
+    tokens: int = MAX_OUTPUT_TOKENS
+    seconds: float = 30.0
+    leave: int = 0
+
+
+FULL = Bounds()
 
 
 class Writer(Protocol):
     name: str
 
     def write[T: BaseModel](
-        self, question_id: int, instructions: str, prompt: str, shape: type[T]
+        self, question_id: int, instructions: str, prompt: str, shape: type[T], bounds: Bounds = FULL
     ) -> Reply[T]: ...
 
 
@@ -42,57 +58,70 @@ def cost(model: str, tokens_in: int, tokens_out: int) -> int:
     return -(-(tokens_in * price_in + tokens_out * price_out) // 1_000_000)
 
 
+@lru_cache
+def sent_schema(shape: type[BaseModel]) -> dict:
+    return anthropic.transform_schema(shape)
+
+
+def _size(instructions: str, prompt: str, shape: type[BaseModel]) -> int:
+    return len(f"{instructions}{prompt}{json.dumps(sent_schema(shape))}".encode())
+
+
+def most(
+    model: str, instructions: str, prompt: str, shape: type[BaseModel], tokens: int = MAX_OUTPUT_TOKENS
+) -> int:
+    """One token is at least one byte, so the number of bytes is always enough."""
+    return cost(model, _size(instructions, prompt, shape) + FORMAT_TOKENS, tokens)
+
+
 class Claude:
     def __init__(
         self, client: anthropic.Anthropic, pool: ConnectionPool[Connection], model: str = "claude-haiku-5-5"
     ) -> None:
         # A retry inside the client would be a second call that nobody set money aside for
-        self._client = client.with_options(max_retries=0, timeout=30.0)
+        self._client = client.with_options(max_retries=0)
         self._pool, self.name = pool, model
 
     def write[T: BaseModel](
-        self, question_id: int, instructions: str, prompt: str, shape: type[T]
+        self, question_id: int, instructions: str, prompt: str, shape: type[T], bounds: Bounds = FULL
     ) -> Reply[T]:
-        size = len(instructions.encode()) + len(prompt.encode())
-        if size > MAX_PROMPT_BYTES:
+        if _size(instructions, prompt, shape) > MAX_PROMPT_BYTES:
             return Reply(None, "unusable")
-        # One token is at least one byte, so the number of bytes is always enough
-        most = cost(self.name, size + FORMAT_TOKENS, MAX_OUTPUT_TOKENS)
+        aside = most(self.name, instructions, prompt, shape, bounds.tokens)
         with self._pool.connection() as conn:
             row = conn.execute(
-                "SELECT stet.reserve_money(%s, %s, %s)", (question_id, most, self.name)
+                "SELECT stet.reserve_money(%s, %s, %s, %s)", (question_id, aside, self.name, bounds.leave)
             ).fetchone()
         if not (row and row[0]):
             return Reply(None, "limit")
+        call: int = row[0]
 
-        def settle(tokens_in: int | None, tokens_out: int | None, micros: int | None) -> None:
+        def settle(tokens_in: int | None, tokens_out: int | None, micros: int | None) -> int:
             with self._pool.connection() as conn:
-                conn.execute(
-                    "SELECT stet.settle_call(%s, %s, %s, %s)", (question_id, tokens_in, tokens_out, micros)
-                )
+                conn.execute("SELECT stet.settle_call(%s, %s, %s, %s)", (call, tokens_in, tokens_out, micros))
+            return aside if micros is None else micros
 
         try:
             message = self._client.messages.create(
                 model=self.name,
-                max_tokens=MAX_OUTPUT_TOKENS,
+                max_tokens=bounds.tokens,
                 system=instructions,
                 messages=[{"role": "user", "content": prompt}],
                 output_config={
                     "effort": "low",
-                    "format": {"type": "json_schema", "schema": anthropic.transform_schema(shape)},
+                    "format": {"type": "json_schema", "schema": sent_schema(shape)},
                 },
+                timeout=bounds.seconds,
             )
         except anthropic.APIStatusError as error:
             log.warning("model call failed: status %s, request %s", error.status_code, error.request_id)
             # A refused request is not charged, and 529 means refused because the service is too busy. After any other
             # server error the work may have started, so the full amount stays counted.
             refused = error.status_code < 500 or error.status_code == 529
-            settle(None, None, 0 if refused else None)
-            return Reply(None, "unavailable")
+            return Reply(None, "unavailable", settle(None, None, 0 if refused else None))
         except anthropic.APIError as error:
             log.warning("model call failed: %s", type(error).__name__)
-            settle(None, None, None)
-            return Reply(None, "unavailable")
+            return Reply(None, "unavailable", settle(None, None, None))
         usage = message.usage
         tokens_in = (
             usage.input_tokens
@@ -106,8 +135,10 @@ class Claude:
             draft = None
         if draft is None:
             log.warning("model reply not usable: %s, request %s", message.stop_reason, message._request_id)
-        settle(tokens_in, usage.output_tokens, cost(self.name, tokens_in, usage.output_tokens))
-        return Reply(draft, None if draft else "unusable")
+        micros = settle(tokens_in, usage.output_tokens, cost(self.name, tokens_in, usage.output_tokens))
+        if micros > aside:
+            log.error("a call cost %s, more than was set aside (%s)", micros, aside)
+        return Reply(draft, None if draft else "unusable", micros)
 
 
 def finish(pool: ConnectionPool[Connection], question_id: int, outcome: str, milliseconds: int) -> None:

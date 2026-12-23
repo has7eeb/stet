@@ -1,38 +1,59 @@
 """Answers one question for one person: search, write, check, and show only what passed the check.
 
-When the model is switched off, over its limit or not reachable, the person still gets the closest passages.
+When the model is switched off, over its limit or not reachable, the person still gets the closest passages. When
+investigations are switched on and the first answer does not cover the question, an investigation collects more
+passages, and the answer is written and checked again in the same way.
 """
 
 import hashlib
 import json
+import logging
+import time
 from collections import Counter
 from collections.abc import Callable
 from datetime import UTC, date, datetime
+from functools import partial
 from importlib.resources import files
-from typing import Literal
+from typing import Literal, NamedTuple
 
+import psycopg
 from psycopg import Connection
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel
 
-from stet.answer.check import check
+from stet.agent.investigate import Ended, investigate, needs_more
+from stet.agent.tools import Done, Tools
+from stet.answer.applies import question_date
+from stet.answer.check import Kept, check
 from stet.answer.draft import Draft
-from stet.answer.gateway import Reply, Writer, finish
-from stet.answer.sentences import lead_in, sentences
-from stet.dates import Status, status
+from stet.answer.evidence import (
+    Disagreement,
+    Evidence,
+    Quote,
+    Session,
+    Source,
+    full_title,
+    gather,
+    quote,
+)
+from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
+from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
+from stet.answer.sentences import in_context, sentences
+from stet.dates import Status
 from stet.db.session import user_session
-from stet.search.find import Hit, PassageScorer, Search
+from stet.graph.facts import dates
+from stet.search.find import PassageScorer, Search, details
 
+log = logging.getLogger(__name__)
 INSTRUCTIONS = files("stet.answer").joinpath("instructions.txt").read_text("utf-8")
-
-
-class Quote(BaseModel):
-    source: int
-    start: int
-    end: int
-    # The line above a list, such as "You must not:", when the quote is an item of that list
-    lead: str = ""
+# The server stops a request after 60 seconds. An investigation has to end early enough to write, to check and to
+# reply: 35 seconds, then at most 12 for the answer and 5 for the second check.
+STEPS_END = 35.0
+LAST = Bounds(seconds=12.0)
+# Money that an investigation leaves for the answer and for the second check, in millionths of a dollar.
+# tests/test_investigate.py compares it with the real prices.
+FOR_THE_ANSWER, FOR_THE_CHECK = 4_000, 1_700
 
 
 class Line(BaseModel):
@@ -42,37 +63,25 @@ class Line(BaseModel):
     standing: Status
 
 
-class Source(BaseModel):
-    document: str
-    title: str
-    version: str
-    heading: str
-    page: int | None
-    place: int
-    text: str
-    source_name: str
-    authority: int
-    owner: str | None
-    url: str | None
-    licence: str | None
-    synthetic: bool
-    published_on: date | None
-    file_changed_on: date | None
-    valid_from: date | None
-    valid_to: date | None
-    status: Status
-    publisher_note: str | None
-
-
 class Answer(BaseModel):
     # "passages only" means that no answer was written. `why` says what stopped it.
     state: Literal["answered", "answered in part", "not in the documents", "passages only"]
     why: Literal["switched off", "limit", "unavailable", "unusable", "nothing passed the check"] | None = None
+    # The day that the answer is about
+    on: date
     lines: list[Line] = []
     # The sentence in each of the first passages that is closest to the question. Only used when there are no lines.
     closest: list[Quote] = []
     sources: list[Source]
+    # Known differences between a sentence that is shown and another one
+    disagreements: list[Disagreement] = []
+    # What is not known about this answer, in fixed sentences
+    notes: list[str] = []
+    # The steps of the investigation, when there was one
+    trail: list[Done] = []
     removed: dict[str, int] = {}
+    # Whether a second checker read the sentences that passed the rules
+    second_check: Literal["off", "done", "did not run"] = "off"
     checked_on: date
     milliseconds: int
 
@@ -82,25 +91,35 @@ class TooManyQuestions(Exception):
 
 
 ORDER: list[Status] = ["current", "unknown", "not yet in force", "replaced", "draft"]
+STATES = ["answered", "answered in part", "not in the documents", "passages only"]
+ENDED: dict[Ended, str] = {
+    "finished": "",
+    "steps": "The investigation reached its largest number of steps, so there may be more in the documents.",
+    "money": "The investigation reached its limit on cost, so there may be more in the documents.",
+    "time": "The investigation ran out of time, so there may be more in the documents.",
+    "stopped": "The investigation stopped early, so there may be more in the documents.",
+}
 
 
-def show(hit: Hit, on: date) -> Source:
-    return Source(
-        text=hit.body,
-        place=hit.ordinal,
-        status=status(
-            on=on, valid_from=hit.valid_from, valid_to=hit.valid_to, publisher_status=hit.publisher_status
-        ),
-        **{k: getattr(hit, k) for k in Source.model_fields if k not in ("text", "place", "status")},
-    )
+class Asked(NamedTuple):
+    """Who asks what, and about which day."""
+
+    question_id: int
+    question: str
+    workspace_id: int
+    session: Session
+    on: date
+    today: date
 
 
-def full_title(source: Source) -> str:
-    """What the reader sees above a passage. A name or a number from here does not need to stand in the quote too."""
-    return f"{source.title} {source.version} {source.heading}"
+class Saved(BaseModel):
+    """A draft, and for each sentence why the second checker refused it. The rules check it again each time."""
+
+    draft: Draft
+    judged: dict[str, str] | None = None
 
 
-def prompt(question: str, sources: list[Source], today: date) -> str:
+def prompt(question: str, sources: list[Source], on: date, today: date, known: list[Disagreement]) -> str:
     """JSON keeps the text of a document inside its own string, so it cannot end the passage and start speaking."""
     passages = [
         {
@@ -109,14 +128,31 @@ def prompt(question: str, sources: list[Source], today: date) -> str:
             "version": s.version,
             "source": s.source_name,
             "status": s.status,
+            "why": s.reason,
             "heading": s.heading,
             "text": s.text,
         }
         for n, s in enumerate(sources, 1)
     ]
-    return json.dumps(
-        {"today": today.isoformat(), "question": question, "passages": passages}, ensure_ascii=False
-    )
+    pairs = [
+        {
+            "state": d.state,
+            "why": d.reason,
+            "between": [
+                {"passage": q.source + 1, "text": sources[q.source].text[q.start : q.end]}
+                for q in (d.one, d.other)
+            ],
+        }
+        for d in known
+    ]
+    sent = {
+        "today": today.isoformat(),
+        "day": on.isoformat(),
+        "question": question,
+        "passages": passages,
+        "disagreements": pairs,
+    }
+    return json.dumps(sent, ensure_ascii=False)
 
 
 class Ask:
@@ -126,96 +162,210 @@ class Ask:
         search: Search,
         scorer: PassageScorer,
         writer: Writer | None = None,
+        second: SecondCheck | None = None,
+        investigations: bool = False,
         today: Callable[[], date] = lambda: datetime.now(UTC).date(),
     ) -> None:
-        self._pool, self._search, self._scorer, self._writer, self._today = (
-            pool,
-            search,
-            scorer,
-            writer,
-            today,
-        )
+        self._pool, self._search, self._scorer, self._today = pool, search, scorer, today
+        self._writer, self._second, self._investigations = writer, second, investigations
 
-    def __call__(self, question: str, *, user_id: int, workspace_id: int, visitor: str) -> Answer:
-        started, today = datetime.now(UTC), self._today()
+    def __call__(
+        self, question: str, *, user_id: int, workspace_id: int, visitor: str, on: date | None = None
+    ) -> Answer:
+        started, today = time.monotonic(), self._today()
         with self._pool.connection() as conn:
             row = conn.execute("SELECT stet.start_question(%s)", (visitor,)).fetchone()
         if not (row and row[0]):
             raise TooManyQuestions
-        question_id: int = row[0]
-        session = user_session(self._pool, user_id=user_id, workspace_id=workspace_id)
-        sources = [show(hit, today) for hit in self._search(session, question).kept]
-        reply, saved, key = self._write(question_id, workspace_id, question, sources, today)
-        outcome = "saved answer" if saved else "written" if reply and reply.draft else "passages only"
-        answer = Answer(
-            state="passages only",
-            why="switched off",
-            sources=sources,
-            checked_on=today,
-            milliseconds=0,
+        asked = Asked(
+            question_id=row[0],
+            question=question,
+            workspace_id=workspace_id,
+            session=partial(user_session, self._pool, user_id=user_id, workspace_id=workspace_id),
+            on=on or question_date(question, today) or today,
+            today=today,
         )
-        if reply and not reply.draft:
-            answer = answer.model_copy(update={"why": reply.problem})
-        elif reply and reply.draft:
-            answer = self._checked(answer, reply.draft)
-            if answer.lines and key and not saved:
-                with self._pool.connection() as conn:
-                    conn.execute("SELECT stet.save_answer(%s, %s)", (key, Jsonb(reply.draft.model_dump())))
-        if not answer.lines:
-            answer.closest = self._closest(question, sources)
-        answer.milliseconds = round((datetime.now(UTC) - started).total_seconds() * 1000)
-        finish(self._pool, question_id, outcome, answer.milliseconds)
+        outcome = "failed"
+        try:
+            evidence = gather(asked.session, self._search(asked.session(), question).kept, asked.on, today)
+            answer, outcome = self._written(asked, evidence, FULL)
+            if self._writer and self._investigations and needs_more(question, answer.state, answer.why):
+                until = started + STEPS_END
+                try:
+                    evidence, answer, outcome = self._look_further(
+                        self._writer, asked, evidence, answer, outcome, until
+                    )
+                except psycopg.Error:
+                    # The first answer is ready, so a fault while looking further must not take it away
+                    log.exception("an investigation stopped")
+                    answer.notes.append(ENDED["stopped"])
+            with asked.session() as conn:
+                still = details(conn, evidence.passages)
+            if len(still) < len(evidence.passages):
+                # The rights of this person changed while the model was working, so nothing of the old answer is shown
+                evidence = gather(asked.session, still, asked.on, today)
+                answer, outcome = self._unwritten(asked, evidence, "unusable"), "passages only"
+            if not on and answer.on == today and len(set(dates(question))) > 1:
+                answer.notes.append("The question names more than one date, so this answer is about today.")
+            answer.milliseconds = round((time.monotonic() - started) * 1000)
+        finally:
+            finish(self._pool, asked.question_id, outcome, round((time.monotonic() - started) * 1000))
         return answer
 
-    def _write(
-        self, question_id: int, workspace_id: int, question: str, sources: list[Source], today: date
-    ) -> tuple[Reply[Draft] | None, bool, str]:
+    def _look_further(
+        self, writer: Writer, asked: Asked, evidence: Evidence, first: Answer, outcome: str, until: float
+    ) -> tuple[Evidence, Answer, str]:
+        with asked.session() as conn:
+            hits = details(conn, evidence.passages)
+        # shortcut: the steps are not saved, so the same question costs them again, save them when many people ask the same
+        tools = Tools(asked.session, self._search, asked.on, asked.today)
+        found = investigate(
+            writer,
+            tools,
+            asked.question_id,
+            asked.question,
+            hits,
+            leave=FOR_THE_ANSWER + (FOR_THE_CHECK if self._second else 0),
+            until=until,
+        )
+        # What the model kept comes first, then what the first answer quoted, then the rest of the first search
+        quoted = [evidence.passages[q.source] for line in first.lines for q in line.quotes]
+        ids = list(dict.fromkeys([h.passage_id for h in found.kept] + quoted + evidence.passages))
+        with asked.session() as conn:
+            hits = details(conn, ids)
+        more = gather(asked.session, hits, asked.on, asked.today)
+        best = first
+        if set(more.passages) != set(evidence.passages):
+            longer, its_outcome = self._written(asked, more, LAST)
+            # The first answer stays when the second one says less
+            if STATES.index(longer.state) <= STATES.index(first.state):
+                evidence, best, outcome = more, longer, its_outcome
+        # Read last, because a document can move while the model writes
+        best.trail = tools.trail()
+        if note := ENDED[found.ended]:
+            best.notes.append(note)
+        return evidence, best, outcome
+
+    def _written(self, asked: Asked, evidence: Evidence, bounds: Bounds) -> tuple[Answer, str]:
+        """An answer from this evidence, and what to call it in the table of questions."""
         if not self._writer:
-            return None, False, ""
-        if not sources:
-            return Reply(Draft(covers="none", statements=[])), False, ""
-        text = prompt(question, sources, today)
-        # The key holds every passage in full, so an answer is only found again by someone who can read them all
-        parts = json.dumps([self._writer.name, INSTRUCTIONS, workspace_id, text])
-        key = hashlib.sha256(parts.encode()).hexdigest()
+            return self._unwritten(asked, evidence, "switched off"), "passages only"
+        key = self._key(self._writer, asked, evidence)
+        saved = self._saved(key)
+        reply = Reply(saved.draft) if saved else self._draft(self._writer, asked, evidence, bounds)
+        if not reply.draft:
+            return self._unwritten(asked, evidence, reply.problem), "passages only"
+        found = self._checked(asked, evidence, reply.draft, saved, key)
+        return self._answer(asked, evidence, **found), "saved answer" if saved else "written"
+
+    def _unwritten(self, asked: Asked, evidence: Evidence, why: str | None) -> Answer:
+        return self._answer(asked, evidence, state="passages only", why=why)
+
+    def _answer(self, asked: Asked, evidence: Evidence, **found) -> Answer:
+        sources = evidence.sources
+        answer = Answer(on=asked.on, sources=sources, checked_on=asked.today, milliseconds=0, **found)
+        if not answer.lines:
+            answer.closest = self._closest(asked.question, sources)
+        shown = [q for line in answer.lines for q in line.quotes] + answer.closest
+        answer.disagreements = [
+            d
+            for d in evidence.disagreements
+            if any(_overlap(q, side) for q in shown for side in (d.one, d.other))
+        ]
+        if shown and all(ORDER.index(sources[q.source].status) > 1 for q in shown):
+            answer.notes.append("Nothing that is quoted here applies on the day of the question.")
+        return answer
+
+    def _draft(self, writer: Writer, asked: Asked, evidence: Evidence, bounds: Bounds) -> Reply[Draft]:
+        if not evidence.sources:
+            return Reply(Draft(covers="none", statements=[]))
+        return writer.write(asked.question_id, INSTRUCTIONS, self._prompt(asked, evidence), Draft, bounds)
+
+    @staticmethod
+    def _prompt(asked: Asked, evidence: Evidence) -> str:
+        return prompt(asked.question, evidence.sources, asked.on, asked.today, evidence.disagreements)
+
+    def _key(self, writer: Writer, asked: Asked, evidence: Evidence) -> str:
+        """Everything that the answer was made from: both days, every passage in full with its standing, and every
+        known disagreement. A change in any of them gives another key. So do other rights, even when the passages are
+        the same."""
+        with asked.session() as conn:
+            row = conn.execute("SELECT stet.readable_groups()").fetchone()
+        parts = [
+            writer.name,
+            INSTRUCTIONS,
+            self._second.name if self._second else None,
+            asked.workspace_id,
+            sorted(row[0] or []) if row else [],
+            self._prompt(asked, evidence),
+        ]
+        return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+
+    def _saved(self, key: str) -> Saved | None:
         with self._pool.connection() as conn:
             row = conn.execute("SELECT stet.saved_answer(%s)", (key,)).fetchone()
-        if row and row[0]:
-            return Reply(Draft.model_validate(row[0])), True, key
-        return self._writer.write(question_id, INSTRUCTIONS, text, Draft), False, key
+        return Saved.model_validate(row[0]) if row and row[0] else None
 
-    def _checked(self, answer: Answer, draft: Draft) -> Answer:
-        sources = answer.sources
-        checked = check(draft, [(full_title(s), s.text) for s in sources])
+    def _checked(self, asked: Asked, evidence: Evidence, draft: Draft, saved: Saved | None, key: str) -> dict:
+        """The parts of the answer that come from the draft, after both checks."""
+        sources = evidence.sources
+        texts = [(full_title(s), s.text) for s in sources]
+        checked = check(draft, texts, self._second.rules if self._second else None)
+        judged = saved.judged if saved else self._judged(asked, checked.kept, sources)
+        missed = bool(self._second and checked.kept and judged is None)
+        if missed:
+            # Without the second check every rule counts
+            checked = check(draft, texts)
+        # It can only remove, and it is asked only about what the rules let through
+        refused = {} if judged is None else {k.text: judged.get(k.text, NOT_CONFIRMED) for k in checked.kept}
         lines = [
             Line(
-                text=kept.text,
-                quotes=[self._quote(sources, *place) for place in kept.quotes],
-                standing=max((sources[s].status for s, _, _ in kept.quotes), key=ORDER.index),
+                text=k.text,
+                quotes=[quote(sources, *place) for place in k.quotes],
+                standing=max((sources[s].status for s, _, _ in k.quotes), key=ORDER.index),
             )
-            for kept in checked.kept
+            for k in checked.kept
+            if not refused.get(k.text)
         ]
-        removed = dict(Counter(r.reason for r in checked.removed))
+        removed = Counter(r.reason for r in checked.removed) + Counter(r for r in refused.values() if r)
         if lines:
             state, why = ("answered" if draft.covers == "all" and not removed else "answered in part"), None
         elif removed:
             state, why = "passages only", "nothing passed the check"
         else:
             state, why = "not in the documents", None
-        return answer.model_copy(update={"state": state, "why": why, "lines": lines, "removed": removed})
+        # An answer without its second check is not saved, so the next person gets another try
+        if lines and not saved and not missed:
+            record = Jsonb(Saved(draft=draft, judged=judged).model_dump())
+            with self._pool.connection() as conn:
+                conn.execute("SELECT stet.save_answer(%s, %s)", (key, record))
+        return {
+            "state": state,
+            "why": why,
+            "lines": lines,
+            "removed": dict(removed),
+            "second_check": "did not run" if missed else "off" if judged is None else "done",
+        }
+
+    def _judged(self, asked: Asked, kept: list[Kept], sources: list[Source]) -> dict[str, str] | None:
+        """Why the second checker refuses each sentence, or nothing. None when it is off or did not run."""
+        if not self._second or not kept:
+            return None
+        claims = [
+            Claim(
+                k.text,
+                tuple((full_title(sources[s]), in_context(sources[s].text, a, b)) for s, a, b in k.quotes),
+            )
+            for k in kept
+        ]
+        said = self._second.judge(claims, asked.question_id).judgements
+        if said is None or len(said) != len(kept):
+            return None
+        return {k.text: "" if j.keep else j.reason or NOT_CONFIRMED for k, j in zip(kept, said, strict=True)}
 
     def _closest(self, question: str, sources: list[Source]) -> list[Quote]:
-        chosen = list(range(min(3, len(sources))))
-        applies = [ORDER.index(s.status) <= 1 for s in sources]
-        for document in dict.fromkeys(sources[n].document for n in chosen):
-            same = [n for n, s in enumerate(sources) if s.document == document and applies[n]]
-            # An old version is never shown alone when the search also found the version that applies today
-            if same and not set(same) & set(chosen):
-                chosen.append(same[0])
-        # The reader also sees two passages that apply today, if there are any, even when old ones rank higher
-        others = [n for n in range(len(sources)) if applies[n] and n not in chosen]
-        chosen += others[: max(0, 2 - sum(applies[n] for n in chosen))]
-        spans = [(n, a, b) for n in chosen for a, b in sentences(sources[n].text)]
+        """What applies on the day already stands first in the sources, so old versions only fill the places left."""
+        spans = [(n, a, b) for n, s in enumerate(sources[:3]) for a, b in sentences(s.text)]
         if not spans:
             return []
         scores = self._scorer.score(question, [sources[n].text[a:b] for n, a, b in spans])
@@ -223,10 +373,8 @@ class Ask:
         for i, (n, _, _) in enumerate(spans):
             if n not in best or scores[i] > scores[best[n]]:
                 best[n] = i
-        # What applies today comes first, then the order of the search
-        order = sorted(best, key=lambda n: (not applies[n], n))
-        return [self._quote(sources, *spans[best[n]]) for n in order]
+        return [quote(sources, *spans[i]) for i in best.values()]
 
-    @staticmethod
-    def _quote(sources: list[Source], n: int, start: int, end: int) -> Quote:
-        return Quote(source=n, start=start, end=end, lead=lead_in(sources[n].text, start))
+
+def _overlap(a: Quote, b: Quote) -> bool:
+    return a.source == b.source and a.start < b.end and b.start < a.end
