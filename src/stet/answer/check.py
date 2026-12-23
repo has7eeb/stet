@@ -59,7 +59,6 @@ VERSION = re.compile(r"\bversion \d+(?:\.\d+)*", re.I)
 LABEL = re.compile(r"\bversion \d+(?:\.\d+)*|(?:^|[>|] ?)\d+(?:\.\d+)*\.? (?=[^\W\d_])", re.I)
 # The number of a rule, such as "2.1 " in front of its text, is not an amount
 NUMBERING = re.compile(r"\A\(?\d+(?:\.\d+)*[.)]? (?=[^\W\d_]{2,} )")
-CLOCK = re.compile(r"\b(\d{1,2})(?:[.:](\d\d))? ?([ap])\.?m\b", re.I)
 LINK = re.compile(r"\S*(?:@|://|www\.)\S*")
 
 
@@ -99,10 +98,6 @@ def locate(body: str, quote: str) -> tuple[int, int] | None:
     return found.span() if found else None
 
 
-def _clocks(text: str) -> set[tuple[str, str, str]]:
-    return {(m[1], (m[2] or "00"), m[3].lower()) for m in CLOCK.finditer(text)}
-
-
 def _part_of_date(quantity: Quantity, day: tuple[int, ...]) -> bool:
     """A date is compared as one, so its numbers are not looked up one by one."""
     value, size, units = quantity
@@ -113,9 +108,6 @@ def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> boo
     # "Version 2" in a sentence names the document, when a title has the same words. The "2" proves nothing else.
     named = {label.lower() for label in VERSION.findall(titles)}
     said = VERSION.sub(lambda m: " " if m[0].lower() in named else m[0], text)
-    # "3am" is a time of the day and proves no amount of three
-    clock, clocks = _clocks(said), _clocks(source) | _clocks(titles)
-    said, quoted, source = (CLOCK.sub(" ", t) for t in (said, quoted, source))
     in_titles = quantities(LABEL.sub(" ", titles))
     # The unit may stand just outside the quote, so it is taken from the whole sentence
     numbers = {q[:2] for q in quantities(quoted)}
@@ -126,7 +118,6 @@ def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> boo
     return (
         all(proven(q, known) or q in in_titles for q in amounts)
         and not loose_amounts(text) - loose_amounts(quoted)
-        and clock <= clocks
         and all(any(day[:3] == d[: len(day)] for d in dates) for day in whole_dates(said))
         and below_zero(text) == below_zero(source) & {plain(q)[0] for q in amounts}
     )

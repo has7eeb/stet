@@ -74,28 +74,8 @@ A_LIMIT = re.compile(r"\b(?:limit|at most|maximum|up to|within|highest|no more)\
 ONLY_IF = re.compile(r"\bonly (?:if|when|after|once|with|some)\b|\b(?:if|when|after|once|with) only\b", re.I)
 # Two words for amounts that the list above cannot turn into a number
 LOOSE = re.compile(r"\b(?:half|quarter|hundred|dozen|twice|double|triple)\b", re.I)
-_NEAR = r"\b(?:{}) (?:the )?[£$€]?\d"
-OPPOSITES = [
-    (re.compile(a, re.I), re.compile(b, re.I))
-    for a, b in (
-        (
-            r"\bmust\b|\bshall\b|\b(?:has|have|need|needs) to\b|\brequired\b",
-            r"\bmay\b|\bcan\b|\bcould\b|\boptional\b",
-        ),
-        (
-            r"\bat least\b|\bminimum\b|\bor more\b|\b(?:no|not) (?:less|fewer) than\b|"
-            + _NEAR.format("over|above"),
-            r"\bat most\b|\bmaximum\b|\bup to\b|\bor (?:less|fewer)\b|\b(?:no|not) more than\b|"
-            + _NEAR.format("under|below|within"),
-        ),
-        (r"\bagainst\b|\boppos\w+", r"\bin favour\b|\bsupport\w*"),
-        (r"\b(?:larg|high|bigg)est\b", r"\b(?:small|low|few)est\b"),
-        (
-            r"\bincreas\w+|\br(?:ise[sn]?|ose|ais\w+)\b",
-            r"\bdecreas\w+|\breduc\w+|\bf(?:alls?|ell|allen)\b|\bcut\b",
-        ),
-    )
-]
+LARGEST = re.compile(r"\b(?:larg|high|bigg)est\b", re.I)
+SMALLEST = re.compile(r"\b(?:small|low|few)est\b", re.I)
 NOT_NEEDED = re.compile(r"\b(?:do|does|did)(?:n['’]t| not) (?:need|have) to\b|\bneed(?:n['’]t| not)\b", re.I)
 NEEDED = re.compile(r"\b(?:needs?|ha(?:s|ve)) to\b|\bmust\b", re.I)
 SIZES = {"thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
@@ -218,15 +198,13 @@ def drops_denial(text: str, source: str) -> bool:
 
 
 def turned_round(text: str, proof: str) -> bool:
-    """The sentence says "must" or "at least" where its proof only says "may" or "at most", or the other way."""
+    """The sentence says "must" for "need not", or "largest" for "smallest". The rest is in `turns_direction`."""
     if NOT_NEEDED.search(proof) and NEEDED.search(text) and not NOT_NEEDED.search(text):
         return True
-    # "Must not" and "may not" forbid the same thing
-    for a, b in OPPOSITES[1:] if denies(text) and denies(proof) else OPPOSITES:
-        for one, other in ((a, b), (b, a)):
-            if one.search(text) and not other.search(text) and other.search(proof) and not one.search(proof):
-                return True
-    return False
+    return any(
+        one.search(text) and not other.search(text) and other.search(proof) and not one.search(proof)
+        for one, other in ((LARGEST, SMALLEST), (SMALLEST, LARGEST))
+    )
 
 
 def names(text: str) -> set[str]:
