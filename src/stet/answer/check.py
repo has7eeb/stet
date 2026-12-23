@@ -73,6 +73,9 @@ LABEL = re.compile(r"\bversion \d+(?:\.\d+)*|(?:^|[>|] ?)\d+(?:\.\d+)*\.? (?=[^\
 NUMBERING = re.compile(r"\A\(?\d+(?:\.\d+)*[.)]? (?=[^\W\d_]{2,} )")
 # What stands behind a semicolon can still limit what stands in front of it
 GOES_ON = re.compile(r"\s*(?:and |or )?(?:but|only|unless|except|provided|if|subject to|however)\b", re.I)
+POINTS_BACK = re.compile(
+    r"(?:this|that|these|those|it|but|only|however|except|unless|if|otherwise|provided|subject)\b", re.I
+)
 LINK = re.compile(r"\S*(?:@|://|www\.)\S*")
 
 
@@ -159,10 +162,11 @@ def clause(body: str, start: int, end: int) -> str:
 
 
 def needed(text: str, clauses: list[str]) -> list[str]:
-    """The quoted sentences that a sentence rests on. One is not needed when another one has all that the two share."""
+    """The quoted sentences that a sentence rests on. One is not needed when another one has all that the two share,
+    unless it speaks about the one before it, as "This only counts after a year" does."""
     each = list(dict.fromkeys(c[a:b] for c in clauses for a, b in sentences(c)))
     shared = [content_and_numbers(text) & content_and_numbers(c) for c in each]
-    return [c for n, c in enumerate(each) if not any(shared[n] < s for s in shared)]
+    return [c for n, c in enumerate(each) if POINTS_BACK.match(c) or not any(shared[n] < s for s in shared)]
 
 
 def leaves_condition_out(text: str, clauses: list[str]) -> bool:
