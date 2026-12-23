@@ -154,7 +154,7 @@ def beside_sentence(told: list[dict], removed: list[str]) -> dict:
     for c, reason in zip(told, removed, strict=True):
         body = c["passage"]
         start, end = whole_sentence(body, *locate(body, c["quote"]))  # pyright: ignore[reportGeneralTypeIssues]
-        far = [(f.heading, f.text) for f in elsewhere.get(ids[c["id"]], [])]
+        far = [(f.heading, f.full) for f in elsewhere.get(ids[c["id"]], [])]
         lines = [" ".join(text.split()) for _, text in limits_of(c["sentence"], body, [(start, end)], far)]
         if c["mark"] == "full":
             if not reason:

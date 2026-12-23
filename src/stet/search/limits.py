@@ -15,7 +15,7 @@ from typing import NamedTuple
 from psycopg import Connection
 
 from stet.answer.compare import content
-from stet.answer.sentences import sentences
+from stet.answer.sentences import in_full, sentences
 
 MOST = 3
 APPLIES = re.compile(
@@ -59,6 +59,8 @@ class Limit(NamedTuple):
     start: int
     end: int
     text: str
+    # The same with the line above its list, such as "You must not:"
+    full: str
 
 
 def limits_elsewhere(conn: Connection, passage_ids: list[int]) -> dict[int, list[Limit]]:
@@ -67,7 +69,7 @@ def limits_elsewhere(conn: Connection, passage_ids: list[int]) -> dict[int, list
     asked, lines = set(passage_ids), {}
     for passage, version, heading, body in rows:
         for start, end in sentences(body):
-            limit = Limit(passage, heading, start, end, body[start:end])
+            limit = Limit(passage, heading, start, end, body[start:end], in_full(body, start, end))
             lines.setdefault(version, []).append((limit, _rule(limit.text)))
     out = {}
     for passage, version, heading, body in rows:

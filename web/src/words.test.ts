@@ -43,8 +43,12 @@ describe("what stands in front of a quote", () => {
 });
 
 describe("a line that limits a sentence", () => {
+  it("does not call another passage the same one when it has no heading", () => {
+    expect(where({ source: 0, heading: "", text: "" })).toBe("The same document also says:");
+  });
+
   it("says where it stands", () => {
-    expect(where({ source: 0, heading: "", text: "Only for staff." })).toBe("The same passage also says:");
+    expect(where({ source: 0, heading: null, text: "Only for staff." })).toBe("The same passage also says:");
     expect(where({ source: 0, heading: "Rules > Scope", text: "Only for staff." })).toBe(
       "The same document also says, under “Rules > Scope”:",
     );
@@ -130,9 +134,9 @@ describe("messages", () => {
   });
   it("says what was read and what stays open", () => {
     const sources = [{ document: "a" }, { document: "a" }, { document: "b" }] as Source[];
-    expect(message(answer({ state: "not in the documents", sources }))).toContain("Stet read 3 passages from 2 documents.");
+    expect(message(answer({ state: "not in the documents", sources }))).toContain("This page rests on 3 passages from 2 documents.");
     expect(message(answer({ state: "passages only", why: "limit", sources: sources.slice(0, 1) }))).toContain(
-      "Stet read 1 passage from 1 document.",
+      "This page rests on 1 passage from 1 document.",
     );
     expect(message(answer({ state: "answered in part", left_open: "who signs them", sources }))).toContain(
       "Still open: “who signs them”.",

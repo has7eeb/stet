@@ -46,7 +46,9 @@ export function flag(line: Line, answer: Answer): string | null {
 
 /** Where a line stands that limits a sentence. */
 export const where = (limit: Limit) =>
-  limit.heading ? `The same document also says, under “${limit.heading}”:` : "The same passage also says:";
+  limit.heading === null
+    ? "The same passage also says:"
+    : `The same document also says${limit.heading && `, under “${limit.heading}”`}:`;
 
 export const DIFFERENCE: Record<Answer["disagreements"][number]["state"], string> = {
   conflicting: "The documents do not agree",
@@ -82,7 +84,7 @@ export function message(answer: Answer): string | null {
       ? "The passages that were read do not answer this question. These are the closest sentences in them."
       : answer.why && WHY[answer.why];
   const documents = new Set(answer.sources.map((s) => s.document)).size;
-  return text && `${text} Stet read ${count(answer.sources.length, "passage")} from ${count(documents, "document")}.`;
+  return text && `${text} This page rests on ${count(answer.sources.length, "passage")} from ${count(documents, "document")}.`;
 }
 
 const REMOVED: Record<string, string> = {

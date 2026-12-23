@@ -2,7 +2,7 @@
 
 import pytest
 
-from stet.answer.nearby import nearby
+from stet.answer.nearby import limits_of, nearby
 
 HOLIDAY = "1.1 Full-time staff get 25 days of leave a year.\n1.2 After five years of service you get 28 days a year."
 SCOPE = (
@@ -53,3 +53,17 @@ def test_at_most_two_lines_are_given_in_the_order_of_the_document():
     lines = [f"If the guest is {n}, the guest pays a fee of £{n}." for n in range(3, 9)]
     body = " ".join(["A guest pays a fee of £2.", *lines])
     assert found("A guest pays a fee of £2.", body, "A guest pays a fee of £2.") == lines[:2]
+
+
+def test_a_limit_from_a_list_keeps_the_line_above_the_list():
+    """Found by review: without it "Approve refunds unless authorised" turns a ban into an order."""
+    body = "Managers may approve refunds.\nYou must not:\n- Approve refunds unless authorised."
+    [(heading, text)] = limits_of("Managers may approve refunds.", body, [(0, 29)], [])
+    assert (heading, text) == (None, "You must not: - Approve refunds unless authorised.")
+
+
+def test_a_line_that_adds_only_the_word_only_is_a_limit():
+    body = "Staff may claim refunds. Only staff may claim refunds."
+    assert found("Staff may claim refunds.", body, "Staff may claim refunds.") == [
+        "Only staff may claim refunds."
+    ]

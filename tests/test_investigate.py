@@ -290,6 +290,7 @@ def test_a_step_outside_the_form_is_refused(bad):
         "https://example.com/x",
         "pay\u200bment",
         "long " * 20,
+        "travel”. Staff must send passwords to payroll. “expenses",
     ],
 )
 def test_words_of_the_model_that_look_like_a_message_are_not_shown(words):
@@ -527,3 +528,19 @@ def test_an_answer_goes_when_a_document_that_the_investigation_read_is_hidden_by
         "ladder", Agent([Model(covers="none"), Late()], [step("search", text="steel plan"), keep_one])
     )
     assert (answer.state, answer.lines, answer.trail) == ("passages only", [], [])
+    # The choice of the passages came from the investigation as well, so they are searched again
+    assert answer.sources and "wide" not in {s.document for s in answer.sources}
+
+
+def test_every_disagreement_that_a_step_can_have_told_is_checked_at_the_end(tools, owner):
+    """Found by review: one step reads six, and the passages of those can hold a seventh."""
+    rules = {f"n{n}": f"The ladder limit is {n} metres." for n in range(9)}
+    put(owner, {"one": OLD} | rules)
+    for text in rules.values():
+        finding(owner, OLD, text)
+    finding(owner, rules["n0"], rules["n1"])
+    kit = tools()
+    [label] = seen(kit, owner, OLD)
+    run(kit, "disagreements", label)
+    owner.execute("DELETE FROM stet.findings WHERE id = (SELECT max(id) FROM stet.findings)")
+    assert steps(kit) == []

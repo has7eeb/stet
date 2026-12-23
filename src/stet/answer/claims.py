@@ -34,10 +34,11 @@ QUANTITY = re.compile(
     r"(?P<money>[£$€]\s?)?(?:(?P<digits>\d+(?:,\d{3})*(?:\.\d+)?)"
     rf"|\b(?P<tens>{'|'.join(TENS)})(?:[\s-](?P<rest>{'|'.join(UNITS[:9])}))?\b|\b(?P<word>{'|'.join(UNITS)})\b)"
     r"(?:[\s-]?(?P<size>million|billion|thousand|bn|m|k)\b)?"
-    r"(?:(?:[\s-]|\b)?(?P<unit>(?:calendar |working |business )?(?:minute|hour|day|week|month|year|mile)s?\b|%|per ?cent\b|pence\b|p\b|pounds?\b))?",
+    r"(?:(?:[\s-]|\b)?(?P<unit>(?:calendar |working |business )?(?:minute|hour|day|week|month|year|mile)s?\b|%|per ?cent\b|pence\b|p\b|pounds?\b|dollars?\b|euros?\b|GBP\b|USD\b|EUR\b))?",
     re.I | re.A,
 )
 SAME_UNIT = {"bn": "billion", "m": "million", "k": "thousand", "percent": "%", "per cent": "%", "p": "pence", "pounds": "£", "pound": "£",
+             "gbp": "£", "dollar": "$", "usd": "$", "euro": "€", "eur": "€",
              "business day": "working day"}  # fmt: skip
 # What follows "legal" when it is said about something, and is not part of a name for something
 SAID = r"\s*(?:[.,;:!?)]|$)|\s+(?:to|under|in|for|and|or|if|when|unless|because|as|but|since|at|now|today|here|again)\b"

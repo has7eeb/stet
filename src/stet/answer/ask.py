@@ -42,7 +42,7 @@ from stet.answer.evidence import (
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
 from stet.answer.nearby import limits_of
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
-from stet.answer.sentences import before, in_context, sentences
+from stet.answer.sentences import before, in_context, in_full, sentences
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
@@ -69,8 +69,8 @@ class Limit(BaseModel):
     """A line of the same document that limits a sentence, word for word. No model chose it."""
 
     source: int
-    # Empty when the line stands in the quoted passage itself
-    heading: str = ""
+    # None when the line stands in the quoted passage itself
+    heading: str | None = None
     text: str
 
 
@@ -234,13 +234,15 @@ class Ask:
                 still = details(conn, evidence.passages)
                 # The model has read what the steps found, so an answer after an investigation rests on all of it
                 same = tools.unchanged(conn) and look(conn, still, asked.on, today) == evidence
-                answer.trail = tools.trail(conn)
                 if same:
+                    answer.trail = tools.steps
                     _add_limits(conn, evidence.passages, answer)
                     _add_conflicts(conn, asked, still, answer)
             if not same:
-                # Then nothing is shown of the old answer or its steps
-                evidence = gather(asked.session, still, asked.on, today)
+                # Then nothing is shown of the old answer or its steps. The choice of the passages can come from an
+                # investigation that has read the hidden document, so they are searched again too.
+                found = self._search(asked.session(), question).kept
+                evidence = gather(asked.session, found, asked.on, today)
                 answer, outcome = self._unwritten(asked, evidence, "unusable"), "passages only"
             named = set(dates(question))
             if not on and answer.on == today and len(named) > 1:
@@ -313,7 +315,11 @@ class Ask:
         if not reply.draft:
             return self._unwritten(asked, evidence, reply.problem), "passages only"
         found = self._checked(asked, evidence, reply.draft, saved, key)
-        return self._answer(asked, evidence, **found), "saved answer" if saved else "written"
+        answer = self._answer(asked, evidence, **found)
+        if not evidence.sources:
+            # No model was asked
+            return answer, "passages only"
+        return answer, "saved answer" if saved else "written"
 
     def _unwritten(self, asked: Asked, evidence: Evidence, why: str | None) -> Answer:
         return self._answer(asked, evidence, state="passages only", why=why)
@@ -480,11 +486,11 @@ def _add_limits(conn: Connection, passages: list[int], answer: Answer) -> None:
     if not quotes:
         return
     elsewhere = limits_elsewhere(conn, list({passages[q.source] for q in quotes}))
-    given = {answer.sources[q.source].text[q.start : q.end] for q in quotes}
+    given = {in_full(answer.sources[q.source].text, q.start, q.end) for q in quotes}
     for line in answer.lines:
         for n in dict.fromkeys(q.source for q in line.quotes):
             spans = [(q.start, q.end) for q in line.quotes if q.source == n]
-            far = [(f.heading, f.text) for f in elsewhere.get(passages[n], [])]
+            far = [(f.heading, f.full) for f in elsewhere.get(passages[n], [])]
             for heading, text in limits_of(line.text, answer.sources[n].text, spans, far):
                 if text not in given:
                     given.add(text)

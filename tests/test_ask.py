@@ -331,7 +331,7 @@ def test_the_lines_that_limit_a_sentence_are_shown_with_it_word_for_word(ask, ow
     answer = ask("ladder", Model(HIGH))
     [line] = answer.lines
     assert limits(line) == [
-        ("", "This applies to trained staff only."),
+        (None, "This applies to trained staff only."),
         ("Ladders > Scope", "This guide applies to staff only."),
     ]
     assert {answer.sources[limit.source].document for limit in line.limits} == {"h"}

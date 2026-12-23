@@ -66,6 +66,8 @@ KINDS = {
 }
 # Only a document that has the right to say so replaces another one. See migration 009.
 CLAIMED = ("claims to replace", "is replaced by, as only that document claims,")
+# With one of these in it, the words after it would stand outside of the quotation marks on the page
+QUOTES = re.compile(r"[\"“”„«»]")
 LINK = re.compile(r"://|www\.|@|\.\w{2,}/", re.I)
 
 
@@ -111,7 +113,13 @@ def shown_words(text: str) -> str:
     """The search words come from a model that has read the documents, so the reader sees them only when they are plain
     words. They never look like a message, a link or a verdict."""
     plain = " ".join(text.split())
-    if len(plain) > 80 or has_strange_letters(plain) or LINK.search(plain) or verdicts(plain):
+    if (
+        len(plain) > 80
+        or QUOTES.search(plain)
+        or has_strange_letters(plain)
+        or LINK.search(plain)
+        or verdicts(plain)
+    ):
         return "words that are not shown here"
     return f"“{plain}”"
 
@@ -189,7 +197,11 @@ class Tools:
     def trail(self, conn: Connection) -> list[Done]:
         """The steps, or none of them when something has changed. A step can give away a document that it does not name,
         by a number or by words that the model read there."""
-        return list(self._steps) if self.unchanged(conn) else []
+        return self.steps if self.unchanged(conn) else []
+
+    @property
+    def steps(self) -> list[Done]:
+        return list(self._steps)
 
     def _details(self, conn: Connection, ids: list[int]) -> list[Hit]:
         return self._remember(details(conn, ids))
@@ -269,8 +281,12 @@ class Tools:
 
     def _disagreements(self, conn: Connection, where: dict) -> Result:
         rows = conn.execute(FINDINGS_SQL, where).fetchall()
-        self._rows["findings"].update(row[0] for row in rows)
         hits = self._details(conn, list(dict.fromkeys(p for row in rows for p in row[1:])))
+        # The passages of these can hold another disagreement, which is told as well
+        between = "SELECT id FROM stet.findings WHERE one_passage = ANY(%(p)s) AND other_passage = ANY(%(p)s)"
+        self._rows["findings"].update(
+            row[0] for row in conn.execute(between, {"p": [h.passage_id for h in hits]})
+        )
 
         def side(quote: Quote) -> dict:
             hit = hits[quote.source]

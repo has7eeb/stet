@@ -138,7 +138,7 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
       </div>
       <ul className="steps" aria-label="How this was made">
         <li>
-          Read {answer.sources.length} {answer.sources.length === 1 ? "passage" : "passages"}
+          Evidence from {answer.sources.length} {answer.sources.length === 1 ? "passage" : "passages"}
         </li>
         {all.length > 0 && <li>Every quote checked word for word</li>}
         {answer.second_check === "done" && <li>Sentences checked a second time</li>}

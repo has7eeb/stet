@@ -602,3 +602,26 @@ def test_the_word_may_after_a_number_is_no_date():
     text = "Someone under 18 may not work more than 8 hours a day."
     statement = Statement(text=text, quotes=[Quote(passage=1, words=body)])
     assert not check(Draft(covers="all", statements=[statement]), [("Hours", body)], only=HARD).removed
+
+
+@pytest.mark.parametrize(
+    ("body", "text", "quote", "kept"),
+    [
+        # Found by review: the 25 of 2025 proved an amount
+        ("On 4 June 2025 the board approved applications.", "On 4 June 2025 the board approved 25 applications.", "the board approved applications", False),
+        ("On 4 June 2025 the board met.", "The board met on 4 June 2025.", "the board met", True),
+        # Found by review: "dollars" was no unit, so 25 of them proved £25
+        ("The fee is 25 dollars.", "The fee is £25.", "The fee is 25 dollars", False),
+        ("The fee is 25 dollars.", "The fee is $25.", "The fee is 25 dollars", True),
+        ("The value is 1,500,000 GBP in total.", "The value is £1.5 million.", "The value is 1,500,000 GBP", True),
+    ],
+)  # fmt: skip
+def test_a_number_from_a_date_or_in_another_currency_proves_nothing(body, text, quote, kept):
+    assert (reasons(draft(text, (1, quote)), [("Notes", body)]) == []) == kept
+
+
+def test_the_line_above_a_list_with_stars_belongs_to_its_items():
+    body = "You must not:\n* Share passwords.\n* Prop doors open."
+    assert "a 'not' in the quote is missing" in reasons(
+        draft("Share passwords.", (1, "Share passwords")), [("Rules", body)]
+    )

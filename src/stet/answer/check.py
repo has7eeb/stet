@@ -23,7 +23,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass, field
 
 from stet.answer.claims import (
-    Quantity,
+    WHOLE_DATE,
     adds_denial,
     below_zero,
     drops_denial,
@@ -119,12 +119,6 @@ def locate(body: str, quote: str) -> tuple[int, int] | None:
     return found.span() if found else None
 
 
-def _part_of_date(quantity: Quantity, day: tuple[int, ...]) -> bool:
-    """A date is compared as one, so its numbers are not looked up one by one."""
-    value, size, units = quantity
-    return not size and not units and value.isdigit() and int(value) in {*day, day[-1] % 100}
-
-
 def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> bool:
     # "Version 2" in a sentence names the document, when a title has the same words. The "2" proves nothing else.
     named = {label.lower() for label in VERSION.findall(titles)}
@@ -135,7 +129,8 @@ def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> boo
     known = {q for q in quantities(source) if q[:2] in numbers} | quantities(quoted)
     known = {q for q in known if q[2] or not any(k[:2] == q[:2] and k[2] for k in known)}
     dates = whole_dates(source) | whole_dates(titles)
-    amounts = {q for q in quantities(said) if not any(_part_of_date(q, day) for day in whole_dates(said))}
+    # A date is compared as one, so its numbers are not looked up one by one
+    amounts = quantities(WHOLE_DATE.sub(" ", said))
     return (
         all(proven(q, known) or q in in_titles for q in amounts)
         and not loose_amounts(text) - loose_amounts(quoted)

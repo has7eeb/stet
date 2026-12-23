@@ -142,16 +142,9 @@ def test_a_doubt_about_a_condition_goes_only_when_the_sentence_proves_the_source
     assert model.pairs[4:] == [("Club, Rules. a", rests_on), ("Club, Rules. b", rests_on)]
 
 
-def test_when_the_model_is_not_sure_the_other_way_round_decides():
-    """A sentence that says the same in other words follows in both directions."""
-    claims = [Claim(text, (("Club", "We meet."),), "We meet.") for text in ("a", "b", "c", "d")]
-    model = Meaning(0.5, 0.79, 0.49, 0.8)
-    model.back = (0.8, 0.79)
-    judged = LocalCheck(model).judge(claims, 1)
-    assert [(j.keep, j.reason) for j in judged.judgements] == [
-        (True, ""),
-        (False, NOT_CONFIRMED),
-        (False, NOT_CONFIRMED),
-        (True, ""),
-    ]
-    assert model.pairs[4:] == [("Club. a", "We meet."), ("Club. b", "We meet.")]
+def test_a_sentence_that_goes_too_far_is_not_saved_by_the_other_way_round():
+    """Found by review: "every day" proves "sometimes", so the other way round says nothing about what the source proves."""
+    model = Meaning(0.79)
+    model.back = (0.99,)
+    [judged] = LocalCheck(model).judge([Claim("a", (("Club", "We meet."),), "We meet.")], 1).judgements
+    assert not judged.keep

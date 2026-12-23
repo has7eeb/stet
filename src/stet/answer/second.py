@@ -125,8 +125,6 @@ class LocalCheck:
     rules: frozenset[str] | None = HARD
     # The highest limit that kept nine of ten right sentences in each set that was used for tuning
     LIMIT = 0.8
-    # From here up to the limit it is more likely than not, and the other way round decides
-    UNSURE = 0.5
     leave = 0
 
     def __init__(self, model: Meaning) -> None:
@@ -143,18 +141,16 @@ class LocalCheck:
         sure = self._model.proves(pairs)
         said = [Judgement(True) if s >= self.LIMIT else Judgement(False, NOT_CONFIRMED) for s in sure]
         # "Drivers must stop" follows from "Drivers must stop if it is wet" for this model, but not the other way round.
-        # So where a rule misses the condition, the sentence has to prove the source too. The same decides when the
-        # model is not sure: a sentence that says the same in other words follows in both directions.
-        again = [n for n, s in enumerate(sure) if (claims[n].doubt if said[n].keep else s >= self.UNSURE)]
+        # So where a rule misses the condition, the sentence has to prove the source too. This can only remove a
+        # sentence: "every day" proves "sometimes", and that says nothing about what the source proves.
+        again = [n for n, c in enumerate(claims) if c.doubt and said[n].keep]
         if again:
             back = [
                 (f"{'. '.join(dict.fromkeys(titles[n]))}. {claims[n].sentence}", claims[n].rests_on)
                 for n in again
             ]
             for n, s in zip(again, self._model.proves(back), strict=True):
-                if s >= self.LIMIT:
-                    said[n] = Judgement(True)
-                elif said[n].keep:
+                if s < self.LIMIT:
                     said[n] = Judgement(False, "a condition in the quote is missing")
         return Judged(said, 0)
 

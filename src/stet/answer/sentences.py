@@ -8,7 +8,7 @@ _SHORT = {"approx", "art", "cf", "dr", "e.g", "etc", "i.e", "mr", "mrs", "ms", "
 # These end a sentence too, so they only count as short forms when a number follows
 _BEFORE_NUMBER = {"art", "no", "nos", "p", "para", "paras", "pp", "reg", "s"}
 _LIST_NUMBER = re.compile(r"\s*\(?(?:\d{1,3}|[a-z]|[ivx]{1,4})", re.I)
-_LIST_ITEM = re.compile(r"\s*(?:[•●▪◦○■\uf0b7–-]|\(?[a-z0-9]{1,3}[.)])\s", re.I)
+_LIST_ITEM = re.compile(r"\s*(?:[•●▪◦○■*\uf0b7–-]|\(?[a-z0-9]{1,3}[.)])\s", re.I)
 
 
 def _goes_on(body: str, at: int) -> bool:
