@@ -343,3 +343,40 @@ def test_calls_that_were_made_or_running_before_the_table_of_calls_are_carried_o
             " JOIN stet.questions q ON q.id = c.question_id ORDER BY q.id"
         ).fetchall()
     assert rows == [("done", 500, False), ("older, still open", 900, True), ("between calls", 70, False), ("running", 300, True)]  # fmt: skip
+
+
+def test_money_kept_for_a_later_call_counts_for_the_day_as_well(app, limits):
+    limits(day_micros=1000)
+    question = start(app)
+    assert not reserve(app, question, 300, leave=701)
+    assert reserve(app, question, 300, leave=700)
+
+
+def test_a_call_that_cost_more_than_was_set_aside_stops_every_server(app):
+    question = start(app)
+    settle(app, reserve(app, question, 100), 101)
+    assert not reserve(app, start(app, "b"), 1)
+
+
+def test_a_higher_limit_of_a_day_ends_by_itself(app, owner, limits):
+    limits(day_micros=1000)
+    raised = "UPDATE stet.limits SET raised_day_micros = 5000, raised_until = now() + %s::interval"
+    owner.execute(raised, ("1 minute",))
+    finish(app, first := start(app), reserve(app, first, 3000), 3000)
+    owner.execute(raised, ("-1 second",))
+    try:
+        assert not reserve(app, start(app), 1)
+    finally:
+        owner.execute("UPDATE stet.limits SET raised_day_micros = NULL, raised_until = NULL")
+
+
+def test_a_question_cannot_be_closed_while_money_is_set_aside_for_it(app, app_url, limits):
+    """Found by review: the call was made for a question that somebody else had closed a moment before."""
+    question = start(app)
+    with psycopg.connect(app_url) as other, ThreadPoolExecutor(1) as thread:
+        reserve(other, question, 10)
+        closing = thread.submit(finish, app, question)
+        with pytest.raises(TimeoutError):
+            closing.result(timeout=0.5)
+        other.commit()
+        closing.result(timeout=5)

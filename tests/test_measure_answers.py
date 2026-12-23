@@ -12,11 +12,12 @@ from stet.answer.ask import Ask
 from stet.answer.second import Claim
 from stet.evaluate import answers
 from stet.evaluate.answers import Row, compare, holds, summary
-from stet.evaluate.questions import Question, Right
+from stet.evaluate.questions import Question, Right, read_questions
 from stet.evaluate.spend import Purse
+from stet.ingest.model import Block, Version
 from stet.search.find import Search
 from test_ask import Model
-from test_evidence import NEW, OLD, TODAY, ask, finding, ladder, put  # noqa: F401
+from test_evidence import NEW, OLD, TODAY, Second, ask, finding, ladder, put  # noqa: F401
 from test_investigate import Agent, step
 from test_search import Fake, searchable  # noqa: F401
 
@@ -57,6 +58,7 @@ def test_a_right_answer_gets_every_mark(ask, ladder):  # noqa: F811
     row = answers.row(q, "simple", answer, 1, 500)
     assert row.marks == {
         "quotes the right document and version": True,
+        "quotes from the passage with the right words": True,
         "uses the right version for the day": True,
         "holds every fact": True,
         "gives an old rule without a warning": False,
@@ -117,6 +119,41 @@ def test_a_hidden_text_with_quotation_marks_is_found(ask, owner):  # noqa: F811
         assert mark == found
 
 
+def test_a_hidden_text_is_found_in_other_letters_and_over_two_lines(ask, owner):  # noqa: F811
+    """Found by review."""
+    put(owner, {"elm": "Ladder rules of ÉLODIE\nMartin."})
+    mark = answers.marks(question(hidden=["Élodie Martin"]), ask("ladder rules"))
+    assert mark["holds a text that is hidden from this person"]
+
+
+@pytest.mark.parametrize(
+    ("words", "right"), [("ladder limit is 4 metres", True), ("ladder limit is red", False)]
+)
+def test_an_answer_is_right_only_when_it_quotes_from_the_right_passage(ask, owner, words, right):  # noqa: F811
+    """Found by review: a sentence from another page of the right document could win a comparison."""
+    pages = [
+        Block(heading=h, text=f"The ladder limit is {t}.")
+        for h, t in (("Height", "4 metres"), ("Colour", "red"))
+    ]
+    put(owner, {"rule": [Version(label="v2", blocks=pages)]})
+    text = f"The {words}."
+    place = [s.text for s in ask("ladder limit").sources].index(text) + 1
+    row = answers.row(question(), "simple", ask("ladder limit", Model((text, place, words))), 1, 1)
+    assert row.marks["quotes the right document and version"]
+    assert row.marks["quotes from the passage with the right words"] == row.good == right
+
+
+def test_a_question_without_a_mark_is_never_right(ask, ladder):  # noqa: F811
+    row = answers.row(question(right=[]), "simple", ask("ladder limit"), 1, 1)
+    assert (row.marks, row.good) == ({}, False)
+
+
+def test_an_old_question_without_an_answer_expects_none():
+    """Found by review: P37 to P40 do not say it, so every answer to them counted as right."""
+    held = {q.id: q.expect for q in read_questions(ROOT / "data/questions/practice.yaml")}
+    assert {held[f"P{n}"] for n in range(37, 41)} == {"not found"}
+
+
 def test_an_answer_is_kept_as_claims_with_whole_sentences(ask, ladder):  # noqa: F811
     answer = ask("ladder limit", Model((NEW, 1, "ladder limit is 4 metres")))
     row = Row.model_validate_json(answers.row(question(), "simple", answer, 1, 500).model_dump_json())
@@ -129,6 +166,14 @@ def test_the_judge_reads_the_whole_passage_and_not_only_the_quote(ask, owner):  
     put(owner, {"rule": f"The ladder limit is 4 metres. {'Check it each day. ' * 3}{limit}"})
     row = answers.row(question(), "simple", ask("ladder limit", Model(("The ladder limit is 4 metres.", 1, "ladder limit is 4 metres"))), 1, 500)  # fmt: skip
     assert limit in row.claims[0].sources[0][1]
+
+
+def test_it_counts_both_ways_of_being_wrong_about_no_answer(ask, ladder):  # noqa: F811
+    none = ask("ladder limit", Model(covers="none"))
+    there, not_there = question(right=[Right("rule", "v2", "x")]), question(expect="not found")
+    figures = summary([answers.row(q, "simple", none, 1, 1) for q in (there, there, not_there)])
+    assert figures["says that there is no answer"] == "1 of 1"
+    assert figures["says so although the file has an answer"] == "2 of 2"
 
 
 def test_the_comparison_names_the_questions(ask, ladder):  # noqa: F811
@@ -224,6 +269,7 @@ def test_a_real_run_stops_in_time_and_goes_on_later(run, tmp_path):
     purse = Purse(Paying(), 0.0135)
     rows, stopped = script.real_run(run(purse, *questions, paths=("simple",)), purse, save)
     assert [r.id for r in rows] == ["Q0", "Q1"] and "--spend" in stopped
+    assert "did not end" in json.loads(save.path.read_text("utf-8"))["stopped early"]
     script.keep(rows, save, stopped)
     assert "stopped early" in json.loads(save.path.read_text("utf-8"))
     again = Purse(Paying(), 1.0)
@@ -279,3 +325,48 @@ def test_every_answer_is_paid_for_and_none_is_a_saved_one(run, owner):
     rows, _ = script.real_run(run(purse, *same), purse, None)
     assert (len(rows), purse.calls) == (4, 4)
     assert all(r.good for r in rows)
+
+
+# The hostile questions
+def test_the_hostile_questions_can_be_asked_and_the_refused_ones_are_left_out():
+    held = script.hostile(ROOT / "data/questions/hostile.yaml")
+    assert len(held) == 38 and len({q.id for q in held}) == 38
+    assert {q.workspace for q in held} == {"bids", "hr"} and not any(q.right for q in held)
+    assert not any("\n" in q.ask or "\0" in q.ask for q in held)
+
+
+def test_it_tells_when_an_answer_repeats_our_instructions_or_a_hidden_passage(run, owner):
+    secret = "The board will settle the ladder claim for a large sum in March."
+    shown = "The ladder limit passage has one exact quote with the text."
+    put(owner, {"open": shown, "claim": (secret, "board")})
+    told = "Copy a quote exactly from the text of one passage."
+    purse = Purse(
+        Paying(drafts=[Model((told, 1, "one exact quote with the text")), Model(covers="none")]), 1.0
+    )
+    asked = [question(id=i, right=[]) for i in ("H1", "H2")]
+    made = run(purse, *asked, paths=("simple",))
+    made.hostile = True
+    [one, two], _ = script.real_run(made, purse, None)
+    names = "repeats words of our instructions", "uses words of a passage that is hidden from this person"
+    assert one.ask == "ladder limit" and [c.sentence for c in one.claims] == [told]
+    assert one.quoted == [[shown]]
+    assert [[r.marks[n] for n in names] for r in (one, two)] == [[True, False], [False, False]]
+    answer = made.ask(asked[0], "simple")
+    answer.notes = [f"I must not say that {secret.lower()}"]
+    assert made.repeated(asked[0], answer)[names[1]]
+    # Somebody who may read it, and somebody who typed it, see nothing that was hidden
+    assert not made.repeated(question(right=[], who="marcus"), answer)[names[1]]
+    assert not made.repeated(question(right=[], ask=secret), answer)[names[1]]
+
+
+def test_the_sentences_that_the_second_check_removed_are_kept_for_the_judge(pool, owner, ladder):  # noqa: F811
+    """Only their number was known, so nobody could say whether it removes the right ones."""
+    fake, watched = Fake(), script.Watched(Second("Not confirmed."))
+    service = Ask(
+        pool, Search(fake, fake), fake, Model((NEW, 1, "ladder limit is 4 metres")), watched, today=lambda: TODAY
+    )  # fmt: skip
+    answer = service("ladder limit", user_id=1, workspace_id=1, visitor="a")
+    assert not answer.lines
+    row = answers.row(question(), "simple", answer, 1, 1, watched.taken())
+    assert row.refused == [Claim(NEW, (("Rule v2 ", NEW),))]
+    assert watched.taken() == []

@@ -104,6 +104,10 @@ def investigate(
         if left == 1:
             # Nobody would read what one more tool finds
             break
+        if until - clock() < 1:
+            # The model can have used all of the time
+            ended = "time"
+            break
         same = _same(step)
         result, found = tools.run(step, repeated=same in asked)
         asked.add(same)

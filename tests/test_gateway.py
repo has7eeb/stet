@@ -80,6 +80,8 @@ def test_a_good_reply_is_returned_and_its_real_cost_is_recorded(ask, owner):
     [sent] = ask.calls
     assert (sent["model"], sent["max_tokens"]) == ("claude-haiku-5-5", MAX_OUTPUT_TOKENS)
     assert "tools" not in sent
+    # A workspace can have a default place that costs a tenth more
+    assert sent["inference_geo"] == "global"
 
 
 @pytest.mark.parametrize("limit", ["month_micros", "day_micros"])

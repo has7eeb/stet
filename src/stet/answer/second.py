@@ -34,8 +34,9 @@ class Claim(NamedTuple):
     sentence: str
     # The title of each document and the whole sentence that was quoted from it, with the two before it
     sources: tuple[tuple[str, str], ...]
-    # The part of the source with a condition that the sentence does not seem to tell (`Kept.doubt`)
-    doubt: str = ""
+    # The same as in `Kept`
+    rests_on: str = ""
+    doubt: bool = False
 
 
 class Judgement(NamedTuple):
@@ -124,6 +125,8 @@ class LocalCheck:
     rules: frozenset[str] | None = HARD
     # The highest limit that kept nine of ten right sentences in each set that was used for tuning
     LIMIT = 0.8
+    # From here up to the limit it is more likely than not, and the other way round decides
+    UNSURE = 0.5
     leave = 0
 
     def __init__(self, model: Meaning) -> None:
@@ -132,21 +135,26 @@ class LocalCheck:
     def judge(self, claims: list[Claim], question_id: int) -> Judged:
         if not claims:
             return Judged([], 0)
+        titles = [[title.replace(" > ", ", ") for title, _ in c.sources] for c in claims]
         pairs = [
-            (" ".join(f"{title.replace(' > ', ', ')}. {text}" for title, text in c.sources), c.sentence)
-            for c in claims
+            (" ".join(f"{t}. {text}" for t, (_, text) in zip(names, c.sources, strict=True)), c.sentence)
+            for names, c in zip(titles, claims, strict=True)
         ]
-        said = [
-            Judgement(True) if s >= self.LIMIT else Judgement(False, NOT_CONFIRMED)
-            for s in self._model.proves(pairs)
-        ]
+        sure = self._model.proves(pairs)
+        said = [Judgement(True) if s >= self.LIMIT else Judgement(False, NOT_CONFIRMED) for s in sure]
         # "Drivers must stop" follows from "Drivers must stop if it is wet" for this model, but not the other way round.
-        # So where a rule misses the condition, the sentence has to prove the source too.
-        doubts = [n for n, c in enumerate(claims) if c.doubt and said[n].keep]
-        if doubts:
-            back = self._model.proves([(claims[n].sentence, claims[n].doubt) for n in doubts])
-            for n, s in zip(doubts, back, strict=True):
-                if s < self.LIMIT:
+        # So where a rule misses the condition, the sentence has to prove the source too. The same decides when the
+        # model is not sure: a sentence that says the same in other words follows in both directions.
+        again = [n for n, s in enumerate(sure) if (claims[n].doubt if said[n].keep else s >= self.UNSURE)]
+        if again:
+            back = [
+                (f"{'. '.join(dict.fromkeys(titles[n]))}. {claims[n].sentence}", claims[n].rests_on)
+                for n in again
+            ]
+            for n, s in zip(again, self._model.proves(back), strict=True):
+                if s >= self.LIMIT:
+                    said[n] = Judgement(True)
+                elif said[n].keep:
                     said[n] = Judgement(False, "a condition in the quote is missing")
         return Judged(said, 0)
 

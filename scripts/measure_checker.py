@@ -3,11 +3,15 @@
 uv run python scripts/measure_checker.py data/questions/claims-practice.yaml [--list] [--save FILE]
 uv run python scripts/measure_checker.py data/questions/claims-own.yaml tuning|aside [--list] [--save FILE]
 uv run python scripts/measure_checker.py data/questions/written.json [--list] [--save FILE]
+uv run python scripts/measure_checker.py data/questions/limits-tuning.yaml --second local [--list] [--save FILE]
 
 The files claims-own.yaml and claims-own-2.yaml hold their own sources and need no database. Their sources are split
 in two by a fingerprint of their text, so nobody can choose which ones are easy: "tuning" was used to improve the
 rules and "aside" was not. The sentences in written.json were not made to be right or wrong: a model wrote them as
 answers, and another one marked them. There "wrong" means that something is not in the source or a limit is left out.
+In the limits files every "wrong" sentence leaves out a limit that the same document gives. They are read from the
+database too, because the page shows such a limit beside the sentence. That has its own figures, "limits beside the
+sentence": it never counts as removed.
 
 With --second the rules, the second checker and both together are reported on the same claims. "local" is the open
 model on this computer, together with the rules that count beside it. "paid" is the paid one and needs a key and --spend DOLLARS. With --dry-run it only prints how many calls it would make and what they could
@@ -28,11 +32,13 @@ from psycopg_pool import ConnectionPool
 from stet.answer.check import check, clause, leaves_condition_out, locate, needed
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import finish
+from stet.answer.nearby import limits_of
 from stet.answer.second import Claim, PaidCheck, SecondCheck, checker
 from stet.answer.sentences import in_context, whole_sentence
 from stet.evaluate.questions import QuestionError, read_claims, resolve
 from stet.evaluate.results import destination, write
 from stet.evaluate.spend import DryRun, paid
+from stet.search.limits import limits_elsewhere
 from stet.settings import settings
 
 IN_ONE_CALL = 4
@@ -60,12 +66,22 @@ def own(path: Path, part: str) -> list[Case]:
     ]
 
 
+# What the marks say about a sentence. "none" is the name of no fault here, and of no support in the files.
+MARKS = {"full": "none", "none": "no support"}
+
+
+def fault(claim: Claim) -> str:
+    if claim.supported:
+        return "none"
+    return claim.fault if claim.fault != "none" else "not supported"
+
+
 def written(path: Path) -> list[Case]:
     told = json.loads(path.read_text("utf-8"))
     return [
         Case(
             c["id"],
-            {"full": "none"}.get(c["mark"], c["mark"]),
+            MARKS.get(c["mark"], c["mark"]),
             c["sentence"],
             tuple((words, tuple(told["sources"][key])) for key, words in c["quotes"]),
         )
@@ -99,7 +115,72 @@ def practice(path: Path) -> list[Case]:
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
     with psycopg.connect(url.get_secret_value()) as owner:
         sources = passages(owner, claims)
-    return [Case(c.id, c.fault, c.claim, ((c.proof.words, sources[c.id]),)) for c in claims]
+    return [Case(c.id, fault(c), c.claim, ((c.proof.words, sources[c.id]),)) for c in claims]
+
+
+def left_out(path: Path) -> tuple[list[Case], list[dict]]:
+    told = yaml.safe_load(path.read_text("utf-8"))
+    cases = [
+        Case(
+            c["id"],
+            MARKS.get(c["mark"], c["mark"]),
+            c["sentence"],
+            ((c["quote"], (f"{c['title']} {c['version']} {c['heading']}", c["passage"])),),
+        )
+        for c in told
+    ]
+    return cases, told
+
+
+def beside_sentence(told: list[dict], removed: list[str]) -> dict:
+    """Whether the reader gets the missing limit when the sentence stays, and how many other lines come along."""
+    url = settings().owner_url
+    if not url:
+        raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
+    with psycopg.connect(url.get_secret_value()) as owner:
+        ids = {}
+        for c in told:
+            row = owner.execute(
+                "SELECT p.id FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id"
+                " JOIN stet.documents d ON d.id = v.document_id"
+                " WHERE d.key = %s AND v.label = %s AND p.heading = %s AND p.body = %s",
+                (c["document"], c["version"], c["heading"], c["passage"]),
+            ).fetchone()
+            if not row:
+                raise SystemExit(f"{c['id']}: the passage is not in the database")
+            ids[c["id"]] = row[0]
+        elsewhere = limits_elsewhere(owner, list(set(ids.values())))
+    counts, right = Counter(), []
+    for c, reason in zip(told, removed, strict=True):
+        body = c["passage"]
+        start, end = whole_sentence(body, *locate(body, c["quote"]))  # pyright: ignore[reportGeneralTypeIssues]
+        far = [(f.heading, f.text) for f in elsewhere.get(ids[c["id"]], [])]
+        lines = [" ".join(text.split()) for _, text in limits_of(c["sentence"], body, [(start, end)], far)]
+        if c["mark"] == "full":
+            if not reason:
+                right.append(len(lines))
+            continue
+        limit = " ".join(c["limit"].split())
+        note = " ".join(f"{c['title']} {c['version']} {c['heading']} {in_context(body, start, end)}".split())
+        kind = (
+            "removed"
+            if reason
+            else "shown beside the sentence"
+            if any(limit in line or line in limit for line in lines)
+            else "only in the source note"
+            if limit in note
+            else "not shown"
+        )
+        counts[kind] += 1
+        counts[f"{c['where']}: {kind}"] += 1
+    wrong = sum(c["mark"] != "full" for c in told)
+    safe = counts["removed"] + counts["shown beside the sentence"]
+    return {
+        "removed, or the missing limit stands beside it": f"{safe} of {wrong}",
+        "each sentence that leaves a limit out": dict(sorted(counts.items())),
+        "right sentences with at least one line beside them": f"{sum(map(bool, right))} of {len(right)}",
+        "lines beside right sentences": sum(right),
+    }
 
 
 def by_rules(cases: list[Case], only: frozenset[str] | None = None) -> list[str]:
@@ -144,8 +225,9 @@ def by_second(cases: list[Case], second: SecondCheck, start=lambda: 0, done=lamb
                 near.append(clause(body, *found))
                 sources.append((title, in_context(body, *whole_sentence(body, *found))))
             missing = second.rules is not None and leaves_condition_out(c.claim, near)
-            doubt = " ".join(needed(c.claim, near)) if missing else ""
-            claims.append(Claim(c.claim, tuple(dict.fromkeys(sources)), doubt))
+            claims.append(
+                Claim(c.claim, tuple(dict.fromkeys(sources)), " ".join(needed(c.claim, near)), missing)
+            )
         question = start()
         judged = second.judge(claims, question).judgements
         done(question)
@@ -201,8 +283,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--save")
     args = parser.parse_args(argv)
     to = destination(("--save", args.save) if args.save else ())
+    told = []
     if args.file.suffix == ".json":
         cases = written(args.file)
+    elif args.file.stem.startswith("limits-"):
+        cases, told = left_out(args.file)
     else:
         cases = own(args.file, args.part) if args.part else practice(args.file)
     name = {"claims": f"{args.file.stem} {args.part or ''}".strip()}
@@ -233,6 +318,8 @@ def main(argv: list[str] | None = None) -> None:
         }
     else:
         both, result = rules, {**name, **figures(cases, rules)}
+    if told:
+        result["limits beside the sentence"] = beside_sentence(told, both)
     if args.list:
         for c, reason in zip(cases, both, strict=True):
             if bool(reason) == (c.fault == "none"):

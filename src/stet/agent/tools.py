@@ -13,6 +13,7 @@ from typing import Any, NamedTuple
 
 from psycopg import Connection
 from psycopg.rows import dict_row
+from psycopg.sql import SQL, Identifier
 from pydantic import BaseModel
 
 from stet.agent.step import Action, Step
@@ -32,27 +33,30 @@ WHERE d.key = %(key)s AND v.label = %(label)s AND p.ordinal >= %(place)s ORDER B
 VERSIONS_SQL = """
 SELECT (SELECT p.id FROM stet.passages p WHERE p.version_id = v.id ORDER BY p.ordinal LIMIT 1)
 FROM stet.document_versions v JOIN stet.documents d ON d.id = v.document_id
-WHERE d.key = %(key)s ORDER BY v.valid_from DESC NULLS LAST, v.id DESC LIMIT 12
+WHERE d.key = %(key)s ORDER BY v.valid_from DESC NULLS LAST, v.id DESC LIMIT %(most)s
 """
 LINKS_SQL = """
-SELECT k.kind, k.from_document = d.id AS outward, k.passage_id, k.starts_at, k.ends_at,
+SELECT k.id, k.kind, k.from_document = d.id AS outward, k.passage_id, k.starts_at, k.ends_at, r.from_day,
+  k.kind = 'replaces' AND r.confirmed IS NOT TRUE AS only_claimed,
   (SELECT p.id FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id WHERE v.document_id = o.id
    ORDER BY v.valid_from DESC NULLS LAST, v.id DESC, p.ordinal LIMIT 1) AS other
 FROM stet.documents d JOIN stet.links k ON d.id IN (k.from_document, k.to_document)
 JOIN stet.documents o ON o.id = CASE WHEN k.from_document = d.id THEN k.to_document ELSE k.from_document END
-WHERE d.key = %(key)s ORDER BY k.kind <> 'replaces', k.id LIMIT 10
+LEFT JOIN stet.replacements r ON r.id = k.id
+WHERE d.key = %(key)s ORDER BY k.kind <> 'replaces', k.id LIMIT %(most)s
 """
 FINDINGS_SQL = """
-SELECT f.one_passage, f.other_passage FROM stet.findings f WHERE f.label <> 'same meaning' AND EXISTS (
+SELECT f.id, f.one_passage, f.other_passage FROM stet.findings f WHERE f.label <> 'same meaning' AND EXISTS (
   SELECT 1 FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id JOIN stet.documents d ON d.id = v.document_id
   WHERE p.id IN (f.one_passage, f.other_passage) AND d.key = %(key)s AND v.label = %(label)s)
-ORDER BY f.label <> 'real conflict', f.id LIMIT 6
+ORDER BY f.label <> 'real conflict', f.id LIMIT %(most)s
 """
 FACTS_SQL = """
 SELECT f.kind, f.amounts, f.passage_id, f.starts_at, f.ends_at FROM stet.facts f JOIN stet.passages p ON p.id = f.passage_id
 JOIN stet.document_versions v ON v.id = p.version_id JOIN stet.documents d ON d.id = v.document_id
-WHERE d.key = %(key)s AND v.label = %(label)s ORDER BY p.ordinal, f.starts_at, f.id LIMIT 20
+WHERE d.key = %(key)s AND v.label = %(label)s ORDER BY p.ordinal, f.starts_at, f.id LIMIT %(most)s
 """
+MOST: dict[Action, int] = {"versions": 12, "links": 10, "disagreements": 6, "facts": 20}
 # From the document's side of a link, and from the other side
 KINDS = {
     "replaces": ("replaces", "is replaced by"),
@@ -60,6 +64,8 @@ KINDS = {
     "applies to": ("applies to", "is covered by"),
     "repeats": ("repeats", "is repeated by"),
 }
+# Only a document that has the right to say so replaces another one. See migration 009.
+CLAIMED = ("claims to replace", "is replaced by, as only that document claims,")
 LINK = re.compile(r"://|www\.|@|\.\w{2,}/", re.I)
 
 
@@ -117,6 +123,8 @@ class Tools:
         self.versions: dict[str, Version] = {}
         # Every passage that any step has read, also those that did not fit in its reply
         self._read: dict[int, Hit] = {}
+        # The same for links and disagreements, by table. One can rest on a third document, and goes with it.
+        self._rows: dict[str, set[int]] = {"links": set(), "findings": set()}
         self._steps: list[Done] = []
 
     def number(self, hit: Hit) -> int:
@@ -170,11 +178,18 @@ class Tools:
         self._steps.append(Done(did=DID[step.action], asked=asked, found=result.found))
         return result
 
+    def unchanged(self, conn: Connection) -> bool:
+        """Whether this person can still read everything that the steps have read, as it was."""
+        for table, ids in self._rows.items():
+            query = SQL("SELECT count(*) FROM stet.{} WHERE id = ANY(%s)").format(Identifier(table))
+            if conn.execute(query, (list(ids),)).fetchone() != (len(ids),):
+                return False
+        return details(conn, list(self._read)) == list(self._read.values())
+
     def trail(self, conn: Connection) -> list[Done]:
-        """The steps, or none of them when something that they read is hidden or different by now. A step can give away
-        a document that it does not name, by a number or by words that the model read there."""
-        same = details(conn, list(self._read)) == list(self._read.values())
-        return list(self._steps) if same else []
+        """The steps, or none of them when something has changed. A step can give away a document that it does not name,
+        by a number or by words that the model read there."""
+        return list(self._steps) if self.unchanged(conn) else []
 
     def _details(self, conn: Connection, ids: list[int]) -> list[Hit]:
         return self._remember(details(conn, ids))
@@ -201,23 +216,26 @@ class Tools:
             "facts": self._facts,
         }[step.action]
         with self._session() as conn:
-            return look(conn, {"key": version.key, "label": version.label, "place": step.place})
+            where = {"key": version.key, "label": version.label, "place": step.place}
+            return look(conn, where | {"most": MOST.get(step.action)})
 
-    def _list(self, items: list, make: Callable[[Any], dict], one: str) -> Result:
-        """As many items as fit. The model is told how many did not."""
+    def _list(self, items: list, make: Callable[[Any], dict], one: str, more: bool = False) -> Result:
+        """As many items as fit. The model is told how many did not, and whether there may be more than were read."""
         if not items:
             return EMPTY
         reply, size = [], 0
         for item in items:
+            known = self.passages.copy(), self.versions.copy()
             made = make(item)
             size += len(json.dumps(made, ensure_ascii=False))
             if reply and size > MAX_RESULT - 100:
+                # The model never sees this one, so it gets no number by which the model could keep it
+                self.passages, self.versions = known
                 break
             reply.append(made)
         left = len(items) - len(reply)
-        return Result(
-            json.dumps({"found": reply, "not shown": left}, ensure_ascii=False), count(len(items), one)
-        )
+        found = "at least " * more + count(len(items), one)
+        return Result(json.dumps({"found": reply, "not shown": left}, ensure_ascii=False), found)
 
     def _open(self, conn: Connection, where: dict) -> Result:
         hits = self._details(conn, [row[0] for row in conn.execute(OPEN_SQL, where)])
@@ -225,29 +243,34 @@ class Tools:
 
     def _versions(self, conn: Connection, where: dict) -> Result:
         hits = self._details(conn, [row[0] for row in conn.execute(VERSIONS_SQL, where)])
-        return self._list(hits, self.about, "version")
+        return self._list(hits, self.about, "version", len(hits) == where["most"])
 
     def _links(self, conn: Connection, where: dict) -> Result:
         with conn.cursor(row_factory=dict_row) as cursor:
             rows = cursor.execute(LINKS_SQL, where).fetchall()
+        more = len(rows) == where["most"]
+        self._rows["links"].update(row["id"] for row in rows)
         ids = [row[k] for row in rows for k in ("passage_id", "other") if row[k]]
         hits = {h.passage_id: h for h in self._details(conn, ids)}
         rows = [row for row in rows if row["passage_id"] in hits and row["other"] in hits]
 
         def link(row: dict) -> dict:
             proof = hits[row["passage_id"]]
+            says = CLAIMED if row["only_claimed"] else KINDS[row["kind"]]
             return {
-                "this document": KINDS[row["kind"]][0 if row["outward"] else 1],
+                "this document": says[0 if row["outward"] else 1],
+                **({"from": row["from_day"].isoformat()} if row["from_day"] else {}),
                 **self.about(hits[row["other"]]),
                 "passage": self.number(proof),
                 "proof": in_full(proof.body, row["starts_at"], row["ends_at"])[:MAX_TEXT],
             }
 
-        return self._list(rows, link, "link")
+        return self._list(rows, link, "link", more)
 
     def _disagreements(self, conn: Connection, where: dict) -> Result:
-        ids = [p for row in conn.execute(FINDINGS_SQL, where) for p in row]
-        hits = self._details(conn, list(dict.fromkeys(ids)))
+        rows = conn.execute(FINDINGS_SQL, where).fetchall()
+        self._rows["findings"].update(row[0] for row in rows)
+        hits = self._details(conn, list(dict.fromkeys(p for row in rows for p in row[1:])))
 
         def side(quote: Quote) -> dict:
             hit = hits[quote.source]
@@ -269,7 +292,7 @@ class Tools:
         def pair(d: Disagreement) -> dict:
             return {"state": d.state, "why": d.reason, "one": side(d.one), "other": side(d.other)}
 
-        return self._list(mine, pair, "disagreement")
+        return self._list(mine, pair, "disagreement", len(rows) == where["most"])
 
     def _facts(self, conn: Connection, where: dict) -> Result:
         with conn.cursor(row_factory=dict_row) as cursor:
@@ -285,4 +308,5 @@ class Tools:
                 "text": in_full(hit.body, row["starts_at"], row["ends_at"])[:MAX_TEXT],
             }
 
-        return self._list([r for r in rows if r["passage_id"] in hits], fact, "fact")
+        more = len(rows) == where["most"]
+        return self._list([r for r in rows if r["passage_id"] in hits], fact, "fact", more)

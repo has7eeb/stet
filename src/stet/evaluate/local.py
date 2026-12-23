@@ -31,7 +31,7 @@ def limits(owner: Connection) -> tuple[int, int]:
     """The most that one question can cost, and what the day and the month still allow."""
     row = owner.execute(
         "SELECT question_micros, least("
-        " day_micros - (SELECT coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls WHERE reserved_at >= date_trunc('day', now(), 'UTC')),"
+        " CASE WHEN now() < raised_until THEN raised_day_micros ELSE day_micros END - (SELECT coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls WHERE reserved_at >= date_trunc('day', now(), 'UTC')),"
         " month_micros - (SELECT coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls WHERE reserved_at >= date_trunc('month', now(), 'UTC')))"
         " FROM stet.limits"
     ).fetchone()

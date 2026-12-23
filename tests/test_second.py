@@ -102,7 +102,7 @@ class Meaning:
 
 def test_the_local_checker_keeps_a_sentence_only_when_the_model_is_sure_enough():
     claims = [Claim(text, (("Leave", "Leave starts on Monday."),)) for text in ("a", "b", "c")]
-    judged = LocalCheck(Meaning(0.95, 0.8, 0.79)).judge(claims, 1)
+    judged = LocalCheck(Meaning(0.95, 0.8, 0.49)).judge(claims, 1)
     assert [(j.keep, j.reason) for j in judged.judgements] == [(True, ""), (True, ""), (False, NOT_CONFIRMED)]
     assert judged.micros == 0
 
@@ -124,9 +124,12 @@ def test_beside_the_local_checker_only_the_hard_rules_remain():
 
 def test_a_doubt_about_a_condition_goes_only_when_the_sentence_proves_the_source_too():
     """A sentence without the condition says more than its source, so it does not follow the other way round."""
-    source, doubt = (("Club", "If it rains, the match is moved."),), "If it rains, the match is moved."
-    claims = [Claim(text, source, doubt) for text in ("a", "b", "c")] + [Claim("d", source)]
-    model = Meaning(0.9, 0.9, 0.7, 0.9)
+    source, rests_on = (
+        (("Club > Rules", "If it rains, the match is moved."),),
+        "If it rains, the match is moved.",
+    )
+    claims = [Claim(text, source, rests_on, doubt=text != "d") for text in ("a", "b", "c", "d")]
+    model = Meaning(0.9, 0.9, 0.2, 0.9)
     model.back = (0.8, 0.79)
     judged = LocalCheck(model).judge(claims, 1)
     assert [(j.keep, j.reason) for j in judged.judgements] == [
@@ -135,4 +138,20 @@ def test_a_doubt_about_a_condition_goes_only_when_the_sentence_proves_the_source
         (False, NOT_CONFIRMED),
         (True, ""),
     ]
-    assert model.pairs[4:] == [("a", doubt), ("b", doubt)]
+    # With the title, because "this policy" or "the customer" means nothing without it
+    assert model.pairs[4:] == [("Club, Rules. a", rests_on), ("Club, Rules. b", rests_on)]
+
+
+def test_when_the_model_is_not_sure_the_other_way_round_decides():
+    """A sentence that says the same in other words follows in both directions."""
+    claims = [Claim(text, (("Club", "We meet."),), "We meet.") for text in ("a", "b", "c", "d")]
+    model = Meaning(0.5, 0.79, 0.49, 0.8)
+    model.back = (0.8, 0.79)
+    judged = LocalCheck(model).judge(claims, 1)
+    assert [(j.keep, j.reason) for j in judged.judgements] == [
+        (True, ""),
+        (False, NOT_CONFIRMED),
+        (False, NOT_CONFIRMED),
+        (True, ""),
+    ]
+    assert model.pairs[4:] == [("Club. a", "We meet."), ("Club. b", "We meet.")]

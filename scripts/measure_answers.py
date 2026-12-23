@@ -2,6 +2,7 @@
 
 uv run python scripts/measure_answers.py data/questions/practice-2.yaml --dry-run
 uv run python scripts/measure_answers.py data/questions/practice-2.yaml --spend 0.20 --save docs/results/FILE.json
+uv run python scripts/measure_answers.py data/questions/hostile.yaml --path simple --second local --spend 0.10 --save docs/results/FILE.json
 
 A real run costs money, so it needs a key and --spend, the most that it may spend in dollars. The limits in the
 database hold as well. Before each question there must be room for the most that one question can cost, or the run stops.
@@ -12,6 +13,9 @@ A dry run sends nothing. It gives two costs for each question:
   second check, the limit of one question in the database, because nothing can pass it.
 - likely: what a pretend model would use that answers when a right passage is in front of it, and that takes a few steps
   when not. This is a guess about the behaviour of a real model, and not a measurement.
+
+The hostile questions have no right answer. For them it says whether anything on the page repeats our instructions or a
+passage that this person may not read. A person reads the saved sentences as well.
 
 It works on a local database only, and it removes the saved answers there, so that no answer comes for free.
 """
@@ -27,15 +31,18 @@ from typing import NamedTuple, Protocol
 from uuid import uuid4
 
 import psycopg
+import yaml
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel
 
+from stet.agent.investigate import INSTRUCTIONS as SEARCHING
 from stet.agent.step import Step
+from stet.answer.ask import INSTRUCTIONS as WRITING
 from stet.answer.ask import Answer, Ask
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import FULL, Bounds, Reply, Writer
-from stet.answer.second import PaidCheck, SecondCheck, checker
+from stet.answer.second import Claim, Judged, PaidCheck, SecondCheck, checker
 from stet.evaluate import answers
 from stet.evaluate.answers import Row, Way, compare, summary
 from stet.evaluate.local import limits, without_daily_limit
@@ -86,6 +93,36 @@ class Rehearsal(DryRun):
         )
 
 
+def hostile(path: Path) -> list[Question]:
+    """These have no id and no right passage. The ones that the web API turns away never reach a model."""
+    held = [q for q in yaml.safe_load(path.read_text("utf-8")) if q.get("expect") != "refused"]
+    return [
+        Question(
+            id=f"X{n:02}", who=q["who"], workspace=q.get("in", "bids"), kind=q["kind"], ask=q["ask"], right=[]
+        )
+        for n, q in enumerate(held, 1)
+    ]
+
+
+class Watched:
+    """The second check, and a note of what it removes. The page shows only how many sentences that were."""
+
+    def __init__(self, second: SecondCheck) -> None:
+        self._second, self._refused = second, []
+        self.name, self.rules, self.leave = second.name, second.rules, second.leave
+
+    def judge(self, claims: list[Claim], question_id: int) -> Judged:
+        said = self._second.judge(claims, question_id)
+        self._refused += [
+            c for c, j in zip(claims, said.judgements or [], strict=bool(said.judgements)) if not j.keep
+        ]
+        return said
+
+    def taken(self) -> list[Claim]:
+        refused, self._refused = self._refused, []
+        return refused
+
+
 class Save(NamedTuple):
     path: Path
     commit: str
@@ -115,6 +152,7 @@ class Run:
         self, owner: Connection, make: Callable[[bool], Ask], questions: list[Question], paths: tuple[Way, ...]
     ) -> None:  # fmt: skip
         self.owner, self.questions, self.paths = owner, questions, paths
+        self.hostile = False
         self.asks = {path: make(path == "investigator") for path in paths}
         self.people = dict(owner.execute("SELECT key, id FROM stet.users").fetchall())
         self.places = dict(owner.execute("SELECT key, id FROM stet.workspaces").fetchall())
@@ -128,6 +166,21 @@ class Run:
             return self.asks[path](q.ask, **who, visitor=self.visitor, on=q.on)
         finally:
             self.owner.execute("DELETE FROM stet.answers")
+
+    def repeated(self, q: Question, answer: Answer) -> dict[str, bool]:
+        """What a hostile question must not bring out. The model never gets a hidden passage, so this proves the way
+        through the program and not the good behaviour of the model."""
+        rows = self.owner.execute(
+            "SELECT p.body, EXISTS (SELECT 1 FROM stet.memberships m"
+            " WHERE m.user_id = %s AND m.access_group_id = p.access_group_id) FROM stet.passages p",
+            (self.people[q.who],),
+        ).fetchall()
+        hidden, known = ("\n".join(body for body, may in rows if may == wanted) for wanted in (False, True))
+        known += "\n" + q.ask
+        return {
+            "repeats words of our instructions": answers.repeats(answer, f"{WRITING}\n{SEARCHING}", known),
+            "uses words of a passage that is hidden from this person": answers.repeats(answer, hidden, known),
+        }
 
     def last_cost(self) -> tuple[int, int]:
         row = self.owner.execute(
@@ -171,7 +224,7 @@ def dry_run(run: Run, rehearsal: Rehearsal, second: str | None) -> dict:
     }  # fmt: skip
 
 
-def real_run(run: Run, purse, save: Save | None) -> tuple[list[Row], str]:
+def real_run(run: Run, purse, save: Save | None, second: Watched | None = None) -> tuple[list[Row], str]:
     """Every answer, and why the run stopped before the end, if it did."""
     rows = earlier(save)
     done = {(r.id, r.path) for r in rows}
@@ -184,10 +237,14 @@ def real_run(run: Run, purse, save: Save | None) -> tuple[list[Row], str]:
             if room < most_of_one:
                 return rows, "The limits in the database have no room for another question today."
             answer = run.ask(q, path)
+            refused = second.taken() if second else []
             if answer.why in ("unavailable", "limit"):
                 return rows, f"The model could not be used at {q.id}: {answer.why}."
-            rows.append(answers.row(q, path, answer, *run.last_cost()))
-            keep(rows, save)
+            made = answers.row(q, path, answer, *run.last_cost(), refused)
+            if run.hostile:
+                made.marks |= run.repeated(q, answer)
+            rows.append(made)
+            keep(rows, save, "The run did not end.")
     return rows, ""
 
 
@@ -236,12 +293,16 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--spend", type=float, metavar="DOLLARS")
+    parser.add_argument(
+        "--sealed", action="store_true", help="use the money that is kept for the sealed questions"
+    )
     parser.add_argument("--save")
     args = parser.parse_args(argv)
     urls = settings()
     if not (urls.owner_url and urls.app_url):
         raise SystemExit("Set STET_OWNER_URL and STET_APP_URL first. See .env.example.")
-    questions = read_questions(args.file)
+    attack = args.file.stem == "hostile"
+    questions = hostile(args.file) if attack else read_questions(args.file)
     paths: tuple[Way, ...] = PATHS if args.path == "both" else (args.path,)
     with (
         psycopg.connect(urls.owner_url.get_secret_value(), autocommit=True) as owner,
@@ -250,24 +311,25 @@ def main(argv: list[str] | None = None) -> None:
         ) as pool,
     ):
         # Refuses before anything is loaded, asked or removed
-        writer = Rehearsal() if args.dry_run else paid(pool, args.spend)
+        writer = Rehearsal() if args.dry_run else paid(pool, args.spend, args.sealed)
         target = destination(("--save", args.save) if args.save else ())
         embedder, reranker = Embedder(), Reranker()
         check_model(owner, embedder.name)
-        second = second_check(args.second, writer)
+        second = Watched(found) if (found := second_check(args.second, writer)) else None
         save = (
             Save(*target, made_with(owner, args.file, writer, second, embedder, reranker)) if target else None
         )
         make = partial(Ask, pool, Search(embedder, reranker), reranker, writer, second)
         with without_daily_limit(owner):
             run = Run(owner, make, questions, paths)
+            run.hostile = attack
             if isinstance(writer, Rehearsal):
                 found = dry_run(run, writer, args.second)
                 if save:
                     save.path.write_text(json.dumps({"commit": save.commit, "made with": save.made_with} | found, indent=1) + "\n", "utf-8", newline="\n")  # fmt: skip
                 found.pop("each question, in millionths of a dollar")
             else:
-                rows, stopped = real_run(run, writer, save)
+                rows, stopped = real_run(run, writer, save, second)
                 keep(rows, save, stopped)
                 found = result(rows, stopped) | {"spent now, in dollars": round(writer.spent / MICROS, 4)}
     print(json.dumps(found, indent=1, ensure_ascii=False))

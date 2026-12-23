@@ -92,6 +92,7 @@ def send(
                 "max_tokens": TOKENS,
                 "system": INSTRUCTIONS,
                 "messages": [{"role": "user", "content": prompt(claims)}],
+                "inference_geo": "global",
                 "output_config": {
                     "effort": "low",
                     "format": {"type": "json_schema", "schema": sent_schema(Marks)},
@@ -100,9 +101,11 @@ def send(
         }
         for (_, call), claims in zip(calls, chosen, strict=True)
     ]
+    places = {str(c): [q, a, g] for (q, c), (a, g) in zip(calls, asked, strict=True)}
+    # Written first, so a program that ends in the middle never sends the same sentences twice
+    save.write_text(json.dumps({"batch": None, "calls": places}), "utf-8")
     # If this fails without an answer, the money stays counted, because the batch may have started
     batch = client.with_options(max_retries=0).messages.batches.create(requests=requests)  # pyright: ignore[reportArgumentType]
-    places = {str(c): [q, a, g] for (q, c), (a, g) in zip(calls, asked, strict=True)}
     save.write_text(json.dumps({"batch": batch.id, "calls": places}), "utf-8")
     return batch.id
 
@@ -115,6 +118,8 @@ def fetch(
 ) -> tuple[dict[tuple[int, int], Mark], int]:
     """The mark of each sentence, by answer and place, and the real cost. A sentence without a usable mark is missing."""
     saved = json.loads(save.read_text("utf-8"))
+    if not saved["batch"]:
+        raise SystemExit(f"A batch may have been sent, and its number is not known. Look for it in the Console and write it in {save.name}.")  # fmt: skip
     while client.messages.batches.retrieve(saved["batch"]).processing_status != "ended":
         sleep(30)
     marks, spent = {}, 0

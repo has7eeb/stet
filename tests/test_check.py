@@ -533,14 +533,14 @@ def test_a_condition_behind_a_semicolon_or_in_front_of_a_list_still_counts(body,
     ]
     # With a second check that reads the meaning it is a doubt, and that check decides
     [kept] = check(draft, [("Shop", body)], only=HARD).kept
-    assert "nly if the shop is empty" in kept.doubt
+    assert kept.doubt and "nly if the shop is empty" in kept.rests_on
 
 
 def test_a_sentence_that_tells_the_condition_gives_no_doubt():
     body = "If it rains, the match is moved."
     quotes = [Quote(passage=1, words=body)]
     draft = Draft(covers="all", statements=[Statement(text="The match is moved if it rains.", quotes=quotes)])
-    assert [k.doubt for k in check(draft, [("Club", body)], only=HARD).kept] == [""]
+    assert [k.doubt for k in check(draft, [("Club", body)], only=HARD).kept] == [False]
 
 
 @pytest.mark.parametrize(
@@ -595,3 +595,10 @@ def test_a_condition_counts_only_where_the_sentence_comes_from(quotes, text, kep
     sources = [("Rules", q) for q in quotes]
     draft = Draft(covers="all", statements=[Statement(text=text, quotes=[Quote(passage=n, words=q) for n, q in enumerate(quotes, 1)])])  # fmt: skip
     assert bool(check(draft, sources).kept) == kept
+
+
+def test_the_word_may_after_a_number_is_no_date():
+    body = "If you are under 18, you cannot work more than 8 hours a day."
+    text = "Someone under 18 may not work more than 8 hours a day."
+    statement = Statement(text=text, quotes=[Quote(passage=1, words=body)])
+    assert not check(Draft(covers="all", statements=[statement]), [("Hours", body)], only=HARD).removed

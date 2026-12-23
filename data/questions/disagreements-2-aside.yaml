@@ -1,0 +1,501 @@
+# Eighteen pairs of invented documents, put aside. Not for tuning: whoever works on the rules does not open this file, and
+# it is run once at the end. Three for each label.
+# Written on 23 December 2026 by an agent that had not read the code that compares documents, nor its documents. The
+# subjects are not those of the demonstration company. Every case stands alone: load the two documents of one case only.
+# "Today" is 23 December 2026. The fields are the ones at the top of the files in data/halvenstow. `words` are the
+# exact words of the statement to compare. Two documents with the same key are two versions of one document.
+#
+# What the labels mean here:
+#   same meaning      both apply and say the same, also when the words or the units differ
+#   replaced          one of the two stopped applying before today: a newer version, an end date, or a text that says so
+#   different scope   both apply, but to different customers, places, people or amounts
+#   not in force yet  one of the two starts after today
+#   real conflict     both apply to the same case today and cannot both be right
+#   unclear           the documents do not say enough to choose one of the labels above
+
+- id: V01
+  label: same meaning
+  measure: duration
+  about: 'How long a visit in the care home may take'
+  why: 'Half an hour is 30 minutes.'
+  a:
+    key: 'visit-rules'
+    title: 'Care home visiting rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2025-02-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Lunch', text: 'A visit lasts at most 30 minutes during lunch.'}
+    words: 'A visit lasts at most 30 minutes during lunch'
+  b:
+    key: 'family-letter'
+    title: 'Letter to families'
+    source: 'messages'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2025-02-17'
+    sections:
+      - {heading: 'Visits', text: 'At lunch time you can stay for up to half an hour.'}
+    words: 'At lunch time you can stay for up to half an hour'
+- id: V02
+  label: same meaning
+  measure: money
+  about: 'The yearly grant of the youth orchestra'
+  why: '£0.12 million is £120,000.'
+  a:
+    key: 'grant-letter'
+    title: 'Youth orchestra: grant letter'
+    source: 'records'
+    access_group: 'staff'
+    version: 'Signed'
+    valid_from: '2026-04-01'
+    valid_to: '2029-03-31'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Amount', text: 'The yearly grant is £120,000.'}
+    words: 'The yearly grant is £120,000'
+  b:
+    key: 'trustees-report'
+    title: 'Report of the trustees'
+    source: 'records'
+    access_group: 'staff'
+    version: '2026'
+    publisher_status: 'current'
+    published_on: '2026-07-01'
+    sections:
+      - {heading: 'Income', text: 'The council gives us a grant of £0.12 million a year.'}
+    words: 'a grant of £0.12 million a year'
+- id: V03
+  label: same meaning
+  measure: percentage
+  about: 'How many places are free in the summer camp'
+  why: 'One in four is 25%.'
+  a:
+    key: 'camp-policy'
+    title: 'Summer camp policy'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 3'
+    valid_from: '2026-01-10'
+    publisher_status: 'current'
+    sections:
+      - {heading: '3. Free places', text: '25% of the places are free for families with a low income.'}
+    words: '25% of the places are free for families with a low income'
+  b:
+    key: 'camp-page'
+    title: 'Summer camp: questions'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-02-01'
+    sections:
+      - {heading: 'Costs', text: 'One in four places costs nothing for families with a low income.'}
+    words: 'One in four places costs nothing for families with a low income'
+- id: V04
+  label: replaced
+  measure: duration
+  about: 'How long a passport photo stays valid at the visa desk'
+  why: 'An older and a newer version of one document.'
+  a:
+    key: 'photo-rules'
+    title: 'Visa desk photo rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 1'
+    valid_from: '2021-03-01'
+    valid_to: '2024-12-31'
+    publisher_status: 'out of date'
+    sections:
+      - {heading: '1. Age of the photo', text: 'A photo may be up to 12 months old.'}
+    words: 'A photo may be up to 12 months old'
+  b:
+    key: 'photo-rules'
+    title: 'Visa desk photo rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2025-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '1. Age of the photo', text: 'A photo may be up to six months old.'}
+    words: 'A photo may be up to six months old'
+- id: V05
+  label: replaced
+  measure: number
+  about: 'How many goats the farm park may keep'
+  why: 'No end date in the fields. The newer text says that the older number no longer counts.'
+  a:
+    key: 'animal-licence'
+    title: 'Farm park: animal licence'
+    source: 'records'
+    access_group: 'everyone'
+    version: 'Licence'
+    valid_from: '2023-05-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Animals', text: 'The park may keep 12 goats.'}
+    words: 'The park may keep 12 goats'
+  b:
+    key: 'inspector-letter'
+    title: 'Letter from the animal inspector'
+    source: 'messages'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-06-08'
+    sections:
+      - {heading: 'Your licence', text: 'The limit of 12 goats no longer applies. The park may keep 15 goats from today.'}
+    words: 'The park may keep 15 goats from today'
+- id: V06
+  label: replaced
+  measure: money
+  about: 'The price of a ticket for the village play'
+  why: 'The committee changed its own decision, and the change started in October 2026.'
+  a:
+    key: 'committee-june'
+    title: 'Play committee, 3 June 2026'
+    source: 'records'
+    access_group: 'everyone'
+    version: 'Approved'
+    publisher_status: 'current'
+    published_on: '2026-06-05'
+    sections:
+      - {heading: 'Tickets', text: 'The committee set the ticket price at £18.'}
+    words: 'The committee set the ticket price at £18'
+  b:
+    key: 'committee-september'
+    title: 'Play committee, 9 September 2026'
+    source: 'records'
+    access_group: 'everyone'
+    version: 'Approved'
+    publisher_status: 'current'
+    published_on: '2026-09-11'
+    sections:
+      - {heading: 'Tickets', text: 'The committee raised the ticket price from £18 to £21 from 1 October 2026.'}
+    words: 'The committee raised the ticket price from £18 to £21 from 1 October 2026'
+- id: V07
+  label: different scope
+  measure: money
+  about: 'What a night guard costs'
+  why: 'Two customers. The name stands only in the titles.'
+  a:
+    key: 'price-sheet-halden'
+    title: 'Price sheet: Halden Gallery'
+    source: 'records'
+    access_group: 'staff'
+    version: '2026'
+    valid_from: '2026-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Guards', text: 'A night guard costs £22 an hour.'}
+    words: 'A night guard costs £22 an hour'
+  b:
+    key: 'price-sheet-rook'
+    title: 'Price sheet: Rook Street Market'
+    source: 'records'
+    access_group: 'staff'
+    version: '2026'
+    valid_from: '2026-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Guards', text: 'A night guard costs £19 an hour.'}
+    words: 'A night guard costs £19 an hour'
+- id: V08
+  label: different scope
+  measure: duration
+  about: 'How much training is needed at the animal shelter'
+  why: 'One rule is for paid staff and the other for volunteers.'
+  a:
+    key: 'shelter-staff'
+    title: 'Animal shelter: rules for paid staff'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2025-07-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '1. Training', text: 'New staff follow 5 days of training before they work with dogs.'}
+    words: 'New staff follow 5 days of training before they work with dogs'
+  b:
+    key: 'shelter-volunteers'
+    title: 'Animal shelter: guide for volunteers'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 4'
+    valid_from: '2025-08-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Training', text: 'Volunteers follow 2 days of training before they work with dogs.'}
+    words: 'Volunteers follow 2 days of training before they work with dogs'
+- id: V09
+  label: different scope
+  measure: number
+  about: 'How often the island bus runs'
+  why: 'One sentence is about weekdays and the other about Sundays.'
+  a:
+    key: 'bus-timetable'
+    title: 'Island bus timetable'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Winter 2026'
+    valid_from: '2026-10-25'
+    valid_to: '2027-03-27'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Weekdays', text: 'From Monday to Friday there are 14 buses a day.'}
+    words: 'From Monday to Friday there are 14 buses a day'
+  b:
+    key: 'visitor-page'
+    title: 'Getting around the island'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-11-01'
+    sections:
+      - {heading: 'By bus', text: 'On Sundays there are only 4 buses, so plan your walk well.'}
+    words: 'On Sundays there are only 4 buses'
+- id: V10
+  label: not in force yet
+  measure: percentage
+  about: 'The commission of the craft market'
+  why: 'The new conditions start on 4 January 2027.'
+  a:
+    key: 'market-conditions'
+    title: 'Craft market conditions'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 3'
+    valid_from: '2024-01-08'
+    valid_to: '2027-01-03'
+    publisher_status: 'current'
+    sections:
+      - {heading: '4. Commission', text: 'We keep 10% of what you sell.'}
+    words: 'We keep 10% of what you sell'
+  b:
+    key: 'market-conditions'
+    title: 'Craft market conditions'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 4'
+    valid_from: '2027-01-04'
+    publisher_status: 'current'
+    sections:
+      - {heading: '4. Commission', text: 'We keep 13% of what you sell.'}
+    words: 'We keep 13% of what you sell'
+- id: V11
+  label: not in force yet
+  measure: money
+  about: 'What a school meal costs'
+  why: 'The email is from October 2026. Its text says that the price goes up in March 2027.'
+  a:
+    key: 'meal-prices'
+    title: 'School meal prices'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2025'
+    valid_from: '2025-09-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Prices', text: 'A school meal costs £2.60.'}
+    words: 'A school meal costs £2.60'
+  b:
+    key: 'kitchen-email'
+    title: 'Email from the kitchen'
+    source: 'messages'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-10-22'
+    sections:
+      - {heading: 'Prices', text: 'The price of a school meal will rise to £2.95 in March 2027. Please tell the parents in time.'}
+    words: 'The price of a school meal will rise to £2.95 in March 2027'
+- id: V12
+  label: not in force yet
+  measure: number
+  about: 'How many students one tutor has'
+  why: 'The text says from the autumn term of 2027.'
+  a:
+    key: 'tutor-handbook'
+    title: 'Handbook for tutors'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 8'
+    valid_from: '2024-09-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Groups', text: 'A tutor looks after 20 students.'}
+    words: 'A tutor looks after 20 students'
+  b:
+    key: 'tutor-handbook-news'
+    title: 'Changes for tutors'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Notice'
+    publisher_status: 'current'
+    published_on: '2026-12-01'
+    sections:
+      - {heading: 'Groups', text: 'With the start of the autumn term of 2027, a tutor looks after 16 students.'}
+    words: 'a tutor looks after 16 students'
+- id: V13
+  label: real conflict
+  measure: date
+  about: 'When the cycle track opens in the morning'
+  why: 'The rules and the page for visitors are both about the same track on the same days.'
+  a:
+    key: 'track-rules'
+    title: 'Cycle track rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2026-03-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '1. Opening', text: 'The track opens at 8am every day.'}
+    words: 'The track opens at 8am every day'
+  b:
+    key: 'track-page'
+    title: 'Cycle track: plan your visit'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-03-20'
+    sections:
+      - {heading: 'Opening', text: 'The track opens at 9am every day.'}
+    words: 'The track opens at 9am every day'
+- id: V14
+  label: real conflict
+  measure: percentage
+  about: 'What a couple pays in advance for the wedding barn'
+  why: 'Two documents that apply to every booking give two parts of the price.'
+  a:
+    key: 'booking-conditions'
+    title: 'Wedding barn: booking conditions'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 6'
+    valid_from: '2026-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Payment', text: 'You pay 25% of the price when you book.'}
+    words: 'You pay 25% of the price when you book'
+  b:
+    key: 'booking-guide'
+    title: 'Wedding barn: guide for the office'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-04-02'
+    sections:
+      - {heading: 'Money', text: 'Ask every couple for a first payment of 20% when they book.'}
+    words: 'Ask every couple for a first payment of 20% when they book'
+- id: V15
+  label: real conflict
+  measure: number
+  about: 'How cold the vaccine fridge must be'
+  why: 'Two rules for the same fridge.'
+  a:
+    key: 'vaccine-rules'
+    title: 'Vet clinic: vaccine rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 3'
+    valid_from: '2025-11-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Fridge', text: 'Set the vaccine fridge to 4 degrees.'}
+    words: 'Set the vaccine fridge to 4 degrees'
+  b:
+    key: 'morning-list'
+    title: 'Vet clinic: morning list'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 5'
+    valid_from: '2026-01-12'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Before you open', text: 'Check that the vaccine fridge is set to 7 degrees.'}
+    words: 'Check that the vaccine fridge is set to 7 degrees'
+- id: V16
+  label: unclear
+  measure: duration
+  about: 'How long the tailor has for a repair'
+  why: 'Ten working days are often 14 days, but a holiday makes them longer. The texts do not settle it.'
+  a:
+    key: 'repair-terms'
+    title: 'Tailor: repair terms'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 1'
+    valid_from: '2025-05-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '3. Time', text: 'A repair is ready within 10 working days.'}
+    words: 'A repair is ready within 10 working days'
+  b:
+    key: 'repair-ticket'
+    title: 'Tailor: text on the ticket'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2025-05-06'
+    sections:
+      - {heading: 'Ticket', text: 'Your repair is ready within 14 days.'}
+    words: 'Your repair is ready within 14 days'
+- id: V17
+  label: unclear
+  measure: money
+  about: 'What the stage lights cost for one evening'
+  why: '£500 without VAT could be £600 with VAT, but the first text does not speak of VAT.'
+  a:
+    key: 'lights-page'
+    title: 'Hiring our stage lights'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-08-03'
+    sections:
+      - {heading: 'Price', text: 'The lights cost £600 for one evening.'}
+    words: 'The lights cost £600 for one evening'
+  b:
+    key: 'lights-contract'
+    title: 'Stage lights: hire contract'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2026-08-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Price', text: 'The hire of the lights is £500 for one evening, excluding VAT.'}
+    words: 'The hire of the lights is £500 for one evening, excluding VAT'
+- id: V18
+  label: unclear
+  measure: date
+  about: 'When the park gate closes in summer'
+  why: 'Both messages speak of 1 May without a year, and neither has a date of its own.'
+  a:
+    key: 'gate-message-one'
+    title: 'Message about the park gate'
+    source: 'messages'
+    access_group: 'everyone'
+    version: 'Message'
+    sections:
+      - {heading: 'Message', text: 'From 1 May the gate closes at 9pm.'}
+    words: 'the gate closes at 9pm'
+  b:
+    key: 'gate-message-two'
+    title: 'Park gate in summer'
+    source: 'messages'
+    access_group: 'everyone'
+    version: 'Message'
+    sections:
+      - {heading: 'Message', text: 'From 1 May the gate closes at 10pm.'}
+    words: 'the gate closes at 10pm'

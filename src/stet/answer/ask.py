@@ -8,6 +8,7 @@ passages, and the answer is written and checked again in the same way.
 import hashlib
 import json
 import logging
+import re
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -39,12 +40,14 @@ from stet.answer.evidence import (
     quote,
 )
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
+from stet.answer.nearby import limits_of
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
 from stet.answer.sentences import before, in_context, sentences
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
 from stet.search.find import Hit, PassageScorer, Search, details
+from stet.search.limits import limits_elsewhere
 
 log = logging.getLogger(__name__)
 INSTRUCTIONS = files("stet.answer").joinpath("instructions.txt").read_text("utf-8")
@@ -59,7 +62,16 @@ STEPS_END = 35.0
 LAST = Bounds(seconds=12.0)
 # The longest prompt for an answer, in bytes, and the most that a call with it can cost, in millionths of a dollar. An
 # investigation leaves this much. tests/test_investigate.py works it out from the real prices.
-LONGEST, FOR_THE_ANSWER = 24_000, 4_000
+LONGEST, FOR_THE_ANSWER = 24_000, 4_100
+
+
+class Limit(BaseModel):
+    """A line of the same document that limits a sentence, word for word. No model chose it."""
+
+    source: int
+    # Empty when the line stands in the quoted passage itself
+    heading: str = ""
+    text: str
 
 
 class Line(BaseModel):
@@ -67,6 +79,7 @@ class Line(BaseModel):
     quotes: list[Quote]
     # The weakest standing among the versions it is quoted from
     standing: Status
+    limits: list[Limit] = []
 
 
 class Answer(BaseModel):
@@ -79,6 +92,8 @@ class Answer(BaseModel):
     # The day that the answer is about
     on: date
     lines: list[Line] = []
+    # The words of the question that the answer leaves open, when the model has named them
+    left_open: str = ""
     # The sentence in each of the first passages that is closest to the question. Only used when there are no lines.
     closest: list[Quote] = []
     sources: list[Source]
@@ -217,9 +232,11 @@ class Ask:
             # about one document can name another one, so the same passages are not enough.
             with asked.session() as conn:
                 still = details(conn, evidence.passages)
-                same = look(conn, still, asked.on, today) == evidence
+                # The model has read what the steps found, so an answer after an investigation rests on all of it
+                same = tools.unchanged(conn) and look(conn, still, asked.on, today) == evidence
                 answer.trail = tools.trail(conn)
                 if same:
+                    _add_limits(conn, evidence.passages, answer)
                     _add_conflicts(conn, asked, still, answer)
             if not same:
                 # Then nothing is shown of the old answer or its steps
@@ -360,7 +377,7 @@ class Ask:
         texts = [(full_title(s), s.text) for s in sources]
         checked = check(draft, texts, self._second.rules if self._second else None)
         judged = saved.judged if saved else self._judged(asked, checked.kept, sources)
-        if self._second and checked.kept and judged is None:
+        if self._second and len(judged or []) != len(checked.kept):
             return {"state": "passages only", "why": "not checked"}
         # It can only remove, and it is asked only about what the rules let through
         refused = judged or [""] * len(checked.kept)
@@ -378,8 +395,9 @@ class Ask:
         removed = Counter(r.reason for r in checked.removed) + Counter(filter(None, refused))
         # What no longer applies, or does not yet, is no full answer, whatever the model says
         applies = any(sources[q.source].status not in DOES_NOT_APPLY for line in lines for q in line.quotes)
+        left_open = _own_words(asked.question, draft.left_open) if lines else ""
         if lines:
-            whole = draft.covers == "all" and applies and not removed
+            whole = draft.covers == "all" and not left_open and applies and not removed
             state, why = ("answered" if whole else "answered in part"), None
         elif removed:
             state, why = "passages only", "nothing passed the check"
@@ -393,6 +411,7 @@ class Ask:
             "state": state,
             "why": why,
             "lines": lines,
+            "left_open": left_open,
             "removed": dict(removed),
             "second_check": "off" if judged is None else "done",
         }
@@ -410,6 +429,7 @@ class Ask:
                         (full_title(sources[s]), in_context(sources[s].text, a, b)) for s, a, b in k.quotes
                     )
                 ),
+                k.rests_on,
                 k.doubt,
             )
             for k in kept
@@ -433,6 +453,12 @@ class Ask:
         return [quote(sources, *spans[i]) for i in best.values()]
 
 
+def _own_words(question: str, words: str) -> str:
+    """These words as they stand in the question, or nothing. So no other text can be shown as a part of it."""
+    found = re.search(rf"(?<!\w){r'\s+'.join(map(re.escape, words.split()))}(?!\w)", question, re.I)
+    return found[0] if found and words.strip() else ""
+
+
 def _shown(answer: Answer) -> list[Quote]:
     return [q for line in answer.lines for q in line.quotes] + answer.closest
 
@@ -445,6 +471,24 @@ def _known(answer: Answer, evidence: Evidence) -> list[Disagreement]:
         for d in evidence.disagreements
         if any(_overlap(q, side) for q in shown for side in (d.one, d.other))
     ]
+
+
+def _add_limits(conn: Connection, passages: list[int], answer: Answer) -> None:
+    """What the same document says about when a sentence does not hold. Each line is given once, and not when the answer
+    tells it or quotes it. It never removes a sentence, so a false limit in a document can only show itself."""
+    quotes = [q for line in answer.lines for q in line.quotes]
+    if not quotes:
+        return
+    elsewhere = limits_elsewhere(conn, list({passages[q.source] for q in quotes}))
+    given = {answer.sources[q.source].text[q.start : q.end] for q in quotes}
+    for line in answer.lines:
+        for n in dict.fromkeys(q.source for q in line.quotes):
+            spans = [(q.start, q.end) for q in line.quotes if q.source == n]
+            far = [(f.heading, f.text) for f in elsewhere.get(passages[n], [])]
+            for heading, text in limits_of(line.text, answer.sources[n].text, spans, far):
+                if text not in given:
+                    given.add(text)
+                    line.limits.append(Limit(source=n, heading=heading, text=text))
 
 
 def _add_conflicts(conn: Connection, asked: Asked, hits: list[Hit], answer: Answer) -> None:

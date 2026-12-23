@@ -4,12 +4,16 @@ import json
 import sys
 from functools import partial
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+from pydantic import SecretStr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import judge_answers as script
 from stet.answer.second import Claim
+from stet.evaluate import judge
+from stet.evaluate.answers import Row
 from stet.evaluate.judge import aside, fetch
 from test_judge import Service, clean, said  # noqa: F401
 
@@ -23,6 +27,20 @@ def folder(tmp_path, monkeypatch):
     monkeypatch.setattr(script, "FOLDER", tmp_path)
     monkeypatch.setattr(script, "fetch", partial(fetch, sleep=lambda _: None))
     return tmp_path
+
+
+def answers(folder, refused={}, **more) -> Path:  # noqa: B006
+    """A file as scripts/measure_answers.py writes it."""
+    rows = [
+        Row(id="A", kind="k", path=path, state="answered", why=None, on="2026-12-22", claims=[claim(1)],
+            marks={"holds every fact": True}, removed={}, second_check="done", disagreements=[], notes=[],
+            investigation=None, steps=[], calls=1, micros=1, milliseconds=1, refused=refused.get(path, [])
+            ).model_dump(mode="json")
+        for path in ("simple", "investigator")
+    ]  # fmt: skip
+    file = folder / "answers.json"
+    file.write_text(json.dumps({"answers": rows, **more}), "utf-8")
+    return file
 
 
 def run(service, pool, owner, claims, dollars=1.0, marks=None):
@@ -84,7 +102,106 @@ def test_a_sentence_without_a_usable_mark_is_counted_apart_and_not_asked_again(c
 
 
 def test_the_file_of_answers_gives_the_sentences_of_each_path(tmp_path):
-    file = tmp_path / "answers.json"
-    rows = [{"path": p, "claims": [claim(1)._asdict()]} for p in ("simple", "investigator")]
-    file.write_text(json.dumps({"answers": rows}), "utf-8")
-    assert script.sentences(file) == {"simple": [claim(1)], "investigator": [claim(1)]}
+    file = answers(tmp_path)
+    assert script.sentences(script.read(file)) == {"simple": [claim(1)], "investigator": [claim(1)]}
+
+
+@pytest.fixture
+def paid(clean, folder, owner_url, app_url, monkeypatch):  # noqa: F811
+    login = SimpleNamespace(owner_url=SecretStr(owner_url), app_url=SecretStr(app_url))
+    monkeypatch.setattr(script, "settings", lambda: login)
+    monkeypatch.setattr(script, "destination", lambda args: (Path(args[1]), "abc1234") if args else None)
+
+    def use(service, allowed=True):
+        monkeypatch.setattr(script, "with_key", lambda: service)
+        no = lambda *_: pytest.fail("new money was asked for")  # noqa: E731
+        monkeypatch.setattr(script, "service", (lambda *_: service) if allowed else no)
+        return service
+
+    return use
+
+
+def test_the_whole_program_pays_marks_and_saves_a_report(paid, folder):
+    paid(Service(said("partly")))
+    script.main([str(answers(folder)), "--spend", "0.1", "--save", str(folder / "marks-out.json")])
+    out = json.loads((folder / "marks-out.json").read_text("utf-8"))
+    assert out["paths"]["simple"]["fully supported"] == "0 of 1"
+    assert out["each sentence"]["investigator"][0]["support"] == "partly"
+
+
+def test_marks_that_are_paid_for_are_fetched_without_new_money(paid, folder, pool, clean):  # noqa: F811
+    """Found by review: when the last money was set aside for a batch, its marks could not be fetched any more."""
+
+    class Stops(Service):
+        def retrieve(self, batch):
+            raise KeyboardInterrupt
+
+    first = Stops(said("full"))
+    with pytest.raises(KeyboardInterrupt):
+        run(first, pool, clean, [claim(1)])
+    second = paid(Service(said("full")), allowed=False)
+    second.sent = first.sent
+    script.main([str(answers(folder)), "--save", str(folder / "marks-out.json")])
+    assert "full" in (folder / "marks-out.json").read_text("utf-8")
+
+
+def test_a_batch_is_not_sent_again_when_nobody_knows_whether_it_was_sent(clean, pool, folder):  # noqa: F811
+    class Breaks(Service):
+        def create(self, requests):
+            raise ConnectionError
+
+    with pytest.raises(ConnectionError):
+        run(Breaks(), pool, clean, [claim(1)])
+    with pytest.raises(SystemExit, match="may have been sent"):
+        run(Service(said("full")), pool, clean, [claim(1)])
+
+
+def test_a_batch_belongs_to_the_database_that_set_the_money_aside(clean, folder):  # noqa: F811
+    assert clean.info.dbname in script.batch_of(clean).name
+
+
+def test_answers_of_a_run_that_did_not_end_are_not_marked(folder):
+    file = answers(folder, **{"stopped early": "The model could not be used."})
+    with pytest.raises(SystemExit, match="did not end"):
+        script.read(file)
+
+
+def test_the_request_asks_for_the_normal_price(clean, pool, tmp_path):  # noqa: F811
+    service = Service()
+    judge.send(service, pool, [[claim(1)]], 1.0, tmp_path / "batch.json")
+    assert service.sent[0]["params"]["inference_geo"] == "global"
+
+
+def test_removed_sentences_are_marked_as_well_and_a_question_needs_every_sentence(paid, folder):
+    """A sentence that the check removed and the judge calls right shows a check that is too strict."""
+    paid(Service(said("full", "partly", "full")))
+    file = answers(folder, {"simple": [claim(2)], "investigator": [claim(3)]})
+    script.main([str(file), "--spend", "0.1", "--save", str(folder / "marks-out.json")])
+    out = json.loads((folder / "marks-out.json").read_text("utf-8"))
+    assert set(out["paths"]) == {"simple", "investigator", "simple, removed by the second check", "investigator, removed by the second check"}  # fmt: skip
+    assert out["right answers with every sentence fully supported"] == {
+        "simple": "1 of 1", "investigator": "1 of 1", "only simple": [], "only investigator": []}  # fmt: skip
+
+
+def test_an_answer_with_one_weak_sentence_is_not_right(folder):
+    rows = script.read(answers(folder))
+    marks = {script.name(claim(1)): {"support": "partly", "why": ""}}
+    assert script.right(rows, marks)["simple"] == "0 of 1"
+
+
+def test_the_judge_is_compared_with_the_readers_who_marked_the_same_sentences(paid, folder):
+    """Nobody had tested the judge, and it decides whether a target is reached."""
+    told = {"sources": {"a": ["Title", "Text one."]}, "claims": [
+        {"id": str(n), "mark": m, "sentence": f"Sentence {n}.", "quotes": [["a", "Text"], ["a", "one"]]}
+        for n, m in enumerate(("full", "partly", "full"))]}  # fmt: skip
+    second = {"written": [{"sentence": f"Sentence {n}.", "mark": "full"} for n in range(3)]}
+    (folder / "written.json").write_text(json.dumps(told), "utf-8")
+    (folder / "marks-second-reader.json").write_text(json.dumps(second), "utf-8")
+    paid(Service(said("full", "partly", "partly")))
+    script.main([str(folder / "written.json"), "--spend", "0.1", "--save", str(folder / "marks-out.json")])
+    out = json.loads((folder / "marks-out.json").read_text("utf-8"))
+    assert out["the judge and the readers"] == {
+        "first reader": {"the same": "2 of 3", "full, judge full": 1, "full, judge partly": 1, "partly, judge partly": 1},
+        "second reader": {"the same": "1 of 3", "full, judge full": 1, "full, judge partly": 2},
+    }  # fmt: skip
+    assert out["each sentence"]["written"][0]["support"] == "full"

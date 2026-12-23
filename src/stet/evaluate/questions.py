@@ -63,6 +63,10 @@ def read_questions(path: Path) -> list[Question]:
     items = [
         {"on" if k is True else k: v for k, v in q.items()} for q in yaml.safe_load(path.read_text("utf-8"))
     ]
+    for q in items:
+        if q["kind"] == "no evidence":
+            # The oldest files do not say what they expect of such a question
+            q.setdefault("expect", "not found")
     questions = [
         Question(workspace=q.pop("in", "bids"), right=[parse_right(r) for r in q.pop("right")], **q)
         for q in items

@@ -385,3 +385,16 @@ def test_a_judge_is_asked_only_about_what_the_rules_leave_open(world, pool):
 def test_an_owner_whose_rows_are_filtered_may_not_build(world, app_url):
     with psycopg.connect(app_url) as conn, pytest.raises(RuntimeError, match="BYPASSRLS"):
         build(conn, "bids", embed)
+
+
+def test_a_link_is_hidden_when_only_its_second_proof_is_hidden(world, pool):
+    add(world, "a", 1, "First notes", PAY.format(60))
+    add(world, "b", 1, "Second notes", PAY.format(60))
+    add(world, "c", 3, "Board notes", "Something for the board only.")
+    build(world, "bids", embed)
+    assert seen(pool, PRIYA)["links"]
+    world.execute(
+        "UPDATE stet.links SET other_passage ="
+        " (SELECT id FROM stet.passages WHERE body = 'Something for the board only.') WHERE kind = 'repeats'"
+    )
+    assert seen(pool, PRIYA)["links"] == [] != seen(pool, MARCUS)["links"]

@@ -1,4 +1,4 @@
-import type { Answer, Line, Quote, Source, VersionText } from "./types";
+import type { Answer, Limit, Line, Quote, Source, VersionText } from "./types";
 
 /** Python counts whole characters and JavaScript counts halves of some, so the text is split into whole ones first. */
 export function cut(text: string, start: number, end: number): [string, string, string] {
@@ -44,6 +44,10 @@ export function flag(line: Line, answer: Answer): string | null {
   return `${all ? "From" : "Partly from"} a version that does not apply ${onDay(answer)}`;
 }
 
+/** Where a line stands that limits a sentence. */
+export const where = (limit: Limit) =>
+  limit.heading ? `The same document also says, under “${limit.heading}”:` : "The same passage also says:";
+
 export const DIFFERENCE: Record<Answer["disagreements"][number]["state"], string> = {
   conflicting: "The documents do not agree",
   outdated: "One of these is out of date",
@@ -63,15 +67,22 @@ const WHY: Record<NonNullable<Answer["why"]>, string> = {
     `An answer was written, but no sentence passed the check, so it is not shown. ${CLOSEST}`,
 };
 
+const count = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`;
+
 export function message(answer: Answer): string | null {
   if (!answer.sources.length) return "This person cannot open any documents here, so there was nothing to search.";
-  if (answer.state === "answered in part")
-    return Object.keys(answer.removed).length
+  if (answer.state === "answered in part") {
+    const why = Object.keys(answer.removed).length
       ? "This answer is not complete, because some of it did not pass the check."
       : "The passages that were read answer only part of the question.";
-  if (answer.state === "not in the documents")
-    return "The passages that were read do not answer this question. These are the closest sentences in them.";
-  return answer.why && WHY[answer.why];
+    return answer.left_open ? `${why} Still open: “${answer.left_open}”.` : why;
+  }
+  const text =
+    answer.state === "not in the documents"
+      ? "The passages that were read do not answer this question. These are the closest sentences in them."
+      : answer.why && WHY[answer.why];
+  const documents = new Set(answer.sources.map((s) => s.document)).size;
+  return text && `${text} Stet read ${count(answer.sources.length, "passage")} from ${count(documents, "document")}.`;
 }
 
 const REMOVED: Record<string, string> = {

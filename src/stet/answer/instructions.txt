@@ -25,4 +25,5 @@ Which passages to use
 
 How much is answered
 - Set "covers" to "all" when the passages answer the whole question, and to "part" when they answer some of it.
+- With "part", copy the words of the question that stay without an answer into "left_open", exactly as they stand there. With "all" and "none" leave it empty.
 - Set "covers" to "none" when no passage answers it, and return no statements. A passage about the same subject that does not answer the question does not count.

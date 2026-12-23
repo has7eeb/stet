@@ -21,7 +21,8 @@ PRICES = {"claude-haiku-5-5": (100_000, 500_000), "claude-sonnet-5-6": (2_000_00
 MAX_PROMPT_BYTES = 60_000
 MAX_OUTPUT_TOKENS = 2_000
 # The API adds the schema of the reply to the prompt, and some words around it that it does not publish. This is for
-# those words. The schema itself is counted byte by byte.
+# those words. The schema itself is counted byte by byte. The free token count says that schema and words together take
+# 669 tokens at most, for every shape and both models (23 December 2026).
 FORMAT_TOKENS = 2_000
 
 
@@ -110,6 +111,8 @@ class Claude:
                 max_tokens=bounds.tokens,
                 system=instructions,
                 messages=[{"role": "user", "content": prompt}],
+                # The prices above are for this one. The default of a workspace can cost a tenth more.
+                inference_geo="global",
                 output_config={
                     "effort": "low",
                     "format": {"type": "json_schema", "schema": sent_schema(shape)},
@@ -140,7 +143,8 @@ class Claude:
             log.warning("model reply not usable: %s, request %s", message.stop_reason, message._request_id)
         micros = settle(tokens_in, usage.output_tokens, cost(self.name, tokens_in, usage.output_tokens))
         if micros > aside:
-            # Then the sum above is wrong, and the next call could pass a limit. Nothing is spent until a person looks.
+            # Then the sum above is wrong, and the next call could pass a limit. Nothing is spent until a person looks. The
+            # database refuses every other server and program as well.
             self._stopped = True
             log.error("a call cost %s, more than was set aside (%s). No more calls are made.", micros, aside)
         return Reply(draft, None if draft else "unusable", micros)
