@@ -162,7 +162,8 @@ def whole_dates(text: str) -> set[tuple[int, ...]]:
         month = m["m"] or m["month"] or m["first"] or m["n"]
         number = int(month) if month.isdigit() else MONTHS.index(month[:3].lower()) + 1
         day, year = m["d"] or m["day"] or m["second"] or m["e"], m["y"] or m["year"] or m["last"] or m["z"]
-        found.add((number, int(day), *([int(year) % 100] if year else [])))
+        # A short year is one of this century
+        found.add((number, int(day), *([int(year) if len(year) == 4 else 2000 + int(year)] if year else [])))
     return found
 
 
@@ -187,7 +188,9 @@ def adds_denial(text: str, source: str) -> bool:
 
 def drops_denial(text: str, source: str) -> bool:
     """ "Only when it is dry" can be right for "not when it rains", and "at most 5" for "not more than 5"."""
-    if denies(text) or ONLY_IF.search(text) or HIDDEN_DENIAL.search(text):
+    hidden = HIDDEN_DENIAL.search(text)
+    # "Not free" does not become true as "free"
+    if denies(text) or ONLY_IF.search(text) or (hidden and hidden[0].lower() not in source.lower()):
         return False
     if A_LIMIT.search(text):
         source = NOT_MORE.sub(" ", source)

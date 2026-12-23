@@ -46,11 +46,15 @@ def ask(owner, app_url):
             http_client=anthropic.DefaultHttpxClient(transport=httpx2.MockTransport(network)),
         )
         with ConnectionPool(app_url, min_size=1, max_size=1) as pool:
-            with pool.connection() as conn:
-                question = conn.execute("SELECT stet.start_question('a')").fetchone()[0]
-            return Claude(client, pool).write(question, "Rules", prompt, Draft, *bounds)
+            claude = Claude(client, pool)
+            replies = []
+            for _ in range(run.times):
+                with pool.connection() as conn:
+                    question = conn.execute("SELECT stet.start_question('a')").fetchone()[0]
+                replies.append(claude.write(question, "Rules", prompt, Draft, *bounds))
+            return replies[-1]
 
-    run.calls = calls
+    run.calls, run.times = calls, 1
     return run
 
 
@@ -138,6 +142,12 @@ def test_a_cost_above_the_amount_set_aside_is_recorded_in_full_and_reported(ask,
     ask(reply(json.dumps(GOOD), tokens_in=50_000))
     assert recorded(owner)[3] == 5200
     assert "more than was set aside" in caplog.text
+
+
+def test_after_such_a_cost_no_more_calls_are_made(ask):
+    ask.times = 3
+    assert ask(reply(json.dumps(GOOD), tokens_in=50_000)).problem == "limit"
+    assert len(ask.calls) == 1
 
 
 def test_one_call_can_be_given_less_room_and_less_time(ask, owner):

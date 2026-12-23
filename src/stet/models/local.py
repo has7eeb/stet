@@ -30,7 +30,7 @@ class _Model:
 
     def __init__(self, name: str, max_tokens: int, batch: int = 16) -> None:
         folder = MODELS / name
-        self.name, self._batch = name, batch
+        self.name, self._batch, self._max = name, batch, max_tokens
         tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
         tokenizer.truncation = Truncation(max_tokens)
         self._tokenizer = tokenizer.compile()
@@ -116,4 +116,8 @@ class Entailment(_Model):
     def proves(self, pairs: list[tuple[str, str]]) -> list[float]:
         scores = self._run(pairs, 3)
         sure = np.exp(scores - scores.max(axis=1, keepdims=True))
-        return (sure[:, 0] / sure.sum(axis=1)).tolist()
+        # What did not fit was not read, so it proves nothing
+        cut = [
+            len(e.ids) >= self._max for e in self._tokenizer.encode_batch(pairs, encode_special_tokens=True)
+        ]
+        return [0.0 if c else float(s) for c, s in zip(cut, sure[:, 0] / sure.sum(axis=1), strict=True)]

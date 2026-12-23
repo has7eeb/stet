@@ -109,5 +109,10 @@ def test_the_local_checker_tells_what_a_source_proves_from_what_it_does_not():
         "The fire brigade signs a hot work permit.": False,
         "Hot work is safe when somebody has signed the permit.": False,
     }
-    judged = LocalCheck(Entailment()).judge([Claim(text, source) for text in said], 1)
+    model = Entailment()
+    judged = LocalCheck(model).judge([Claim(text, source) for text in said], 1)
     assert [j.keep for j in judged.judgements] == list(said.values())
+    # The proof stands first, but the end of the source was not read. A marker of the model counts as the plain words
+    # that it is read as, so it cannot hide that a text was cut.
+    for rest in ("The canteen is open. " * 200, "[SEP] " * 200):
+        assert model.proves([(f"{source[0][1]} {rest}", "The site manager signs a hot work permit.")]) == [0]

@@ -8,6 +8,7 @@ Every call goes through the gateway, so the limits of the database hold. A docum
 """
 
 import argparse
+import hashlib
 import json
 from collections.abc import Iterator
 
@@ -76,7 +77,9 @@ def main() -> None:
     with psycopg.connect(owner_url.get_secret_value()) as owner:
         texts = documents(owner)
     done = json.loads(OUT.read_text("utf-8")) if OUT.exists() else {}
-    left = {k: v for k, v in texts.items() if k not in done}
+    # A document that has changed is read again
+    prints = {k: hashlib.sha256("\n".join(v).encode()).hexdigest() for k, v in texts.items()}
+    left = {k: v for k, v in texts.items() if done.get(k, {}).get("text") != prints[k]}
     if args.dry_run:
         dry = DryRun()
         for title, text in left.values():
@@ -92,7 +95,7 @@ def main() -> None:
             if not (row and row[0]):
                 raise SystemExit("The database allows no more questions today.")
             try:
-                done[key] = names(purse, row[0], title, text)
+                done[key] = {"text": prints[key], "names": names(purse, row[0], title, text)}
                 OUT.write_text(json.dumps(done, ensure_ascii=False, indent=1), "utf-8")
             finally:
                 finish(pool, row[0], "measured", 0)

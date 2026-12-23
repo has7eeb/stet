@@ -72,10 +72,11 @@ def test_a_failed_request_or_a_cut_off_reply_gives_no_mark_and_only_the_second_c
     assert fetch(service, pool, tmp_path / "batch.json", lambda _: None) == ({}, 2_000)
 
 
-def test_nothing_is_sent_above_the_amount_that_was_allowed(clean, pool, tmp_path):
+@pytest.mark.parametrize("dollars", [0.001, 0, -1, float("nan"), float("inf")])
+def test_nothing_is_sent_above_the_amount_that_was_allowed_or_without_one(clean, pool, tmp_path, dollars):
     service = Service()
-    with pytest.raises(SystemExit, match="more than was allowed"):
-        send(service, pool, ANSWERS, 0.001, tmp_path / "batch.json")
+    with pytest.raises(SystemExit, match="Nothing was sent"):
+        send(service, pool, ANSWERS, dollars, tmp_path / "batch.json")
     assert not service.sent and clean.execute("SELECT count(*) FROM stet.calls").fetchone() == (0,)
 
 
@@ -96,3 +97,19 @@ def test_a_request_stays_inside_the_limit_of_one_question():
     made = groups([ONE] * 4 + [long] * 3)
     assert [n for group in made for n in group] == list(range(7))
     assert all(aside([([ONE] * 4 + [long] * 3)[n] for n in group]) <= MOST for group in made)
+
+
+def test_a_sentence_that_is_too_long_for_one_question_does_not_stop_the_others():
+    huge = Claim("A sentence.", (("Policy", "Words of a source. " * 400),))
+    assert aside([huge]) > MOST
+    assert groups([ONE, huge, ONE]) == [[0, 2]]
+
+
+def test_two_marks_for_one_sentence_are_no_mark(clean, pool, tmp_path):
+    twice = said("full", "none")
+    text = json.loads(twice.message.content[0].text)
+    text["marks"][1]["sentence"] = 1
+    twice.message.content[0].text = json.dumps(text)
+    service = Service(twice, said("full"))
+    send(service, pool, ANSWERS, 1.0, tmp_path / "batch.json")
+    assert set(fetch(service, pool, tmp_path / "batch.json", lambda _: None)[0]) == {(1, 0)}
