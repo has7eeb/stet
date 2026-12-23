@@ -1,0 +1,500 @@
+# Eighteen pairs of invented documents, for tuning the rules that compare two statements. Three for each label.
+# Written on 23 December 2026 by an agent that had not read the code that compares documents, nor its documents. The
+# subjects are not those of the demonstration company. Every case stands alone: load the two documents of one case only.
+# "Today" is 23 December 2026. The fields are the ones at the top of the files in data/halvenstow. `words` are the
+# exact words of the statement to compare. Two documents with the same key are two versions of one document.
+#
+# What the labels mean here:
+#   same meaning      both apply and say the same, also when the words or the units differ
+#   replaced          one of the two stopped applying before today: a newer version, an end date, or a text that says so
+#   different scope   both apply, but to different customers, places, people or amounts
+#   not in force yet  one of the two starts after today
+#   real conflict     both apply to the same case today and cannot both be right
+#   unclear           the documents do not say enough to choose one of the labels above
+
+- id: C01
+  label: same meaning
+  measure: duration
+  about: 'How long a library book may be kept'
+  why: 'A fortnight is 14 days. Only the words differ.'
+  a:
+    key: 'loan-rules'
+    title: 'Library loan rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 3'
+    valid_from: '2025-01-06'
+    publisher_status: 'current'
+    sections:
+      - {heading: '1. Loans', text: 'A member may keep a book for 14 days. A reserved book cannot be renewed.'}
+    words: 'A member may keep a book for 14 days'
+  b:
+    key: 'welcome-leaflet'
+    title: 'Welcome to the library'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2025-02-10'
+    sections:
+      - {heading: 'Borrowing', text: 'Bring your books back within a fortnight. Return them at any branch.'}
+    words: 'Bring your books back within a fortnight'
+- id: C02
+  label: same meaning
+  measure: money
+  about: 'What a dog kennel costs for a week'
+  why: '£200 with 20% VAT is £240. Both documents say which one they mean.'
+  a:
+    key: 'kennel-prices'
+    title: 'Kennel price list 2026'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2026'
+    valid_from: '2026-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Dogs', text: 'A week in the kennels costs £240, including VAT at 20%.'}
+    words: 'A week in the kennels costs £240, including VAT at 20%'
+  b:
+    key: 'trade-letter'
+    title: 'Letter to dog walkers'
+    source: 'messages'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-01-12'
+    sections:
+      - {heading: 'Prices', text: 'We charge you £200 a week for each dog, plus VAT at 20%. Your customers pay the same as everybody else.'}
+    words: 'We charge you £200 a week for each dog, plus VAT at 20%'
+- id: C03
+  label: same meaning
+  measure: date
+  about: 'The day that the botanic garden opens'
+  why: 'The last Monday of March 2027 is 29 March 2027.'
+  a:
+    key: 'season-plan'
+    title: 'Botanic garden: season plan 2027'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2027'
+    valid_from: '2026-11-02'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Season', text: 'The garden opens on 29 March 2027 and closes on 31 October 2027.'}
+    words: 'The garden opens on 29 March 2027'
+  b:
+    key: 'volunteer-news'
+    title: 'News for garden volunteers'
+    source: 'messages'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-11-20'
+    sections:
+      - {heading: 'Dates', text: 'We open on the last Monday of March 2027. Please come an hour early on that day.'}
+    words: 'We open on the last Monday of March 2027'
+- id: C04
+  label: replaced
+  measure: number
+  about: 'How many children one swimming teacher may take'
+  why: 'An older and a newer version of one document.'
+  a:
+    key: 'swim-lessons'
+    title: 'Swimming lesson rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 1'
+    valid_from: '2022-09-01'
+    valid_to: '2025-08-31'
+    publisher_status: 'out of date'
+    sections:
+      - {heading: '2. Groups', text: 'One teacher takes at most 12 children.'}
+    words: 'One teacher takes at most 12 children'
+  b:
+    key: 'swim-lessons'
+    title: 'Swimming lesson rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2025-09-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Groups', text: 'One teacher takes at most 8 children.'}
+    words: 'One teacher takes at most 8 children'
+- id: C05
+  label: replaced
+  measure: money
+  about: 'The price of a berth in the harbour'
+  why: 'Two different documents. Only the text of the newer one says that it takes the place of the older one.'
+  a:
+    key: 'berth-prices-2025'
+    title: 'Berth prices 2025'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2025'
+    valid_from: '2025-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Visitors', text: 'A berth costs £31 a night.'}
+    words: 'A berth costs £31 a night'
+  b:
+    key: 'harbour-notice-14'
+    title: 'Harbour notice 14'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Notice 14'
+    valid_from: '2026-03-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Prices', text: 'This notice replaces the berth prices of 2025. A berth costs £34 a night.'}
+    words: 'A berth costs £34 a night'
+- id: C06
+  label: replaced
+  measure: money
+  about: 'The deposit for a hired costume'
+  why: 'The end date stands only in the text of the older letter, and it has passed.'
+  a:
+    key: 'costume-letter'
+    title: 'Letter to theatre groups'
+    source: 'messages'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-01-15'
+    sections:
+      - {heading: 'Deposit', text: 'Until 30 June 2026 the deposit for a costume is £50. We will write to you about the time after that.'}
+    words: 'the deposit for a costume is £50'
+  b:
+    key: 'costume-hire'
+    title: 'Costume hire conditions'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 4'
+    valid_from: '2026-07-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '3. Deposit', text: 'The deposit for a costume is £75. You get it back when the costume is clean.'}
+    words: 'The deposit for a costume is £75'
+- id: C07
+  label: different scope
+  measure: duration
+  about: 'How fast a broken freezer is repaired'
+  why: 'Two customers, and each contract is only about its own.'
+  a:
+    key: 'contract-bakery-lund'
+    title: 'Lund Bakery: service contract'
+    source: 'records'
+    access_group: 'staff'
+    version: 'Signed'
+    valid_from: '2025-05-01'
+    valid_to: '2028-04-30'
+    publisher_status: 'current'
+    sections:
+      - {heading: '4. Repairs', text: 'We repair a broken freezer within 6 hours.'}
+    words: 'We repair a broken freezer within 6 hours'
+  b:
+    key: 'contract-fishmonger-orme'
+    title: 'Orme Fishmongers: service contract'
+    source: 'records'
+    access_group: 'staff'
+    version: 'Signed'
+    valid_from: '2025-08-01'
+    valid_to: '2027-07-31'
+    publisher_status: 'current'
+    sections:
+      - {heading: '4. Repairs', text: 'We repair a broken freezer within 24 hours.'}
+    words: 'We repair a broken freezer within 24 hours'
+- id: C08
+  label: different scope
+  measure: number
+  about: 'How many visitors the climbing hall lets in'
+  why: 'Two halls. The name of the hall stands only in the heading above each number.'
+  a:
+    key: 'hall-rules'
+    title: 'Climbing halls: safety rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2025-10-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Quarry Street', text: 'At most 90 people may be in the hall at the same time.'}
+    words: 'At most 90 people may be in the hall at the same time'
+  b:
+    key: 'hall-staff-guide'
+    title: 'Climbing halls: guide for staff'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2025-10-08'
+    sections:
+      - {heading: 'Mill Lane', text: 'At most 140 people may be in the hall at the same time. Count them at the door.'}
+    words: 'At most 140 people may be in the hall at the same time'
+- id: C09
+  label: different scope
+  measure: percentage
+  about: 'The discount on an order of plants'
+  why: 'The discount depends on the size of the order, so both are right.'
+  a:
+    key: 'nursery-terms'
+    title: 'Plant nursery: terms of sale'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 5'
+    valid_from: '2026-02-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Discount', text: 'An order over £500 gets a discount of 12%.'}
+    words: 'An order over £500 gets a discount of 12%'
+  b:
+    key: 'nursery-shop-guide'
+    title: 'Plant nursery: guide for the shop'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-02-04'
+    sections:
+      - {heading: 'At the till', text: 'An order between £100 and £500 gets a discount of 5%. Ask the manager about anything else.'}
+    words: 'An order between £100 and £500 gets a discount of 5%'
+- id: C10
+  label: not in force yet
+  measure: money
+  about: 'The entry price of the observatory'
+  why: 'The new price list starts on 1 February 2027.'
+  a:
+    key: 'entry-prices'
+    title: 'Observatory entry prices'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2026'
+    valid_from: '2026-02-01'
+    valid_to: '2027-01-31'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Prices', text: 'An adult pays £9.'}
+    words: 'An adult pays £9'
+  b:
+    key: 'entry-prices'
+    title: 'Observatory entry prices'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2027'
+    valid_from: '2027-02-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Prices', text: 'An adult pays £11.'}
+    words: 'An adult pays £11'
+- id: C11
+  label: not in force yet
+  measure: duration
+  about: 'How long a blood sample is kept'
+  why: 'The start is written only in the text: from 1 April 2027.'
+  a:
+    key: 'sample-rules'
+    title: 'Laboratory sample rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 6'
+    valid_from: '2024-06-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '3. Storage', text: 'We keep a blood sample for 28 days.'}
+    words: 'We keep a blood sample for 28 days'
+  b:
+    key: 'lab-bulletin-december'
+    title: 'Laboratory bulletin, December 2026'
+    source: 'messages'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-12-04'
+    sections:
+      - {heading: 'Storage', text: 'From 1 April 2027 we keep a blood sample for 42 days. Order more shelves before then.'}
+    words: 'we keep a blood sample for 42 days'
+- id: C12
+  label: not in force yet
+  measure: number
+  about: 'How many parcels one courier carries'
+  why: 'The decision is taken, but it starts when the new vans come in May 2027.'
+  a:
+    key: 'courier-handbook'
+    title: 'Courier handbook'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 7'
+    valid_from: '2025-03-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Work load', text: 'A courier carries at most 60 parcels a day.'}
+    words: 'A courier carries at most 60 parcels a day'
+  b:
+    key: 'works-council-november'
+    title: 'Works council, 18 November 2026'
+    source: 'records'
+    access_group: 'everyone'
+    version: 'Approved'
+    publisher_status: 'current'
+    published_on: '2026-11-20'
+    sections:
+      - {heading: 'Work load', text: 'Agreed: a courier carries at most 75 parcels a day once the new vans are here. The vans arrive in May 2027.'}
+    words: 'a courier carries at most 75 parcels a day once the new vans are here'
+- id: C13
+  label: real conflict
+  measure: duration
+  about: 'How long the choir keeps recordings'
+  why: 'Two rules for the same recordings, both in force.'
+  a:
+    key: 'archive-rules'
+    title: 'Choir archive rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2025-04-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '2. Recordings', text: 'We keep a recording of a rehearsal for 30 days.'}
+    words: 'We keep a recording of a rehearsal for 30 days'
+  b:
+    key: 'privacy-notice'
+    title: 'Choir privacy notice'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 3'
+    valid_from: '2025-09-15'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Recordings', text: 'A recording of a rehearsal is deleted after 60 days.'}
+    words: 'A recording of a rehearsal is deleted after 60 days'
+- id: C14
+  label: real conflict
+  measure: money
+  about: 'The most that a guest speaker is paid'
+  why: 'The handbook and the finance rules give two limits for the same fee.'
+  a:
+    key: 'events-handbook'
+    title: 'Events handbook'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2026 edition'
+    valid_from: '2026-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: 'Speakers', text: 'We pay a guest speaker no more than £300.'}
+    words: 'We pay a guest speaker no more than £300'
+  b:
+    key: 'finance-rules'
+    title: 'Finance rules'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 9'
+    valid_from: '2026-02-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '6. Fees', text: 'The fee of a guest speaker is at most £450. Travel is extra.'}
+    words: 'The fee of a guest speaker is at most £450'
+- id: C15
+  label: real conflict
+  measure: percentage
+  about: 'The discount for members in the museum shop'
+  why: 'Both say what a member gets today.'
+  a:
+    key: 'membership-terms'
+    title: 'Museum membership terms'
+    source: 'policies'
+    access_group: 'everyone'
+    version: '2026'
+    valid_from: '2026-01-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '4. Shop', text: 'Members get 15% off in the shop.'}
+    words: 'Members get 15% off in the shop'
+  b:
+    key: 'shop-guide'
+    title: 'Museum shop: guide for staff'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-05-11'
+    sections:
+      - {heading: 'Members', text: 'Take 20% off when somebody shows a member card.'}
+    words: 'Take 20% off when somebody shows a member card'
+- id: C16
+  label: unclear
+  measure: money
+  about: 'What the new boiler for the community centre costs'
+  why: '£1,000 and 20% VAT would be £1,200, but the message does not say whether VAT is in its figure.'
+  a:
+    key: 'boiler-quote'
+    title: 'Quote for the community centre boiler'
+    source: 'records'
+    access_group: 'staff'
+    version: 'Quote'
+    publisher_status: 'current'
+    published_on: '2026-10-06'
+    sections:
+      - {heading: 'Price', text: 'The boiler costs £1,200 including VAT at 20%.'}
+    words: 'The boiler costs £1,200 including VAT at 20%'
+  b:
+    key: 'boiler-chat'
+    title: 'Message about the boiler'
+    source: 'messages'
+    access_group: 'staff'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2026-10-09'
+    sections:
+      - {heading: 'Message', text: 'The boiler costs £1,000. Shall I order it?'}
+    words: 'The boiler costs £1,000'
+- id: C17
+  label: unclear
+  measure: number
+  about: 'How many people the lift of the hotel carries'
+  why: 'The hotel has two lifts, and neither text says which one it means.'
+  a:
+    key: 'hotel-facts'
+    title: 'Facts about the hotel'
+    source: 'wiki'
+    access_group: 'everyone'
+    version: '1'
+    publisher_status: 'current'
+    published_on: '2025-06-02'
+    sections:
+      - {heading: 'Lifts', text: 'The hotel has two lifts. The lift carries 8 people.'}
+    words: 'The lift carries 8 people'
+  b:
+    key: 'hotel-fire-plan'
+    title: 'Hotel fire plan'
+    source: 'policies'
+    access_group: 'everyone'
+    version: 'Version 2'
+    valid_from: '2025-06-01'
+    publisher_status: 'current'
+    sections:
+      - {heading: '5. Lifts', text: 'The lift carries 12 people. Nobody uses it during an alarm.'}
+    words: 'The lift carries 12 people'
+- id: C18
+  label: unclear
+  measure: date
+  about: 'When the allotment gate closes'
+  why: 'No text and no field gives a date, so nobody can say which one is newer.'
+  a:
+    key: 'gate-note-one'
+    title: 'Note on the allotment gate'
+    source: 'messages'
+    access_group: 'everyone'
+    version: 'Note'
+    sections:
+      - {heading: 'Gate', text: 'The gate closes at 6pm.'}
+    words: 'The gate closes at 6pm'
+  b:
+    key: 'gate-note-two'
+    title: 'Allotment gate'
+    source: 'messages'
+    access_group: 'everyone'
+    version: 'Note'
+    sections:
+      - {heading: 'Gate', text: 'The gate closes at 8pm. Please be on time.'}
+    words: 'The gate closes at 8pm'
