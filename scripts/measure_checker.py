@@ -14,7 +14,6 @@ cost. Any other checker is named as "package.module:Class", and that class has t
 
 import argparse
 import hashlib
-import pkgutil
 from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
@@ -26,12 +25,11 @@ from psycopg_pool import ConnectionPool
 from stet.answer.check import check, locate
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import finish
-from stet.answer.second import Claim, LocalCheck, PaidCheck, SecondCheck
+from stet.answer.second import Claim, PaidCheck, SecondCheck, checker
 from stet.answer.sentences import in_context, whole_sentence
 from stet.evaluate.questions import QuestionError, read_claims, resolve
 from stet.evaluate.results import destination, write
 from stet.evaluate.spend import DryRun, paid
-from stet.models.local import Entailment
 from stet.settings import settings
 
 IN_ONE_CALL = 4
@@ -187,10 +185,9 @@ def main(argv: list[str] | None = None) -> None:
             second, about = with_paid(cases, args.spend)
             beside = rules
         else:
-            named = args.second != "local"
-            checker = pkgutil.resolve_name(args.second)() if named else LocalCheck(Entailment())
-            second, about = by_second(cases, checker), {}
-            beside = by_rules(cases, checker.rules)
+            free = checker(args.second)
+            second, about = by_second(cases, free), {}
+            beside = by_rules(cases, free.rules)
         both = [a or b for a, b in zip(beside, second, strict=True)]
         ways = {"rules alone": rules, "second checker alone": second, "both together": both}
         result = {

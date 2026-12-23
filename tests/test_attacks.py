@@ -281,7 +281,7 @@ def test_the_reason_of_a_second_check_is_never_the_words_of_its_model(ask, falco
 
 def test_a_second_check_gets_only_sources_that_this_person_can_read(ask, falcon):
     class Nosy:
-        name = "nosy"
+        name, rules = "nosy", None
 
         def __init__(self):
             self.seen = []

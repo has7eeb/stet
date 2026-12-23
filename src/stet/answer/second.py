@@ -7,12 +7,14 @@ always count. STET_SECOND_CHECK chooses one or none.
 """
 
 import json
+import pkgutil
 from importlib.resources import files
 from typing import Literal, NamedTuple, Protocol
 
 from stet.answer.check import HARD
 from stet.answer.draft import Part
 from stet.answer.gateway import Bounds, Writer
+from stet.models.local import Entailment
 
 INSTRUCTIONS = files("stet.answer").joinpath("second.txt").read_text("utf-8")
 BOUNDS = Bounds(tokens=1_000, seconds=5.0)
@@ -127,3 +129,10 @@ class LocalCheck:
         return Judged(
             [Judgement(True) if s >= self.LIMIT else Judgement(False, NOT_CONFIRMED) for s in sure], 0
         )
+
+
+def checker(name: str) -> SecondCheck:
+    """For a measurement: "local", or any other class that fits, as "package.module:Class"."""
+    if name == "local":
+        return LocalCheck(Entailment())
+    return pkgutil.resolve_name(name)()

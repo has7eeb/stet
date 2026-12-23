@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from stet.answer import second
 from stet.answer.second import Judged, Judgement
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +33,7 @@ def number(text):
 
 
 def test_it_reports_the_rules_the_second_checker_and_both_on_the_same_claims(capsys, monkeypatch):
-    monkeypatch.setattr(script.pkgutil, "resolve_name", lambda _name: Strict)
+    monkeypatch.setattr(second.pkgutil, "resolve_name", lambda _name: Strict)
     out = result(capsys, "--second", "pretend:Strict")
     ways = [out[k] for k in ("rules alone", "second checker alone", "both together")]
     kept = [number(w["right sentences kept"]) for w in ways]

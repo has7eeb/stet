@@ -18,7 +18,6 @@ It works on a local database only, and it removes the saved answers there, so th
 
 import argparse
 import json
-import pkgutil
 from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import partial
@@ -33,7 +32,7 @@ from stet.agent.step import Step
 from stet.answer.ask import Answer, Ask
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import FULL, Bounds, Reply, Writer
-from stet.answer.second import PaidCheck, SecondCheck
+from stet.answer.second import PaidCheck, SecondCheck, checker
 from stet.evaluate import answers
 from stet.evaluate.answers import Row, Way, compare, summary
 from stet.evaluate.local import without_daily_limit
@@ -202,14 +201,16 @@ def keep(rows: list[Row], save: tuple[Path, str] | None, stopped: str = "") -> N
 
 
 def second_check(name: str | None, writer: Writer) -> SecondCheck | None:
-    return PaidCheck(writer) if name == "paid" else pkgutil.resolve_name(name)() if name else None
+    return PaidCheck(writer) if name == "paid" else checker(name) if name else None
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     parser.add_argument("file", type=Path)
     parser.add_argument("--path", choices=[*PATHS, "both"], default="both")
-    parser.add_argument("--second", metavar="paid|MODULE:CLASS", help="the second checker, when there is one")
+    parser.add_argument(
+        "--second", metavar="local|paid|MODULE:CLASS", help="the second checker, when there is one"
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--spend", type=float, metavar="DOLLARS")
     parser.add_argument("--save")
