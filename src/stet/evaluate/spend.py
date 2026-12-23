@@ -32,16 +32,18 @@ class Purse:
 class DryRun:
     """Counts what would be sent, and sends nothing."""
 
-    def __init__(self, name: str = "claude-haiku-5-5") -> None:
-        self.name, self.calls, self.most, self.guess = name, 0, 0, 0
+    def __init__(self, model: str = "claude-haiku-5-5") -> None:
+        # Another name than the model, so that nothing from here is ever saved as an answer of the model
+        self.name, self.model = f"dry run of {model}", model
+        self.calls = self.most = self.guess = 0
 
     def write[T: BaseModel](
         self, question_id: int, instructions: str, prompt: str, shape: type[T], bounds: Bounds = FULL
     ) -> Reply[T]:
         self.calls += 1
-        self.most += most(self.name, instructions, prompt, shape, bounds.tokens)
+        self.most += most(self.model, instructions, prompt, shape, bounds.tokens)
         # A guess: four letters for each token, 500 tokens for the shape, and half of the room for the reply used
-        self.guess += cost(self.name, len(instructions + prompt) // 4 + 500, bounds.tokens // 2)
+        self.guess += cost(self.model, len(instructions + prompt) // 4 + 500, bounds.tokens // 2)
         return Reply(None, "unavailable")
 
     def report(self) -> dict:
