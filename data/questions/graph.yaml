@@ -1,0 +1,198 @@
+# Written by Codex, which did not build Stet. For the graph experiment, on the documents in graph-documents.txt.
+- id: G01
+  who: marcus
+  in: bids
+  kind: multi-hop
+  ask: "What margin did Owen agree to keep the Doncaster team in work, and how many depots would we be cleaning for how many years if we won that job?"
+  right: ["email-margin |  | Owen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work.", "rail-depot-summary |  | A central government body wants one supplier to clean 14 rail depots for four years."]
+  facts: [["5%", "5 per cent"], ["14", "fourteen"], ["four years", "4 years"]]
+  expect: answered
+
+- id: G02
+  who: priya
+  in: bids
+  kind: overview
+  ask: "I'm checking our Cyber Essentials Plus paperwork for the rail bid. When does the bid close, how many days later is our assessment booked for, who handles renewal and what did the old certificate leave out?"
+  right: ["rail-depot-summary |  | The closing date is 8 January 2027.", "email-cyber-renewal |  | Our assessment is booked for 19 January 2027.", "information-security-policy | Version 7 | The IT Security Manager renews our Cyber Essentials Plus certificate every year.", "cyber-certificate |  | Whole organisation, except the building control systems at customer sites."]
+  facts: [["8 January 2027", "8 Jan 2027"], ["19 January 2027", "19 Jan 2027"], ["11 days", "eleven days"], ["IT Security Manager"], ["building control systems"], ["customer sites", "customers' sites", "customers’ sites"]]
+  expect: answered
+
+- id: G03
+  who: marcus
+  in: bids
+  kind: multi-hop
+  ask: "If we lose the rail cleaning bid, what has the board agreed to do at Doncaster, when would that happen and how much have we put aside for redundancies?"
+  right: ["board-minutes-october |  | The board agreed to close the Doncaster depot in June 2027 if the rail depot bid is lost.", "budget-2026 |  | item: Redundancy costs; budget: £450,000; note: Doncaster depot if the rail bid is lost"]
+  facts: [["close", "closure", "shut"], ["June 2027"], ["£450,000", "£450k", "£450000"]]
+  expect: answered
+
+- id: G04
+  who: priya
+  in: bids
+  kind: multi-hop
+  ask: "When does the library repairs tender close, and what's the latest date we should send the council any questions? Where do we send them?"
+  right: ["library-repairs-summary |  | The closing date is 22 January 2027.", "bid-playbook-clarifications |  | Send all questions through the tender portal, never by email. Send questions at least 10 days before the closing date."]
+  facts: [["22 January 2027", "22 Jan 2027"], ["12 January", "12 Jan"], ["tender portal"]]
+  expect: answered
+
+- id: G05
+  who: priya
+  in: bids
+  kind: multi-hop
+  ask: "Assuming the council lets the library repairs as one ordinary public services contract for three years, what's the estimated total including VAT and how many KPIs would it normally have to set at that value?"
+  right: ["library-repairs-summary |  | The estimated value is £1.8 million a year including VAT.", "govuk-procurement/guidance-key-performance-indicators-html |  | value of more than £5 million, section 52(1) generally requires that a contracting authority must set at least three KPIs"]
+  facts: [["£5.4 million", "£5.4m", "£5,400,000"], ["£5 million", "£5m", "£5,000,000"], ["at least three", "at least 3", "minimum of three", "minimum of 3"]]
+  expect: answered
+
+- id: G06
+  who: priya
+  in: bids
+  kind: overview
+  ask: "I'm planning sign-off for the courts bid. At the current yearly figure, what's the full value including VAT if the buyer takes up the extension, who needs to approve the price and how long should I allow for the director?"
+  right: ["court-estates-summary |  | The estimated value is £6.2 million a year including VAT.", "court-estates-questions |  | The term is five years, with one possible extension of two years.", "approvals-policy | Version 2 | Bids with a total value over £250,000 must be signed off by the Commercial Director.", "bid-playbook-sign-off | Edit 2 | Allow three working days. Anything over £10 million also needs board approval."]
+  facts: [["£43.4 million", "£43.4m", "£43,400,000"], ["Commercial Director"], ["board", "Board"], ["three working days", "3 working days"]]
+  expect: answered
+
+- id: G07
+  who: priya
+  in: bids
+  kind: overview
+  ask: "For the courts job, are site visits compulsory and when can we go? How should we split the engineers between Leeds and Carlisle, and how many workers would need security clearance if we won? How long does clearance take?"
+  right: ["court-estates-questions |  | Is a site visit required? Answer from the buyer: Yes. Visits run from 11 to 15 January 2027.", "email-visit-dates |  | Please send two engineers to Leeds and one to Carlisle.", "court-estates-risks |  | All 64 workers need security clearance. Clearance takes about eight weeks."]
+  facts: [["required", "compulsory", "mandatory", "Yes"], ["11 to 15 January 2027", "11–15 January 2027", "11 January to 15 January 2027", "11-15 January 2027"], ["two engineers to Leeds", "2 engineers to Leeds", "two to Leeds", "2 to Leeds", "Leeds: 2", "Leeds: two"], ["one to Carlisle", "1 to Carlisle", "one engineer to Carlisle", "1 engineer to Carlisle", "Carlisle: 1", "Carlisle: one"], ["64", "sixty-four"], ["eight weeks", "8 weeks"]]
+  expect: answered
+
+- id: G08
+  who: helen
+  in: bids
+  kind: multi-hop
+  ask: "Who owns the biggest risk on the courts bid, and how often is that person due to report progress on the payment action plan?"
+  right: ["court-estates-risks |  | This is the largest risk to the bid. Owner: Marcus Webb.", "board-minutes-december |  | The board approved the payment action plan. Marcus Webb will report progress every month."]
+  facts: [["Marcus Webb"], ["every month", "monthly", "each month"]]
+  expect: answered
+
+- id: G09
+  who: marcus
+  in: bids
+  kind: overview
+  ask: "What condition did the board put on backing the courts bid, what closing date does that give us to work to and how much extra cash will the plan need by when?"
+  right: ["board-minutes-november |  | The board supports a bid, as long as the payment plan is ready before the closing date.", "court-estates-summary |  | The closing date is 29 January 2027.", "payment-action-plan |  | The plan needs an extra £2.1 million of cash by the end of March 2027."]
+  facts: [["payment plan", "payment action plan"], ["before"], ["29 January 2027", "29 Jan 2027"], ["£2.1 million", "£2.1m", "£2,100,000"], ["end of March 2027", "31 March 2027", "end-March 2027"]]
+  expect: answered
+
+- id: G10
+  who: helen
+  in: bids
+  kind: multi-hop
+  ask: "Why can't we rely on our approved action plan to say we've met the 45-day test for the courts? What were our last two averages and which payment measure will the buyer accept a plan for?"
+  right: ["legal-court-estates |  | No. Our last two reports show averages of 53 and 51 days.", "court-estates-questions |  | An action plan covers the share of invoices paid within 60 days. It does not replace the average."]
+  facts: [["53"], ["51"], ["within 60 days", "within sixty days"], ["share", "percentage", "proportion"], ["does not replace", "cannot replace", "doesn't replace", "doesn’t replace", "above", "exceed", "over the limit"]]
+  expect: answered
+
+- id: G11
+  who: priya
+  in: bids
+  kind: overview
+  ask: "Why are we using different government payment rules for museum roofs, northern offices and the courts? Give me the PPN number for each and explain what determines which one applies."
+  right: ["museum-roofs-summary |  | PPN 10/23 applies, because the framework follows the 2015 regulations.", "northern-offices-summary |  | The notice was published before 1 October 2025, so PPN 015 applies for the life of the framework.", "court-estates-summary |  | PPN 018 applies, because the notice was published after 1 October 2025."]
+  facts: [["PPN 10/23"], ["2015"], ["PPN 015"], ["PPN 018"], ["1 October 2025", "1 Oct 2025"], ["before", "prior to"], ["after", "later than"]]
+  expect: answered
+
+- id: G12
+  who: marcus
+  in: bids
+  kind: overview
+  ask: "Looking at January to June in each of the last three years, what percentage of our invoices took more than 60 days to pay in 2024, 2025 and 2026? What's the overall fall in percentage points?"
+  right: ["payment-performance-2024-h1 |  | paid within 60 days: 71%; paid after 60 days: 29%", "payment-performance-2025-h1 |  | paid within 60 days: 84%; paid after 60 days: 16%", "payment-performance-2026-h1 |  | paid within 60 days: 91%; paid after 60 days: 9%"]
+  facts: [["29%", "29 per cent"], ["16%", "16 per cent"], ["9%", "9 per cent"], ["20 percentage points", "twenty percentage points", "20 points"]]
+  expect: answered
+
+- id: G13
+  who: marcus
+  in: bids
+  kind: multi-hop
+  ask: "Which supplier waited 88 days on average, what was missing from its invoices and how quickly are we going to send invoices like that back under the changes the board agreed?"
+  right: ["late-payers-review |  | supplier: Kestrel Lifts; average days to pay: 88; reason: Invoices sent without order numbers", "payment-action-plan |  | Return invoices without an order number on the day they arrive."]
+  facts: [["Kestrel Lifts"], ["order number", "PO number"], ["same day", "day they arrive", "day of receipt", "day we receive"]]
+  expect: answered
+
+- id: G14
+  who: priya
+  in: bids
+  kind: overview
+  ask: "Where did Jo flag another boiler breakdown in December? How soon must we pay subcontractors on that job once we have a valid invoice, and why can we follow those terms instead of our usual ones?"
+  right: ["chat-sites-december |  | Jo Ellis: Boiler at Harbour Offices is out again. Engineer arrives at 9.", "harbour-offices-contract |  | For work under this contract, the supplier pays its subcontractors within 30 days of a valid invoice.", "supplier-payment-policy | Version 3 | It covers every supplier and every contract, unless a signed contract says something different."]
+  facts: [["Harbour Offices"], ["30 days", "thirty days"], ["signed contract", "signed agreement"]]
+  expect: answered
+
+- id: G15
+  who: priya
+  in: bids
+  kind: overview
+  ask: "I'm comparing the call-out rotas for Eastgate College, Harbour Offices and the proposed courts work. How quickly would we have to attend an urgent repair at midday on a term day and at 9pm that evening for each customer?"
+  right: ["eastgate-college-contract |  | Urgent repairs: attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times.", "harbour-offices-contract |  | Urgent repairs: attend within 4 hours, at any time of day.", "court-estates-summary |  | Urgent repairs: attend within 3 hours."]
+  facts: [["Eastgate"], ["2 hours", "two hours"], ["4 hours", "four hours"], ["Harbour"], ["court", "Court"], ["3 hours", "three hours"]]
+  expect: answered
+
+- id: G16
+  who: priya
+  in: bids
+  kind: multi-hop
+  ask: "Of the two customers who've already agreed to be named as references, whose contract finishes first and when does each contract end?"
+  right: ["bid-playbook-references |  | Harbour Offices and Eastgate College have agreed to be named until December 2027.", "eastgate-college-contract |  | This contract runs from 1 August 2025 to 31 July 2028.", "harbour-offices-contract |  | This contract runs from 1 April 2024 to 31 March 2029."]
+  facts: [["Eastgate College"], ["31 July 2028", "31 Jul 2028"], ["Harbour Offices"], ["31 March 2029", "31 Mar 2029"]]
+  expect: answered
+
+- id: G17
+  who: priya
+  in: bids
+  kind: multi-hop
+  ask: "When we start a new contract, what two things do we give every worker, and what extra check must someone have before their first visit to Eastgate College?"
+  right: ["mobilisation-checklist |  | Give every worker a site induction and a badge.", "eastgate-college-contract |  | Every worker must have an enhanced background check before the first visit."]
+  facts: [["induction"], ["badge"], ["enhanced background check", "enhanced check"]]
+  expect: answered
+
+- id: G18
+  who: jo
+  in: bids
+  kind: multi-hop
+  ask: "Can an engineer working alone go ahead with a short job five metres up if there's a written plan? Who has to sign the plan and what does the rule on working alone say?"
+  right: ["health-and-safety-policy | Version 6 | Work above 4 metres needs a written plan signed by a competent person.", "lone-working-policy |  | Work at height, work on live electrical systems and entry to confined spaces must never be done alone."]
+  facts: [["competent person"], ["never be done alone", "must not be done alone", "cannot work alone", "must not work alone", "can't work alone", "cannot be done alone", "must never work alone", "another person", "someone else"]]
+  expect: answered
+
+- id: G21
+  who: marcus
+  in: bids
+  kind: multi-hop
+  ask: "If every electric van in this year's budget replaces a diesel one, how many of our planned replacements would that cover and how many would still be needed by the end of 2027?"
+  right: ["budget-2026 |  | item: New vans; budget: £1,150,000; note: 22 electric vans", "carbon-reduction-plan-2026 |  | We will replace 60 diesel vans with electric vans by the end of 2027"]
+  facts: [["22", "twenty-two"], ["60", "sixty"], ["38", "thirty-eight"]]
+  expect: answered
+
+- id: G22
+  who: priya
+  in: bids
+  kind: overview
+  ask: "How many marks did we lose on social value in the school kitchens bid and why? For our next bid, who should we name against each promise, where should we record it and how often should we report on it?"
+  right: ["school-kitchens-lessons |  | We lost seven points on social value, because our promises had no numbers.", "bid-playbook-social-value | Edit 2 | Write promises that we can measure. Name the person who will deliver each one.", "social-value-policy |  | The bid team records each promise in the social value register and reports on it every quarter."]
+  facts: [["seven points", "7 points", "seven marks", "7 marks"], ["no numbers", "measurable", "quantified", "figures", "numerical"], ["person responsible", "person who will deliver", "person delivering", "owner", "responsible for delivery"], ["social value register"], ["quarterly", "every quarter", "each quarter"]]
+  expect: answered
+
+- id: G23
+  who: helen
+  in: bids
+  kind: multi-hop
+  ask: "An English council is putting an ordinary cleaning service out to tender today in three lots worth £80,000 each including VAT. What value should it compare with the sub-central government threshold, and by how much does it clear or miss that threshold?"
+  right: ["govuk-procurement/guidance-lots-html |  | contracts must still be valued by aggregating the total value of all the lots", "govuk-procurement/guidance-thresholds-html |  | sub-central government authority not within any other row; Thresholds (including VAT): 1 January 2026 to 31 December 2027: £207,720"]
+  facts: [["£240,000", "£240k", "£240000"], ["£207,720", "£207720"], ["£32,280", "£32280"], ["above", "over", "exceeds", "clears", "higher"]]
+  expect: answered
+
+- id: G24
+  who: helen
+  in: bids
+  kind: multi-hop
+  ask: "An English central government department is buying £6 million of routine building maintenance through a framework call-off. Does the Social Value Act cover the call-off itself, which social value PPN applies and does the usual duty to set KPIs still apply?"
+  right: ["govuk-procurement/ppn-003-the-public-services-social-value-act-2012 |  | Call-offs from frameworks are not covered by the Act, but are in scope of PPN 002.", "govuk-procurement/guidance-key-performance-indicators-html |  | a framework (although it does apply to call off contracts under frameworks where these are over £5m)"]
+  facts: [["not covered", "does not apply", "doesn't apply", "doesn’t apply", "outside the scope", "does not cover"], ["PPN 002"], ["KPI", "key performance indicator"], ["£5m", "£5 million", "£5,000,000"]]
+  expect: answered
