@@ -27,9 +27,9 @@ from stet.settings import settings
 
 READ = """
 SELECT p.id, d.id, p.access_group_id, d.title, v.label, p.heading, p.body, coalesce(v.valid_from, v.published_on),
-       v.publisher_status IS NOT DISTINCT FROM 'draft'
+       v.publisher_status IS NOT DISTINCT FROM 'draft', CASE WHEN s.kind IN ('web', 'api') THEN s.id END
 FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id JOIN stet.documents d ON d.id = v.document_id
-WHERE p.workspace_id = %s ORDER BY p.id
+JOIN stet.sources s ON s.id = d.source_id WHERE p.workspace_id = %s ORDER BY p.id
 """
 # The same rule that decides which version a person is shown
 REPLACED = """
@@ -65,8 +65,10 @@ def build(
     passages = conn.execute(READ, (workspace_id,)).fetchall()
     found = [(p, f) for p in passages for f in facts(p[6])]
     statements = [
-        Statement(passage, document, group, title, version, heading, body[f.start : f.end], f, start, draft)
-        for (passage, document, group, title, version, heading, body, start, draft), f in found
+        Statement(
+            passage, document, group, title, version, heading, body[f.start : f.end], f, start, draft, out
+        )
+        for (passage, document, group, title, version, heading, body, start, draft, out), f in found
         if f.kind in MEASURES
     ]
     vectors = embed([without_numbers(s) for s in statements])

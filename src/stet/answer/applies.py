@@ -168,6 +168,10 @@ def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> l
     for row in rows:
         one, other = by_id[row["one_passage"]], by_id[row["other_passage"]]
         row["label"], row["reason"] = on_the_day(
-            row["label"], row["reason"], standing(one, on, today), standing(other, on, today)
+            row["label"],
+            row["reason"],
+            standing(one, on, today),
+            standing(other, on, today),
+            same_document=one.document == other.document,
         )
     return sorted((Pair(**row) for row in rows), key=lambda p: p.label != "real conflict")
