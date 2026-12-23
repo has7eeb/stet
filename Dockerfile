@@ -21,6 +21,8 @@ ARG LOCAL_CHECK=no
 COPY scripts/shrink_model.py scripts/
 RUN [ "$LOCAL_CHECK" = no ] || HF_HOME=/tmp/official uv run --no-project --with onnx==1.24.0 --with onnx-ir==1.2.0 \
     --with onnxruntime==1.32.0 --with huggingface-hub==2.8.0 python scripts/shrink_model.py && rm -rf /tmp/official
+# The live server runs as another user, and the weights file is made for its maker only
+RUN chmod -R a+rX models
 COPY src/ src/
 RUN uv sync --frozen --no-default-groups --no-editable
 
