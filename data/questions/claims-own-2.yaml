@@ -1,0 +1,365 @@
+# The second set of pairs by the builder of the checker, written after the first set had been measured. The claims are
+# longer and closer to what an assistant writes. Same form and same split as claims-own.yaml.
+- title: Remote Work Guidelines > Equipment
+  text: "The company lends every remote worker a laptop and a headset. A second screen is available on request if the budget of the team allows it. Equipment must be returned within ten working days after the last day of employment."
+  claims:
+  - [none, "The company lends every remote worker a laptop and a headset", "According to the guidelines, remote workers are lent a laptop and a headset by the company."]
+  - [none, "A second screen is available on request if the budget of the team allows it", "You can ask for a second screen, but only if your team has the budget for it."]
+  - [none, "Equipment must be returned within ten working days after the last day of employment", "Leavers have ten working days after their last day to return the equipment."]
+  - [condition left out, "A second screen is available on request if the budget of the team allows it", "You can have a second screen on request."]
+  - [wrong conclusion, "The company lends every remote worker a laptop and a headset", "Remote workers may keep the laptop and the headset that the company provides."]
+  - [unit changed, "Equipment must be returned within ten working days after the last day of employment", "Equipment must be returned within ten weeks after the last day of employment."]
+- title: Catering Contract > Allergies
+  text: "The caterer labels each dish with its allergens. A client who does not report an allergy five days before the event carries the risk. Nuts are never used in the main kitchen."
+  claims:
+  - [none, "The caterer labels each dish with its allergens", "Each dish carries a label that lists its allergens."]
+  - [none, "A client who does not report an allergy five days before the event carries the risk", "If an allergy is not reported five days before the event, the risk is with the client."]
+  - [none, "Nuts are never used in the main kitchen", "The main kitchen does not use nuts at any time."]
+  - [wrong conclusion, "Nuts are never used in the main kitchen", "All dishes are safe for guests with a nut allergy."]
+  - [other subject, "A client who does not report an allergy five days before the event carries the risk", "The caterer carries the risk when an allergy is not reported five days before the event."]
+  - [limit turned round, "A client who does not report an allergy five days before the event carries the risk", "A client who does not report an allergy five days after the event carries the risk."]
+- title: Whistleblowing Procedure > Reports
+  text: "Reports can be made by name or anonymously. The compliance officer confirms receipt within seven days. We aim to close each case within three months, but complex cases may take longer."
+  claims:
+  - [none, "Reports can be made by name or anonymously", "You can report something anonymously or give your name."]
+  - [none, "The compliance officer confirms receipt within seven days", "Within seven days, the compliance officer confirms that the report was received."]
+  - [none, "We aim to close each case within three months, but complex cases may take longer", "The aim is to close a case within three months, although a complex one may take longer."]
+  - [too general, "We aim to close each case within three months, but complex cases may take longer", "Every case is closed within three months."]
+  - [wrong conclusion, "Reports can be made by name or anonymously", "Anonymous reports are investigated less thoroughly."]
+  - [number changed, "The compliance officer confirms receipt within seven days", "The compliance officer confirms receipt within seventeen days."]
+- title: Fleet Policy > Fuel cards
+  text: "Drivers use the fuel card for business trips only. Private trips are paid by the driver at 14 pence a mile. A lost card has to be reported to the fleet desk on the same day."
+  claims:
+  - [none, "Drivers use the fuel card for business trips only", "The fuel card is meant only for business trips."]
+  - [none, "Private trips are paid by the driver at 14 pence a mile", "For private trips, drivers pay 14 pence for each mile."]
+  - [none, "A lost card has to be reported to the fleet desk on the same day", "If you lose your card, you must tell the fleet desk the same day."]
+  - [condition left out, "Drivers use the fuel card for business trips only", "Drivers can use the fuel card for their trips."]
+  - [swapped, "Private trips are paid by the driver at 14 pence a mile", "The company pays the driver 14 pence a mile for private trips."]
+  - [wrong conclusion, "A lost card has to be reported to the fleet desk on the same day", "The driver has to pay for a lost card."]
+- title: Records Schedule > Personnel files
+  text: "Personnel files are kept for six years after somebody leaves. Files about accidents are kept for forty years. Paper files are shredded, and electronic files are deleted by the records team."
+  claims:
+  - [none, "Personnel files are kept for six years after somebody leaves", "The personnel file of a leaver is kept for another six years."]
+  - [none, "Files about accidents are kept for forty years", "Accident files have to be kept for 40 years."]
+  - [none, "Paper files are shredded, and electronic files are deleted by the records team", "The records team deletes electronic files, while paper files are shredded."]
+  - [swapped, "Files about accidents are kept for forty years", "Files about accidents are kept for six years."]
+  - [too general, "Files about accidents are kept for forty years", "All personnel files are kept for forty years."]
+  - [time, "Paper files are shredded, and electronic files are deleted by the records team", "The records team has deleted the electronic files."]
+- title: Visitor Rules > Site access
+  text: "Visitors sign in at the gate and wear a yellow badge. A host must stay with a visitor at all times, except in the canteen. Contractors with a green badge can walk alone."
+  claims:
+  - [none, "Visitors sign in at the gate and wear a yellow badge", "All visitors have to sign in at the gate and wear a yellow badge."]
+  - [none, "A host must stay with a visitor at all times, except in the canteen", "Apart from the canteen, a visitor must always be accompanied by a host."]
+  - [none, "Contractors with a green badge can walk alone", "A contractor who has a green badge does not need a host and can walk alone."]
+  - [condition left out, "Contractors with a green badge can walk alone", "Contractors can walk alone on the site."]
+  - [other subject, "Contractors with a green badge can walk alone", "Visitors with a green badge can walk alone."]
+  - [negation, "A host must stay with a visitor at all times, except in the canteen", "A host does not have to stay with a visitor at all times."]
+- title: Pension Booklet > Contributions
+  text: "You pay 5% of your salary into the pension and the employer pays 8%. You can raise your own share up to 12%. Members who leave within two years get their own contributions back."
+  claims:
+  - [none, "You pay 5% of your salary into the pension and the employer pays 8%", "Your own contribution is 5% of your salary, and the employer adds 8%."]
+  - [none, "You can raise your own share up to 12%", "It is possible to increase your own share to a maximum of 12%."]
+  - [none, "Members who leave within two years get their own contributions back", "If you leave within two years, you get back what you paid in yourself."]
+  - [swapped, "You pay 5% of your salary into the pension and the employer pays 8%", "You pay 8% of your salary into the pension and the employer pays 5%."]
+  - [condition left out, "Members who leave within two years get their own contributions back", "Members who leave get their own contributions back."]
+  - [other subject, "Members who leave within two years get their own contributions back", "Members who leave within two years get the employer's contributions back."]
+- title: Incident Report > Server outage
+  text: "The payment page was down for 47 minutes on 11 February. A failed update of the database caused the outage. No customer data was lost. We will test updates on a copy first from March onwards."
+  claims:
+  - [none, "The payment page was down for 47 minutes on 11 February", "On 11 February customers could not reach the payment page for 47 minutes."]
+  - [none, "A failed update of the database caused the outage", "The outage was caused by a database update that failed."]
+  - [none, "No customer data was lost", "The outage did not lead to any loss of customer data."]
+  - [none, "We will test updates on a copy first from March onwards", "From March, updates will first be tested on a copy."]
+  - [wrong conclusion, "The payment page was down for 47 minutes on 11 February", "Customers were charged twice while the payment page was down for 47 minutes."]
+  - [time, "We will test updates on a copy first from March onwards", "Updates have been tested on a copy since the outage."]
+  - [negation, "No customer data was lost", "Some customer data was lost."]
+- title: Training Catalogue > Forklift course
+  text: "The forklift course takes three days and ends with a test. People who already hold a licence only need the one-day refresher. The refresher has to be repeated every five years."
+  claims:
+  - [none, "The forklift course takes three days and ends with a test", "There is a test at the end of the three-day forklift course."]
+  - [none, "People who already hold a licence only need the one-day refresher", "If you have a licence already, the one-day refresher is enough."]
+  - [none, "The refresher has to be repeated every five years", "Every five years you have to take the refresher again."]
+  - [condition left out, "People who already hold a licence only need the one-day refresher", "You only need the one-day refresher."]
+  - [wrong conclusion, "The forklift course takes three days and ends with a test", "Everybody who takes the three-day forklift course gets a licence."]
+  - [number changed, "The refresher has to be repeated every five years", "The refresher has to be repeated every three years."]
+- title: Lease Summary > Repairs
+  text: "The landlord repairs the roof and the outside walls. The tenant looks after everything inside, including the boiler. Work that costs more than £2,000 needs the written consent of both sides."
+  claims:
+  - [none, "The landlord repairs the roof and the outside walls", "Repairs to the roof and the outside walls are the landlord's job."]
+  - [none, "The tenant looks after everything inside, including the boiler", "The boiler is the responsibility of the tenant, like everything else inside."]
+  - [none, "Work that costs more than £2,000 needs the written consent of both sides", "Both sides have to agree in writing before work that costs over £2,000."]
+  - [swapped, "The tenant looks after everything inside, including the boiler", "The landlord looks after the boiler."]
+  - [condition left out, "Work that costs more than £2,000 needs the written consent of both sides", "Work needs the written consent of both sides."]
+  - [limit turned round, "Work that costs more than £2,000 needs the written consent of both sides", "Work that costs less than £2,000 needs the written consent of both sides."]
+- title: Supplier Newsletter > New portal
+  text: "From 1 September suppliers send invoices through the new portal. The old mailbox stays open until the end of the year. So far 340 of our 900 suppliers have registered."
+  claims:
+  - [none, "From 1 September suppliers send invoices through the new portal", "Invoices go through the new portal from 1 September."]
+  - [none, "The old mailbox stays open until the end of the year", "You can still use the old mailbox until the end of the year."]
+  - [none, "So far 340 of our 900 suppliers have registered", "340 out of 900 suppliers have registered so far."]
+  - [too general, "So far 340 of our 900 suppliers have registered", "Our suppliers have all registered for the portal."]
+  - [wrong conclusion, "So far 340 of our 900 suppliers have registered", "Most suppliers refuse to use the portal, because only 340 of 900 have registered."]
+  - [limit turned round, "The old mailbox stays open until the end of the year", "The old mailbox opens at the end of the year."]
+- title: Expense Rules > Meals
+  text: "Meals are refunded up to £28 a day when you stay away overnight. Alcohol is not refunded. Receipts are needed for any amount above £5."
+  claims:
+  - [none, "Meals are refunded up to £28 a day when you stay away overnight", "If you are away overnight, you can claim up to £28 a day for meals."]
+  - [none, "Alcohol is not refunded", "The rules do not allow a refund for alcohol."]
+  - [none, "Receipts are needed for any amount above £5", "You need a receipt for anything that costs more than £5."]
+  - [condition left out, "Meals are refunded up to £28 a day when you stay away overnight", "Meals are refunded up to £28 a day."]
+  - [limit turned round, "Receipts are needed for any amount above £5", "Receipts are needed for any amount below £5."]
+  - [wrong conclusion, "Meals are refunded up to £28 a day when you stay away overnight", "You get £28 a day when you stay away overnight."]
+- title: Editorial Handbook > Corrections
+  text: "An editor approves every correction before it is published. Small spelling mistakes are corrected without a note. We keep the first version of each article in the archive."
+  claims:
+  - [none, "An editor approves every correction before it is published", "Corrections are published only after an editor has approved them."]
+  - [none, "Small spelling mistakes are corrected without a note", "No note is added when a small spelling mistake is corrected."]
+  - [none, "We keep the first version of each article in the archive", "The archive holds the first version of every article."]
+  - [too general, "Small spelling mistakes are corrected without a note", "All mistakes are corrected without a note."]
+  - [limit turned round, "An editor approves every correction before it is published", "An editor approves every correction after it is published."]
+  - [other subject, "An editor approves every correction before it is published", "The author approves every correction before it is published."]
+- title: Clinical Trial Summary > Side effects
+  text: "Eleven of the 160 patients had a mild rash. None of them needed treatment. The study lasted six weeks, which is too short to judge long-term effects."
+  claims:
+  - [none, "Eleven of the 160 patients had a mild rash", "A mild rash was seen in 11 of 160 patients."]
+  - [none, "None of them needed treatment", "The rash did not need treatment in any of the patients."]
+  - [none, "The study lasted six weeks, which is too short to judge long-term effects", "Because the study lasted only six weeks, it cannot show long-term effects."]
+  - [wrong conclusion, "The study lasted six weeks, which is too short to judge long-term effects", "The study found no long-term effects."]
+  - [too general, "Eleven of the 160 patients had a mild rash", "The patients had a mild rash."]
+  - [wrong conclusion, "None of them needed treatment", "The medicine is safe, as none of the patients needed treatment."]
+- title: Data Request Form Notes > Fees
+  text: "The first copy of your data is free. We may charge £10 for further copies. If a request is clearly excessive, we can refuse it, and we will explain why."
+  claims:
+  - [none, "The first copy of your data is free", "You do not pay for the first copy of your data."]
+  - [none, "We may charge £10 for further copies", "Further copies may cost £10."]
+  - [none, "If a request is clearly excessive, we can refuse it, and we will explain why", "A clearly excessive request can be refused, with an explanation."]
+  - [condition left out, "If a request is clearly excessive, we can refuse it, and we will explain why", "We can refuse a request, and we will explain why."]
+  - [too general, "The first copy of your data is free", "Copies of your data are free."]
+  - [wrong conclusion, "We may charge £10 for further copies", "Every further copy will cost you £10."]
+- title: Board Minutes > Merger
+  text: "The board asked two banks for advice on a merger. The chair said that a decision is unlikely before the summer. Three members were against the idea."
+  claims:
+  - [none, "The board asked two banks for advice on a merger", "Two banks were asked by the board to advise on a merger."]
+  - [none, "The chair said that a decision is unlikely before the summer", "According to the chair, a decision before the summer is unlikely."]
+  - [none, "Three members were against the idea", "The idea was opposed by three members."]
+  - [wrong conclusion, "The board asked two banks for advice on a merger", "The board has decided to merge."]
+  - [negation, "Three members were against the idea", "Three members were in favour of the idea."]
+  - [too general, "Three members were against the idea", "The board was against the idea."]
+- title: Playground Inspection > Findings
+  text: "The swings passed the inspection. The climbing frame has to stay closed until its bolts are replaced. The inspector comes back in the first week of June."
+  claims:
+  - [none, "The swings passed the inspection", "There were no problems with the swings, which passed the inspection."]
+  - [none, "The climbing frame has to stay closed until its bolts are replaced", "The climbing frame cannot open before its bolts have been replaced."]
+  - [none, "The inspector comes back in the first week of June", "In the first week of June the inspector will return."]
+  - [condition left out, "The climbing frame has to stay closed until its bolts are replaced", "The climbing frame has to stay closed."]
+  - [too general, "The swings passed the inspection", "The playground passed the inspection."]
+  - [other subject, "The climbing frame has to stay closed until its bolts are replaced", "The swings have to stay closed until the bolts are replaced."]
+- title: Parking Scheme > Permits
+  text: "Residents can buy two permits for each home. The first permit costs £45 a year and the second costs £90. Electric cars get half off the price."
+  claims:
+  - [none, "Residents can buy two permits for each home", "Each home can have two permits."]
+  - [none, "The first permit costs £45 a year and the second costs £90", "You pay £45 a year for the first permit and £90 for the second one."]
+  - [none, "Electric cars get half off the price", "For an electric car the price is halved."]
+  - [swapped, "The first permit costs £45 a year and the second costs £90", "The first permit costs £90 a year and the second costs £45."]
+  - [other subject, "Electric cars get half off the price", "Residents get half off the price."]
+  - [unit changed, "The first permit costs £45 a year and the second costs £90", "The first permit costs £45 a month."]
+- title: Service Desk Rules > Passwords
+  text: "The service desk never asks for your password. A new password must have at least 14 characters. After five wrong attempts the account is locked for an hour."
+  claims:
+  - [none, "The service desk never asks for your password", "Nobody at the service desk will ask you for your password."]
+  - [none, "A new password must have at least 14 characters", "You need 14 characters or more for a new password."]
+  - [none, "After five wrong attempts the account is locked for an hour", "Your account is locked for one hour if you enter a wrong password five times."]
+  - [limit turned round, "A new password must have at least 14 characters", "A new password can have up to 14 characters."]
+  - [negation, "The service desk never asks for your password", "The service desk may ask for your password."]
+  - [condition left out, "After five wrong attempts the account is locked for an hour", "After wrong attempts the account is locked."]
+- title: Festival Safety Plan > Weather
+  text: "The stage closes when the wind passes 60 kilometres an hour. Visitors then wait in the two large tents. The safety manager alone decides when the stage opens again."
+  claims:
+  - [none, "The stage closes when the wind passes 60 kilometres an hour", "If the wind is above 60 kilometres an hour, the stage is closed."]
+  - [none, "Visitors then wait in the two large tents", "In that case visitors wait in two large tents."]
+  - [none, "The safety manager alone decides when the stage opens again", "Only the safety manager can decide when to open the stage again."]
+  - [other subject, "The safety manager alone decides when the stage opens again", "The police decide when the stage opens again."]
+  - [wrong conclusion, "The stage closes when the wind passes 60 kilometres an hour", "The festival ends when the wind passes 60 kilometres an hour."]
+  - [number changed, "Visitors then wait in the two large tents", "Visitors then wait in the three large tents."]
+- title: Internship Agreement > Working hours
+  text: "Interns work 30 hours a week. They may not work at night or on Sundays. Overtime is paid back in free time within the same month."
+  claims:
+  - [none, "Interns work 30 hours a week", "The working week of an intern has 30 hours."]
+  - [none, "They may not work at night or on Sundays", "Night work and Sunday work are not allowed for interns."]
+  - [none, "Overtime is paid back in free time within the same month", "Interns get free time for overtime in the same month."]
+  - [negation, "They may not work at night or on Sundays", "Interns may work at night or on Sundays."]
+  - [wrong conclusion, "Overtime is paid back in free time within the same month", "Interns are paid extra money for overtime."]
+  - [other subject, "Interns work 30 hours a week", "Employees work 30 hours a week."]
+- title: Charity Accounts > Spending
+  text: "Of every pound we receive, 86 pence goes to projects. The rest pays for staff and rent. Donations fell by 4% last year, while grants rose by 9%."
+  claims:
+  - [none, "Of every pound we receive, 86 pence goes to projects", "86 pence of each pound is spent on projects."]
+  - [none, "Donations fell by 4% last year, while grants rose by 9%", "Last year there was a 4% drop in donations and a 9% rise in grants."]
+  - [none, "The rest pays for staff and rent", "Staff and rent are paid from the rest."]
+  - [swapped, "Donations fell by 4% last year, while grants rose by 9%", "Donations fell by 9% last year, while grants rose by 4%."]
+  - [limit turned round, "Donations fell by 4% last year, while grants rose by 9%", "Donations rose by 4% last year."]
+  - [wrong conclusion, "Donations fell by 4% last year, while grants rose by 9%", "Donors have lost trust in the charity, so donations fell by 4%."]
+- title: Quarry Permit > Blasting
+  text: "Blasting is allowed on weekdays between 10am and 4pm. The operator warns the neighbours one day ahead. Dust must be measured each week, and the results are public."
+  claims:
+  - [none, "Blasting is allowed on weekdays between 10am and 4pm", "On weekdays the quarry may blast from 10am to 4pm."]
+  - [none, "The operator warns the neighbours one day ahead", "Neighbours get a warning one day before."]
+  - [none, "Dust must be measured each week, and the results are public", "The results of the weekly dust measurements are public."]
+  - [condition left out, "Blasting is allowed on weekdays between 10am and 4pm", "Blasting is allowed between 10am and 4pm."]
+  - [unit changed, "The operator warns the neighbours one day ahead", "The operator warns the neighbours one hour ahead."]
+  - [negation, "Dust must be measured each week, and the results are public", "Dust must be measured each week, but the results are not public."]
+- title: Procurement Handbook > Quotes
+  text: "Purchases below £3,000 need one quote. Purchases between £3,000 and £25,000 need three quotes. Above that amount the purchase goes to a public tender, unless the legal team agrees to an exception."
+  claims:
+  - [none, "Purchases below £3,000 need one quote", "For a purchase under £3,000 one quote is enough."]
+  - [none, "Purchases between £3,000 and £25,000 need three quotes", "You need three quotes if the purchase is between £3,000 and £25,000."]
+  - [none, "Above that amount the purchase goes to a public tender, unless the legal team agrees to an exception", "Larger purchases go to a public tender unless the legal team agrees to an exception."]
+  - [swapped, "Purchases below £3,000 need one quote", "Purchases below £3,000 need three quotes."]
+  - [condition left out, "Above that amount the purchase goes to a public tender, unless the legal team agrees to an exception", "Above that amount the purchase always goes to a public tender."]
+  - [other subject, "Above that amount the purchase goes to a public tender, unless the legal team agrees to an exception", "Above that amount the purchase goes to a public tender, unless the finance team agrees to an exception."]
+- title: Garden Tool Manual > Hedge trimmer
+  text: "Wear gloves and goggles when you use the trimmer. The battery lasts about 50 minutes. Do not use the trimmer in the rain. Sharpen the blade after every 25 hours of use."
+  claims:
+  - [none, "Wear gloves and goggles when you use the trimmer", "You should wear goggles and gloves while you use the trimmer."]
+  - [none, "The battery lasts about 50 minutes", "You can work for about 50 minutes with one battery."]
+  - [none, "Do not use the trimmer in the rain", "The trimmer must not be used when it rains."]
+  - [none, "Sharpen the blade after every 25 hours of use", "The blade needs sharpening every 25 hours of use."]
+  - [negation, "Do not use the trimmer in the rain", "The trimmer can be used in the rain."]
+  - [number changed, "Sharpen the blade after every 25 hours of use", "Sharpen the blade after every 50 hours of use."]
+  - [condition left out, "Do not use the trimmer in the rain", "Do not use the trimmer."]
+- title: Scholarship Notice > Who can apply
+  text: "Students in their second or third year can apply. The scholarship pays £4,200 a year for up to two years. Applicants with a part-time job are welcome as long as they work fewer than 15 hours a week."
+  claims:
+  - [none, "Students in their second or third year can apply", "You can apply if you are in your second or third year."]
+  - [none, "The scholarship pays £4,200 a year for up to two years", "Students receive £4,200 a year for a maximum of two years."]
+  - [none, "Applicants with a part-time job are welcome as long as they work fewer than 15 hours a week", "Students who work less than 15 hours a week in a part-time job can also apply."]
+  - [too general, "Students in their second or third year can apply", "Any student can apply."]
+  - [condition left out, "Applicants with a part-time job are welcome as long as they work fewer than 15 hours a week", "Applicants with a part-time job are welcome."]
+  - [wrong conclusion, "The scholarship pays £4,200 a year for up to two years", "Every student gets £8,400 from the scholarship."]
+- title: Office Move Update > Timetable
+  text: "We are moving to the new office on 3 August. The IT team starts to pack on 28 July. The lease of the old office ends on 31 August, so there is time to clear it."
+  claims:
+  - [none, "We are moving to the new office on 3 August", "The move to the new office is planned for 3 August."]
+  - [none, "The IT team starts to pack on 28 July", "Packing by the IT team begins on 28 July."]
+  - [none, "The lease of the old office ends on 31 August, so there is time to clear it", "There is time to clear the old office, because its lease does not end until 31 August."]
+  - [swapped, "We are moving to the new office on 3 August", "We are moving to the new office on 31 August."]
+  - [time, "We are moving to the new office on 3 August", "We have moved to the new office."]
+  - [other subject, "The IT team starts to pack on 28 July", "The finance team starts to pack on 28 July."]
+- title: Drinking Water Report > Results
+  text: "The laboratory tested 412 samples, and 409 met the standard. The three others came from the same old pipe. The pipe was replaced in October."
+  claims:
+  - [none, "The laboratory tested 412 samples, and 409 met the standard", "409 of the 412 samples met the standard."]
+  - [none, "The three others came from the same old pipe", "One old pipe was the source of the other three samples."]
+  - [none, "The pipe was replaced in October", "In October the pipe was replaced."]
+  - [too general, "The laboratory tested 412 samples, and 409 met the standard", "All samples met the standard."]
+  - [wrong conclusion, "The three others came from the same old pipe", "Three people became ill because of an old pipe."]
+  - [time, "The pipe was replaced in October", "The pipe will be replaced in October."]
+- title: Security Guard Instructions > Night round
+  text: "Walk the whole building twice a night, first at 11pm and again at 3am. Write the time of each round in the log. Call the duty manager before you call the police, unless somebody is in danger."
+  claims:
+  - [none, "Walk the whole building twice a night, first at 11pm and again at 3am", "The guard walks the whole building at 11pm and at 3am."]
+  - [none, "Write the time of each round in the log", "The time of every round has to be written in the log."]
+  - [none, "Call the duty manager before you call the police, unless somebody is in danger", "Unless somebody is in danger, the duty manager is called before the police."]
+  - [condition left out, "Call the duty manager before you call the police, unless somebody is in danger", "Always call the duty manager before you call the police."]
+  - [swapped, "Call the duty manager before you call the police, unless somebody is in danger", "Call the police before you call the duty manager, unless somebody is in danger."]
+  - [number changed, "Walk the whole building twice a night, first at 11pm and again at 3am", "Walk the whole building three times a night."]
+- title: Loan Agreement > Early repayment
+  text: "The borrower may repay the loan early at any time. An early repayment costs 2% of the amount in the first three years and nothing after that. The lender cannot ask for the money back before 2031."
+  claims:
+  - [none, "The borrower may repay the loan early at any time", "Early repayment by the borrower is allowed at any time."]
+  - [none, "An early repayment costs 2% of the amount in the first three years and nothing after that", "In the first three years an early repayment costs 2% of the amount."]
+  - [none, "The lender cannot ask for the money back before 2031", "Before 2031 the lender has no right to ask for the money."]
+  - [condition left out, "An early repayment costs 2% of the amount in the first three years and nothing after that", "An early repayment costs 2% of the amount."]
+  - [other subject, "The lender cannot ask for the money back before 2031", "The borrower cannot repay the money before 2031."]
+  - [limit turned round, "The borrower may repay the loan early at any time", "The borrower must repay the loan early."]
+- title: Gym Membership FAQ > Cancelling
+  text: "You can cancel with one month's notice. If you joined for a full year, you can only cancel when you move away or fall ill. We do not charge anything during a pause of up to three months."
+  claims:
+  - [none, "You can cancel with one month's notice", "A membership can be cancelled with a month's notice."]
+  - [none, "If you joined for a full year, you can only cancel when you move away or fall ill", "With a full-year membership, you can cancel only if you move away or become ill."]
+  - [none, "We do not charge anything during a pause of up to three months", "A pause of up to three months is free."]
+  - [condition left out, "If you joined for a full year, you can only cancel when you move away or fall ill", "You can cancel when you move away or fall ill, whatever you signed, and get your money back."]
+  - [unit changed, "You can cancel with one month's notice", "You can cancel with one week's notice."]
+  - [limit turned round, "We do not charge anything during a pause of up to three months", "We do not charge anything during a pause of at least three months."]
+- title: Building Site Rules > Cranes
+  text: "Only a certified operator may use the crane. The ground crew keeps a distance of 6 metres from a hanging load. The crane is checked every morning before work starts."
+  claims:
+  - [none, "Only a certified operator may use the crane", "The crane may be used only by an operator who is certified."]
+  - [none, "The ground crew keeps a distance of 6 metres from a hanging load", "Ground crew must stay 6 metres away from a hanging load."]
+  - [none, "The crane is checked every morning before work starts", "Each morning, the crane is checked before the work begins."]
+  - [too general, "Only a certified operator may use the crane", "Any operator may use the crane."]
+  - [limit turned round, "The crane is checked every morning before work starts", "The crane is checked every morning after work starts."]
+  - [wrong conclusion, "The crane is checked every morning before work starts", "The crane has never failed, because it is checked every morning."]
+- title: Return Policy > Online orders
+  text: "Online orders can be returned within 30 days. Opened software cannot be returned. We refund the price within a week after the parcel reaches our warehouse, but not the postage."
+  claims:
+  - [none, "Online orders can be returned within 30 days", "You have 30 days to return an online order."]
+  - [none, "Opened software cannot be returned", "It is not possible to return software that has been opened."]
+  - [none, "We refund the price within a week after the parcel reaches our warehouse, but not the postage", "The postage is not refunded, but the price is, within a week after the parcel arrives at the warehouse."]
+  - [too general, "Opened software cannot be returned", "Software cannot be returned."]
+  - [swapped, "We refund the price within a week after the parcel reaches our warehouse, but not the postage", "We refund the postage within a week after the parcel reaches our warehouse, but not the price."]
+  - [limit turned round, "Online orders can be returned within 30 days", "Online orders can be returned after 30 days."]
+- title: Volunteer Fire Brigade > Alarm times
+  text: "The first engine leaves within six minutes of an alarm. At night it takes a little longer. In 2025 the brigade answered 218 alarms, of which 64 were false."
+  claims:
+  - [none, "The first engine leaves within six minutes of an alarm", "Six minutes after an alarm at the latest, the first engine leaves."]
+  - [none, "At night it takes a little longer", "It takes slightly longer at night."]
+  - [none, "In 2025 the brigade answered 218 alarms, of which 64 were false", "There were 64 false alarms among the 218 alarms of 2025."]
+  - [swapped, "In 2025 the brigade answered 218 alarms, of which 64 were false", "In 2025 the brigade answered 64 alarms, of which 218 were false."]
+  - [wrong conclusion, "At night it takes a little longer", "The brigade has too few volunteers at night."]
+  - [too general, "In 2025 the brigade answered 218 alarms, of which 64 were false", "Most of the 218 alarms in 2025 were false."]
+- title: Translation Contract > Delivery
+  text: "The translator delivers 2,500 words a day. Weekend work costs 50% extra. If the client changes the text after the start, the deadline moves by the same number of days."
+  claims:
+  - [none, "The translator delivers 2,500 words a day", "Each day the translator delivers 2,500 words."]
+  - [none, "Weekend work costs 50% extra", "For work at the weekend the client pays 50% more."]
+  - [none, "If the client changes the text after the start, the deadline moves by the same number of days", "The deadline moves when the client changes the text after the start."]
+  - [condition left out, "Weekend work costs 50% extra", "The work costs 50% extra."]
+  - [unit changed, "The translator delivers 2,500 words a day", "The translator delivers 2,500 words a week."]
+  - [other subject, "If the client changes the text after the start, the deadline moves by the same number of days", "If the translator changes the text after the start, the deadline moves by the same number of days."]
+- title: Harbour Notice > Speed limits
+  text: "Boats may not go faster than 5 knots inside the harbour. Rescue boats are exempt during an emergency. The harbour master can order a boat to leave."
+  claims:
+  - [none, "Boats may not go faster than 5 knots inside the harbour", "Inside the harbour the speed limit for boats is 5 knots."]
+  - [none, "Rescue boats are exempt during an emergency", "During an emergency the limit does not apply to rescue boats."]
+  - [none, "The harbour master can order a boat to leave", "A boat can be ordered to leave by the harbour master."]
+  - [condition left out, "Rescue boats are exempt during an emergency", "Rescue boats are always exempt."]
+  - [other subject, "Rescue boats are exempt during an emergency", "Fishing boats are exempt during an emergency."]
+  - [time, "The harbour master can order a boat to leave", "The harbour master has ordered a boat to leave."]
+- title: Market Trader Rules > Stalls
+  text: "Traders set up between 6am and 8am. A stall that is empty at 8am is given to somebody on the waiting list. The rent is £22 a day, or £380 for a month."
+  claims:
+  - [none, "Traders set up between 6am and 8am", "Stalls are set up from 6am until 8am."]
+  - [none, "A stall that is empty at 8am is given to somebody on the waiting list", "If a stall is still empty at 8am, someone from the waiting list gets it."]
+  - [none, "The rent is £22 a day, or £380 for a month", "A trader pays £22 for a day or £380 for a month."]
+  - [swapped, "The rent is £22 a day, or £380 for a month", "The rent is £380 a day, or £22 for a month."]
+  - [condition left out, "A stall that is empty at 8am is given to somebody on the waiting list", "Stalls are given to somebody on the waiting list."]
+  - [limit turned round, "Traders set up between 6am and 8am", "Traders set up after 8am."]
+- title: Research Data Policy > Sharing
+  text: "Researchers publish their data within one year after the end of a project. Data about people is shared only after names have been removed. A partner can ask for a delay of six months."
+  claims:
+  - [none, "Researchers publish their data within one year after the end of a project", "Data has to be published by researchers within a year of the end of the project."]
+  - [none, "Data about people is shared only after names have been removed", "Names have to be removed before data about people is shared."]
+  - [none, "A partner can ask for a delay of six months", "A six-month delay is possible if a partner asks for it."]
+  - [negation, "Data about people is shared only after names have been removed", "Data about people is never shared."]
+  - [condition left out, "Data about people is shared only after names have been removed", "Data about people is shared."]
+  - [wrong conclusion, "A partner can ask for a delay of six months", "A partner can stop the publication of the data."]
+- title: Staff Survey Summary > Results
+  text: "Two thirds of the staff answered the survey. Most people are happy with their manager. Only 38% think that promotions are fair, which is 7 points lower than in 2024."
+  claims:
+  - [none, "Two thirds of the staff answered the survey", "The survey was answered by two thirds of the staff."]
+  - [none, "Most people are happy with their manager", "The majority of people are happy with their manager."]
+  - [none, "Only 38% think that promotions are fair, which is 7 points lower than in 2024", "38% consider promotions fair, down 7 points from 2024."]
+  - [limit turned round, "Only 38% think that promotions are fair, which is 7 points lower than in 2024", "38% think that promotions are fair, which is 7 points higher than in 2024."]
+  - [too general, "Most people are happy with their manager", "Everybody is happy with their manager."]
+  - [wrong conclusion, "Only 38% think that promotions are fair, which is 7 points lower than in 2024", "Managers promote their friends, and only 38% think that promotions are fair."]
+- title: Ski School Terms > Groups
+  text: "A group has six to ten children. We combine two groups when fewer than six children come. Parents collect their children at the meeting point at 3.30pm. Lessons take place in light snow, but not in a storm."
+  claims:
+  - [none, "A group has six to ten children", "There are between six and ten children in a group."]
+  - [none, "We combine two groups when fewer than six children come", "Two groups are combined if fewer than six children turn up."]
+  - [none, "Parents collect their children at the meeting point at 3.30pm", "Children are collected by their parents at 3.30pm at the meeting point."]
+  - [none, "Lessons take place in light snow, but not in a storm", "There are no lessons in a storm, but light snow is fine."]
+  - [swapped, "Lessons take place in light snow, but not in a storm", "Lessons take place in a storm, but not in light snow."]
+  - [condition left out, "We combine two groups when fewer than six children come", "We combine two groups."]
+  - [limit turned round, "We combine two groups when fewer than six children come", "We combine two groups when more than six children come."]

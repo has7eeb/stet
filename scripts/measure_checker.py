@@ -3,7 +3,7 @@
 uv run python scripts/measure_checker.py data/questions/claims-practice.yaml [--list] [--save FILE]
 uv run python scripts/measure_checker.py data/questions/claims-own.yaml tuning|aside [--list] [--save FILE]
 
-The second file holds its own sources and needs no database. Its sources are split in two by a fingerprint of their
+The files claims-own.yaml and claims-own-2.yaml hold their own sources and need no database. Its sources are split in two by a fingerprint of their
 text, so nobody can choose which ones are easy: "tuning" was used to improve the rules and "aside" was not.
 """
 
