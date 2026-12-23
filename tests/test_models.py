@@ -109,5 +109,11 @@ def test_the_local_checker_tells_what_a_source_proves_from_what_it_does_not():
         "The fire brigade signs a hot work permit.": False,
         "Hot work is safe when somebody has signed the permit.": False,
     }
-    judged = LocalCheck(Entailment()).judge([Claim(text, source) for text in said], 1)
+    checker = LocalCheck(Entailment())
+    judged = checker.judge([Claim(text, source) for text in said], 1)
     assert [j.keep for j in judged.judgements] == list(said.values())
+    # The proof stands first, but the end of the source was not read
+    long = Claim(
+        "The site manager signs a hot work permit.", (*source, ("Note", "The canteen is open. " * 200))
+    )
+    assert not checker.judge([long], 1).judgements[0].keep

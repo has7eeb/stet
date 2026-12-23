@@ -81,12 +81,15 @@ class Claude:
         # A retry inside the client would be a second call that nobody set money aside for
         self._client = client.with_options(max_retries=0)
         self._pool, self.name = pool, model
+        self._stopped = False
 
     def write[T: BaseModel](
         self, question_id: int, instructions: str, prompt: str, shape: type[T], bounds: Bounds = FULL
     ) -> Reply[T]:
         if _size(instructions, prompt, shape) > MAX_PROMPT_BYTES:
             return Reply(None, "unusable")
+        if self._stopped:
+            return Reply(None, "limit")
         aside = most(self.name, instructions, prompt, shape, bounds.tokens)
         with self._pool.connection() as conn:
             row = conn.execute(
@@ -137,7 +140,9 @@ class Claude:
             log.warning("model reply not usable: %s, request %s", message.stop_reason, message._request_id)
         micros = settle(tokens_in, usage.output_tokens, cost(self.name, tokens_in, usage.output_tokens))
         if micros > aside:
-            log.error("a call cost %s, more than was set aside (%s)", micros, aside)
+            # Then the sum above is wrong, and the next call could pass a limit. Nothing is spent until a person looks.
+            self._stopped = True
+            log.error("a call cost %s, more than was set aside (%s). No more calls are made.", micros, aside)
         return Reply(draft, None if draft else "unusable", micros)
 
 

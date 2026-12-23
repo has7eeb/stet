@@ -115,6 +115,9 @@ def drops_condition(text: str, source: str) -> bool:
     known, amounts = subjects(text), _amounts(text)
     for m in CONDITION.finditer(source):
         about, inside = subjects(m[0]), _amounts(m[0])
+        # Short words such as "wet" are no subject, but they can be all that a condition says
+        if not about and not inside and content(m[0]) - content(text):
+            return True
         # A word that is in the rest of the source too does not show that the condition was told
         if m[0].lower().startswith(("if", "unless")):
             about -= subjects(f"{source[: m.start()]} | {source[m.end() :]}")

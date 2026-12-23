@@ -447,13 +447,36 @@ def test_two_large_numbers_that_differ_only_at_the_end_are_different():
 
 
 def test_with_only_the_hard_rules_a_soft_reason_no_longer_hides_a_hard_one():
-    body = "Staff may work from home on two days each week."
-    soft = Statement(
-        text="Staff work from home on two days each week.", quotes=[Quote(passage=1, words=body)]
-    )
-    both = Statement(text="Staff at Ripon work from home on two days each week.", quotes=soft.quotes)
-    draft, source = Draft(covers="all", statements=[soft, both]), [("Home working", body)]
-    assert [r.reason for r in check(draft, source).removed] == ["a possibility is told as certain"] * 2
+    body = "Our standard terms are 60 days from receipt of a valid invoice."
+    quotes = [Quote(passage=1, words=body)]
+    soft = Statement(text="All of our terms are 60 days.", quotes=quotes)
+    both = Statement(text="All of our terms in Ripon are 60 days.", quotes=quotes)
+    draft, source = Draft(covers="all", statements=[soft, both]), [("Payment", body)]
+    assert [r.reason for r in check(draft, source).removed] == ["wider than the quote"] * 2
     result = check(draft, source, only=HARD)
     assert [k.text for k in result.kept] == [soft.text]
     assert [r.reason for r in result.removed] == ["name not in the quote"]
+
+
+@pytest.mark.parametrize(
+    ("body", "text", "reason"),
+    [
+        ("Parking is not free.", "Parking is free.", "a 'not' in the quote is missing"),
+        ("The site is not closed on Sundays.", "The site is closed on Sundays.", "a 'not' in the quote is missing"),
+        ("Drivers must stop if wet.", "Drivers must stop.", "a condition in the quote is missing"),
+        ("Wear gloves unless dry.", "Wear gloves.", "a condition in the quote is missing"),
+        ("It was agreed on 1 March 1926.", "It was agreed on 1 March 2026.", "number not in the quote"),
+    ],
+)  # fmt: skip
+def test_what_the_second_review_found(body, text, reason):
+    draft = Draft(covers="all", statements=[Statement(text=text, quotes=[Quote(passage=1, words=body)])])
+    assert [r.reason for r in check(draft, [("Site rules", body)]).removed] == [reason]
+
+
+def test_short_years_and_a_condition_in_another_place_are_still_fine():
+    for body, text in (
+        ("It was agreed on 1/3/26.", "It was agreed on 1 March 2026."),
+        ("Drivers must stop if wet.", "When it is wet, drivers must stop."),
+    ):
+        draft = Draft(covers="all", statements=[Statement(text=text, quotes=[Quote(passage=1, words=body)])])
+        assert [r.reason for r in check(draft, [("Site rules", body)]).removed] == [], text

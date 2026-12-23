@@ -6,7 +6,9 @@ is set aside. The number of the batch is saved, so a program that was stopped ca
 """
 
 import json
+import math
 import time
+from collections import Counter
 from collections.abc import Callable
 from importlib.resources import files
 from pathlib import Path
@@ -47,9 +49,10 @@ def aside(claims: list[Claim]) -> int:
 
 
 def groups(claims: list[Claim]) -> list[list[int]]:
-    """Puts sentences of one answer together, as many as the limit of one question allows."""
+    """Puts sentences of one answer together, as many as the limit of one question allows. One that is too long on its
+    own is left out, so it has no mark in the end."""
     out: list[list[int]] = []
-    for n in range(len(claims)):
+    for n in (n for n, claim in enumerate(claims) if aside([claim]) <= MOST):
         if out and len(out[-1]) < TOGETHER and aside([claims[m] for m in (*out[-1], n)]) <= MOST:
             out[-1].append(n)
         else:
@@ -71,6 +74,8 @@ def send(
     client: anthropic.Anthropic, pool: ConnectionPool[Connection], answers: list[list[Claim]], dollars: float, save: Path
 ) -> str:  # fmt: skip
     """Sends every sentence of every answer. `save` keeps the number of the batch and what belongs to what."""
+    if not 0 < dollars < math.inf:
+        raise SystemExit("Give the most that may be spent, in dollars. Nothing was sent.")
     asked = [(a, group) for a, claims in enumerate(answers) for group in groups(claims)]
     chosen = [[answers[a][n] for n in group] for a, group in asked]
     if (total := sum(map(aside, chosen))) > dollars * 1_000_000:
@@ -125,8 +130,10 @@ def fetch(
                 given = Marks.model_validate_json(text).marks if message.stop_reason == "end_turn" else []
             except ValidationError:
                 given = []
+            # Two marks for one sentence are no mark
+            times = Counter(mark.sentence for mark in given)
             for mark in given:
-                if 1 <= mark.sentence <= len(group):
+                if 1 <= mark.sentence <= len(group) and times[mark.sentence] == 1:
                     marks[answer, group[mark.sentence - 1]] = mark
         # A request that failed, ran out of time or was stopped is not charged
         with pool.connection() as conn:

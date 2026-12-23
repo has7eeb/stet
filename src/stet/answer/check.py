@@ -118,7 +118,7 @@ def locate(body: str, quote: str) -> tuple[int, int] | None:
 def _part_of_date(quantity: Quantity, day: tuple[int, ...]) -> bool:
     """A date is compared as one, so its numbers are not looked up one by one."""
     value, size, units = quantity
-    return not size and not units and value.isdigit() and int(value) in {*day, 2000 + day[-1]}
+    return not size and not units and value.isdigit() and int(value) in {*day, day[-1] % 100}
 
 
 def _numbers_are_proven(text: str, quoted: str, source: str, titles: str) -> bool:
