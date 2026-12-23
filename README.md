@@ -17,7 +17,7 @@ Companies keep the same rule in many places: a policy, last year's copy of it, a
 
 ## How it works
 
-A question goes through two searches: by words (BM25) and by meaning (vectors). The results are merged, a second model puts the best 50 in order, and the best 8 go to a writing model. Its draft is then checked by code. When the writing model is off or over budget, the page shows the closest sentences instead.
+A question goes through two searches: by words (BM25) and by meaning (vectors). The results are merged, a second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code. When the writing model is off or over budget, the page shows the closest sentences instead.
 
 Everything is in one PostgreSQL database with row-level security. The search models are small, open and run on the server's processor.
 

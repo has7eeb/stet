@@ -34,7 +34,7 @@ JOIN stet.sources s ON s.id = d.source_id WHERE p.workspace_id = %s ORDER BY p.i
 """
 # The same rule that decides which version a person is shown
 REPLACED = """
-SELECT r.to_document, r.from_document FROM stet.replacements r JOIN stet.documents d ON d.id = r.to_document
+SELECT r.to_document, r.from_document, r.from_day FROM stet.replacements r JOIN stet.documents d ON d.id = r.to_document
 WHERE r.confirmed AND d.workspace_id = %s
 """
 
@@ -75,7 +75,7 @@ def build(
     vectors = embed([without_numbers(s) for s in statements])
     texts = defaultdict(list)
     for p in passages:
-        texts[p[2]].append(p[6])
+        texts[p[2]].append(f"{p[3]}\n{p[5]}\n{p[6]}")
     made = list(links([Text(p[0], p[1], p[3], p[6], p[2], p[8], p[9] is not None) for p in passages]))
     with conn.transaction():
         for table in ("facts", "links", "findings"):
@@ -91,14 +91,14 @@ def build(
         )
         columns = "workspace_id kind from_document to_document passage_id starts_at ends_at from_day"
         _copy(conn, "links", columns, [(workspace_id, *k) for k in made])
-        replaced = {(old, new) for old, new in conn.execute(REPLACED, (workspace_id,)).fetchall()}
+        replaced = {(old, new): day for old, new, day in conn.execute(REPLACED, (workspace_id,)).fetchall()}
         pairs = compare(statements, vectors, texts, replaced, judge)
         repeats = _repeats(statements, pairs, {frozenset((k.from_document, k.to_document)) for k in made})
         _copy(conn, "links", f"{columns} other_passage", [(workspace_id, *k) for k in repeats])
         _copy(
             conn,
             "findings",
-            "workspace_id label kind reason decided_by one_passage one_starts one_ends other_passage other_starts"
+            "workspace_id label kind reason decided_by from_day one_passage one_starts one_ends other_passage other_starts"
             " other_ends",
             [
                 (
@@ -107,6 +107,7 @@ def build(
                     statements[f.one].fact.kind,
                     f.reason,
                     f.decided_by,
+                    f.from_day,
                     *_place(statements[f.one]),
                     *_place(statements[f.other]),
                 )

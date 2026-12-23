@@ -96,8 +96,11 @@ SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.hea
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
        v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,
        r.from_day AS replaced_from, r.title AS replaced_by, b.from_day AS replaces_from, c.title AS replaced_claim,
+       -- The version that says it must be in use. When the old document says it, any version of the newer one will do.
        EXISTS (SELECT 1 FROM stet.replacements k JOIN stet.document_versions n ON n.document_id = k.from_document
+               JOIN stet.document_versions said ON said.id = k.said_by AND said.document_id IN (d.id, n.document_id)
                WHERE k.to_document = d.id AND k.confirmed AND k.from_day IS NULL
+                 AND (said.id = n.id OR said.document_id = d.id)
                  AND n.publisher_status IN ('current', 'out of date')) AS replaced_already
 FROM stet.passages p
 JOIN stet.document_versions v ON v.id = p.version_id
@@ -107,7 +110,7 @@ LEFT JOIN LATERAL (
   SELECT k.from_day, k.title FROM stet.replacements k WHERE k.to_document = d.id AND k.confirmed
   UNION ALL
   SELECT coalesce(n.valid_from, n.published_on), n.label FROM stet.document_versions n
-  WHERE n.document_id = d.id AND v.valid_to IS NULL AND n.publisher_status IS DISTINCT FROM 'draft'
+  WHERE n.document_id = d.id AND n.publisher_status IS DISTINCT FROM 'draft'
     AND coalesce(n.valid_from, n.published_on) > coalesce(v.valid_from, v.published_on)
   ORDER BY 1 NULLS LAST, 2 LIMIT 1
 ) r ON true
@@ -154,7 +157,7 @@ def check_model(conn: Connection, name: str) -> None:
 class Search:
     """Two searches, one merged list, then a slower and more careful sort of the best ones."""
 
-    def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 50) -> None:
+    def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 40) -> None:
         self._embedder, self._reranker, self._pool = embedder, reranker, pool
 
     def __call__(self, session: AbstractContextManager[Connection], question: str, keep: int = 8) -> Found:

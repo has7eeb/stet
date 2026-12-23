@@ -7,8 +7,10 @@ import numpy as np
 import psycopg
 import pytest
 
+from stet.answer.applies import disagreements
 from stet.db.session import user_session
 from stet.graph.build import build
+from stet.search.find import details
 
 PRIYA, MARCUS = 1, 2  # Marcus also reads the board papers, group 3
 
@@ -240,6 +242,111 @@ def test_two_versions_that_differ_are_stored_as_a_conflict_that_their_dates_deci
     build(world, "bids", embed)
     [finding] = seen(pool, PRIYA)["findings"]
     assert finding[0] == "real conflict"
+
+
+def a_copy_of_a_replaced_figure(world):
+    """The guide gives the figure of ABC 10. Only ABC 11 and ABC 10 together tell that the figure is an old one."""
+    order = "We deliver each order within {} days."
+    old = add(world, "old", 1, "ABC 10: Orders", order.format(9))
+    add(
+        world,
+        "new",
+        1,
+        "ABC 11: Orders",
+        order.format(7),
+        "It replaces ABC 10 from 1 January 2027.",
+        start="2025-01-01",
+    )
+    add(world, "copy", 1, "Notes for sellers", order.format(9), start="2025-01-01")
+    build(world, "bids", embed)
+    return old
+
+
+def labels(pool, on, user=PRIYA):
+    """How the guide and ABC 11 differ for a reader on a day."""
+    with user_session(pool, user_id=user, workspace_id=1) as conn:
+        ids = [
+            p
+            for (p,) in conn.execute(
+                "SELECT p.id FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id"
+                " JOIN stet.documents d ON d.id = v.document_id WHERE d.key IN ('new', 'copy')"
+            )
+        ]
+        return [p.label for p in disagreements(conn, details(conn, ids), on, date(2026, 12, 23))]
+
+
+def test_a_figure_that_will_be_replaced_later_is_not_an_old_copy_yet(world, pool):
+    a_copy_of_a_replaced_figure(world)
+    assert labels(pool, date(2026, 6, 1)) == ["not in force yet"]
+    assert labels(pool, date(2027, 6, 1)) == ["replaced"]
+
+
+@pytest.mark.parametrize(
+    "gone",
+    [
+        "UPDATE stet.documents SET access_group_id = 3 WHERE id = %s",
+        "DELETE FROM stet.documents WHERE id = %s",
+    ],
+)
+def test_nothing_is_kept_that_was_learned_from_a_document_that_a_person_can_no_longer_read(world, pool, gone):
+    old = a_copy_of_a_replaced_figure(world)
+    assert labels(pool, date(2027, 6, 1)) == ["replaced"]
+    world.execute(gone, (old,))
+    assert labels(pool, date(2027, 6, 1)) == []
+    # The next build works it out again from what this group can read
+    build(world, "bids", embed)
+    [label] = labels(pool, date(2027, 6, 1))
+    assert label != "replaced"
+
+
+def test_a_document_that_moves_takes_nothing_away_from_other_groups(world, pool):
+    visible(world)
+    add(world, "board-a", 3, "First board paper", PAY.format(20))
+    moved = add(world, "board-b", 3, "Second board paper", PAY.format(20))
+    build(world, "bids", embed)
+    before = seen(pool, PRIYA)
+    world.execute("DELETE FROM stet.documents WHERE id = %s", (moved,))
+    assert seen(pool, PRIYA) == before
+
+
+def test_a_passage_cannot_have_another_access_group_than_its_document(world):
+    """So the second proof of a link is as readable as the document that holds it."""
+    with pytest.raises(psycopg.errors.ForeignKeyViolation):
+        world.execute("UPDATE stet.passages SET access_group_id = 3 WHERE id = 1")
+
+
+def test_a_word_that_a_title_writes_in_small_letters_is_not_the_name_of_a_customer(world, pool):
+    add(world, "a", 1, "Notes for managers", PAY.format(60), "Managers sign.")
+    add(world, "b", 1, "Notes on paying", PAY.format(45))
+    build(world, "bids", embed)
+    [finding] = seen(pool, PRIYA)["findings"]
+    assert finding[0] == "real conflict"
+
+
+def test_a_copy_of_the_figure_in_the_plan_of_last_year_is_an_old_copy(world, pool):
+    """No plan says that it replaces the one of the year before. The titles do."""
+    goal = "We reach net zero for all our sites by {}."
+    add(world, "copy", 1, "Notes for bids", goal.format(2045))
+    add(world, "new", 1, "Carbon plan 2026", goal.format(2040))
+    add(world, "old", 1, "Carbon plan 2025", goal.format(2045))
+    build(world, "bids", embed)
+    found = {frozenset((a, b)): label for label, _, _, a, b in seen(pool, PRIYA)["findings"]}
+    assert found[frozenset((goal.format(2045), goal.format(2040)))] == "replaced"
+    rows = world.execute(
+        "SELECT f.label FROM stet.findings f JOIN stet.passages a ON a.id = f.one_passage JOIN stet.passages b"
+        " ON b.id = f.other_passage JOIN stet.document_versions v ON v.id = a.version_id JOIN stet.document_versions w"
+        " ON w.id = b.version_id JOIN stet.documents d ON d.id = v.document_id JOIN stet.documents e ON e.id = w.document_id"
+        " WHERE 'copy' IN (d.key, e.key) AND 'new' IN (d.key, e.key)"
+    ).fetchall()
+    assert rows == [("replaced",)]
+
+
+def test_a_sentence_that_says_from_which_day_it_counts_is_no_conflict_before_that_day(world, pool):
+    add(world, "new", 1, "Notes on the law", "From 1 January 2027 we pay each supplier within 30 days.")
+    add(world, "copy", 1, "Notes on paying", "We pay each supplier within 60 days.")
+    build(world, "bids", embed)
+    assert labels(pool, date(2026, 12, 23)) == ["not in force yet"]
+    assert labels(pool, date(2027, 6, 1)) == ["real conflict"]
 
 
 class Scripted:

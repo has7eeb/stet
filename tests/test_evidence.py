@@ -110,7 +110,7 @@ def test_the_day_comes_from_the_request_then_the_question_then_today(ask, ladder
 def test_every_source_says_why_it_applies_or_not(ask, ladder):
     reasons = {s.version: (s.status, s.reason) for s in ask("ladder limit").sources if s.document == "rule"}
     assert reasons == {
-        "v1": ("replaced", "This ended on 30 June 2025, so it does not apply today."),
+        "v1": ("replaced", "This ended on 30 June 2025 and was replaced by v2, so it does not apply today."),
         "v2": ("current", "This applies from 1 July 2025."),
     }
 
@@ -180,7 +180,9 @@ def test_a_known_disagreement_is_shown_with_both_sentences(ask, owner, label, st
     finding(owner, OLD, NEW, label)
     [shown] = ask("ladder limit").disagreements
     answer = ask("ladder limit", Model(("The ladder limit is 9 metres.", 1, OLD)))
-    assert (shown.state, shown.reason) == (state, "Rules say so.")
+    # These two documents have no dates
+    undated = "They give different figures, and one of the two does not say when it applies."
+    assert (shown.state, shown.reason) == (state, undated if state == "conflicting" else "Rules say so.")
     texts = {answer.sources[q.source].text[q.start : q.end] for q in (shown.one, shown.other)}
     assert texts == {OLD, NEW}
 
@@ -197,6 +199,24 @@ def test_the_words_of_a_model_about_a_finding_are_never_shown(ask, owner):
     model = Model(covers="none")
     answer = ask("ladder limit", model)
     assert answer.disagreements and "0800" not in answer.model_dump_json() + json.dumps(model.prompts)
+
+
+@pytest.mark.parametrize(("group", "label", "known"), [("everyone", "real conflict", 1), ("board", "real conflict", 0), ("everyone", "different scope", 0)])  # fmt: skip
+def test_a_conflict_with_a_passage_that_the_search_left_out_is_shown_too(ask, owner, group, label, known):
+    """Both rules apply today, but the other one is not among the passages for this question."""
+    rules = {f"r{n}": f"ladder ladder ladder rule {n}." for n in range(9)}
+    put(owner, rules | {"far": ("Steel plan height is 4 metres.", group)})
+    first = ask("ladder").sources
+    here = first[0].text
+    finding(owner, here, "Steel plan height is 4 metres.", label)
+    answer = ask("ladder", Model((here, 1, here)))
+    assert (answer.state, len(answer.disagreements)) == ("answered", known)
+    assert len(answer.sources) == len(first) + known
+    for d in answer.disagreements:
+        assert {answer.sources[q.source].text for q in (d.one, d.other)} == {
+            here,
+            "Steel plan height is 4 metres.",
+        }
 
 
 def test_a_disagreement_about_a_sentence_that_is_not_shown_is_left_out(ask, owner):

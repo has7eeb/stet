@@ -24,7 +24,7 @@ from pydantic import BaseModel
 
 from stet.agent.investigate import Ended, investigate, needs_more
 from stet.agent.tools import Done, Tools
-from stet.answer.applies import DOES_NOT_APPLY, question_date
+from stet.answer.applies import DOES_NOT_APPLY, conflicts, question_date
 from stet.answer.check import Kept, check
 from stet.answer.draft import Draft
 from stet.answer.evidence import (
@@ -44,7 +44,7 @@ from stet.answer.sentences import before, in_context, sentences
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
-from stet.search.find import PassageScorer, Search, details
+from stet.search.find import Hit, PassageScorer, Search, details
 
 log = logging.getLogger(__name__)
 INSTRUCTIONS = files("stet.answer").joinpath("instructions.txt").read_text("utf-8")
@@ -219,6 +219,8 @@ class Ask:
                 still = details(conn, evidence.passages)
                 same = look(conn, still, asked.on, today) == evidence
                 answer.trail = tools.trail(conn)
+                if same:
+                    _add_conflicts(conn, asked, still, answer)
             if not same:
                 # Then nothing is shown of the old answer or its steps
                 evidence = gather(asked.session, still, asked.on, today)
@@ -442,6 +444,23 @@ def _known(answer: Answer, evidence: Evidence) -> list[Disagreement]:
         for d in evidence.disagreements
         if any(_overlap(q, side) for q in shown for side in (d.one, d.other))
     ]
+
+
+def _add_conflicts(conn: Connection, asked: Asked, hits: list[Hit], answer: Answer) -> None:
+    """A sentence that the reader sees can be contradicted by a passage that the search did not find."""
+    known = [h.passage_id for h in hits]
+    others = details(conn, conflicts(conn, [known[q.source] for q in _shown(answer)], known))
+    for other in others:
+        wider = look(conn, [*hits, other], asked.on, asked.today)
+        found = [
+            d
+            for d in _known(answer, wider)
+            if d.state == "conflicting" and len(hits) in (d.one.source, d.other.source)
+        ]
+        if found:
+            hits.append(other)
+            answer.sources = wider.sources
+            answer.disagreements = found + answer.disagreements
 
 
 def _overlap(a: Quote, b: Quote) -> bool:

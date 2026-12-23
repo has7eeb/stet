@@ -1,11 +1,11 @@
 {
- "measured_at": "2026-12-23T08:24+00:00",
- "commit": "fbe0c23",
+ "measured_at": "2026-12-23T13:14+00:00",
+ "commit": "950043c",
  "links": {
   "refers to": 414,
   "applies to": 4,
   "replaces": 32,
-  "repeats": 362
+  "repeats": 349
  },
  "listed_by_hand": {
   "plain": 34,

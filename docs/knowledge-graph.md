@@ -14,13 +14,15 @@ uv run python -m stet.graph.build bids hr
 
 It takes 10 to 30 seconds for 9,511 passages. The first run takes about three minutes, because each statement needs a vector. The rules are plain code. No paid model is used.
 
-Every row names the sentence that proves it. When a document is deleted or loaded again, its rows go with it.
+Every row names the sentence that proves it. When a document is deleted or loaded again, its rows go with it. **Build the graph again after each load.** Until then the warnings of that access group are missing (see below).
 
 ## Who sees a row
 
 The database decides, with the same access rule as for passages. A link or a finding is about two documents, so a person must be able to read both.
 
 That is not enough on its own. A hidden document could still change what a person sees, for example by being the nearest match of a sentence and pushing another match out. So a row that needs the access groups X and Y is worked out from the documents of X and Y only. Whoever sees the row may read all of them. A test builds the graph with and without a hidden group and checks that everybody else sees exactly the same rows.
+
+The same holds later. A finding rests on all documents of its groups, not only on the two that it shows: which figure is an old one can come from a third. So when a document moves to another group or is deleted, the database removes every finding of the group that it leaves. The next build makes them again without it.
 
 ## Facts
 
@@ -39,6 +41,8 @@ A duty is an order or a ban ("must", "must not"). "May" is kept as something all
 
 Anyone can write "this replaces the policy" in a chat message. So a replacement changes dates only when it is **confirmed**: it is said by one of the two documents, outside a draft, and the source of the newer document is at least as strong as the source of the older one. Any other claim is shown as a claim. The rule is in one place, the view `stet.replacements`.
 
+When a document gives two different days for the same replacement, the later one counts. Only then is it sure that the old document no longer applies.
+
 A page from an outside publisher is never linked to a paper of the organisation. It cannot know that paper, and ordinary words such as "a statement of health and safety policy" only look like its title.
 
 ## Findings
@@ -54,16 +58,20 @@ Then the rules give one of six labels:
 
 | Label | Meaning | Shown as a warning |
 |---|---|---|
-| same meaning | Both give the same figure | no |
+| same meaning | Both give the same one figure, or the same words | no |
 | replaced | One no longer applies, or it repeats a figure that was replaced | yes |
-| not in force yet | One is a draft or has not started | yes |
+| not in force yet | One is a draft, has not started, or says that it counts from a later day | yes |
 | different scope | Each is about its own customer, period or case | yes |
 | real conflict | Both apply and they differ | yes, first |
 | unclear | The rules cannot tell | no |
 
+A plan with a later year in its title ("Plan 2026") comes after the one with an earlier year, also when it does not say so.
+
 Dates are not stored in the label. They are looked at when a finding is read, so a question about last year gets the label of last year.
 
 "Unclear" stays in the database for a judge: anything that gets two statements and gives back a label with a reason (`Judge` in [`compare.py`](../src/stet/graph/compare.py)). It is asked only about "unclear" and "real conflict". There is no judge yet, only a scripted one in the tests.
+
+A free local model was tried as the judge (`nli-large`, the one that checks answers). It got one sentence with the figure of the other, and was asked whether it follows. Of 1,962 open pairs, 1,698 are two texts of one outside publisher and stay open anyway. Of the rest, those with one clear figure on each side could be asked. It called 15 pairs with different figures the same question, and by hand 4 of them are. When it had to be sure in both directions it called 1, which was wrong. So it is not used.
 
 ## How good it is
 
@@ -74,19 +82,26 @@ Measured on 23 December 2026. "By hand" means that the builder read the sentence
 | Links found | 55 links listed by hand before the rules were changed | 44 of 55. Of the 34 that name the document plainly, 32 |
 | Links that are right | Random 60, by hand | 57 of 60. The causes of the 3 were then fixed |
 | Facts that are right | Random 120, 20 of each kind, by hand | 115 of 120 |
-| Planted pairs found | 28 pairs made from the answer key of the example company | 24 of 28 (86%), and 20 of 28 (71%) as a warning |
-| Warnings between planted sentences that have the right label | The same key | 18 of 23 (78%) |
+| Planted pairs found | 28 pairs made from the answer key of the example company | 24 of 28 (86%), and 19 of 28 (68%) as a warning |
+| Warnings between planted sentences that have the right label | The same key | 20 of 22 (91%) |
 | Warnings "replaced" that are right | All 38 that were in no earlier sample, by hand | 29 of 38 (76%) |
 | Warnings "different scope" that are right | Random 40 that were in no earlier sample, by hand | 38 of 40 (95%) |
-| Warnings "real conflict" that are right | All 4 there are today, by hand | 3 of 4 |
+| Warnings "real conflict" that are right | All 4 there are today, by hand | 2 of 4 |
+| Warnings "not in force yet" that are right | All 5 there are today, by hand | 4 of 5 |
 
-The targets were 80% of the warnings right and 70% of the planted ones found. The second is met. The first is met only when the easy label "different scope" is counted too. For "replaced" and "real conflict" alone it is **missed by a few points**.
+The samples for "replaced" and "different scope" were read before the last changes. The number of warnings of each kind then stayed nearly the same: the last change touched eight pairs.
+
+The targets were 80% of the warnings right and 70% of the planted ones found.
+
+- **Planted ones:** 86% are found, but only 68% are shown as a warning. One more would be needed, so counted that way the target is **missed**. Before the last changes it was 71%. The one that was lost had the wrong label: both sentences give the same new figure, and the warning said that they were about different customers.
+- **Warnings that are right:** 91% between planted sentences. In all documents the target is met only when the easy label "different scope" is counted too. "Replaced" (76%) and "real conflict" (2 of 4) alone **miss it**.
 
 The files are [phase-3-links.json](results/phase-3-links.json) and [phase-3-findings.json](results/phase-3-findings.json).
 
 ## Known limits
 
 - **What the rules cannot see.** "The approval limit is £500,000 now" and "A Bid Manager can approve a bid up to £250,000" share one word. The rules say "unclear". This needs a judge that understands both sentences.
+- **Who has to do it.** "Managers must give 12 weeks' notice" and "Employees must give 21 days' notice" are called a conflict. The rules do not see that the two are about different people.
 - **What the wrong warnings have in common.** Most are pairs of old and new government notes where both sentences tell a piece of history, or where the figure is only part of the sentence. The label "replaced" is true for the notes and says nothing useful about the sentences.
 - **"Different scope" is frequent.** There are about 1,150 of them, mostly two tender notices with their own closing dates. They are right and rarely interesting, so a page should show them quietly.
 - **Links by meaning only.** A message that describes a document without its title gives no link. 1 of 7 such links is found.

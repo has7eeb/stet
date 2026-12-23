@@ -170,7 +170,10 @@ def test_a_claim_from_a_hidden_document_is_not_seen_either(pool, versions):
 def test_the_reason_is_made_from_dates_and_links(pool, versions):
     with user_session(pool, user_id=2, workspace_id=1) as conn:
         old, new, gone = (details(conn, [n])[0] for n in (1, 5, 3))
-    assert why(old, TODAY, TODAY) == "This ended on 31 December 2024, so it does not apply today."
+    assert (
+        why(old, TODAY, TODAY)
+        == "This ended on 31 December 2024 and was replaced by v2, so it does not apply today."
+    )
     assert why(new, TODAY, TODAY) == "This applies from 1 January 2025 to 31 December 2026."
     assert (
         why(new, date(2024, 5, 1), TODAY)
@@ -368,3 +371,44 @@ def test_what_the_rules_could_not_decide_is_no_warning(pool, versions, other):
     )
     with user_session(pool, user_id=2, workspace_id=1) as conn:
         assert disagreements(conn, details(conn, [1, other]), TODAY, TODAY) == []
+
+
+def test_a_later_version_ends_the_one_before_it_also_when_that_one_gives_a_later_end(pool, versions):
+    one, two = new_document(
+        versions,
+        10,
+        ("v1", "2025-01-01", "2026-12-31", None, None),
+        ("v2", "2026-07-01", None, None, None),
+    )
+    for found in (one, two):
+        assert shown(pool, [found], date(2026, 8, 1)) == [
+            ("Title 10", "v2", "current"), ("Title 10", "v1", "replaced"),
+        ][: 1 if found == two else 2]  # fmt: skip
+        assert shown(pool, [found], date(2026, 6, 1))[0] == ("Title 10", "v1", "current")
+
+
+def test_an_old_version_of_the_newer_document_does_not_show_that_the_change_has_happened(pool, versions):
+    """Only the version that starts in 2027 says "This replaces title 10"."""
+    [old] = new_document(versions, 10, ("v", None, None, None, "current"))
+    _, new = new_document(
+        versions,
+        11,
+        ("v1", None, None, None, "out of date"),
+        ("v2", "2027-01-01", None, None, None),
+    )
+    replaces(versions, 11, 10, new)
+    assert shown(pool, [old], TODAY) == [("Title 10", "v", "current")]
+    assert shown(pool, [old], date(2027, 2, 1))[0] == ("Title 11", "v2", "current")
+
+
+def test_the_reason_does_not_say_replaced_before_the_day_of_the_replacement(pool, versions):
+    [old] = new_document(versions, 10, ("v", "2020-01-01", "2025-12-31", None, None))
+    [new] = new_document(versions, 11, ("v", "2027-01-01", None, None, None))
+    replaces(versions, 11, 10, new, "2027-01-01")
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [old])
+    assert (
+        why(hit, date(2026, 6, 1), TODAY)
+        == "This ended on 31 December 2025, so it does not apply on 1 June 2026."
+    )
+    assert "was replaced by Title 11" in why(hit, date(2027, 6, 1), TODAY)
