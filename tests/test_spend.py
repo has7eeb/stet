@@ -10,7 +10,7 @@ from stet.answer.draft import Draft
 from stet.answer.gateway import Bounds, Reply, most
 from stet.db.migrate import migrate
 from stet.evaluate import spend
-from stet.evaluate.spend import DAY, KEPT, NORMAL, WHOLE, DryRun, Purse, higher_day, paid, room
+from stet.evaluate.spend import DAY, KEPT, WHOLE, DryRun, Purse, higher_day, paid, room
 
 NAME = "claude-haiku-5-5"
 ONE = most(NAME, "i", "p", Draft, 100)
@@ -77,6 +77,14 @@ def other(owner_url):
             conn.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
 
 
+@pytest.fixture(autouse=True)
+def end_of_program():
+    """A real program ends here, and its lock ends with it."""
+    yield
+    while spend._locks:
+        spend._locks.pop().close()
+
+
 def call(url, micros, ago="0 days", cost=None):
     with psycopg.connect(url) as conn:
         [q] = conn.execute("SELECT stet.start_question('measurement')").fetchone()
@@ -114,14 +122,38 @@ def test_the_money_for_the_sealed_questions_is_kept_until_they_are_asked(owner_u
 
 def test_the_higher_limit_of_a_day_ends_with_the_program(monkeypatch, owner_url, owner):
     def day():
-        return owner.execute("SELECT day_micros FROM stet.limits").fetchone()[0]
+        row = (
+            "SELECT day_micros, raised_day_micros, raised_until > now() + interval '1 hour' FROM stet.limits"
+        )
+        return owner.execute(row).fetchone()
 
-    at_the_end = []
-    monkeypatch.setattr(spend, "register", lambda function, *args: at_the_end.append((function, args)))
-    # A program that was killed left the higher limit behind
-    owner.execute("UPDATE stet.limits SET day_micros = %s", (DAY,))
+    before, at_the_end = day(), []
+    monkeypatch.setattr(spend, "register", at_the_end.append)
     higher_day(owner_url)
-    assert day() == DAY == 1_000_000
-    [(function, args)] = at_the_end
-    function(*args)
-    assert day() == NORMAL == 300_000
+    assert day() == (before[0], 1_000_000, True)
+    [end] = at_the_end
+    end()
+    assert day() == before == (before[0], None, None)
+
+
+def test_the_limit_of_a_day_is_never_raised_on_a_server_far_away():
+    class Far:
+        info = SimpleNamespace(host="db.example.com")
+
+    with pytest.raises(SystemExit, match="local database"):
+        spend.only_local(Far())
+
+
+def test_two_paid_measurements_never_run_at_once(monkeypatch, owner_url):
+    login = SimpleNamespace(anthropic_key=SecretStr("pretend"), owner_url=SecretStr(owner_url))
+    monkeypatch.setattr(spend, "settings", lambda: login)
+    with psycopg.connect(make_conninfo(owner_url, dbname="postgres")) as other:
+        other.execute("SELECT pg_advisory_lock(hashtext('stet-paid-measurement'))")
+        with pytest.raises(SystemExit, match="Another paid measurement"):
+            paid(None, 0.01)
+
+
+def test_nothing_is_paid_after_a_call_that_cost_more_than_was_set_aside(owner_url, other):
+    call(other, 1_000, cost=1_001)
+    with pytest.raises(SystemExit, match="cost more than"):
+        room(owner_url)

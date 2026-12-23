@@ -4,12 +4,16 @@ import json
 import sys
 from functools import partial
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
+from pydantic import SecretStr
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import judge_answers as script
 from stet.answer.second import Claim
+from stet.evaluate import judge
+from stet.evaluate.answers import Row
 from stet.evaluate.judge import aside, fetch
 from test_judge import Service, clean, said  # noqa: F401
 
@@ -23,6 +27,17 @@ def folder(tmp_path, monkeypatch):
     monkeypatch.setattr(script, "FOLDER", tmp_path)
     monkeypatch.setattr(script, "fetch", partial(fetch, sleep=lambda _: None))
     return tmp_path
+
+
+def answers(folder, **more) -> Path:
+    """A file as scripts/measure_answers.py writes it."""
+    rows = [
+        Row.model_construct(id="A", path=path, claims=[claim(1)]).model_dump(mode="json", warnings=False)
+        for path in ("simple", "investigator")
+    ]
+    file = folder / "answers.json"
+    file.write_text(json.dumps({"answers": rows, **more}), "utf-8")
+    return file
 
 
 def run(service, pool, owner, claims, dollars=1.0, marks=None):
@@ -84,7 +99,71 @@ def test_a_sentence_without_a_usable_mark_is_counted_apart_and_not_asked_again(c
 
 
 def test_the_file_of_answers_gives_the_sentences_of_each_path(tmp_path):
-    file = tmp_path / "answers.json"
-    rows = [{"path": p, "claims": [claim(1)._asdict()]} for p in ("simple", "investigator")]
-    file.write_text(json.dumps({"answers": rows}), "utf-8")
+    file = answers(tmp_path)
     assert script.sentences(file) == {"simple": [claim(1)], "investigator": [claim(1)]}
+
+
+@pytest.fixture
+def paid(clean, folder, owner_url, app_url, monkeypatch):  # noqa: F811
+    login = SimpleNamespace(owner_url=SecretStr(owner_url), app_url=SecretStr(app_url))
+    monkeypatch.setattr(script, "settings", lambda: login)
+    monkeypatch.setattr(script, "destination", lambda args: (Path(args[1]), "abc1234") if args else None)
+
+    def use(service, allowed=True):
+        monkeypatch.setattr(script, "with_key", lambda: service)
+        no = lambda *_: pytest.fail("new money was asked for")  # noqa: E731
+        monkeypatch.setattr(script, "service", (lambda *_: service) if allowed else no)
+        return service
+
+    return use
+
+
+def test_the_whole_program_pays_marks_and_saves_a_report(paid, folder):
+    paid(Service(said("partly")))
+    script.main([str(answers(folder)), "--spend", "0.1", "--save", str(folder / "marks-out.json")])
+    out = json.loads((folder / "marks-out.json").read_text("utf-8"))
+    assert out["paths"]["simple"]["fully supported"] == "0 of 1"
+    assert out["each sentence"]["investigator"][0]["support"] == "partly"
+
+
+def test_marks_that_are_paid_for_are_fetched_without_new_money(paid, folder, pool, clean):  # noqa: F811
+    """Found by review: when the last money was set aside for a batch, its marks could not be fetched any more."""
+
+    class Stops(Service):
+        def retrieve(self, batch):
+            raise KeyboardInterrupt
+
+    first = Stops(said("full"))
+    with pytest.raises(KeyboardInterrupt):
+        run(first, pool, clean, [claim(1)])
+    second = paid(Service(said("full")), allowed=False)
+    second.sent = first.sent
+    script.main([str(answers(folder)), "--save", str(folder / "marks-out.json")])
+    assert "full" in (folder / "marks-out.json").read_text("utf-8")
+
+
+def test_a_batch_is_not_sent_again_when_nobody_knows_whether_it_was_sent(clean, pool, folder):  # noqa: F811
+    class Breaks(Service):
+        def create(self, requests):
+            raise ConnectionError
+
+    with pytest.raises(ConnectionError):
+        run(Breaks(), pool, clean, [claim(1)])
+    with pytest.raises(SystemExit, match="may have been sent"):
+        run(Service(said("full")), pool, clean, [claim(1)])
+
+
+def test_a_batch_belongs_to_the_database_that_set_the_money_aside(clean, folder):  # noqa: F811
+    assert clean.info.dbname in script.batch_of(clean).name
+
+
+def test_answers_of_a_run_that_did_not_end_are_not_marked(folder):
+    file = answers(folder, **{"stopped early": "The model could not be used."})
+    with pytest.raises(SystemExit, match="did not end"):
+        script.sentences(file)
+
+
+def test_the_request_asks_for_the_normal_price(clean, pool, tmp_path):  # noqa: F811
+    service = Service()
+    judge.send(service, pool, [[claim(1)]], 1.0, tmp_path / "batch.json")
+    assert service.sent[0]["params"]["inference_geo"] == "global"

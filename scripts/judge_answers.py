@@ -19,16 +19,18 @@ import anthropic
 import psycopg
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
+from pydantic import TypeAdapter
 
 from stet.answer.second import Claim
 from stet.evaluate.judge import INSTRUCTIONS, MODEL, aside, fetch, groups, send
 from stet.evaluate.local import limits, without_daily_limit
 from stet.evaluate.results import ROOT, destination, write
-from stet.evaluate.spend import MICROS, service
+from stet.evaluate.spend import MICROS, service, with_key
 from stet.settings import settings
 
 FOLDER = ROOT / "cache/judged"
 SUPPORT = ("full", "partly", "none")
+CLAIMS = TypeAdapter(list[Claim])
 
 
 def name(claim: Claim) -> str:
@@ -42,21 +44,28 @@ def saved() -> dict[str, dict]:
 
 
 def sentences(file: Path) -> dict[str, list[Claim]]:
-    out: dict[str, list[Claim]] = {}
-    for row in json.loads(file.read_text("utf-8"))["answers"]:
-        out.setdefault(row["path"], []).extend(
-            Claim(c["sentence"], tuple((title, text) for title, text in c["sources"])) for c in row["claims"]
-        )
+    held, out = json.loads(file.read_text("utf-8")), {}
+    if why := held.get("stopped early"):
+        raise SystemExit(f"The run in {file.name} did not end: {why} Marks for a part of it would mislead.")
+    for row in held["answers"]:
+        out.setdefault(row["path"], []).extend(CLAIMS.validate_python(row["claims"]))
     return out
+
+
+def batch_of(owner: Connection) -> Path:
+    """Where the batch is kept that was sent and not fetched yet. The numbers of its calls belong to one database."""
+    return FOLDER / f"batch-{owner.info.dbname}.json"
 
 
 def cost(claims: list[Claim]) -> int:
     return sum(aside([claims[n] for n in group]) for group in groups(claims))
 
 
-def collect(client: anthropic.Anthropic, pool: ConnectionPool[Connection], marks: dict[str, dict]) -> int:
+def collect(
+    client: anthropic.Anthropic, pool: ConnectionPool[Connection], batch: Path, marks: dict[str, dict]
+) -> int:
     """Waits for the batch that was sent, and keeps its marks. A sentence without a usable mark is kept as that."""
-    batch, sent = FOLDER / "batch.json", FOLDER / "batch-sentences.json"
+    sent = batch.with_suffix(".sentences")
     given, spent = fetch(client, pool, batch)
     for n, key in enumerate(json.loads(sent.read_text("utf-8"))):
         mark = given.get((0, n))
@@ -73,9 +82,9 @@ def mark(
 ) -> tuple[dict[str, dict], str]:  # fmt: skip
     """The marks, and why it stopped before the end, if it did."""
     FOLDER.mkdir(parents=True, exist_ok=True)
-    left = int(dollars * MICROS)
-    if (FOLDER / "batch.json").exists():
-        left -= collect(client, pool, marks)
+    left, batch = int(dollars * MICROS), batch_of(owner)
+    if batch.exists():
+        left -= collect(client, pool, batch, marks)
     while todo := [c for c in dict.fromkeys(claims) if name(c) not in marks]:
         room = limits(owner)[1]
         fit = len(todo)
@@ -84,9 +93,9 @@ def mark(
         if not fit:
             return marks, f"There is no room for more {'today' if room < left else 'in the amount'}."
         names = json.dumps([name(c) for c in todo[:fit]])
-        (FOLDER / "batch-sentences.json").write_text(names, "utf-8")
-        send(client, pool, [todo[:fit]], left / MICROS, FOLDER / "batch.json")
-        left -= collect(client, pool, marks)
+        batch.with_suffix(".sentences").write_text(names, "utf-8")
+        send(client, pool, [todo[:fit]], left / MICROS, batch)
+        left -= collect(client, pool, batch, marks)
     return marks, ""
 
 
@@ -121,19 +130,24 @@ def main(argv: list[str] | None = None) -> None:
         most = {"sentences to mark": len(todo), "requests": len(groups(todo)), "highest cost in dollars": round(cost(todo) / MICROS, 4)}  # fmt: skip
         print(json.dumps({"nothing was sent": True} | most, indent=1))
         return
-    client = service(args.spend, args.sealed)
     to = destination(("--save", args.save) if args.save else ())
     if not ((owner_url := settings().owner_url) and (app_url := settings().app_url)):
         raise SystemExit("Set STET_OWNER_URL and STET_APP_URL first. See .env.example.")
+    why = ""
     with (
         psycopg.connect(owner_url.get_secret_value(), autocommit=True) as owner,
         ConnectionPool[Connection](app_url.get_secret_value(), min_size=0, max_size=2, open=True) as pool,
-        without_daily_limit(owner),
     ):
-        marks, why = mark(client, pool, owner, todo, args.spend or 0, marks)
+        # Marks that are paid for already need no new money
+        if batch_of(owner).exists():
+            collect(with_key(), pool, batch_of(owner), marks)
+        if any(name(c) not in marks for c in todo):
+            client = service(args.spend, args.sealed)
+            with without_daily_limit(owner):
+                marks, why = mark(client, pool, owner, todo, args.spend or 0, marks)
     each = {path: [{"sentence": c.sentence, **marks.get(name(c), {})} for c in claims] for path, claims in of.items()}  # fmt: skip
     found = {"judge": MODEL, "paths": report(of, marks)} | ({"stopped early": why} if why else {})
-    write(to, found | {"each sentence": each})
+    write(found | {"each sentence": each}, to)
 
 
 if __name__ == "__main__":

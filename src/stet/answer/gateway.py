@@ -110,6 +110,8 @@ class Claude:
                 max_tokens=bounds.tokens,
                 system=instructions,
                 messages=[{"role": "user", "content": prompt}],
+                # The prices above are for this one. The default of a workspace can cost a tenth more.
+                inference_geo="global",
                 output_config={
                     "effort": "low",
                     "format": {"type": "json_schema", "schema": sent_schema(shape)},
@@ -140,7 +142,8 @@ class Claude:
             log.warning("model reply not usable: %s, request %s", message.stop_reason, message._request_id)
         micros = settle(tokens_in, usage.output_tokens, cost(self.name, tokens_in, usage.output_tokens))
         if micros > aside:
-            # Then the sum above is wrong, and the next call could pass a limit. Nothing is spent until a person looks.
+            # Then the sum above is wrong, and the next call could pass a limit. Nothing is spent until a person looks. The
+            # database refuses every other server and program as well.
             self._stopped = True
             log.error("a call cost %s, more than was set aside (%s). No more calls are made.", micros, aside)
         return Reply(draft, None if draft else "unusable", micros)

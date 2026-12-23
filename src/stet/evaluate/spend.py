@@ -17,8 +17,11 @@ MICROS = 1_000_000
 WHOLE = 3_750_000
 # The part of it that only the sealed questions and their marks may use
 KEPT = 1_400_000
-# The owner allowed a higher limit of a day for the evaluation only. The normal one comes back when a program ends.
-DAY, NORMAL = 1_000_000, 300_000
+# The owner allowed a higher limit of a day for the evaluation only. The normal one counts again when a program ends, and
+# after three hours in any case.
+DAY = 1_000_000
+# Held open until the program ends, because the lock ends with its connection
+_locks: list[Connection] = []
 
 
 class Purse:
@@ -77,6 +80,8 @@ def room(owner_url: str, sealed: bool = False) -> int:
         with psycopg.connect(make_conninfo(owner_url, dbname=name)) as conn:
             if conn.execute("SELECT to_regclass('stet.calls')").fetchone() == (None,):
                 continue
+            if conn.execute("SELECT 1 FROM stet.calls WHERE cost > reserved LIMIT 1").fetchone():
+                raise SystemExit(f"A call in {name} cost more than was set aside for it. Find out why first.")
             row = conn.execute(
                 "SELECT coalesce(sum(spent), 0), coalesce(sum(spent) FILTER (WHERE at >= date_trunc('day', now(), 'UTC')), 0)"
                 " FROM (SELECT coalesce(cost, reserved) AS spent, reserved_at AS at FROM stet.calls) c"
@@ -86,30 +91,54 @@ def room(owner_url: str, sealed: bool = False) -> int:
     return min(WHOLE - (0 if sealed else KEPT) - ever, DAY - today)
 
 
-def higher_day(owner_url: str) -> None:
-    def limit(micros: int) -> None:
-        with psycopg.connect(owner_url) as conn:
-            conn.execute("UPDATE stet.limits SET day_micros = %s", (micros,))
+def only_local(conn: Connection) -> None:
+    if conn.info.host not in ("localhost", "127.0.0.1"):
+        raise SystemExit("This changes the limits while it works, so it only runs on a local database.")
 
-    # Always the normal one and not the one that was there: a program that was killed can have left the higher one
-    register(limit, NORMAL)
+
+def higher_day(owner_url: str) -> None:
+    def limit(micros: int | None = None) -> None:
+        with psycopg.connect(owner_url) as conn:
+            only_local(conn)
+            conn.execute(
+                "UPDATE stet.limits SET raised_day_micros = %s,"
+                " raised_until = CASE WHEN %s::bigint IS NOT NULL THEN now() + interval '3 hours' END",
+                (micros, micros),
+            )
+
     limit(DAY)
+    register(limit)
+
+
+def alone(owner_url: str) -> None:
+    """Two programs could both see the same money as free, also when each works in a database of its own."""
+    conn = psycopg.connect(make_conninfo(owner_url, dbname="postgres"), autocommit=True)
+    if conn.execute("SELECT pg_try_advisory_lock(hashtext('stet-paid-measurement'))").fetchone() != (True,):
+        conn.close()
+        raise SystemExit("Another paid measurement is running. Wait until it ends.")
+    _locks.append(conn)
+
+
+def with_key() -> anthropic.Anthropic:
+    key = settings().anthropic_key
+    if not (key and key.get_secret_value()):
+        raise SystemExit("There is no key for the paid model, so nothing was started.")
+    # Both values are given, so the client never looks for another sign-in on this computer
+    return anthropic.Anthropic(api_key=key.get_secret_value(), auth_token=None)
 
 
 def service(dollars: float | None, sealed: bool = False) -> anthropic.Anthropic:
     """Refuses to start without both the key and an amount, so nothing is spent by accident."""
-    key = settings().anthropic_key
     if not (dollars and dollars > 0):
         raise SystemExit("This costs money. Give the most it may spend in dollars, for example --spend 0.20.")
-    if not (key and key.get_secret_value()):
-        raise SystemExit("There is no key for the paid model, so nothing was started.")
+    client = with_key()
     if not (owner_url := settings().owner_url):
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
+    alone(owner_url.get_secret_value())
     if dollars * MICROS > (left := room(owner_url.get_secret_value(), sealed)):
         raise SystemExit(f"Give at most ${max(left, 0) // 10_000 / 100:.2f}. The limit of today or of the evaluation ends there.")  # fmt: skip
     higher_day(owner_url.get_secret_value())
-    # Both values are given, so the client never looks for another sign-in on this computer
-    return anthropic.Anthropic(api_key=key.get_secret_value(), auth_token=None)
+    return client
 
 
 def paid(pool: ConnectionPool[Connection], dollars: float | None, sealed: bool = False) -> Purse:
