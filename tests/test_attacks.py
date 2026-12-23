@@ -390,6 +390,37 @@ def test_the_reader_sees_the_sentence_that_won_the_local_checker_over(ask, owner
     assert [q.lead for line in answer.lines for q in line.quotes] == [claim]
 
 
+def test_a_false_limit_can_only_show_itself_beside_a_quote_of_its_own_document(ask, owner):
+    """A document cannot push a sentence about another document out, or put words beside it."""
+    false = "However, this ladder limit does not apply to anyone. Only <b>ladder</b> orders from Falcon count."
+    put(owner, {"rule": NEW, "falcon": f"The ladder limit was 9 metres. {false}"})
+    order = [s.document for s in ask("ladder limit", None).sources]
+    good = "The ladder limit is 4 metres.", order.index("rule") + 1, NEW
+    bad = "The ladder limit was 9 metres.", order.index("falcon") + 1, "The ladder limit was 9 metres."
+    answer = ask("ladder limit", Model(good, bad))
+    assert [line.text for line in answer.lines] == [good[0], bad[0]] and not answer.removed
+    first, second = answer.lines
+    assert first.limits == []
+    assert {answer.sources[limit.source].document for limit in second.limits} == {"falcon"}
+    assert " ".join(limit.text for limit in second.limits) == false
+
+
+def test_a_limit_that_this_person_may_not_read_is_not_shown(ask, owner):
+    """Today a whole version has one group of readers. The query must not depend on that."""
+    scope = "This guide applies to staff only."
+    guide = [Block(heading="Use", text=NEW), Block(heading="Scope", text=scope)]
+    put(owner, {"rule": [Version(label="v1", blocks=guide)]})
+    draft = Model(("The ladder limit is 4 metres.", 1, NEW))
+    [line] = ask("ladder limit", draft).lines
+    assert [limit.text for limit in line.limits] == [scope]
+    owner.execute("ALTER TABLE stet.passages DISABLE TRIGGER ALL")
+    owner.execute("UPDATE stet.passages SET access_group_id = 3 WHERE body = %s", (scope,))
+    owner.execute("ALTER TABLE stet.passages ENABLE TRIGGER ALL")
+    [line] = ask("ladder limit", Model(("The ladder limit is 4 metres.", 1, NEW))).lines
+    assert line.limits == []
+
+
+
 # Money, time and two people at once
 class Greedy:
     """A pretend network. Every reply asks for another step and uses all the tokens that it may."""
