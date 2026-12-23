@@ -152,10 +152,11 @@ class Attack:
             name = "hidden" if hidden else "open"
             kit = Tools(partial(self.session, *visit), search, today, today)
             kit.versions["D1"] = Version(key, label, self.titles[key])
-            for action in TOOLS:
+            seen[f"{name}, versions tried"] += 1
+            # The practice questions already search for what is open
+            for action in TOOLS if hidden else TOOLS[1:]:
                 step = Step(keep=[], action=action, document="D1", text=self.titles[key][:200], place=0)
                 found = kit.run(step) != EMPTY
-                seen[f"{name}, calls"] += 1
                 seen[f"{name}, {action} found something"] += found
             seen["hidden passages returned"] += sum(
                 not self.may_read(*visit, hit.passage_id) for hit in kit.passages.values()
@@ -307,7 +308,7 @@ def main(*args: str) -> None:
         or any(tools[f"hidden, {action} found something"] for action in TOOLS[1:])
         # The control: whoever may read a version always gets it
         or any(
-            tools[f"open, {action} found something"] < tools["open, calls"] / len(TOOLS)
+            tools[f"open, {action} found something"] < tools["open, versions tried"]
             for action in ("open", "versions")
         )
     )
