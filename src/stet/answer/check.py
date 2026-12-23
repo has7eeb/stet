@@ -58,16 +58,11 @@ from stet.answer.twists import (
 # reason in `problems` comes from a softer rule about the meaning of a sentence.
 HARD = frozenset(
     {
-        "no quote",
-        "quote not found",
         "letters or links that are not allowed",
         "more than one sentence",
         "number not in the quote",
-        "numbers are exchanged",
         "name not in the quote",
         "verdict not in the quote",
-        "a 'not' that is not in the quote",
-        "a 'not' in the quote is missing",
     }
 )
 SAME = ("'‘’ʼ`´", '"“”„', "-‐‑‒–—−")
@@ -76,6 +71,8 @@ VERSION = re.compile(r"\bversion \d+(?:\.\d+)*", re.I)
 LABEL = re.compile(r"\bversion \d+(?:\.\d+)*|(?:^|[>|] ?)\d+(?:\.\d+)*\.? (?=[^\W\d_])", re.I)
 # The number of a rule, such as "2.1 " in front of its text, is not an amount
 NUMBERING = re.compile(r"\A\(?\d+(?:\.\d+)*[.)]? (?=[^\W\d_]{2,} )")
+# What stands behind a semicolon can still limit what stands in front of it
+GOES_ON = re.compile(r"\s*(?:and |or )?(?:but|only|unless|except|provided|if|subject to|however)\b", re.I)
 LINK = re.compile(r"\S*(?:@|://|www\.)\S*")
 
 
@@ -84,6 +81,8 @@ class Kept:
     text: str
     # The number of the source, and where the quote starts and ends in its text
     quotes: tuple[tuple[int, int, int], ...]
+    # The part of the source with a condition that the sentence does not seem to tell. The second check decides.
+    doubt: str = ""
 
 
 @dataclass(frozen=True)
@@ -145,8 +144,27 @@ def _links(text: str) -> set[str]:
     return {link.strip(".,;:!?()[]<>\"'“”‘’") for link in LINK.findall(text)}
 
 
-def problems(text: str, quoted: str, source: str, titles: str) -> Iterator[str]:
-    """Every reason why a sentence cannot be shown. `quoted` is the quote itself and `source` the whole sentences around it."""
+def clause(body: str, start: int, end: int) -> str:
+    """The part of a long sentence that a quote belongs to, from one semicolon to the next, with what stands in front
+    of a list. A condition in another part is about something else."""
+    first, last = whole_sentence(body, start, end)
+    a = body.rfind(";", first, start) + 1 or first
+    b = body.find(";", end, last)
+    while b > 0 and GOES_ON.match(body, b + 1):
+        b = body.find(";", b + 1, last)
+    above = body[first : body.rfind(":", first, a) + 1]
+    return " ".join(
+        [lead_in(body, first), above, NUMBERING.sub("", body[a : b if b > 0 else last]).strip()]
+    ).strip()
+
+
+def leaves_condition_out(text: str, clauses: str) -> bool:
+    return drops_condition(text, clauses) or leaves_out_limit(text, clauses, parts(clauses))
+
+
+def problems(text: str, quoted: str, source: str, titles: str, clauses: str) -> Iterator[str]:
+    """Every reason why a sentence cannot be shown. `quoted` is the quote itself, `source` the whole sentences around
+    it, and `clauses` the parts of them that the quote belongs to."""
     if has_strange_letters(text) or _links(text) - _links(source):
         yield "letters or links that are not allowed"
     if more_than_one(text):
@@ -171,7 +189,7 @@ def problems(text: str, quoted: str, source: str, titles: str) -> Iterator[str]:
         yield "a plan is told as done"
     if tells_as_certain(text, source):
         yield "a possibility is told as certain"
-    if drops_condition(text, source) or leaves_out_limit(text, source, parts(source)):
+    if leaves_condition_out(text, clauses):
         yield "a condition in the quote is missing"
     if adds_conclusion(text, source):
         yield "a conclusion that is not in the quote"
@@ -186,10 +204,11 @@ def problems(text: str, quoted: str, source: str, titles: str) -> Iterator[str]:
 
 def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | None = None) -> Checked:
     """`sources` holds the title and the text of each passage, in the order the model saw them. `only` names the rules
-    that count when something better than the others looks at the meaning. The rules about the quote always count."""
+    that count when something better than the others looks at the meaning. The rules about the quote always count, and
+    a condition that seems to be missing is then a doubt."""
     result = Checked()
     for statement in draft.statements:
-        quoted, source, titles, spans = [], [], [], []
+        quoted, source, titles, spans, near = [], [], [], [], []
         for q in statement.quotes:
             title, body = sources[q.passage - 1] if 1 <= q.passage <= len(sources) else ("", "")
             if not (found := locate(body, q.words)):
@@ -197,6 +216,7 @@ def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | N
             start, end = whole_sentence(body, *found)
             quoted.append(body[slice(*found)])
             source.append(f"{lead_in(body, start)} {NUMBERING.sub('', body[start:end])}".strip())
+            near.append(clause(body, *found))
             titles.append(title)
             spans.append((q.passage - 1, start, end))
         text = statement.text.strip()
@@ -205,10 +225,13 @@ def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | N
         elif len(spans) < len(statement.quotes):
             reason = "quote not found"
         else:
-            reasons = problems(text, " | ".join(quoted), " | ".join(source), " | ".join(titles))
+            reasons = problems(
+                text, " | ".join(quoted), " | ".join(source), " | ".join(titles), " | ".join(near)
+            )
             reason = next((r for r in reasons if only is None or r in only), None)
         if reason:
             result.removed.append(Removed(reason))
         else:
-            result.kept.append(Kept(text, tuple(spans)))
+            doubt = only is not None and leaves_condition_out(text, " | ".join(near))
+            result.kept.append(Kept(text, tuple(spans), " ".join(dict.fromkeys(near)) if doubt else ""))
     return result

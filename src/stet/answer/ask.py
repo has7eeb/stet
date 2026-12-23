@@ -402,7 +402,13 @@ class Ask:
         claims = [
             Claim(
                 k.text,
-                tuple((full_title(sources[s]), in_context(sources[s].text, a, b)) for s, a, b in k.quotes),
+                # Two quotes from one sentence are one source
+                tuple(
+                    dict.fromkeys(
+                        (full_title(sources[s]), in_context(sources[s].text, a, b)) for s, a, b in k.quotes
+                    )
+                ),
+                k.doubt,
             )
             for k in kept
         ]

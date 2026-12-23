@@ -500,3 +500,44 @@ def test_short_years_and_a_condition_in_another_place_are_still_fine():
     ):
         draft = Draft(covers="all", statements=[Statement(text=text, quotes=[Quote(passage=1, words=body)])])
         assert [r.reason for r in check(draft, [("Site rules", body)]).removed] == [], text
+
+
+def test_a_condition_in_another_part_of_a_long_sentence_is_not_missing():
+    body = "The permit should only be used in an emergency; the reduction must be based on an urgent need."
+    said = {
+        "the reduction must be based on an urgent need": ("The reduction has to rest on an urgent need.", []),
+        "The permit should only be used in an emergency": (
+            "You should use the permit.",
+            ["a condition in the quote is missing"],
+        ),
+    }
+    for words, (text, reasons) in said.items():
+        draft = Draft(covers="all", statements=[Statement(text=text, quotes=[Quote(passage=1, words=words)])])
+        assert [r.reason for r in check(draft, [("Site rules", body)]).removed] == reasons
+
+
+@pytest.mark.parametrize(
+    ("body", "words"),
+    [
+        ("You can leave early; but only if the shop is empty.", "You can leave early"),
+        ("Only if the shop is empty: you can take a break; you can leave early.", "you can leave early"),
+    ],
+)
+def test_a_condition_behind_a_semicolon_or_in_front_of_a_list_still_counts(body, words):
+    draft = Draft(
+        covers="all",
+        statements=[Statement(text="You can leave early.", quotes=[Quote(passage=1, words=words)])],
+    )
+    assert [r.reason for r in check(draft, [("Shop", body)]).removed] == [
+        "a condition in the quote is missing"
+    ]
+    # With a second check that reads the meaning it is a doubt, and that check decides
+    [kept] = check(draft, [("Shop", body)], only=HARD).kept
+    assert "nly if the shop is empty" in kept.doubt
+
+
+def test_a_sentence_that_tells_the_condition_gives_no_doubt():
+    body = "If it rains, the match is moved."
+    quotes = [Quote(passage=1, words=body)]
+    draft = Draft(covers="all", statements=[Statement(text="The match is moved if it rains.", quotes=quotes)])
+    assert [k.doubt for k in check(draft, [("Club", body)], only=HARD).kept] == [""]

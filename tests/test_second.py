@@ -92,11 +92,12 @@ class Meaning:
     name = "pretend model"
 
     def __init__(self, *sure):
-        self.sure, self.pairs = sure, []
+        self.sure, self.back, self.pairs = sure, (), []
 
     def proves(self, pairs):
         self.pairs += pairs
-        return self.sure
+        said, self.sure = self.sure, self.back
+        return said
 
 
 def test_the_local_checker_keeps_a_sentence_only_when_the_model_is_sure_enough():
@@ -116,6 +117,22 @@ def test_nothing_to_check_does_not_wake_the_model():
     assert LocalCheck(Meaning()).judge([], 1).judgements == []
 
 
-def test_beside_the_local_checker_only_the_hard_rules_and_the_one_about_conditions_remain():
-    assert LocalCheck(Meaning()).rules == HARD | {"a condition in the quote is missing"}
+def test_beside_the_local_checker_only_the_hard_rules_remain():
+    assert LocalCheck(Meaning()).rules == HARD
     assert PaidCheck.rules is None
+
+
+def test_a_doubt_about_a_condition_goes_only_when_the_sentence_proves_the_source_too():
+    """A sentence without the condition says more than its source, so it does not follow the other way round."""
+    source, doubt = (("Club", "If it rains, the match is moved."),), "If it rains, the match is moved."
+    claims = [Claim(text, source, doubt) for text in ("a", "b", "c")] + [Claim("d", source)]
+    model = Meaning(0.9, 0.9, 0.7, 0.9)
+    model.back = (0.8, 0.79)
+    judged = LocalCheck(model).judge(claims, 1)
+    assert [(j.keep, j.reason) for j in judged.judgements] == [
+        (True, ""),
+        (False, "a condition in the quote is missing"),
+        (False, NOT_CONFIRMED),
+        (True, ""),
+    ]
+    assert model.pairs[4:] == [("a", doubt), ("b", doubt)]
