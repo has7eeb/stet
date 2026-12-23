@@ -1,5 +1,9 @@
 """The two sides of a case become two documents, or two versions of one."""
 
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from measure_cases import documents
 
 
