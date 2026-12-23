@@ -23,7 +23,8 @@ from stet.answer.compare import (
 )
 
 CONDITION = re.compile(
-    r"\b(?:if(?! (?:possible|necessary|needed|(?:it|we|you|they) (?:choose|wish|want|like)s?)\b)|unless|once (?!an? (?:hour|day|week|month|year))(?:the|an?|we|you|they|it|all|your|their|our)|only|except"
+    r"\b(?:if(?! (?:possible|necessary|needed)\b)(?! (?:it|we|you|they) (?:choose|wish|want|like)s?(?: to| so)?(?:[,;.)]|$))"
+    r"|unless|once (?!an? (?:hour|day|week|month|year))(?:the|an?|we|you|they|it|all|your|their|our)|only|except"
     r"|until(?! then| now)|provided|subject to|(?:as|so) long as)\b[^,;.|]*",
     re.I,
 )

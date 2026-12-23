@@ -46,8 +46,8 @@ VERDICTS = {
     "breach": "breach|breaches|breached|breaching",
     "illegal": "illegal|illegally|unlawful|unlawfully",
     # "Legal advised us" and "legal action" are no verdicts
-    "lawful": "lawful|lawfully|legally|(?:is|are|was|were|be|not|fully|completely|perfectly|and|or) legal",
-    "eligible": "eligible|qualify|qualifies|qualified|qualifying",
+    "lawful": "lawful|lawfully|legally|(?-i:legal)(?! (?:action|advice|team|department|fees|costs|claim))",
+    "eligible": "eligible|qualify|qualifies|qualified",
     "ineligible": "ineligible",
     "pass": "pass|passes|passed",
     "fail": "fail|fails|failed",

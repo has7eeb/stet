@@ -547,7 +547,10 @@ def test_a_sentence_that_tells_the_condition_gives_no_doubt():
     ("body", "text", "reasons"),
     [
         ("I advise offering £85,000.", "Legal advised offering £85,000.", []),
-        ("The notice is a qualifying notice if it is early.", "The notice qualifies if it is early.", []),
+        ("We sued the supplier.", "We took legal action.", []),
+        ("The qualifying period is 26 weeks.", "You qualify in 26 weeks.", ["verdict not in the quote"]),
+        ("We still use this clause.", "This clause remains legal.", ["verdict not in the quote"]),
+        ("The new law covers this.", "The new law makes this legal.", ["verdict not in the quote"]),
         ("The clause is in every contract.", "The clause is legal.", ["verdict not in the quote"]),
         ("We may use this clause.", "It is legal to use this clause.", ["verdict not in the quote"]),
         ("We sent the form.", "We qualify for the form.", ["verdict not in the quote"]),
@@ -567,6 +570,9 @@ def test_the_name_of_a_department_is_no_verdict(body, text, reasons):
         (["The buyer may, if it chooses to, shorten the period to ten days."], "The buyer may shorten the period to ten days.", True),
         (["You can only take leave in one week.", "Leave is paid."], "You can take leave in one week.", False),
         (["The buyer may, if it is urgent, shorten the period to ten days."], "The buyer may shorten the period to ten days.", False),
+        (["Tell the desk if you want to cancel."], "Tell the desk.", False),
+        (["You can take unpaid leave. This only counts after one year."], "You can take unpaid leave.", False),
+        (["You can take unpaid leave.", "However, you need a year of service if you are new."], "You can take unpaid leave.", False),
     ],
 )  # fmt: skip
 def test_a_condition_counts_only_where_the_sentence_comes_from(quotes, text, kept):
