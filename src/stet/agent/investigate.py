@@ -62,6 +62,13 @@ def prompt(tools: Tools, question: str, left: int, kept: list[int], result: str,
     return json.dumps(sent, ensure_ascii=False)
 
 
+def _same(step: Step) -> tuple:
+    """What makes two steps the same. A field that the tool does not use makes no difference."""
+    if step.action == "search":
+        return step.action, " ".join(step.text.lower().split())
+    return step.action, step.document.upper(), step.place if step.action == "open" else 0
+
+
 def investigate(
     writer: Writer,
     tools: Tools,
@@ -94,7 +101,10 @@ def investigate(
         if step.action == "finish":
             ended = "finished"
             break
-        same = (step.action, step.document.upper(), " ".join(step.text.lower().split()), step.place)
+        if left == 1:
+            # Nobody would read what one more tool finds
+            break
+        same = _same(step)
         result, found = tools.run(step, repeated=same in asked)
         asked.add(same)
         earlier.append(f"{step.action} {step.document or step.text}: {found}")

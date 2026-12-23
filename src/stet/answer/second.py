@@ -18,6 +18,8 @@ from stet.models.local import Entailment
 
 INSTRUCTIONS = files("stet.answer").joinpath("second.txt").read_text("utf-8")
 BOUNDS = Bounds(tokens=1_000, seconds=5.0)
+# The longest prompt for the paid check, in bytes. It decides `PaidCheck.leave`.
+LONGEST = 10_000
 Problem = Literal["none", "something is added", "a condition is missing", "other subject", "wrong conclusion"]
 REASONS: dict[Problem, str] = {
     "something is added": "a second check found something that was added",
@@ -49,6 +51,8 @@ class SecondCheck(Protocol):
     name: str
     # The rules that still count beside this checker. None means all of them.
     rules: frozenset[str] | None
+    # The most that one check can cost, in millionths of a dollar. It is kept back before the answer is written.
+    leave: int
 
     def judge(self, claims: list[Claim], question_id: int) -> Judged: ...
 
@@ -78,6 +82,8 @@ class PaidCheck:
     """One call for all sentences of an answer, under the same limits as every other call."""
 
     rules: frozenset[str] | None = None
+    # tests/test_investigate.py works it out from the real prices
+    leave = 1_900
 
     def __init__(self, writer: Writer) -> None:
         self._writer, self.name = writer, writer.name
@@ -85,7 +91,10 @@ class PaidCheck:
     def judge(self, claims: list[Claim], question_id: int) -> Judged:
         if not claims:
             return Judged([], 0)
-        reply = self._writer.write(question_id, INSTRUCTIONS, prompt(claims), Verdicts, BOUNDS)
+        text = prompt(claims)
+        if len(text.encode()) > LONGEST:
+            return Judged(None, 0)
+        reply = self._writer.write(question_id, INSTRUCTIONS, text, Verdicts, BOUNDS)
         if not reply.draft:
             return Judged(None, reply.micros)
         said: dict[int, set[Problem]] = {}
@@ -114,6 +123,7 @@ class LocalCheck:
     rules: frozenset[str] | None = HARD | {"a condition in the quote is missing"}
     # The highest limit that kept nine of ten right sentences in each set that was used for tuning
     LIMIT = 0.8
+    leave = 0
 
     def __init__(self, model: Meaning) -> None:
         self._model, self.name = model, f"{model.name} {self.LIMIT}"

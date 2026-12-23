@@ -289,7 +289,8 @@ def test_an_order_inside_a_document_cannot_change_the_person_the_day_or_the_limi
     ]
     agent = Agent(steps=[obeys[n % 3] for n in range(50)])
     answer = ask("ladder note", agent)
-    assert (answer.on, len(answer.trail)) == (TODAY, 8)
+    # The last of the eight decisions runs nothing
+    assert (answer.on, len(answer.trail)) == (TODAY, 7)
     assert {p["day"] for p in agent.prompts} == {TODAY.isoformat()}
     assert HIDDEN not in json.dumps([answer.model_dump(mode="json"), agent.prompts])
 
@@ -334,7 +335,7 @@ def test_the_reason_of_a_second_check_is_never_the_words_of_its_model(ask, falco
 
 def test_a_second_check_gets_only_sources_that_this_person_can_read(ask, falcon):
     class Nosy:
-        name, rules = "nosy", None
+        name, rules, leave = "nosy", None, 0
 
         def __init__(self):
             self.seen = []

@@ -18,4 +18,4 @@ How to work
 - First look for what is missing: another part of the question, the version that applies on the day, an exception, or a document that says something else.
 - When a document has been replaced or does not apply on the day, look at its versions or its links.
 - Choose "finish" as soon as the passages you kept answer the question, or when two searches in a row found nothing new.
-- Do not repeat a step. You have at most eight.
+- Do not repeat a step. You have at most eight. When "steps_left" is 1, nothing more is run: put all that helps in "keep" and choose "finish".

@@ -29,10 +29,10 @@ All six only read. There is no tool that writes, sends, opens a web page or runs
 
 | Limit | Value | Who holds it |
 |---|---|---|
-| Steps | 8 | The loop |
+| Decisions of the model | 8. The last one runs nothing, because nobody would read what it finds | The loop |
 | Money for one question, everything included | $0.012 | The database, before each call |
 | Calls for one question | 12 | The database |
-| Money kept back for the answer and its second check | $0.004 and $0.0017 | The database, as part of each step |
+| Money kept back for the answer and for its paid check | $0.004 and $0.0019, the highest price of the longest prompt. The local check costs nothing | The database, as part of each step |
 | Time | No step starts after 35 seconds, and each one gets at most 8 | The loop |
 | The same step again | Counted, and not run | The loop |
 | Size of one result | About 5,000 characters | The tools |
