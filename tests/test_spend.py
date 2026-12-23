@@ -1,12 +1,16 @@
+import os
 from types import SimpleNamespace
 
+import psycopg
 import pytest
+from psycopg.conninfo import make_conninfo
 from pydantic import SecretStr
 
 from stet.answer.draft import Draft
 from stet.answer.gateway import Bounds, Reply, most
+from stet.db.migrate import migrate
 from stet.evaluate import spend
-from stet.evaluate.spend import DryRun, Purse, paid
+from stet.evaluate.spend import WHOLE, DryRun, Purse, paid, room
 
 NAME = "claude-haiku-5-5"
 ONE = most(NAME, "i", "p", Draft, 100)
@@ -58,3 +62,46 @@ def test_a_dry_run_counts_and_sends_nothing():
     assert ask(dry, 3) == ["unavailable"] * 3
     assert dry.report()["paid calls"] == 3
     assert dry.most == 3 * ONE
+
+
+@pytest.fixture
+def other(owner_url):
+    """A second database on the same server, like the one of the sealed documents."""
+    name = f"stet_second_{os.getpid()}"
+    with psycopg.connect(owner_url, autocommit=True) as conn:
+        conn.execute(f'CREATE DATABASE "{name}"')
+        try:
+            migrate(url := make_conninfo(owner_url, dbname=name))
+            yield url
+        finally:
+            conn.execute(f'DROP DATABASE "{name}" WITH (FORCE)')
+
+
+def call(url, micros, ago="0 days", cost=None):
+    with psycopg.connect(url) as conn:
+        [q] = conn.execute("SELECT stet.start_question('measurement')").fetchone()
+        conn.execute(
+            "INSERT INTO stet.calls (question_id, model, reserved_at, reserved, cost)"
+            " VALUES (%s, 'pretend', now() - %s::interval, %s, %s)",
+            (q, ago, micros, cost),
+        )
+
+
+def test_money_spent_in_another_database_counts_as_well(owner_url, other):
+    before = room(owner_url)
+    call(other, 2_000)
+    call(other, 9_000, cost=1_000)
+    assert room(owner_url) == before - 3_000
+
+
+def test_a_new_month_brings_no_new_money_for_the_evaluation(owner_url, other):
+    call(other, WHOLE - 500, ago="40 days")
+    assert room(owner_url) <= 500
+
+
+def test_it_refuses_more_than_what_is_left(monkeypatch, owner_url, other):
+    call(other, 281_000)
+    login = SimpleNamespace(anthropic_key=SecretStr("pretend"), owner_url=SecretStr(owner_url))
+    monkeypatch.setattr(spend, "settings", lambda: login)
+    with pytest.raises(SystemExit, match=r"at most \$0\.01\."):
+        paid(None, 0.02)
