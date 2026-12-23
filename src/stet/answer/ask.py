@@ -26,7 +26,6 @@ from stet.agent.investigate import Ended, investigate, needs_more
 from stet.agent.tools import Done, Tools
 from stet.answer.applies import DOES_NOT_APPLY, conflicts, question_date
 from stet.answer.check import Kept, check
-from stet.answer.compare import content_and_numbers
 from stet.answer.draft import Draft
 from stet.answer.evidence import (
     Disagreement,
@@ -40,7 +39,7 @@ from stet.answer.evidence import (
     quote,
 )
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
-from stet.answer.nearby import nearby
+from stet.answer.nearby import limits_of
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
 from stet.answer.sentences import before, in_context, sentences
 from stet.dates import Status
@@ -472,15 +471,12 @@ def _add_limits(conn: Connection, passages: list[int], answer: Answer) -> None:
     given = {answer.sources[q.source].text[q.start : q.end] for q in quotes}
     for line in answer.lines:
         for n in dict.fromkeys(q.source for q in line.quotes):
-            text = answer.sources[n].text
-            near = nearby(line.text, text, [(q.start, q.end) for q in line.quotes if q.source == n])
-            found = [Limit(source=n, text=text[a:b]) for a, b in near]
-            found += [Limit(source=n, heading=f.heading, text=f.text) for f in elsewhere.get(passages[n], [])]
-            for limit in found:
-                told = content_and_numbers(limit.text) <= content_and_numbers(line.text)
-                if limit.text not in given and not told:
-                    given.add(limit.text)
-                    line.limits.append(limit)
+            spans = [(q.start, q.end) for q in line.quotes if q.source == n]
+            far = [(f.heading, f.text) for f in elsewhere.get(passages[n], [])]
+            for heading, text in limits_of(line.text, answer.sources[n].text, spans, far):
+                if text not in given:
+                    given.add(text)
+                    line.limits.append(Limit(source=n, heading=heading, text=text))
 
 
 def _add_conflicts(conn: Connection, asked: Asked, hits: list[Hit], answer: Answer) -> None:

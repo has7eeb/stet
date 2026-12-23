@@ -54,3 +54,12 @@ def nearby(text: str, body: str, quoted: list[tuple[int, int]]) -> list[tuple[in
         away = min(abs(a - end) if a >= end else start - b for start, end in quoted)
         found.append((-weight, away, a, b))
     return sorted((a, b) for *_, a, b in sorted(found)[:MOST])
+
+
+def limits_of(
+    text: str, body: str, quoted: list[tuple[int, int]], elsewhere: list[tuple[str, str]]
+) -> list[tuple[str, str]]:
+    """The heading and the words of each line that limits the sentence and that it does not tell. The heading is empty
+    for a line of the quoted passage."""
+    lines = [("", body[a:b]) for a, b in nearby(text, body, quoted)] + elsewhere
+    return [line for line in lines if not content_and_numbers(line[1]) <= content_and_numbers(text)]
