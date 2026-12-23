@@ -41,6 +41,14 @@ COMPARED = {
         "b33e5ceb51",
         ["tokenizer.json", "onnx/model_quint8_avx2.onnx", *ETTIN_HEAD],
     ),
+    "arctic-m": (
+        "Snowflake/snowflake-arctic-embed-m-v1.5",
+        "e58a8f7561",
+        ["tokenizer.json", "onnx/model_int8.onnx"],
+    ),
+    "arctic-s": ("Snowflake/snowflake-arctic-embed-s", "e596f50746", ["tokenizer.json", "onnx/model.onnx"]),
+    "gte-small": ("Xenova/gte-small", "5927d1727b", ["tokenizer.json", "onnx/model.onnx"]),
+    "e5-small": ("Xenova/e5-small-v2", "02af799852", ["tokenizer.json", "onnx/model.onnx"]),
 }
 
 
