@@ -410,6 +410,7 @@ class Ask:
                         (full_title(sources[s]), in_context(sources[s].text, a, b)) for s, a, b in k.quotes
                     )
                 ),
+                k.rests_on,
                 k.doubt,
             )
             for k in kept

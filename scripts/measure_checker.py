@@ -144,8 +144,9 @@ def by_second(cases: list[Case], second: SecondCheck, start=lambda: 0, done=lamb
                 near.append(clause(body, *found))
                 sources.append((title, in_context(body, *whole_sentence(body, *found))))
             missing = second.rules is not None and leaves_condition_out(c.claim, near)
-            doubt = " ".join(needed(c.claim, near)) if missing else ""
-            claims.append(Claim(c.claim, tuple(dict.fromkeys(sources)), doubt))
+            claims.append(
+                Claim(c.claim, tuple(dict.fromkeys(sources)), " ".join(needed(c.claim, near)), missing)
+            )
         question = start()
         judged = second.judge(claims, question).judgements
         done(question)
