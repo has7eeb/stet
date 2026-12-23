@@ -44,6 +44,14 @@ def test_it_reports_the_rules_the_second_checker_and_both_on_the_same_claims(cap
     assert ways[0]["right sentences kept"] == result(capsys)["right sentences kept"]
 
 
+def test_a_free_checker_that_did_not_run_gives_no_figures(monkeypatch):
+    """Else each claim without a check would count as a wrong one that was found."""
+    monkeypatch.setattr(Strict, "judge", lambda *_: Judged(None, 0))
+    monkeypatch.setattr(second.pkgutil, "resolve_name", lambda _name: Strict)
+    with pytest.raises(SystemExit, match="253 claims were not checked"):
+        script.main([OWN, "tuning", "--second", "pretend:Strict"])
+
+
 def test_the_dry_run_needs_no_key_and_no_database(capsys, monkeypatch):
     monkeypatch.setattr(script, "with_paid", lambda *_: pytest.fail("this would cost money"))
     out = result(capsys, "--dry-run")

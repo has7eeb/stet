@@ -157,9 +157,6 @@ def with_paid(cases: list[Case], dollars: float | None) -> tuple[list[str], dict
 
         removed = by_second(cases, PaidCheck(purse), start, lambda q: finish(pool, q, "measured", 0))
         spent = {"paid calls": purse.calls, "cost in dollars": round(purse.spent / 1_000_000, 4)}
-    if "did not run" in removed:
-        # A part of the claims would give a figure that nobody can compare with the others
-        raise SystemExit(f"{removed.count('did not run')} claims were not checked. {spent}")
     return removed, spent
 
 
@@ -190,6 +187,9 @@ def main(argv: list[str] | None = None) -> None:
             free = checker(args.second)
             second, about = by_second(cases, free), {}
             beside = by_rules(cases, free.rules)
+        if "did not run" in second:
+            # A part of the claims would give a figure that nobody can compare with the others
+            raise SystemExit(f"{second.count('did not run')} claims were not checked. {about}")
         both = [a or b for a, b in zip(beside, second, strict=True)]
         ways = {"rules alone": rules, "second checker alone": second, "both together": both}
         result = {

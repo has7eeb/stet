@@ -42,6 +42,13 @@ SELECT label, reason, decided_by, from_day, one_passage, one_starts, one_ends, o
 FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s)
 ORDER BY id
 """
+# Only a real conflict is worth a passage that the search did not find
+CONFLICTS_SQL = """
+SELECT DISTINCT CASE WHEN one_passage = ANY(%(shown)s) THEN other_passage ELSE one_passage END
+FROM stet.findings WHERE label = 'real conflict'
+AND (one_passage = ANY(%(shown)s) AND other_passage <> ALL(%(known)s)
+  OR other_passage = ANY(%(shown)s) AND one_passage <> ALL(%(known)s))
+"""
 # What the rules leave open is kept for a judge and not shown, because a warning must be right
 NO_WARNING = ("same meaning", "unclear")
 DOES_NOT_APPLY = ("replaced", "not yet in force", "draft")
@@ -163,6 +170,11 @@ def bring_applicable(conn: Connection, hits: list[Hit], on: date, today: date) -
         out.append(hit)
     # What applies comes first. Inside each group the order of the search stays.
     return sorted(out, key=lambda h: standing(h, on, today) in DOES_NOT_APPLY)
+
+
+def conflicts(conn: Connection, shown: list[int], known: list[int]) -> list[int]:
+    """The passages outside `known` that contradict one that is shown."""
+    return [row[0] for row in conn.execute(CONFLICTS_SQL, {"shown": shown, "known": known})]
 
 
 def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> list[Pair]:
