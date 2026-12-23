@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from stet.answer.ask import Ask, TooManyQuestions, prompt
+from stet.answer.ask import Ask, TooManyQuestions
 from stet.answer.draft import Draft, Quote
 from stet.answer.gateway import Reply
 from stet.ingest.load import load
@@ -24,7 +24,7 @@ class Model:
         )
         self.prompts = []
 
-    def write(self, question_id, instructions, prompt, shape):
+    def write(self, question_id, instructions, prompt, shape, bounds=None):
         self.prompts.append(json.loads(prompt))
         return self.reply
 
@@ -170,10 +170,11 @@ def test_the_prompt_holds_no_ids_scores_or_access_groups(ask):
         "version",
         "source",
         "status",
+        "why",
         "heading",
         "text",
     }
-    assert prompt("q", [], date(2026, 12, 22)) == '{"today": "2026-12-22", "question": "q", "passages": []}'
+    assert set(model.prompts[0]) == {"today", "day", "question", "passages", "disagreements"}
 
 
 def ladders(owner, *versions):
@@ -200,7 +201,8 @@ def test_the_version_that_applies_today_is_added_when_only_old_ones_come_first(a
     )
     answer = ask("ladder limit")
     assert answer.sources[answer.closest[0].source].version == "new"
-    assert len(answer.closest) == 4
+    # Three sentences in all. Before, the version that applies was a fourth one, put in after three old ones.
+    assert len(answer.closest) == 3
 
 
 def test_documents_that_apply_today_are_shown_even_when_old_ones_come_first(ask, owner):
@@ -223,7 +225,8 @@ def test_documents_that_apply_today_are_shown_even_when_old_ones_come_first(ask,
     load(owner, "bids", docs, Fake().passages, "fake")
     answer = ask("ladder limit")
     shown = [answer.sources[q.source].status for q in answer.closest]
-    assert shown == ["current", "current", "replaced", "replaced", "replaced"]
+    # Before, three old ones came along as well, because the search had put them first
+    assert shown == ["current", "current", "current"]
 
 
 def test_a_sentence_that_leans_on_an_old_version_and_a_new_one_is_marked(ask, owner):

@@ -53,6 +53,22 @@ from stet.answer.twists import (
     widens,
 )
 
+# These compare words, numbers, dates, names and verdicts with the source, and no model may overrule them. Every other
+# reason in `problem` comes from a softer rule about the meaning of a sentence.
+HARD = frozenset(
+    {
+        "no quote",
+        "quote not found",
+        "letters or links that are not allowed",
+        "more than one sentence",
+        "number not in the quote",
+        "numbers are exchanged",
+        "name not in the quote",
+        "verdict not in the quote",
+        "a 'not' that is not in the quote",
+        "a 'not' in the quote is missing",
+    }
+)
 SAME = ("'‘’ʼ`´", '"“”„', "-‐‑‒–—−")
 # The numbers of a version and of a heading, such as "Version 2" and "> 4.1 Payment"
 VERSION = re.compile(r"\bversion \d+(?:\.\d+)*", re.I)

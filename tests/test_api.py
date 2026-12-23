@@ -222,3 +222,25 @@ def test_an_old_address_inside_a_new_one_is_still_one_visitor():
 
 def test_the_reply_does_not_say_that_someone_else_asked_the_same(client):
     assert "saved" not in ask(client).json()
+
+
+def test_the_day_of_the_question_can_be_sent_and_must_be_a_real_one(client):
+    assert ask(client, on="2025-03-01").json()["on"] == "2025-03-01"
+    for wrong in ("yesterday", "2025-02-30", "0001-01-01", "9999-12-31"):
+        assert ask(client, on=wrong).status_code == 422
+
+
+def test_the_document_and_the_answer_say_the_same_about_a_version(client, owner):
+    """A link to another document can end a version, also when the version itself says nothing about it."""
+    owner.execute(
+        "INSERT INTO stet.links (workspace_id, kind, from_document, to_document, passage_id, starts_at, ends_at, from_day)"
+        " SELECT 1, 'replaces', a.id, b.id, p.id, 0, 5, '2025-01-01' FROM stet.documents a, stet.documents b, stet.passages p"
+        " WHERE a.key = 'note' AND b.key = 'pay' AND p.body LIKE 'Procurement%'"
+    )
+    source = next(s for s in ask(client).json()["sources"] if s["document"] == "pay")
+    [version] = client.get("/api/documents/pay?person=priya&workspace=bids").json()["versions"]
+    assert (version["status"], version["reason"]) == (source["status"], source["reason"])
+    assert (
+        version["reason"]
+        == "This ended on 31 December 2024 and was replaced by note, so it does not apply today."
+    )

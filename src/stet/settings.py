@@ -1,6 +1,7 @@
 """Settings come from the environment, or from a local `.env` file that is never committed."""
 
 from functools import lru_cache
+from typing import Literal
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,6 +16,10 @@ class Settings(BaseSettings):
     app_url: SecretStr | None = None
     # Without this key no paid model is ever called. It is never read from any other place, so nobody pays by accident.
     anthropic_key: SecretStr | None = None
+    # A second checker that can only remove sentences. "paid" is one more call for each answer. Off until it is measured.
+    second_check: Literal["off", "paid"] = "off"
+    # Looks further when the first answer does not cover the question. Costs up to one penny. Off until it is measured.
+    investigations: bool = False
     # Keeps the daily count of a visitor's questions right when the server restarts. Any long random text.
     visitor_secret: SecretStr | None = None
     # How many servers stand between the visitor and this one. Cloud Run is one. It decides which address is believed.
