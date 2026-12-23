@@ -61,3 +61,8 @@ def lead_in(body: str, start: int) -> str:
     while n > 0 and (_LIST_ITEM.match(lines[n]) or not lines[n].strip()):
         n -= 1
     return lines[n].strip() if n < here and lines[n].rstrip().endswith(":") else ""
+
+
+def in_full(body: str, start: int, end: int) -> str:
+    """A whole sentence as a reader needs it, with the line above the list when it is an item of one."""
+    return f"{lead_in(body, start)} {body[start:end]}".strip()

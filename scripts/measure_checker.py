@@ -1,26 +1,39 @@
-"""Measures the checker on pairs of a claim and the words given as its proof. No paid model is used.
+"""Measures the checker on pairs of a claim and the words given as its proof.
 
 uv run python scripts/measure_checker.py data/questions/claims-practice.yaml [--list] [--save FILE]
 uv run python scripts/measure_checker.py data/questions/claims-own.yaml tuning|aside [--list] [--save FILE]
 
-The files claims-own.yaml and claims-own-2.yaml hold their own sources and need no database. Its sources are split in two by a fingerprint of their
-text, so nobody can choose which ones are easy: "tuning" was used to improve the rules and "aside" was not.
+The files claims-own.yaml and claims-own-2.yaml hold their own sources and need no database. Their sources are split
+in two by a fingerprint of their text, so nobody can choose which ones are easy: "tuning" was used to improve the
+rules and "aside" was not.
+
+With --second the rules, the second checker and both together are reported on the same claims. "paid" is the paid one
+and needs a key and --spend DOLLARS. With --dry-run it only prints how many calls it would make and what they could
+cost. Any other checker is named as "package.module:Class", and that class has to fit `SecondCheck`.
 """
 
+import argparse
 import hashlib
-import sys
+import pkgutil
 from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
 
 import psycopg
 import yaml
+from psycopg_pool import ConnectionPool
 
-from stet.answer.check import check
+from stet.answer.check import check, locate
 from stet.answer.draft import Draft, Quote, Statement
+from stet.answer.gateway import finish
+from stet.answer.second import Claim, PaidCheck, SecondCheck
+from stet.answer.sentences import in_full, whole_sentence
 from stet.evaluate.questions import QuestionError, read_claims, resolve
 from stet.evaluate.results import destination, write
+from stet.evaluate.spend import DryRun, paid
 from stet.settings import settings
+
+IN_ONE_CALL = 4
 
 
 class Case(NamedTuple):
@@ -69,34 +82,126 @@ def practice(path: Path) -> list[Case]:
     return [Case(c.id, c.fault, c.claim, c.proof.words, sources[c.id]) for c in claims]
 
 
-def main(name: str, *rest: str) -> None:
-    part = rest[0] if rest[:1] in (("tuning",), ("aside",)) else None
-    to = destination(rest[1:] if part else rest)
-    good, total, reasons = Counter(), Counter(), Counter()
-    for c in own(Path(name), part) if part else practice(Path(name)):
+def by_rules(cases: list[Case]) -> list[str]:
+    """Why the rules remove each claim. Nothing means that they keep it."""
+    out = []
+    for c in cases:
         statement = Statement(text=c.claim, quotes=[Quote(passage=1, words=c.words)])
-        result = check(Draft(covers="all", statements=[statement]), [c.source])
-        supported = c.fault == "none"
-        total[c.fault] += 1
-        good[c.fault] += bool(result.kept) == supported
-        if supported and result.removed:
-            reasons[result.removed[0].reason] += 1
-        if "--list" in rest and bool(result.kept) != supported:
-            print(c.id, c.fault, [r.reason for r in result.removed], "|", c.claim, "|", c.words)
+        removed = check(Draft(covers="all", statements=[statement]), [c.source]).removed
+        out.append(removed[0].reason if removed else "")
+    return out
+
+
+def calls(cases: list[Case]) -> list[list[int]]:
+    """Puts claims about different sources together, as in an answer. Two claims about one source would show the model
+    which one was changed."""
+    groups: list[list[int]] = []
+    for n, case in enumerate(cases):
+        free = (g for g in groups if len(g) < IN_ONE_CALL and all(cases[m].source != case.source for m in g))
+        if group := next(free, None):
+            group.append(n)
+        else:
+            groups.append([n])
+    return groups
+
+
+def by_second(cases: list[Case], second: SecondCheck, start=lambda: 0, done=lambda _question: None) -> list[str]:  # fmt: skip
+    """Why the second checker removes each claim. It sees every claim here, also those that the rules remove."""
+    out = [""] * len(cases)
+    for group in calls(cases):
+        claims = []
+        for c in (cases[n] for n in group):
+            title, body = c.source
+            if not (found := locate(body, c.words)):
+                raise SystemExit(f"{c.id}: the words of the proof are not in the source")
+            claims.append(Claim(c.claim, ((title, in_full(body, *whole_sentence(body, *found))),)))
+        question = start()
+        judged = second.judge(claims, question).judgements
+        done(question)
+        for n, judgement in zip(group, judged or [None] * len(group), strict=True):
+            out[n] = "did not run" if judgement is None else "" if judgement.keep else judgement.reason
+    return out
+
+
+def figures(cases: list[Case], removed: list[str]) -> dict:
+    good, total = Counter(), Counter(c.fault for c in cases)
+    for c, reason in zip(cases, removed, strict=True):
+        good[c.fault] += bool(reason) != (c.fault == "none")
     right, wrong = total["none"], total.total() - total["none"]
-    write(
-        {
-            "claims": f"{Path(name).stem} {part or ''}".strip(),
-            "right sentences kept": f"{good['none']} of {right}",
-            "wrong sentences removed": f"{good.total() - good['none']} of {wrong}",
-            "removed by kind of mistake": {
-                k: f"{good[k]} of {n}" for k, n in sorted(total.items()) if k != "none"
-            },
-            "why right sentences were removed": dict(reasons.most_common()),
+    return {
+        "right sentences kept": f"{good['none']} of {right}",
+        "wrong sentences removed": f"{good.total() - good['none']} of {wrong}",
+        "removed by kind of mistake": {
+            k: f"{good[k]} of {n}" for k, n in sorted(total.items()) if k != "none"
         },
-        to,
-    )
+        "why right sentences were removed": dict(
+            Counter(r for c, r in zip(cases, removed, strict=True) if r and c.fault == "none").most_common()
+        ),
+    }
+
+
+def with_paid(cases: list[Case], dollars: float | None) -> tuple[list[str], dict]:
+    url = settings().app_url
+    if not url:
+        raise SystemExit("Set STET_APP_URL first. See .env.example.")
+    with ConnectionPool(url.get_secret_value(), min_size=0, max_size=2, open=True) as pool:
+        purse = paid(pool, dollars)
+
+        def start() -> int:
+            with pool.connection() as conn:
+                row = conn.execute("SELECT stet.start_question('measurement')").fetchone()
+            if not (row and row[0]):
+                raise SystemExit("The database allows no more questions today.")
+            return row[0]
+
+        removed = by_second(cases, PaidCheck(purse), start, lambda q: finish(pool, q, "measured", 0))
+        spent = {"paid calls": purse.calls, "cost in dollars": round(purse.spent / 1_000_000, 4)}
+    if "did not run" in removed:
+        # A part of the claims would give a figure that nobody can compare with the others
+        raise SystemExit(f"{removed.count('did not run')} claims were not checked. {spent}")
+    return removed, spent
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    parser.add_argument("file", type=Path)
+    parser.add_argument("part", nargs="?", choices=["tuning", "aside"])
+    parser.add_argument("--list", action="store_true", help="print each claim that was judged wrongly")
+    parser.add_argument("--second", metavar="paid|MODULE:CLASS")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--spend", type=float, metavar="DOLLARS")
+    parser.add_argument("--save")
+    args = parser.parse_args(argv)
+    to = destination(("--save", args.save) if args.save else ())
+    cases = own(args.file, args.part) if args.part else practice(args.file)
+    name = {"claims": f"{args.file.stem} {args.part or ''}".strip()}
+    rules = by_rules(cases)
+    if args.dry_run:
+        dry = DryRun()
+        by_second(cases, PaidCheck(dry))
+        write({**name, "claims to judge": len(cases), **dry.report()}, None)
+        return
+    if args.second:
+        if args.second == "paid":
+            second, about = with_paid(cases, args.spend)
+        else:
+            second, about = by_second(cases, pkgutil.resolve_name(args.second)()), {}
+        both = [a or b for a, b in zip(rules, second, strict=True)]
+        ways = {"rules alone": rules, "second checker alone": second, "both together": both}
+        result = {
+            **name,
+            "second checker": args.second,
+            **about,
+            **{k: figures(cases, v) for k, v in ways.items()},
+        }
+    else:
+        both, result = rules, {**name, **figures(cases, rules)}
+    if args.list:
+        for c, reason in zip(cases, both, strict=True):
+            if bool(reason) == (c.fault == "none"):
+                print(c.id, c.fault, [reason] if reason else [], "|", c.claim, "|", c.words)
+    write(result, to)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    main()
