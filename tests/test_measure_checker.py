@@ -52,6 +52,14 @@ def test_a_free_checker_that_did_not_run_gives_no_figures(monkeypatch):
         script.main([OWN, "tuning", "--second", "pretend:Strict"])
 
 
+def test_written_sentences_can_have_several_quotes(capsys, monkeypatch):
+    monkeypatch.setattr(second.pkgutil, "resolve_name", lambda _name: Strict)
+    script.main([str(ROOT / "data/questions/written.json"), "--second", "pretend:Strict"])
+    out = json.loads(capsys.readouterr().out)
+    assert out["both together"]["right sentences kept"].endswith(" of 114")
+    assert out["both together"]["wrong sentences removed"].endswith(" of 12")
+
+
 def test_the_dry_run_needs_no_key_and_no_database(capsys, monkeypatch):
     monkeypatch.setattr(script, "with_paid", lambda *_: pytest.fail("this would cost money"))
     out = result(capsys, "--dry-run")
@@ -73,4 +81,4 @@ def test_one_call_never_holds_two_claims_about_the_same_source():
     cases = script.own(Path(OWN), "tuning")
     groups = script.calls(cases)
     assert sorted(n for g in groups for n in g) == list(range(len(cases)))
-    assert all(len({cases[n].source for n in g}) == len(g) <= script.IN_ONE_CALL for g in groups)
+    assert all(len({cases[n].quotes[0][1] for n in g}) == len(g) <= script.IN_ONE_CALL for g in groups)

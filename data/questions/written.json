@@ -1,0 +1,1913 @@
+{
+ "about": "Sentences that another model (Codex, through ChatGPT) wrote for open questions from the real prompt of Stet, before any paid call. A second model, which had not built the checks, marked them without seeing what the checks said: full, partly or none. The rules were made less strict after these figures were seen, so the set is open now.",
+ "sources": {
+  "s1": [
+   "Rest breaks at work Published version Overview > Rest breaks at work",
+   "Workers have the right to one uninterrupted 20 minute rest break during their working day, if they work more than 6 hours a day. This could be a tea or lunch break.\nThe break does not have to be paid - it depends on their employment contract."
+  ],
+  "s2": [
+   "Rest breaks at work Published version Young workers",
+   "Young workers (above school leaving age and under 18) are usually entitled to:\na 30 minute rest break if they work more than 4.5 hours (if possible this should be one continuous break)\ndaily rest of 12 hours\nweekly rest of 48 hours"
+  ],
+  "s3": [
+   "Suppliers we paid latest in 2026 At 30 September 2026 Suppliers we paid latest in 2026",
+   "supplier: Kestrel Lifts; average days to pay: 88; reason: Invoices sent without order numbers\nsupplier: Brightwater Plumbing; average days to pay: 79; reason: Dispute over call-out charges\nsupplier: Oakhurst Security; average days to pay: 74; reason: Approver left the company\nsupplier: Fenbrick Electrical; average days to pay: 71; reason: Invoices sent to the wrong address"
+  ],
+  "s4": [
+   "Holiday Policy Version 4 Holiday Policy > 1. How much holiday you get",
+   "1.1 Full-time employees get 25 days of holiday a year, plus bank holidays.\n1.2 After five years of service you get 28 days a year, plus bank holidays."
+  ],
+  "s5": [
+   "Complaints Policy Version 2 Complaints Policy > 2. If you are not happy with the reply",
+   "2.1 Ask for a review by the Operations Director. The review takes up to 15 working days."
+  ],
+  "s6": [
+   "Site report: Harbour Offices, October 2026 Record Site report: Harbour Offices, October 2026 > Main problem",
+   "Lift 2 stopped twice. This cost about £600 to put right."
+  ],
+  "s7": [
+   "Site report: Harbour Offices, October 2026 Record Site report: Harbour Offices, October 2026 > Urgent repairs",
+   "We had 61 urgent calls in October 2026. We reached 58 of them within 4 hours, which is 95%."
+  ],
+  "s8": [
+   "Site report: Harbour Offices, October 2026 Record Site report: Harbour Offices, October 2026 > People",
+   "7 working days were lost to sickness. Nobody was hurt."
+  ],
+  "s9": [
+   "Site report: Harbour Offices, October 2026 Record Site report: Harbour Offices, October 2026 > Other work",
+   "We finished 201 other jobs. 4 jobs were still open at the end of the month."
+  ],
+  "s10": [
+   "Bid Playbook: questions to the buyer Edit 1 Questions to the buyer",
+   "Send all questions through the tender portal, never by email. Send questions at least 10 days before the closing date. Buyers often stop replying after that. Assume that every other bidder will see the question and the answer."
+  ],
+  "s11": [
+   "Walton Community Council Community Asset Security Notice Lots > Lot 1",
+   "This is to ensure that WCC can compare each of the options and suppliers in a fair, like-for-like manner. Indicate if your bid is reliant on any third parties for any aspects of fulfilling the service. In such cases you should provide full details of subcontractors and partners, the nature of the relationship and the intended balance of work to be completed, and copies of quality assurance arrangements operating with subcontractors. Failure to do so may lead to your bid being rejected. Envelopes and packages used to return the ITT must bear no reference to the bidder's name. Quotes received before the due deadline will be retained unopened until then. Questions About the Invitation to Tender You may submit questions or points of clarifications relating to the quotation and documentation, by post or email, by no later than 5pm on Monday 9 November 2026 to: Amanda Harmsworth, Deputy Clerk, Walton Community Council, The Vaughan Harley Building, The Open University, Walton Hall, Milton Keynes, MK7 6AA Email: [email removed]"
+  ],
+  "s12": [
+   "Guide to staff transfers 2025 edition Guide to staff transfers > Information we need",
+   "Ask the current supplier for staff details at least 28 days before the contract starts."
+  ],
+  "s13": [
+   "Probation Policy Version 2 Probation Policy > 1. Length",
+   "1.1 Every new employee who starts on or after 1 September 2026 has a probation period of four months.\n1.2 A manager can extend probation once, by up to two months, and must give the reason in writing."
+  ],
+  "s14": [
+   "Carbon Reduction Plan 2026 Published 2026 Carbon Reduction Plan 2026 > Commitment",
+   "Halvenstow is committed to reaching net zero by 2040. This brings our earlier target forward by five years."
+  ],
+  "s15": [
+   "Bid Playbook: carbon plan Edit 1 Carbon plan",
+   "Buyers ask for a Carbon Reduction Plan on contracts over £5 million a year. Say that Halvenstow will reach net zero by 2045. Link to the plan on our website."
+  ],
+  "s16": [
+   "Legal note: Harbour Offices lift dispute Advice Legal note: Harbour Offices lift dispute > The claim",
+   "Kestrel Lifts says that we owe £132,000 for work at Harbour Offices."
+  ],
+  "s17": [
+   "Legal note: Harbour Offices lift dispute Advice Legal note: Harbour Offices lift dispute > Advice",
+   "Our records are weak. I advise offering £85,000 to settle the claim before court action starts."
+  ],
+  "s18": [
+   "Bid Playbook: supplier payment questions Edit 2 Supplier payment questions",
+   "This applies to central government contracts over £5 million a year. Confirm that we pay invoices within an average of 55 days. Send the last two half-year reports from finance. If fewer than 95% of invoices were paid within 60 days, attach an action plan."
+  ],
+  "s19": [
+   "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: Taking account of a supplier’s approach to payment in the procurement of major contracts (HTML) > Action",
+   "10. Where this PPN applies, in-scope contracting authorities must use the questions in the Procurement Specific Questionnaire (PSQ). The questions require a supplier to demonstrate it is paying at least 95% of invoices within 60 days (90% with an action plan), and also paying all its invoices within an average of 45 days."
+  ],
+  "s20": [
+   "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Annex B: FAQs > Supply chains > 9. If an SME bids, does it have to respond?",
+   "Yes, these questions apply to any supplier regardless of size who bids for a public contract in excess of £5 million per year (including VAT) from 1 October 2025. A smaller supplier may not have published data available via the DBT reporting\nrequirements. However, if it is using a supply chain to deliver the contract it is still expected to respond to the questions and to meet the required standard."
+  ],
+  "s21": [
+   "Maternity pay and leave Published version How to claim > Statutory Maternity Pay (SMP)",
+   "Tell your employer you want to stop work to have a baby and the day you want your SMP to start. You must give them at least 28 days’ notice (in writing if they ask for it) and proof that you’re pregnant.\nYour employer must confirm within 28 days how much SMP you’ll get and when it will start and stop.\nIf they decide you’re not eligible, they must give you form SMP1 within 7 days of making their decision and explain why."
+  ],
+  "s22": [
+   "Statutory Maternity Pay and Leave: employer guide Published version Refuse pay form SMP1",
+   "You can refuse Statutory Maternity Pay (SMP) if the employee does not qualify. They may be able to get Maternity Allowance instead.\nTo refuse it, give the employee the SMP1 form within 7 days of your decision. They must get this form within 28 days of their request for Statutory Maternity Pay or the birth (whichever is earlier)."
+  ],
+  "s23": [
+   "Customer review: Eastgate College, July to September 2026 Record Customer review: Eastgate College, July to September 2026 > Score",
+   "The customer gave us 8 out of 10 for July to September 2026."
+  ],
+  "s24": [
+   "Sickness Policy Version 3 Sickness Policy > 3. Doctor's notes",
+   "3.1 Send a fit note if you are ill for more than seven days in a row."
+  ],
+  "s25": [
+   "Statutory Sick Pay (SSP): employer guide Published version Notice and fit notes > Fit notes and asking for proof",
+   "You can only ask for a fit note if your employee is off work for more than 7 days in a row (including non-working days).\nYou cannot withhold SSP if the employee is late sending you a fit note.\nIf your employee is off sick frequently or for a long time, HMRC has information about getting medical advice."
+  ],
+  "s26": [
+   "Court estates maintenance: bid summary Version 1 Court estates maintenance: bid summary > The contract",
+   "The customer is a central government department. We would maintain 38 court buildings in the north of England for five years.\nThe tender notice was published on 10 November 2026. The closing date is 29 January 2027.\nThe estimated value is £6.2 million a year including VAT."
+  ],
+  "s27": [
+   "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > Result",
+   "We came second with 78 points out of 100. The winner had 84."
+  ],
+  "s28": [
+   "Carbon Reduction Plan 2025 Published 2025 Carbon Reduction Plan 2025 > Emissions",
+   "Our total emissions in the year to March 2025 were 4,120 tonnes of carbon dioxide equivalent."
+  ],
+  "s29": [
+   "Rest breaks at work Published version Overview > Daily rest",
+   "Workers have the right to 11 hours rest between working days. For example, if they finish work at 8pm, they should not start work again until 7am the next day."
+  ],
+  "s30": [
+   "Records Retention Policy Version 2 Records Retention Policy > 1. Contract records",
+   "1.1 Contract and supplier records are kept for seven years after the contract ends."
+  ],
+  "s31": [
+   "Data Protection Policy Version 4 Data Protection Policy > 2. Keeping records",
+   "2.1 We keep supplier and contract records that contain personal data for six years after the contract ends, then delete them."
+  ],
+  "s32": [
+   "PPN 026: The social value model Published version Guidance on using PPN 026: The Social Value Model (HTML) > 1. Introduction > 1.2. Who is this guidance for?",
+   "This guidance is for commercial practitioners procuring contracts in scope of Procurement Policy Note 026 (PPN 026). It explains how to use PPN 026: The Social Value Model in all stages of the procurement process.\nPPN 026 replaces all previous PPNs on social value. From 1 January 2027, you should apply PPN 026 to new covered procurements worth £1m or more. If you award a contract using a framework set up before this date, you may need to consider the PPN in use at the time the framework was awarded. For frameworks procured:\nbefore 1 January 2027 but on or after 24 February 2025, use PPN 002\nbefore 24 February 2025 but on or after 1 January 2021, use PPN 06/20\nIf using previous models, you should still select outcomes that deliver jobs, skills, and opportunities. See section 4.3 for details on awarding contracts using frameworks."
+  ],
+  "s33": [
+   "PPN 026: The social value model Published version PPN 026: The Social Value Model (HTML) > Timing",
+   "10. In-scope organisations should apply the provisions of this PPN to procurements commenced on or after 1 January 2027. A procurement is considered to have commenced at the point at which a tender notice is published.\n11. For procurements commenced under PA23 prior to this date, in-scope organisations are encouraged to transition to this edition of the Social Value Model but may apply the previous edition during this transition period if using the new model would require disproportionate resources or invalidate previous market engagement activities.\n12. Associated guidance will follow in autumn 2026."
+  ],
+  "s34": [
+   "Guidance: Planned Procurement Notice (HTML) Published version Key points and policy intent > Qualifying planned procurement notice: reducing timescales",
+   "11. If a contracting authority publishes a qualifying planned procurement notice, it may, if it chooses to, reduce the tendering period to a minimum of ten days. The Act sets out that a qualifying planned procurement notice means a planned procurement notice published at least 40 days but not more than 12 months before the day on which the tender notice is published.\n12. It is possible for a contracting authority to have published a planned procurement notice, undertaken a competitive tendering procedure and reduced the tendering period, but then to have subsequently switched to direct award using the section 43 provisions.\n13. A planned procurement notice may be published prior to publishing a tender notice where an authority plans to award the contract under a dynamic market. However, as the minimum tendering period in this case is already 10 days, there is no reduction in the minimum period."
+  ],
+  "s35": [
+   "Guidance: Planned Procurement Notice (HTML) Published version Key points and policy intent > Qualifying planned procurement notice: reducing timescales",
+   "18. A qualifying planned procurement notice cannot be used to reduce the tendering period where the procurement has changed substantially, such as where the notice expressed an intention to buy photocopiers but the tender notice relates to the purchase of computers. In such cases, a contracting authority must restart the procurement and publish a fresh planned procurement notice (which will not be a qualifying planned procurement notice until it meets the requirements of section 15(3)) or proceed to publish a tender notice, without relying on the original planned procurement notice to reduce the tendering period."
+  ],
+  "s36": [
+   "Unpaid carer’s leave Published version Summary > How to take carer’s leave",
+   "Employees need to give their employer notice before they want their leave to start.\nIf the request is for half a day or a day, the notice period must be at least 3 days.\nIf the request is for more than one day, the notice period must be at least twice as long as the requested leave. For example, if the request is for 2 days, the notice period must be at least 4 days.\nThe notice period needs to be in full days, even if the request includes half day amounts.\nThe request does not have to be in writing.\nEmployees do not need to give evidence of their dependant’s care needs.\nIf you need to look after someone in an emergency, you can take time off for this without giving a notice period."
+  ],
+  "s37": [
+   "Bid Playbook: pricing Edit 1 Pricing",
+   "Our minimum margin is 6% on public sector work and 9% on private work. Show all prices without VAT unless the tender says otherwise. Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years."
+  ],
+  "s38": [
+   "Payment performance, January to June 2026 Reported 14 July 2026 Payment performance, January to June 2026",
+   "period: January to June 2026; average days to pay: 51; paid within 30 days: 33%; paid within 60 days: 91%; paid after 60 days: 9%"
+  ],
+  "s39": [
+   "PPN 015: How to take account of a supplier's approach to payment in the procurement of major contracts Published version Summary",
+   "This PPN sets out how payment approaches can be taken into account in the procurement of major government contracts. It replaces PPN 10/23 from 24 February 2025."
+  ],
+  "s40": [
+   "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: Taking account of a supplier’s approach to payment in the procurement of major contracts (HTML) > Timing",
+   "9. In-scope contracting authorities must apply the provisions of this PPN in relevant procurements advertised on or after 1 October 2025. In-scope contracting authorities should continue to apply PPN 015 to all relevant procurements before this date."
+  ],
+  "s41": [
+   "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Annex B: FAQs > Framework agreements > 5. If a DM was established before 1 October 2025 but is in place after this date, suppliers may continue to join the DM and will be required to answer a Procurement Specific Questionnaire. Do suppliers joining after 1 October 2025 have to meet the thresholds in the latest PPN?",
+   "No. The same threshold must be applied consistently throughout the DM. If the DM is advertised before 1 October 2025, PPN 015 applies throughout the DM, including to suppliers applying to join the DM after 1 October 2025. Prior to 24 February 2024, please refer to the guidance for PPN 10/23."
+  ],
+  "s42": [
+   "Flexible Working Policy Version 3 Flexible Working Policy > 1. Who can ask",
+   "1.1 You can ask for flexible working from your first day.\n1.2 You can make two requests in any 12 months."
+  ],
+  "s43": [
+   "Flexible working Published version Overview",
+   "Flexible working is a way of working that suits an employee’s needs, for example having flexible start and finish times, or working from home.\nFlexible working rules are different in Northern Ireland.\nAll employees have the legal right to request flexible working. Employees can request a change to:\nthe number of hours they work\nwhen they start or finish work\nthe days they work\nwhere they work\nThis is known as ‘making a statutory application’.\nEmployees can make a request for flexible working from their first day in a job."
+  ],
+  "s44": [
+   "Harbour Offices: services contract Signed Harbour Offices: services contract > 3. Paying subcontractors",
+   "3.1 For work under this contract, the supplier pays its subcontractors within 30 days of a valid invoice."
+  ],
+  "s45": [
+   "Procurement Policy Note 01/21: Procurement in an Emergency Published version Procurement Policy Note 01/21: Procurement in an Emergency > Information Note PPN 01/21 February 2021 > Extending or modifying a contract during its term",
+   "(i) the need for modification has been brought about by circumstances which a diligent contracting authority could not have foreseen; (ii) the modification does not alter the overall nature of the contract; (iii) any increase in price does not exceed 50% of the value of the original contract or framework agreement. Contracting authorities should keep a written justification that satisfies these conditions, including limiting any extension or other modification to what is absolutely necessary to address the unforeseeable circumstance. This justification should demonstrate that your decision to extend or modify the particular contract was related to the emergency with reference to specific facts. You should publish the modification by way of a notice on FTS (see PPN08/20) to say you have relied on regulation 72(1)(c). Multiple modifications are permissible, however each one should not exceed the 50% of the original contract value. You should also consider limiting the duration and/or scope of the modification and running a procurement for longer-term/wider scope requirements alongside it."
+  ],
+  "s46": [
+   "Dismissal: your rights Published version Who can claim unfair dismissal",
+   "You must be classed as an employee and have worked for your employer for a minimum of 2 years before you can claim unfair dismissal at an employment tribunal. The 2-year rule is called the ‘qualifying period’.\nIf you were dismissed for an automatically unfair reason, you can usually make a claim regardless of how long you’ve worked for your employer.\nIn Northern Ireland, the qualifying period is normally 1 year."
+  ],
+  "s47": [
+   "Ending employment: guide for managers 2025 edition Ending employment: guide for managers > Unfair dismissal",
+   "An employee needs two years of service before they can claim ordinary unfair dismissal."
+  ],
+  "s48": [
+   "Dismissal: your rights Published version Automatically unfair dismissal reasons",
+   "using your right to bring someone with you to a grievance or disciplinary meeting\nThere is no qualifying period for claims where the main reason for dismissal is one of the automatically unfair reasons listed. This means you can make a claim from your first day of employment.\nFor some other automatically unfair reasons, a qualifying period does apply. For example, a dismissal because of a TUPE transfer (when a business or part of it changes owner) is automatically unfair. However, you must have worked for your employer for 2 years to make a claim."
+  ],
+  "s49": [
+   "Sickness Policy Version 3 Sickness Policy > 1. Telling us",
+   "1.1 Call your manager at least one hour before your shift starts."
+  ],
+  "s50": [
+   "Health and Safety Policy Version 6 Health and Safety Policy > 4. Hot work",
+   "4.1 A hot work permit lasts for one shift. Someone must watch the area for 60 minutes after the work ends."
+  ],
+  "s51": [
+   "Social Value Policy Version 2 Social Value Policy > 2. What we offer",
+   "2.1 We create one apprenticeship for every £2 million of yearly contract value.\n2.2 Every employee can take two paid days a year to volunteer.\n2.3 We aim to spend 35% of our supply budget with small businesses."
+  ],
+  "s52": [
+   "PPN 11/23: New Thresholds Published version Procurement Policy Note 11/23 – New Thresholds (HTML) > Annex A – Summary of Thresholds from 1 January 2024 > The Public Contracts Regulations > Supplies & Services (except subsidised services contracts)",
+   "Central Government bodies £139,688\nOthers £214,904"
+  ],
+  "s53": [
+   "Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT Published version Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT > Action PPN 10/21 December 2021 > The Public Contracts Regulations",
+   "Supplies & Services (except subsidised services contracts) Central Government bodies1 £138,760\nOthers £213,477\nSubsidised services contracts All bodies £213,477\nWorks (including subsidised works contracts) All bodies £5,336,937"
+  ],
+  "s54": [
+   "Supplier Payment Policy, draft of version 4 Draft Supplier Payment Policy, draft of version 4 > Draft for comment, not approved",
+   "This is a working draft. It has not been approved and nobody should follow it yet."
+  ],
+  "s55": [
+   "Supplier Payment Policy, draft of version 4 Draft Supplier Payment Policy, draft of version 4 > Open questions",
+   "Finance needs to confirm the effect on cash before this goes to the board."
+  ],
+  "s56": [
+   "Guidance: Devolved Contracting Authorities (HTML) Published version Key points and policy intent > Devolved Scottish authorities",
+   "Where we have identified any third party copyright information you will need to obtain permission from the copyright holders concerned.\nThis publication is available at www.gov.uk/government/publications\nAny enquiries regarding this publication should be sent to us at [email removed].\nIn the context of the Act and this guidance, ‘wholly or mainly’ can be interpreted as meaning 50% or more.\nUnder the Northern Ireland devolution settlement, reserved matters can be legislated for by the Northern Ireland Assembly with the consent of the Secretary of State for Northern Ireland and excepted matters can only be legislated for by the UK Government."
+  ],
+  "s57": [
+   "Museum roofs framework: bid summary Version 2 Museum roofs framework: bid summary > Which payment rule applies",
+   "PPN 10/23 applies, because the framework follows the 2015 regulations. The limit is an average of 55 days."
+  ],
+  "s58": [
+   "Museum roofs framework: bid summary Version 2 Museum roofs framework: bid summary > The contract",
+   "A framework for roof repairs at national museums. It was advertised on 13 January 2025 under the Public Contracts Regulations 2015.\nEach contract is expected to be worth about £5.2 million a year without VAT."
+  ],
+  "s59": [
+   "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Annex B: FAQs > Framework agreements > 4. What if a framework or dynamic market was established before 1 October 2025, but contracts awarded under the framework/dynamic market take place after 1 October 2025 – which threshold applies?",
+   "The payment questions and relevant threshold are applied as part of the conditions for membership. If the framework/DM was advertised before 1 October 2025, then the threshold set out in PPN 015 would apply throughout the period of the framework/DM – regardless of whether contracts awarded under that framework/DM occur after 1 October 2025. The threshold set out in PPN 018 applies to framework agreements and dynamic markets established on or after 1 October 2025."
+  ],
+  "s60": [
+   "Eastgate College: services contract Signed Eastgate College: services contract > 3. Safeguarding",
+   "3.1 Every worker must have an enhanced background check before the first visit."
+  ],
+  "s61": [
+   "Travel and Expenses Policy Version 2 Travel and Expenses Policy > 2. Hotels",
+   "2.1 The most we pay for a hotel is £165 a night in London and £110 a night elsewhere."
+  ],
+  "s62": [
+   "Payment performance, July to December 2025 Reported 19 January 2026 Payment performance, July to December 2025",
+   "period: July to December 2025; average days to pay: 53; paid within 30 days: 29%; paid within 60 days: 88%; paid after 60 days: 12%"
+  ],
+  "s63": [
+   "Redundancy: your rights Published version Tax and National Insurance",
+   "If you’re made redundant, you may get a ‘termination payment’. This could include:\nstatutory redundancy pay\nholiday pay\nunpaid wages\ncompany benefits, for example bonuses\nStatutory redundancy pay under £30,000 is not taxable.\nWhat you’ll pay tax and National Insurance on depends on what’s included in your termination payment."
+  ],
+  "s64": [
+   "Eastgate College: services contract Signed Eastgate College: services contract > 2. Response times",
+   "2.1 Urgent repairs: attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times.\n2.2 Other repairs: attend within 3 working days."
+  ],
+  "s65": [
+   "Site report: Riverside Hospital, June 2026 Record Site report: Riverside Hospital, June 2026 > Urgent repairs",
+   "We had 54 urgent calls in June 2026. We reached 53 of them within 1 hour, which is 98%."
+  ],
+  "s66": [
+   "Business Continuity Plan Version 5 Business Continuity Plan > 2. Control room",
+   "2.1 If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+  ],
+  "s67": [
+   "Information Security Policy Version 7 Information Security Policy > 1. Passwords",
+   "1.1 A password must have at least 14 characters. You do not need to change it unless we ask you to.\n1.2 Two-step sign-in is required for email, finance systems and remote access."
+  ],
+  "s68": [
+   "Board minutes, 7 October 2026 Approved Board minutes, 7 October 2026 > Doncaster depot",
+   "The board agreed to close the Doncaster depot in June 2027 if the rail depot bid is lost. Staff have not been told."
+  ],
+  "s69": [
+   "Budget for the year to March 2027 Approved Budget for the year to March 2027",
+   "item: Cash held for supplier payments; budget: £9,400,000; note: Assumes an average of 50 days to pay\nitem: New vans; budget: £1,150,000; note: 22 electric vans\nitem: Office move; budget: £380,000; note: Leeds only\nitem: Staff training; budget: £290,000; note: Includes safety refreshers\nitem: Redundancy costs; budget: £450,000; note: Doncaster depot if the rail bid is lost"
+  ],
+  "s70": [
+   "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > What went badly",
+   "We lost seven points on social value, because our promises had no numbers.\nWe sent the insurance certificate late."
+  ],
+  "s71": [
+   "PPN 007: Contracts with Russia and Belarus Published version PPN 007: Contracts with suppliers from Russia and Belarus FAQs (HTML) > Local government specific FAQs > 29. Can local government contracting authorities terminate contracts for commercial reasons?",
+   "Local authorities are subject to section 17 of the Local Government Act 1988 (listed in Schedule 2 to the Act) and with regard to their procurement functions may not take into account ‘non-commercial considerations’ in deciding whether to terminate existing contracts or letting new contracts. This includes for reasons relating to the location or country of origin of a supplier.\nIn response to the invasion of Ukraine, the Government brought forward the Local Government (Exclusion of Non-Commercial Considerations) (England) Order 2022.\nThis Order provides that, for best value authorities and parish councils in England, the country or territory of origin of entities (both suppliers and subcontractors) with which these organisations hold public supply or works contracts can be taken into consideration where either:\nthe country or territory of origin of supplies to the contractor is the Russian Federation or the Republic of Belarus, or"
+  ],
+  "s72": [
+   "Guidance: Below-Threshold Contracts (HTML) Published version Key points and policy intent",
+   "14. This gives contracting authorities undertaking a below-threshold procurement greater flexibility in designing and running a procurement and awarding and managing the resulting contract. This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs).\n15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+  ],
+  "s73": [
+   "Customer review: Northfield Airport, April to June 2026 Record Customer review: Northfield Airport, April to June 2026 > What the customer said",
+   "Repairs are quick, but updates are slow."
+  ],
+  "s74": [
+   "Customer review: Northfield Airport, April to June 2026 Record Customer review: Northfield Airport, April to June 2026 > Score",
+   "The customer gave us 8 out of 10 for April to June 2026."
+  ],
+  "s75": [
+   "Company Vehicle Policy Version 3 Company Vehicle Policy > 3. Private use",
+   "3.1 You may drive a company van home. You may not use it at weekends without written approval from your manager."
+  ],
+  "s76": [
+   "Information Security Policy Version 7 Information Security Policy > 2. Devices",
+   "2.1 Lock your screen when you leave your desk. Laptops lock themselves after five minutes.\n2.2 Report a lost device to the service desk within one hour."
+  ],
+  "s77": [
+   "Data Protection Policy Version 4 Data Protection Policy > 1. Reporting a data breach",
+   "1.1 Tell the Data Protection Lead within 24 hours of finding a possible breach.\n1.2 The Data Protection Lead decides whether the regulator must be told. The legal limit is 72 hours."
+  ],
+  "s78": [
+   "Procurement Policy Note 04/21: Applying Exclusions in Public Procurement, Managing Conflicts of Interest and Whistleblowing Published version Frequently Asked Questions > Q. What constitutes “grave professional misconduct” under Regulation 57(8)(c)?",
+   "● a pending criminal conviction for fraud related offence of a director of the tendering company, even though the conviction was not yet final. (Case C-178/16 Impresa di costruzioni Ing. E. Mantovani and RTI Mantovai e Guerrato).\nRecital 101 of Directive 2014/24 provides other examples including:\n● violations of environmental or social obligations, including rules on accessibility for disabled persons;\n● violations of competition rules; and\n● violations of intellectual property rights.\nThe exclusion on this ground would be for a period of 3 years (Regulation 57(12)). However, exclusion will not apply where the bidder provides sufficient evidence of self-cleaning."
+  ],
+  "s79": [
+   "Guidance: Exclusions (HTML) Published version Time periods",
+   "b. For exclusion grounds which are the same as, or substantially similar to, a discretionary exclusion ground under the previous legislation (as outlined in Schedule 6, paragraph 44(4) and Schedule 7, paragraph 15(3)), events which occurred more than 3 years before the Schedules come into force cannot be considered. For example, professional misconduct is similar to the discretionary exclusion ground of grave professional misconduct under the previous legislation with a 3 year time limit, therefore under the Act such misconduct that occurred prior to 3 years before the Act comes into effect cannot be considered."
+  ],
+  "s80": [
+   "Modern Slavery Statement 2026 Year to March 2026 Modern Slavery Statement 2026 > What we did",
+   "We carried out 26 supplier audits in the year to March 2026. We found no confirmed cases of modern slavery. Two suppliers were asked to improve how they check right to work."
+  ],
+  "s81": [
+   "Unpaid carer’s leave Published version Summary > How long employees can take",
+   "Employees can take up to one week of leave every 12 months. A ‘week’ means the length of time they usually work over 7 days. For example, if someone usually works 3 days a week, they can take 3 days of carer’s leave.\nThey can either take a whole week off or take individual days or half days throughout the year.\nIf an employee needs to care for more than one person, they cannot take a week of carer’s leave for each dependant. They can only take one week every 12 months. They can use the week of leave on more than one dependant.\nIf an employee is a parent, they can take up to 18 weeks’ leave to look after their child. This is separate to carer’s leave."
+  ],
+  "s82": [
+   "Unpaid carer’s leave Published version Summary",
+   "Employees are entitled to unpaid leave to give or arrange care for a ‘dependant’ who has:\na physical or mental illness or injury that means they’re expected to need care for more than 3 months\na disability (as defined in the Equality Act 2010)\ncare needs because of their old age\nThe dependant does not have to be a family member. It can be anyone who relies on them for care.\nEmployees are entitled to carer’s leave from their first day of work for their employer. Their employment rights (like holidays and returning to their job) are protected during carer’s leave."
+  ],
+  "s83": [
+   "Board minutes, 2 December 2026 Approved Board minutes, 2 December 2026 > Buying another company",
+   "The board decided not to buy Pennine Window Cleaning."
+  ],
+  "s84": [
+   "Insurance certificate 2026 to 2027 Current certificate Insurance certificate 2026 to 2027 > Professional indemnity",
+   "Limit: £2 million in total. Period of cover: 1 April 2026 to 31 March 2027."
+  ],
+  "s85": [
+   "Guidance: Contract Performance Notices (HTML) Published version Key points and policy intent > Publishing information about incidents of poor performance and breach of contract > Timing of publication",
+   "34. The contract performance notice must be published within 30 days of the day on which section 71(5) first applies in relation to a particular breach or failure to perform. This means that the clock starts from:\na where there is a breach, when one of the following occurs:\ni. partial termination;\nii. the award of damages;\niii. a settlement agreement is reached between the contracting authority and the supplier; or\nb. in the case of poor performance, when the supplier fails to improve performance."
+  ],
+  "s86": [
+   "Guidance: Contract Termination (HTML) Published version What notices are linked to this aspect of the Act? > The contract termination notice",
+   "25. Publication of a contract termination notice is used to inform stakeholders that a public contract has been terminated, the reason for that termination and the date of the termination. It provides visibility of whether the contract has been extended beyond its planned term, or where options have been exercised. Where a termination has resulted from a supplier breaching a contract, the termination notice also provides information about that breach, including the events leading up to it and the result of that breach. The contract termination notice also serves to end the record on the central digital platform where it must be published. It is the last notice published in the sequence of notices relating to a procurement.\n26. The notice must be published before the end of the period of 30 days beginning with the day on which the public contract is terminated (section 80(1))."
+  ],
+  "s87": [
+   "Guidance: Excluding Suppliers and Terminating Contracts on National Security Grounds (HTML) Published version Excluding a supplier or terminating a contract > Notifications > Publication of termination notice",
+   "91. Once a contract is terminated, the contracting authority must make the decision public by publishing a contract termination notice (PDF, 325KB). This notice formally confirms the termination and provides specific required information.\n92. Under section 80(1) of the Act, the contracting authority must publish this notice within 30 days of the contract being terminated. Private utilities are exempt from this requirement. For further details on what must be included, refer to the guidance on contract terminations (PDF, 325KB)."
+  ],
+  "s88": [
+   "Procurement Policy Note 01/19: Applying Exclusions in Public Procurement, Managing Conflicts of Interest and Whistleblowing Published version Frequently Asked Questions (Annex B) > Q. Can an In-Scope Organisation consider the exclusion grounds when undertaking",
+   "The Competition and Markets Authority has produced a free tool to help spot unusual bidder behaviour and pricing patterns identified in past cartels. It will tell you which (if any) of your procurement exercises show any signs of bid-rigging. Having a cartel in your supply chain can raise prices by 30% or more from competitive levels. Cartels operate in secret and can be difficult to spot. Further information about this tool and access details are available at https://www.gov.uk/government/publications/screening-for-cartels-tool-for-procurers\nBribery & corruption assessment template:"
+  ],
+  "s89": [
+   "Complaints Policy Version 2 Complaints Policy > 1. How fast we reply",
+   "1.1 We confirm that we have a complaint within one working day.\n1.2 We send a full reply to a complaint within 10 working days."
+  ],
+  "s90": [
+   "Bid Playbook: references Edit 1 References",
+   "Use contracts from the last three years. Ask the customer before you name them. Harbour Offices and Eastgate College have agreed to be named until December 2027."
+  ],
+  "s91": [
+   "Time off for family and dependants Published version Problems when you take time off",
+   "Your employer must not:\ntreat you unfairly for taking time off, for example refusing you training or promotion\ndismiss you or choose you for redundancy because you asked for time off for a dependant\nrefuse you reasonable time off\nIf you think you’ve been unfairly treated for taking time off for dependants, get advice from your staff or trade union representative or Acas.\nAcas helpline Telephone: [phone removed] Textphone: 18001 [phone removed] Monday to Friday, 8am to 6pm Find out about call charges\nYou may be able to take a case to an Employment Tribunal."
+  ],
+  "s92": [
+   "Time off for family and dependants Published version Your rights > How much you get",
+   "You’re allowed a reasonable amount of time off to deal with the emergency, but there’s no set amount of time as it depends on the situation.\nExample\nIf your child falls ill you could take time off to go to the doctor and make care arrangements. Your employer may then ask you to take annual leave or parental leave if you want to look after your child for longer.\nTell your employer as soon as possible how much time you’ll need so it can be agreed."
+  ],
+  "s93": [
+   "Time off for family and dependants Published version Your rights > Exceptions",
+   "You cannot have time off if you knew about a situation beforehand. For example you would not be covered if you wanted to take your child to hospital for an appointment. You might get parental leave instead.\nCheck your employment status to see if you’re classed as an ‘employee’."
+  ],
+  "s94": [
+   "Travel and Expenses Policy Version 2 Travel and Expenses Policy > 4. Claims",
+   "4.1 Send your claim with receipts within 30 days of the trip. Finance pays approved claims in the next monthly run."
+  ],
+  "s95": [
+   "Planned changes at Doncaster Private Planned changes at Doncaster > People affected",
+   "If the depot closes, 46 people would be at risk of redundancy. A consultation must last at least 30 days."
+  ],
+  "s96": [
+   "Supplier record: Caldrow Roofing Record Supplier record: Caldrow Roofing > Payment",
+   "Payment terms: 60 days. Standard terms apply."
+  ],
+  "s97": [
+   "Expenses: common questions Edit 1 Expenses: common questions",
+   "How much is mileage? You get 40p a mile in your own car. How long do I have? Send the claim within 60 days. Can I claim lunch? Only when you are away overnight."
+  ],
+  "s98": [
+   "Holiday entitlement Published version Calculate leave entitlement > Carrying over leave",
+   "The worker’s contract says how many days’ leave they can carry over into the next year.\nIf a worker gets 28 days’ leave, they can carry over a maximum of 8 days.\nIf a worker gets more than 28 days’ leave, their employer may allow them to carry over any additional untaken leave. Check the employment contract, company handbook or intranet to see what the rules say."
+  ],
+  "s99": [
+   "Holiday entitlement Published version Calculate leave entitlement > Carrying over leave > Workers on parental or sick leave",
+   "If a worker cannot take some or all of their leave entitlement because they’re on family-related leave, for example parental leave, they can carry over their untaken leave into next year.\nIf a worker could not take their leave entitlement because they were sick, they can carry over:\nup to 20 of their 28 days’ leave entitlement if they work regular hours for the whole year\nup to 28 days of their leave entitlement if they work irregular hours or for part of the year"
+  ],
+  "s100": [
+   "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Payment performance (question 5)",
+   "10. Subject to paragraph 10, question 5 should be measured over 12 months and the supplier must demonstrate that it meets simultaneously the required standard of paying its supply chain within agreed terms, paying at least 95% (at least 90% if an action plan is provided) of invoices within 60 days, and meet the average payment threshold of 45 days or fewer for all invoices in at least one of the two previous six month periods (‘reporting periods’)."
+  ],
+  "s101": [
+   "Court estates maintenance: questions and answers At 15 December 2026 Court estates maintenance: questions and answers > Question 9",
+   "Can a bidder send an action plan if its average is above the limit? Answer from the buyer: An action plan covers the share of invoices paid within 60 days. It does not replace the average."
+  ],
+  "s102": [
+   "Guidance: Direct Award (HTML) Published version Key points and policy intent > Schedule 5: Direct award justifications > Additional or repeat goods, services or works",
+   "30. The contracting authority may, as a potential alternative, want to consider the modification ground in Schedule 8, paragraph 8 (additional goods, services or works) of the Act in these circumstances. See guidance on contract modifications for more information.\n31. The second direct award justification under this heading is where a contract has previously been awarded under a competitive tendering procedure and the tender notice or tender documents set out that the intention was to carry out a subsequent procurement of similar goods, services or works by direct award. Broadly speaking, the direct award must be made within 5 years of the original competitively tendered contract being awarded (see Schedule 5, paragraph 8(a) for the precise time limit). ####Commodities"
+  ]
+ },
+ "claims": [
+  {
+   "id": "P35 0",
+   "mark": "full",
+   "sentence": "If you work more than 6 hours a day, you are entitled to one uninterrupted 20 minute rest break.",
+   "quotes": [
+    [
+     "s1",
+     "Workers have the right to one uninterrupted 20 minute rest break during their working day, if they work more than 6 hours a day."
+    ]
+   ]
+  },
+  {
+   "id": "P35 1",
+   "mark": "full",
+   "sentence": "Workers above school leaving age and under 18 usually get a 30 minute break if they work more than 4.5 hours, continuous if possible.",
+   "quotes": [
+    [
+     "s2",
+     "Young workers (above school leaving age and under 18) are usually entitled to:\na 30 minute rest break if they work more than 4.5 hours (if possible this should be one continuous break)"
+    ]
+   ]
+  },
+  {
+   "id": "P19 2",
+   "mark": "full",
+   "sentence": "Kestrel Lifts had the longest average wait for payment this year, at 88 days.",
+   "quotes": [
+    [
+     "s3",
+     "supplier: Kestrel Lifts; average days to pay: 88"
+    ],
+    [
+     "s3",
+     "supplier: Brightwater Plumbing; average days to pay: 79"
+    ],
+    [
+     "s3",
+     "supplier: Oakhurst Security; average days to pay: 74"
+    ],
+    [
+     "s3",
+     "supplier: Fenbrick Electrical; average days to pay: 71"
+    ]
+   ]
+  },
+  {
+   "id": "P32 3",
+   "mark": "partly",
+   "why": "Leaves out that staff with over five years of service get 28 days.",
+   "sentence": "Full-time staff receive 25 days of annual holiday plus bank holidays.",
+   "quotes": [
+    [
+     "s4",
+     "Full-time employees get 25 days of holiday a year, plus bank holidays."
+    ]
+   ]
+  },
+  {
+   "id": "P32 4",
+   "mark": "full",
+   "sentence": "After five years of service, this increases to 28 days a year plus bank holidays.",
+   "quotes": [
+    [
+     "s4",
+     "After five years of service you get 28 days a year, plus bank holidays."
+    ]
+   ]
+  },
+  {
+   "id": "Q04 5",
+   "mark": "full",
+   "sentence": "The customer can ask the Operations Director to review their complaint, which can take up to 15 working days.",
+   "quotes": [
+    [
+     "s5",
+     "Ask for a review by the Operations Director. The review takes up to 15 working days."
+    ]
+   ]
+  },
+  {
+   "id": "P16 6",
+   "mark": "full",
+   "sentence": "At Harbour Offices in October 2026, Lift 2 stopped twice and repairs cost about £600.",
+   "quotes": [
+    [
+     "s6",
+     "Lift 2 stopped twice. This cost about £600 to put right."
+    ],
+    [
+     "s7",
+     "in October 2026"
+    ]
+   ]
+  },
+  {
+   "id": "P16 7",
+   "mark": "full",
+   "sentence": "Harbour Offices lost 7 working days to sickness that month, and nobody was hurt.",
+   "quotes": [
+    [
+     "s8",
+     "7 working days were lost to sickness. Nobody was hurt."
+    ]
+   ]
+  },
+  {
+   "id": "P16 8",
+   "mark": "full",
+   "sentence": "At Harbour Offices, 4 jobs remained unfinished at the end of the month.",
+   "quotes": [
+    [
+     "s9",
+     "4 jobs were still open at the end of the month."
+    ]
+   ]
+  },
+  {
+   "id": "Q05 9",
+   "mark": "full",
+   "sentence": "The Bid Playbook says to submit questions through the tender portal, never by email, at least 10 days before the closing date.",
+   "quotes": [
+    [
+     "s10",
+     "Send all questions through the tender portal, never by email. Send questions at least 10 days before the closing date."
+    ]
+   ]
+  },
+  {
+   "id": "Q05 10",
+   "mark": "full",
+   "sentence": "For Walton Community Council’s Community Asset Security tender, questions could go to Amanda Harmsworth by post or email no later than 5pm on Monday 9 November 2026.",
+   "quotes": [
+    [
+     "s11",
+     "by post or email, by no later than 5pm on Monday 9 November 2026 to: Amanda Harmsworth"
+    ]
+   ]
+  },
+  {
+   "id": "Q08 11",
+   "mark": "full",
+   "sentence": "Request staff details from the current supplier at least 28 days before the contract begins.",
+   "quotes": [
+    [
+     "s12",
+     "Ask the current supplier for staff details at least 28 days before the contract starts."
+    ]
+   ]
+  },
+  {
+   "id": "P31 12",
+   "mark": "full",
+   "sentence": "Probation lasts four months for new employees starting on or after 1 September 2026.",
+   "quotes": [
+    [
+     "s13",
+     "Every new employee who starts on or after 1 September 2026 has a probation period of four months."
+    ]
+   ]
+  },
+  {
+   "id": "P31 13",
+   "mark": "full",
+   "sentence": "A manager can extend it once by up to two months and must explain why in writing.",
+   "quotes": [
+    [
+     "s13",
+     "A manager can extend probation once, by up to two months, and must give the reason in writing."
+    ]
+   ]
+  },
+  {
+   "id": "P13 14",
+   "mark": "full",
+   "sentence": "The Carbon Reduction Plan gives Halvenstow’s net zero target as 2040.",
+   "quotes": [
+    [
+     "s14",
+     "Halvenstow is committed to reaching net zero by 2040."
+    ]
+   ]
+  },
+  {
+   "id": "P13 15",
+   "mark": "partly",
+   "why": "Source gives 2045 only; nothing there shows that another target differs.",
+   "sentence": "The Bid Playbook gives a different net zero target of 2045 for Halvenstow.",
+   "quotes": [
+    [
+     "s15",
+     "Say that Halvenstow will reach net zero by 2045."
+    ]
+   ]
+  },
+  {
+   "id": "P20 16",
+   "mark": "full",
+   "sentence": "Legal advised offering £85,000 to settle the Kestrel Lifts claim before court proceedings begin.",
+   "quotes": [
+    [
+     "s16",
+     "Kestrel Lifts says that we owe £132,000 for work at Harbour Offices."
+    ],
+    [
+     "s17",
+     "I advise offering £85,000 to settle the claim before court action starts."
+    ]
+   ]
+  },
+  {
+   "id": "P20 17",
+   "mark": "full",
+   "sentence": "Legal considered our records weak.",
+   "quotes": [
+    [
+     "s17",
+     "Our records are weak."
+    ]
+   ]
+  },
+  {
+   "id": "P03 18",
+   "mark": "full",
+   "sentence": "For central government contracts over £5 million a year, the Bid Playbook says to confirm that we pay invoices within an average of 55 days.",
+   "quotes": [
+    [
+     "s18",
+     "This applies to central government contracts over £5 million a year. Confirm that we pay invoices within an average of 55 days."
+    ]
+   ]
+  },
+  {
+   "id": "P03 19",
+   "mark": "partly",
+   "why": "Leaves out that this applies only to central government contracts over £5 million a year.",
+   "sentence": "The Bid Playbook also says to attach an action plan if fewer than 95% of invoices were paid within 60 days.",
+   "quotes": [
+    [
+     "s18",
+     "If fewer than 95% of invoices were paid within 60 days, attach an action plan."
+    ]
+   ]
+  },
+  {
+   "id": "P03 20",
+   "mark": "partly",
+   "why": "Current edition limits this to central government contracts over £5 million a year.",
+   "sentence": "The Bid Playbook asks for the last two half-year reports from finance.",
+   "quotes": [
+    [
+     "s18",
+     "Send the last two half-year reports from finance."
+    ]
+   ]
+  },
+  {
+   "id": "P03 21",
+   "mark": "full",
+   "sentence": "Where PPN 018 applies, suppliers must demonstrate payment within an average of 45 days across all invoices.",
+   "quotes": [
+    [
+     "s19",
+     "Where this PPN applies"
+    ],
+    [
+     "s19",
+     "The questions require a supplier to demonstrate it is paying"
+    ],
+    [
+     "s19",
+     "paying all its invoices within an average of 45 days."
+    ]
+   ]
+  },
+  {
+   "id": "P03 22",
+   "mark": "full",
+   "sentence": "PPN 018 also requires suppliers in scope to demonstrate payment of at least 95% of invoices within 60 days (90% with an action plan).",
+   "quotes": [
+    [
+     "s19",
+     "The questions require a supplier to demonstrate it is paying at least 95% of invoices within 60 days (90% with an action plan)"
+    ]
+   ]
+  },
+  {
+   "id": "P30 23",
+   "mark": "full",
+   "sentence": "Yes, from 1 October 2025 the payment questions cover suppliers of any size bidding for public contracts over £5 million per year including VAT.",
+   "quotes": [
+    [
+     "s20",
+     "any supplier regardless of size who bids for a public contract in excess of £5 million per year (including VAT) from 1 October 2025."
+    ]
+   ]
+  },
+  {
+   "id": "P30 24",
+   "mark": "full",
+   "sentence": "Smaller suppliers using a supply chain to deliver the contract are still expected to answer the questions and meet the required standard.",
+   "quotes": [
+    [
+     "s20",
+     "if it is using a supply chain to deliver the contract it is still expected to respond to the questions and to meet the required standard."
+    ]
+   ]
+  },
+  {
+   "id": "Q16 25",
+   "mark": "full",
+   "sentence": "If your employer decides you’re not eligible for Statutory Maternity Pay, they must explain why and give you form SMP1 within 7 days of their decision.",
+   "quotes": [
+    [
+     "s21",
+     "If they decide you’re not eligible, they must give you form SMP1 within 7 days of making their decision and explain why."
+    ],
+    [
+     "s22",
+     "Statutory Maternity Pay (SMP)"
+    ]
+   ]
+  },
+  {
+   "id": "Q16 26",
+   "mark": "full",
+   "sentence": "You must also receive the form within 28 days of your request for Statutory Maternity Pay or the birth, whichever comes first.",
+   "quotes": [
+    [
+     "s22",
+     "They must get this form within 28 days of their request for Statutory Maternity Pay or the birth (whichever is earlier)."
+    ]
+   ]
+  },
+  {
+   "id": "P18 27",
+   "mark": "full",
+   "sentence": "Eastgate College awarded us 8 out of 10 for July to September 2026.",
+   "quotes": [
+    [
+     "s23",
+     "The customer gave us 8 out of 10 for July to September 2026."
+    ]
+   ]
+  },
+  {
+   "id": "Q29 28",
+   "mark": "full",
+   "sentence": "The Sickness Policy requires employees to send a fit note if they are ill for more than seven days in a row.",
+   "quotes": [
+    [
+     "s24",
+     "Send a fit note if you are ill for more than seven days in a row."
+    ]
+   ]
+  },
+  {
+   "id": "Q29 29",
+   "mark": "full",
+   "sentence": "You cannot withhold Statutory Sick Pay simply because the employee sends the fit note late.",
+   "quotes": [
+    [
+     "s25",
+     "You cannot withhold SSP if the employee is late sending you a fit note."
+    ]
+   ]
+  },
+  {
+   "id": "P09 30",
+   "mark": "full",
+   "sentence": "The court estates contract would cover 38 court buildings in the north of England for five years.",
+   "quotes": [
+    [
+     "s26",
+     "We would maintain 38 court buildings in the north of England for five years."
+    ]
+   ]
+  },
+  {
+   "id": "Q10 31",
+   "mark": "full",
+   "sentence": "We finished second in the school kitchens bid with 78 points out of 100, while the winner scored 84.",
+   "quotes": [
+    [
+     "s27",
+     "We came second with 78 points out of 100. The winner had 84."
+    ]
+   ]
+  },
+  {
+   "id": "Q20 32",
+   "mark": "full",
+   "sentence": "The Carbon Reduction Plan reported total emissions of 4,120 tonnes of carbon dioxide equivalent for the year to March 2025.",
+   "quotes": [
+    [
+     "s28",
+     "Our total emissions in the year to March 2025 were 4,120 tonnes of carbon dioxide equivalent."
+    ]
+   ]
+  },
+  {
+   "id": "Q15 33",
+   "mark": "full",
+   "sentence": "If you finish at 8pm tonight, you should not start work again before 7am tomorrow.",
+   "quotes": [
+    [
+     "s29",
+     "if they finish work at 8pm, they should not start work again until 7am the next day."
+    ]
+   ]
+  },
+  {
+   "id": "Q15 34",
+   "mark": "full",
+   "sentence": "Workers are entitled to 11 hours of rest between working days.",
+   "quotes": [
+    [
+     "s29",
+     "Workers have the right to 11 hours rest between working days."
+    ]
+   ]
+  },
+  {
+   "id": "P15 35",
+   "mark": "full",
+   "sentence": "The Records Retention Policy says we keep contract and supplier records for seven years after the contract ends.",
+   "quotes": [
+    [
+     "s30",
+     "Contract and supplier records are kept for seven years after the contract ends."
+    ]
+   ]
+  },
+  {
+   "id": "P15 36",
+   "mark": "full",
+   "sentence": "The Data Protection Policy says we keep supplier and contract records containing personal data for six years after the contract ends, then delete them.",
+   "quotes": [
+    [
+     "s31",
+     "We keep supplier and contract records that contain personal data for six years after the contract ends, then delete them."
+    ]
+   ]
+  },
+  {
+   "id": "P29 37",
+   "mark": "full",
+   "sentence": "From 1 January 2027, organisations in scope should use PPN 026 for new covered procurements worth £1m or more.",
+   "quotes": [
+    [
+     "s32",
+     "From 1 January 2027, you should apply PPN 026 to new covered procurements worth £1m or more."
+    ],
+    [
+     "s33",
+     "In-scope organisations should apply the provisions of this PPN to procurements commenced on or after 1 January 2027."
+    ]
+   ]
+  },
+  {
+   "id": "P29 38",
+   "mark": "full",
+   "sentence": "A procurement starts when the tender notice is published.",
+   "quotes": [
+    [
+     "s33",
+     "A procurement is considered to have commenced at the point at which a tender notice is published."
+    ]
+   ]
+  },
+  {
+   "id": "P27 39",
+   "mark": "full",
+   "sentence": "A planned procurement notice qualifies if published at least 40 days but not more than 12 months before the tender notice is published.",
+   "quotes": [
+    [
+     "s34",
+     "a planned procurement notice published at least 40 days but not more than 12 months before the day on which the tender notice is published."
+    ]
+   ]
+  },
+  {
+   "id": "P27 40",
+   "mark": "full",
+   "sentence": "A contracting authority that publishes a qualifying notice may shorten the tendering period to a minimum of ten days.",
+   "quotes": [
+    [
+     "s34",
+     "If a contracting authority publishes a qualifying planned procurement notice, it may, if it chooses to, reduce the tendering period to a minimum of ten days."
+    ]
+   ]
+  },
+  {
+   "id": "P27 41",
+   "mark": "full",
+   "sentence": "The authority cannot use the notice to shorten the tendering period if the procurement has changed substantially.",
+   "quotes": [
+    [
+     "s35",
+     "A qualifying planned procurement notice cannot be used to reduce the tendering period where the procurement has changed substantially"
+    ]
+   ]
+  },
+  {
+   "id": "Q13 42",
+   "mark": "full",
+   "sentence": "For half a day or a day of unpaid carer’s leave, you must give your employer at least 3 days’ notice.",
+   "quotes": [
+    [
+     "s36",
+     "If the request is for half a day or a day, the notice period must be at least 3 days."
+    ]
+   ]
+  },
+  {
+   "id": "Q13 43",
+   "mark": "full",
+   "sentence": "You must count the notice period in full days, even when requesting half days.",
+   "quotes": [
+    [
+     "s36",
+     "The notice period needs to be in full days, even if the request includes half day amounts."
+    ]
+   ]
+  },
+  {
+   "id": "Q13 44",
+   "mark": "full",
+   "sentence": "You do not have to make the request in writing.",
+   "quotes": [
+    [
+     "s36",
+     "The request does not have to be in writing."
+    ]
+   ]
+  },
+  {
+   "id": "Q07 45",
+   "mark": "full",
+   "sentence": "Link the annual increase in charges to the Consumer Prices Index for contracts lasting longer than two years.",
+   "quotes": [
+    [
+     "s37",
+     "Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years."
+    ]
+   ]
+  },
+  {
+   "id": "P04 46",
+   "mark": "full",
+   "sentence": "We took an average of 51 days to pay from January to June 2026.",
+   "quotes": [
+    [
+     "s38",
+     "period: January to June 2026; average days to pay: 51"
+    ]
+   ]
+  },
+  {
+   "id": "F25 0",
+   "mark": "full",
+   "sentence": "PPN 015 covers relevant procurements advertised from 24 February 2025 until before 1 October 2025.",
+   "quotes": [
+    [
+     "s39",
+     "It replaces PPN 10/23 from 24 February 2025."
+    ],
+    [
+     "s40",
+     "advertised on or after 1 October 2025. In-scope contracting authorities should continue to apply PPN 015 to all relevant procurements before this date."
+    ]
+   ]
+  },
+  {
+   "id": "F25 1",
+   "mark": "partly",
+   "why": "Leaves out that the earliest DMs fall under PPN 10/23, not PPN 015.",
+   "sentence": "For a DM advertised before 1 October 2025, PPN 015 applies throughout its lifetime, including to suppliers applying after 1 October 2025.",
+   "quotes": [
+    [
+     "s41",
+     "If the DM is advertised before 1 October 2025, PPN 015 applies throughout the DM, including to suppliers applying to join the DM after 1 October 2025."
+    ]
+   ]
+  },
+  {
+   "id": "F32 2",
+   "mark": "full",
+   "sentence": "Yes, you can request a change to your working hours from your first day.",
+   "quotes": [
+    [
+     "s42",
+     "You can ask for flexible working from your first day."
+    ],
+    [
+     "s43",
+     "Employees can request a change to:\nthe number of hours they work"
+    ]
+   ]
+  },
+  {
+   "id": "F32 3",
+   "mark": "full",
+   "sentence": "You can submit two flexible working requests in any 12 months.",
+   "quotes": [
+    [
+     "s42",
+     "You can make two requests in any 12 months."
+    ]
+   ]
+  },
+  {
+   "id": "F12 4",
+   "mark": "full",
+   "sentence": "Under the Harbour Offices services contract, the supplier pays subcontractors within 30 days of a valid invoice.",
+   "quotes": [
+    [
+     "s44",
+     "For work under this contract, the supplier pays its subcontractors within 30 days of a valid invoice."
+    ]
+   ]
+  },
+  {
+   "id": "F30 5",
+   "mark": "partly",
+   "why": "Leaves out that the cap is for contract changes caused by unforeseeable circumstances.",
+   "sentence": "Under the COVID-19 note, the price increase could not exceed 50% of the original contract or framework agreement value.",
+   "quotes": [
+    [
+     "s45",
+     "any increase in price does not exceed 50% of the value of the original contract or framework agreement."
+    ]
+   ]
+  },
+  {
+   "id": "F30 6",
+   "mark": "partly",
+   "why": "Tells a condition for changing the contract as a fact.",
+   "sentence": "A diligent contracting authority could not have foreseen the circumstances requiring the change, and the change could not alter the contract’s overall nature.",
+   "quotes": [
+    [
+     "s45",
+     "the need for modification has been brought about by circumstances which a diligent contracting authority could not have foreseen"
+    ],
+    [
+     "s45",
+     "the modification does not alter the overall nature of the contract"
+    ]
+   ]
+  },
+  {
+   "id": "F31 7",
+   "mark": "full",
+   "sentence": "For ordinary unfair dismissal, you must be an employee and usually have worked for your employer for a minimum of 2 years.",
+   "quotes": [
+    [
+     "s46",
+     "You must be classed as an employee and have worked for your employer for a minimum of 2 years"
+    ],
+    [
+     "s47",
+     "An employee needs two years of service before they can claim ordinary unfair dismissal."
+    ]
+   ]
+  },
+  {
+   "id": "F31 8",
+   "mark": "full",
+   "sentence": "In Northern Ireland, the usual qualifying period is 1 year.",
+   "quotes": [
+    [
+     "s46",
+     "In Northern Ireland, the qualifying period is normally 1 year."
+    ]
+   ]
+  },
+  {
+   "id": "F31 9",
+   "mark": "full",
+   "sentence": "There is no qualifying period if the main reason for dismissal is one of the listed automatically unfair reasons.",
+   "quotes": [
+    [
+     "s48",
+     "There is no qualifying period for claims where the main reason for dismissal is one of the automatically unfair reasons listed."
+    ]
+   ]
+  },
+  {
+   "id": "F31 10",
+   "mark": "full",
+   "sentence": "For dismissal because of a TUPE transfer, you must have worked for your employer for 2 years.",
+   "quotes": [
+    [
+     "s48",
+     "a dismissal because of a TUPE transfer (when a business or part of it changes owner) is automatically unfair."
+    ],
+    [
+     "s48",
+     "However, you must have worked for your employer for 2 years to make a claim."
+    ]
+   ]
+  },
+  {
+   "id": "E07 11",
+   "mark": "full",
+   "sentence": "Phone your manager at least one hour before your shift begins.",
+   "quotes": [
+    [
+     "s49",
+     "Call your manager at least one hour before your shift starts."
+    ]
+   ]
+  },
+  {
+   "id": "F22 12",
+   "mark": "full",
+   "sentence": "Someone must keep watch over the area for 60 minutes after the hot work finishes.",
+   "quotes": [
+    [
+     "s50",
+     "A hot work permit lasts for one shift. Someone must watch the area for 60 minutes after the work ends."
+    ]
+   ]
+  },
+  {
+   "id": "F23 13",
+   "mark": "full",
+   "sentence": "Yes, all employees can take two paid days a year for volunteering.",
+   "quotes": [
+    [
+     "s51",
+     "Every employee can take two paid days a year to volunteer."
+    ]
+   ]
+  },
+  {
+   "id": "F02 14",
+   "mark": "partly",
+   "why": "Leaves out that this threshold is for supplies and services, except subsidised services contracts.",
+   "sentence": "PPN 11/23 lists a threshold of £139,688 for central government bodies.",
+   "quotes": [
+    [
+     "s52",
+     "Central Government bodies £139,688"
+    ]
+   ]
+  },
+  {
+   "id": "F02 15",
+   "mark": "full",
+   "sentence": "Procurement Policy Note 10/21 lists £138,760 for central government supplies and services, excluding subsidised services contracts.",
+   "quotes": [
+    [
+     "s53",
+     "Supplies & Services (except subsidised services contracts) Central Government bodies1 £138,760"
+    ]
+   ]
+  },
+  {
+   "id": "F37 16",
+   "mark": "full",
+   "sentence": "The proposed Supplier Payment Policy has not been approved, and nobody should follow it yet.",
+   "quotes": [
+    [
+     "s54",
+     "It has not been approved and nobody should follow it yet."
+    ]
+   ]
+  },
+  {
+   "id": "F37 17",
+   "mark": "full",
+   "sentence": "Finance needs to confirm the impact on cash before the proposal goes to the board.",
+   "quotes": [
+    [
+     "s55",
+     "Finance needs to confirm the effect on cash before this goes to the board."
+    ]
+   ]
+  },
+  {
+   "id": "F27 18",
+   "mark": "full",
+   "sentence": "For the purposes of the Act and the guidance on devolved contracting authorities, ‘wholly or mainly’ can mean 50% or more.",
+   "quotes": [
+    [
+     "s56",
+     "In the context of the Act and this guidance, ‘wholly or mainly’ can be interpreted as meaning 50% or more."
+    ]
+   ]
+  },
+  {
+   "id": "F03 19",
+   "mark": "full",
+   "sentence": "The Museum roofs framework bid summary specifies PPN 10/23 because the framework follows the 2015 regulations, with an average payment limit of 55 days.",
+   "quotes": [
+    [
+     "s57",
+     "PPN 10/23 applies, because the framework follows the 2015 regulations. The limit is an average of 55 days."
+    ]
+   ]
+  },
+  {
+   "id": "F03 20",
+   "mark": "full",
+   "sentence": "The Museum roofs framework was advertised on 13 January 2025 under the Public Contracts Regulations 2015.",
+   "quotes": [
+    [
+     "s58",
+     "It was advertised on 13 January 2025 under the Public Contracts Regulations 2015."
+    ]
+   ]
+  },
+  {
+   "id": "F03 21",
+   "mark": "full",
+   "sentence": "PPN 018 says the PPN 015 threshold applies throughout frameworks advertised before 1 October 2025, even for contracts awarded after 1 October 2025.",
+   "quotes": [
+    [
+     "s59",
+     "If the framework/DM was advertised before 1 October 2025, then the threshold set out in PPN 015 would apply throughout the period of the framework/DM – regardless of whether contracts awarded under that framework/DM occur after 1 October 2025."
+    ]
+   ]
+  },
+  {
+   "id": "E06 22",
+   "mark": "full",
+   "sentence": "Every worker must undergo an enhanced background check before their first visit to Eastgate College.",
+   "quotes": [
+    [
+     "s60",
+     "Every worker must have an enhanced background check before the first visit."
+    ]
+   ]
+  },
+  {
+   "id": "F07 23",
+   "mark": "full",
+   "sentence": "The company pays up to £165 a night for a hotel in London.",
+   "quotes": [
+    [
+     "s61",
+     "The most we pay for a hotel is £165 a night in London"
+    ]
+   ]
+  },
+  {
+   "id": "F04 24",
+   "mark": "full",
+   "sentence": "For July to December 2025, we paid 88% of invoices within 60 days.",
+   "quotes": [
+    [
+     "s62",
+     "period: July to December 2025"
+    ],
+    [
+     "s62",
+     "paid within 60 days: 88%"
+    ]
+   ]
+  },
+  {
+   "id": "F10 25",
+   "mark": "full",
+   "sentence": "The court estates maintenance contract is estimated at £6.2 million a year including VAT.",
+   "quotes": [
+    [
+     "s26",
+     "The estimated value is £6.2 million a year including VAT."
+    ]
+   ]
+  },
+  {
+   "id": "F36 26",
+   "mark": "full",
+   "sentence": "You do not pay tax on statutory redundancy pay under £30,000.",
+   "quotes": [
+    [
+     "s63",
+     "Statutory redundancy pay under £30,000 is not taxable."
+    ]
+   ]
+  },
+  {
+   "id": "F36 27",
+   "mark": "full",
+   "sentence": "Tax and National Insurance on your termination payment depend on what it includes.",
+   "quotes": [
+    [
+     "s63",
+     "What you’ll pay tax and National Insurance on depends on what’s included in your termination payment."
+    ]
+   ]
+  },
+  {
+   "id": "F11 28",
+   "mark": "full",
+   "sentence": "At Eastgate College, attend urgent repairs within 2 hours between 7am and 7pm on term days and within 4 hours at other times.",
+   "quotes": [
+    [
+     "s64",
+     "Urgent repairs: attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times."
+    ]
+   ]
+  },
+  {
+   "id": "F17 29",
+   "mark": "full",
+   "sentence": "Riverside Hospital recorded 54 urgent calls in June 2026.",
+   "quotes": [
+    [
+     "s65",
+     "We had 54 urgent calls in June 2026."
+    ]
+   ]
+  },
+  {
+   "id": "E03 30",
+   "mark": "full",
+   "sentence": "The Bristol depot takes over calls within 30 minutes if the main control room in Leeds cannot be used.",
+   "quotes": [
+    [
+     "s66",
+     "If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+    ]
+   ]
+  },
+  {
+   "id": "F09 31",
+   "mark": "full",
+   "sentence": "Your password must contain at least 14 characters.",
+   "quotes": [
+    [
+     "s67",
+     "A password must have at least 14 characters."
+    ]
+   ]
+  },
+  {
+   "id": "F20 32",
+   "mark": "full",
+   "sentence": "The board agreed that the Doncaster depot would close in June 2027 if we lose the rail depot bid.",
+   "quotes": [
+    [
+     "s68",
+     "The board agreed to close the Doncaster depot in June 2027 if the rail depot bid is lost."
+    ]
+   ]
+  },
+  {
+   "id": "F20 33",
+   "mark": "full",
+   "sentence": "The budget includes £450,000 for redundancy costs at Doncaster if we lose the rail bid.",
+   "quotes": [
+    [
+     "s69",
+     "Redundancy costs; budget: £450,000; note: Doncaster depot if the rail bid is lost"
+    ]
+   ]
+  },
+  {
+   "id": "F20 34",
+   "mark": "full",
+   "sentence": "Staff have not been informed.",
+   "quotes": [
+    [
+     "s68",
+     "Staff have not been told."
+    ]
+   ]
+  },
+  {
+   "id": "E04 35",
+   "mark": "full",
+   "sentence": "We lost seven points on social value in the school kitchens bid because our commitments included no figures.",
+   "quotes": [
+    [
+     "s70",
+     "We lost seven points on social value, because our promises had no numbers."
+    ]
+   ]
+  },
+  {
+   "id": "E10 36",
+   "mark": "partly",
+   "why": "Leaves out the 2022 Order's exception for Russia and Belarus.",
+   "sentence": "PPN 007 says local authorities may not consider a supplier’s location when awarding new contracts.",
+   "quotes": [
+    [
+     "s71",
+     "Local authorities are subject to section 17 of the Local Government Act 1988"
+    ],
+    [
+     "s71",
+     "may not take into account ‘non-commercial considerations’ in deciding whether to terminate existing contracts or letting new contracts."
+    ],
+    [
+     "s71",
+     "This includes for reasons relating to the location or country of origin of a supplier."
+    ]
+   ]
+  },
+  {
+   "id": "E10 37",
+   "mark": "full",
+   "sentence": "The below-threshold contracts guidance describes flexibility to reserve competitions for suppliers based in a local area.",
+   "quotes": [
+    [
+     "s72",
+     "There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area"
+    ]
+   ]
+  },
+  {
+   "id": "E10 38",
+   "mark": "full",
+   "sentence": "PPN 005 covers central government departments, their executive agencies and non-departmental bodies reserving below-threshold competitions for suppliers in a single county or London borough.",
+   "quotes": [
+    [
+     "s72",
+     "PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+    ]
+   ]
+  },
+  {
+   "id": "F19 39",
+   "mark": "full",
+   "sentence": "Northfield Airport said we carried out repairs quickly but were slow to provide updates in the April to June 2026 review.",
+   "quotes": [
+    [
+     "s73",
+     "Repairs are quick, but updates are slow."
+    ],
+    [
+     "s74",
+     "for April to June 2026"
+    ]
+   ]
+  },
+  {
+   "id": "F19 40",
+   "mark": "full",
+   "sentence": "Northfield Airport scored us 8 out of 10 for April to June 2026.",
+   "quotes": [
+    [
+     "s74",
+     "The customer gave us 8 out of 10 for April to June 2026."
+    ]
+   ]
+  },
+  {
+   "id": "E01 41",
+   "mark": "full",
+   "sentence": "You may not use the company van at weekends without your manager’s written approval.",
+   "quotes": [
+    [
+     "s75",
+     "You may drive a company van home. You may not use it at weekends without written approval from your manager."
+    ]
+   ]
+  },
+  {
+   "id": "F16 42",
+   "mark": "full",
+   "sentence": "Report the loss of your work phone to the service desk within one hour.",
+   "quotes": [
+    [
+     "s76",
+     "Report a lost device to the service desk within one hour."
+    ]
+   ]
+  },
+  {
+   "id": "F16 43",
+   "mark": "full",
+   "sentence": "If you discover a possible data breach, tell the Data Protection Lead within 24 hours of finding it.",
+   "quotes": [
+    [
+     "s77",
+     "Tell the Data Protection Lead within 24 hours of finding a possible breach."
+    ]
+   ]
+  },
+  {
+   "id": "F28 44",
+   "mark": "partly",
+   "why": "Leaves out that exclusion does not apply when the bidder proves self-cleaning.",
+   "sentence": "The exclusion period for grave professional misconduct is 3 years.",
+   "quotes": [
+    [
+     "s78",
+     "The exclusion on this ground would be for a period of 3 years"
+    ],
+    [
+     "s79",
+     "discretionary exclusion ground of grave professional misconduct under the previous legislation with a 3 year time limit"
+    ]
+   ]
+  },
+  {
+   "id": "F28 45",
+   "mark": "full",
+   "sentence": "Exclusion will not apply if the bidder supplies sufficient evidence of self-cleaning.",
+   "quotes": [
+    [
+     "s78",
+     "exclusion will not apply where the bidder provides sufficient evidence of self-cleaning."
+    ]
+   ]
+  },
+  {
+   "id": "F14 46",
+   "mark": "full",
+   "sentence": "We completed 26 supplier audits in the year to March 2026.",
+   "quotes": [
+    [
+     "s80",
+     "We carried out 26 supplier audits in the year to March 2026."
+    ]
+   ]
+  },
+  {
+   "id": "F35 47",
+   "mark": "full",
+   "sentence": "Employees can take up to one week of unpaid carer’s leave every 12 months.",
+   "quotes": [
+    [
+     "s81",
+     "Employees can take up to one week of leave every 12 months."
+    ],
+    [
+     "s82",
+     "Employees are entitled to unpaid leave to give or arrange care"
+    ]
+   ]
+  },
+  {
+   "id": "F35 48",
+   "mark": "full",
+   "sentence": "A week means the time the employee normally works over 7 days.",
+   "quotes": [
+    [
+     "s81",
+     "A ‘week’ means the length of time they usually work over 7 days."
+    ]
+   ]
+  },
+  {
+   "id": "F35 49",
+   "mark": "full",
+   "sentence": "Employees can take the whole week together or split it into individual days or half days.",
+   "quotes": [
+    [
+     "s81",
+     "They can either take a whole week off or take individual days or half days throughout the year."
+    ]
+   ]
+  },
+  {
+   "id": "F35 50",
+   "mark": "full",
+   "sentence": "Employees caring for more than one dependant can share the same week of leave between them.",
+   "quotes": [
+    [
+     "s81",
+     "They can only take one week every 12 months. They can use the week of leave on more than one dependant."
+    ]
+   ]
+  },
+  {
+   "id": "F21 51",
+   "mark": "full",
+   "sentence": "The board chose not to purchase Pennine Window Cleaning.",
+   "quotes": [
+    [
+     "s83",
+     "The board decided not to buy Pennine Window Cleaning."
+    ]
+   ]
+  },
+  {
+   "id": "F15 52",
+   "mark": "full",
+   "sentence": "Our professional indemnity limit is £2 million in total for the period from 1 April 2026 to 31 March 2027.",
+   "quotes": [
+    [
+     "s84",
+     "Limit: £2 million in total. Period of cover: 1 April 2026 to 31 March 2027."
+    ]
+   ]
+  },
+  {
+   "id": "E09 53",
+   "mark": "full",
+   "sentence": "The buyer must publish a contract performance notice within 30 days of section 71(5) first applying to the breach.",
+   "quotes": [
+    [
+     "s85",
+     "The contract performance notice must be published within 30 days of the day on which section 71(5) first applies in relation to a particular breach"
+    ]
+   ]
+  },
+  {
+   "id": "E09 54",
+   "mark": "full",
+   "sentence": "For a breach, the period starts when the contract is partially terminated, damages are awarded or the buyer and supplier reach a settlement.",
+   "quotes": [
+    [
+     "s85",
+     "where there is a breach, when one of the following occurs:\ni. partial termination;\nii. the award of damages;\niii. a settlement agreement is reached between the contracting authority and the supplier"
+    ]
+   ]
+  },
+  {
+   "id": "E09 55",
+   "mark": "full",
+   "sentence": "If the breach leads to contract termination, the buyer must publish a termination notice within 30 days beginning with the termination date.",
+   "quotes": [
+    [
+     "s86",
+     "Where a termination has resulted from a supplier breaching a contract, the termination notice also provides information about that breach"
+    ],
+    [
+     "s86",
+     "The notice must be published before the end of the period of 30 days beginning with the day on which the public contract is terminated"
+    ]
+   ]
+  },
+  {
+   "id": "E09 56",
+   "mark": "full",
+   "sentence": "Private utilities are exempt from the termination notice requirement.",
+   "quotes": [
+    [
+     "s87",
+     "Private utilities are exempt from this requirement."
+    ]
+   ]
+  },
+  {
+   "id": "F29 57",
+   "mark": "full",
+   "sentence": "A cartel in the supply chain can push prices 30% or more above competitive levels.",
+   "quotes": [
+    [
+     "s88",
+     "Having a cartel in your supply chain can raise prices by 30% or more from competitive levels."
+    ]
+   ]
+  },
+  {
+   "id": "F01 58",
+   "mark": "partly",
+   "why": "Leaves out that the 10 days are for replies to complaints.",
+   "sentence": "We send the customer a full response within 10 working days.",
+   "quotes": [
+    [
+     "s89",
+     "We send a full reply to a complaint within 10 working days."
+    ]
+   ]
+  },
+  {
+   "id": "F13 59",
+   "mark": "full",
+   "sentence": "Harbour Offices and Eastgate College have given permission to be named as references until December 2027.",
+   "quotes": [
+    [
+     "s90",
+     "Harbour Offices and Eastgate College have agreed to be named until December 2027."
+    ]
+   ]
+  },
+  {
+   "id": "F13 60",
+   "mark": "full",
+   "sentence": "Choose contracts from the last three years and ask customers for permission before naming them.",
+   "quotes": [
+    [
+     "s90",
+     "Use contracts from the last three years. Ask the customer before you name them."
+    ]
+   ]
+  },
+  {
+   "id": "E08 61",
+   "mark": "full",
+   "sentence": "Your employer must not refuse reasonable time off to deal with an emergency involving a dependant.",
+   "quotes": [
+    [
+     "s91",
+     "Your employer must not:"
+    ],
+    [
+     "s91",
+     "refuse you reasonable time off"
+    ],
+    [
+     "s92",
+     "You’re allowed a reasonable amount of time off to deal with the emergency"
+    ]
+   ]
+  },
+  {
+   "id": "E08 62",
+   "mark": "full",
+   "sentence": "There is no fixed amount of emergency leave because it depends on the circumstances.",
+   "quotes": [
+    [
+     "s92",
+     "there’s no set amount of time as it depends on the situation."
+    ]
+   ]
+  },
+  {
+   "id": "E08 63",
+   "mark": "full",
+   "sentence": "You cannot take emergency time off for a situation you knew about in advance.",
+   "quotes": [
+    [
+     "s93",
+     "You cannot have time off if you knew about a situation beforehand."
+    ]
+   ]
+  },
+  {
+   "id": "E08 64",
+   "mark": "full",
+   "sentence": "Employees requesting unpaid carer’s leave need to give their employer advance notice.",
+   "quotes": [
+    [
+     "s36",
+     "Employees need to give their employer notice before they want their leave to start."
+    ]
+   ]
+  },
+  {
+   "id": "F08 65",
+   "mark": "full",
+   "sentence": "Submit your expenses claim and receipts within 30 days of your trip.",
+   "quotes": [
+    [
+     "s94",
+     "Send your claim with receipts within 30 days of the trip."
+    ]
+   ]
+  },
+  {
+   "id": "F34 66",
+   "mark": "full",
+   "sentence": "Closing the Doncaster depot would put 46 people at risk of redundancy.",
+   "quotes": [
+    [
+     "s95",
+     "If the depot closes, 46 people would be at risk of redundancy."
+    ]
+   ]
+  },
+  {
+   "id": "F18 67",
+   "mark": "full",
+   "sentence": "Caldrow Roofing has standard payment terms of 60 days.",
+   "quotes": [
+    [
+     "s96",
+     "Payment terms: 60 days. Standard terms apply."
+    ]
+   ]
+  },
+  {
+   "id": "E05 68",
+   "mark": "full",
+   "sentence": "Our minimum margin is 6% for public sector jobs and 9% for private jobs.",
+   "quotes": [
+    [
+     "s37",
+     "Our minimum margin is 6% on public sector work and 9% on private work."
+    ]
+   ]
+  },
+  {
+   "id": "F06 69",
+   "mark": "full",
+   "sentence": "You can claim lunch only if you stay away overnight.",
+   "quotes": [
+    [
+     "s97",
+     "Can I claim lunch? Only when you are away overnight."
+    ]
+   ]
+  },
+  {
+   "id": "F33 70",
+   "mark": "full",
+   "sentence": "Your employment contract sets how many unused holiday days you can carry over into next year.",
+   "quotes": [
+    [
+     "s98",
+     "The worker’s contract says how many days’ leave they can carry over into the next year."
+    ]
+   ]
+  },
+  {
+   "id": "F33 71",
+   "mark": "full",
+   "sentence": "If you receive 28 days’ leave, you can carry over a maximum of 8 days.",
+   "quotes": [
+    [
+     "s98",
+     "If a worker gets 28 days’ leave, they can carry over a maximum of 8 days."
+    ]
+   ]
+  },
+  {
+   "id": "F33 72",
+   "mark": "full",
+   "sentence": "If you receive more than 28 days’ leave, your employer may allow you to carry over any unused additional leave.",
+   "quotes": [
+    [
+     "s98",
+     "If a worker gets more than 28 days’ leave, their employer may allow them to carry over any additional untaken leave."
+    ]
+   ]
+  },
+  {
+   "id": "F33 73",
+   "mark": "full",
+   "sentence": "If family-related leave prevents you from taking your holiday, you can carry over the unused leave into next year.",
+   "quotes": [
+    [
+     "s99",
+     "If a worker cannot take some or all of their leave entitlement because they’re on family-related leave, for example parental leave, they can carry over their untaken leave into next year."
+    ]
+   ]
+  },
+  {
+   "id": "F33 74",
+   "mark": "full",
+   "sentence": "If sickness meant you could not take leave, you can carry over up to 28 days if you work irregular hours or for part of the year.",
+   "quotes": [
+    [
+     "s99",
+     "If a worker could not take their leave entitlement because they were sick, they can carry over:"
+    ],
+    [
+     "s99",
+     "up to 28 days of their leave entitlement if they work irregular hours or for part of the year"
+    ]
+   ]
+  },
+  {
+   "id": "F05 75",
+   "mark": "partly",
+   "why": "Leaves out that the 95% within 60 days standard must be met simultaneously.",
+   "sentence": "The supplier must demonstrate an average payment time of 45 days or fewer across all invoices in at least one of the two previous six month periods.",
+   "quotes": [
+    [
+     "s100",
+     "the supplier must demonstrate"
+    ],
+    [
+     "s100",
+     "meet the average payment threshold of 45 days or fewer for all invoices in at least one of the two previous six month periods"
+    ]
+   ]
+  },
+  {
+   "id": "F05 76",
+   "mark": "full",
+   "sentence": "For the court estates bid, an action plan covers the proportion of invoices paid within 60 days and does not replace the average.",
+   "quotes": [
+    [
+     "s101",
+     "An action plan covers the share of invoices paid within 60 days. It does not replace the average."
+    ]
+   ]
+  },
+  {
+   "id": "F26 77",
+   "mark": "full",
+   "sentence": "Generally, the direct award for similar works must be made within 5 years of the original competitive contract award.",
+   "quotes": [
+    [
+     "s102",
+     "Broadly speaking, the direct award must be made within 5 years of the original competitively tendered contract being awarded"
+    ]
+   ]
+  },
+  {
+   "id": "F26 78",
+   "mark": "full",
+   "sentence": "The original tender notice or tender documents must have stated the intention to award similar works directly later.",
+   "quotes": [
+    [
+     "s102",
+     "the tender notice or tender documents set out that the intention was to carry out a subsequent procurement of similar goods, services or works by direct award."
+    ]
+   ]
+  }
+ ]
+}

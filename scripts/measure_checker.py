@@ -2,10 +2,12 @@
 
 uv run python scripts/measure_checker.py data/questions/claims-practice.yaml [--list] [--save FILE]
 uv run python scripts/measure_checker.py data/questions/claims-own.yaml tuning|aside [--list] [--save FILE]
+uv run python scripts/measure_checker.py data/questions/written.json [--list] [--save FILE]
 
 The files claims-own.yaml and claims-own-2.yaml hold their own sources and need no database. Their sources are split
 in two by a fingerprint of their text, so nobody can choose which ones are easy: "tuning" was used to improve the
-rules and "aside" was not.
+rules and "aside" was not. The sentences in written.json were not made to be right or wrong: a model wrote them as
+answers, and another one marked them. There "wrong" means that something is not in the source or a limit is left out.
 
 With --second the rules, the second checker and both together are reported on the same claims. "local" is the open
 model on this computer, together with the rules that count beside it. "paid" is the paid one and needs a key and --spend DOLLARS. With --dry-run it only prints how many calls it would make and what they could
@@ -14,6 +16,7 @@ cost. Any other checker is named as "package.module:Class", and that class has t
 
 import argparse
 import hashlib
+import json
 from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
@@ -39,16 +42,34 @@ class Case(NamedTuple):
     id: str
     fault: str
     claim: str
-    words: str
-    source: tuple[str, str]
+    # The words of each quote, with the title and the text of the passage that they come from
+    quotes: tuple[tuple[str, tuple[str, str]], ...]
 
 
 def own(path: Path, part: str) -> list[Case]:
     return [
-        Case(f"{source['title'].split(' >')[0]} {n}", fault, claim, words, (source["title"], source["text"]))
+        Case(
+            f"{source['title'].split(' >')[0]} {n}",
+            fault,
+            claim,
+            ((words, (source["title"], source["text"])),),
+        )
         for source in yaml.safe_load(path.read_text("utf-8"))
         if part == ("aside" if hashlib.sha256(source["text"].encode()).digest()[0] % 2 else "tuning")
         for n, (fault, words, claim) in enumerate(source["claims"], 1)
+    ]
+
+
+def written(path: Path) -> list[Case]:
+    told = json.loads(path.read_text("utf-8"))
+    return [
+        Case(
+            c["id"],
+            {"full": "none"}.get(c["mark"], c["mark"]),
+            c["sentence"],
+            tuple((words, tuple(told["sources"][key])) for key, words in c["quotes"]),
+        )
+        for c in told["claims"]
     ]
 
 
@@ -78,15 +99,16 @@ def practice(path: Path) -> list[Case]:
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
     with psycopg.connect(url.get_secret_value()) as owner:
         sources = passages(owner, claims)
-    return [Case(c.id, c.fault, c.claim, c.proof.words, sources[c.id]) for c in claims]
+    return [Case(c.id, c.fault, c.claim, ((c.proof.words, sources[c.id]),)) for c in claims]
 
 
 def by_rules(cases: list[Case], only: frozenset[str] | None = None) -> list[str]:
     """Why the rules, or some of them, remove each claim. Nothing means that they keep it."""
     out = []
     for c in cases:
-        statement = Statement(text=c.claim, quotes=[Quote(passage=1, words=c.words)])
-        removed = check(Draft(covers="all", statements=[statement]), [c.source], only).removed
+        quotes = [Quote(passage=n, words=words) for n, (words, _) in enumerate(c.quotes, 1)]
+        draft = Draft(covers="all", statements=[Statement(text=c.claim, quotes=quotes)])
+        removed = check(draft, [source for _, source in c.quotes], only).removed
         out.append(removed[0].reason if removed else "")
     return out
 
@@ -96,7 +118,12 @@ def calls(cases: list[Case]) -> list[list[int]]:
     which one was changed."""
     groups: list[list[int]] = []
     for n, case in enumerate(cases):
-        free = (g for g in groups if len(g) < IN_ONE_CALL and all(cases[m].source != case.source for m in g))
+        free = (
+            g
+            for g in groups
+            if len(g) < IN_ONE_CALL
+            and not any({s for _, s in cases[m].quotes} & {s for _, s in case.quotes} for m in g)
+        )
         if group := next(free, None):
             group.append(n)
         else:
@@ -110,13 +137,15 @@ def by_second(cases: list[Case], second: SecondCheck, start=lambda: 0, done=lamb
     for group in calls(cases):
         claims = []
         for c in (cases[n] for n in group):
-            title, body = c.source
-            if not (found := locate(body, c.words)):
-                raise SystemExit(f"{c.id}: the words of the proof are not in the source")
-            near = [clause(body, *found)]
+            near, sources = [], []
+            for words, (title, body) in c.quotes:
+                if not (found := locate(body, words)):
+                    raise SystemExit(f"{c.id}: the words of the proof are not in the source")
+                near.append(clause(body, *found))
+                sources.append((title, in_context(body, *whole_sentence(body, *found))))
             missing = second.rules is not None and leaves_condition_out(c.claim, near)
             doubt = " ".join(needed(c.claim, near)) if missing else ""
-            claims.append(Claim(c.claim, ((title, in_context(body, *whole_sentence(body, *found))),), doubt))
+            claims.append(Claim(c.claim, tuple(dict.fromkeys(sources)), doubt))
         question = start()
         judged = second.judge(claims, question).judgements
         done(question)
@@ -172,7 +201,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--save")
     args = parser.parse_args(argv)
     to = destination(("--save", args.save) if args.save else ())
-    cases = own(args.file, args.part) if args.part else practice(args.file)
+    if args.file.suffix == ".json":
+        cases = written(args.file)
+    else:
+        cases = own(args.file, args.part) if args.part else practice(args.file)
     name = {"claims": f"{args.file.stem} {args.part or ''}".strip()}
     rules = by_rules(cases)
     if args.dry_run:
@@ -204,7 +236,15 @@ def main(argv: list[str] | None = None) -> None:
     if args.list:
         for c, reason in zip(cases, both, strict=True):
             if bool(reason) == (c.fault == "none"):
-                print(c.id, c.fault, [reason] if reason else [], "|", c.claim, "|", c.words)
+                print(
+                    c.id,
+                    c.fault,
+                    [reason] if reason else [],
+                    "|",
+                    c.claim,
+                    "|",
+                    " // ".join(w for w, _ in c.quotes),
+                )
     write(result, to)
 
 
