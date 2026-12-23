@@ -97,9 +97,12 @@ def test_the_app_login_cannot_skip_row_rules(owner):
 
 
 def test_every_table_the_app_can_read_has_forced_row_rules(owner):
-    """Found by review: names of people and workspaces were readable by anyone. Covers tables added later too."""
+    """Found by review: names of people and workspaces were readable by anyone. Covers tables added later too.
+    A view cannot have row rules. It must run with the rights of the reader, so the rules of its tables decide."""
     rows = owner.execute(
-        """SELECT c.relname, c.relrowsecurity AND c.relforcerowsecurity FROM pg_class c
+        """SELECT c.relname, CASE WHEN c.relkind = 'v' THEN 'security_invoker=true' = ANY (c.reloptions)
+                             ELSE c.relrowsecurity AND c.relforcerowsecurity END
+           FROM pg_class c
            WHERE c.relnamespace = 'stet'::regnamespace AND c.relkind IN ('r', 'v', 'm', 'p')
              AND has_table_privilege('stet_app', c.oid, 'SELECT')"""
     ).fetchall()

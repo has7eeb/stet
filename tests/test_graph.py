@@ -127,6 +127,17 @@ def test_what_a_person_may_not_read_is_not_in_the_graph_that_this_person_sees(wo
     assert "70 day" in str(seen(pool, MARCUS))
 
 
+def test_what_replaces_what_is_hidden_with_its_documents(world, pool):
+    add(world, "old", 1, "ABC 10: Orders", "We deliver in 9 days.")
+    add(world, "new", 3, "ABC 11: Orders", "This replaces ABC 10.")
+    build(world, "bids", embed)
+    for user, known in ((PRIYA, 0), (MARCUS, 1)):
+        with user_session(pool, user_id=user, workspace_id=1) as conn:
+            assert conn.execute("SELECT count(*) FROM stet.replacements WHERE confirmed").fetchone() == (
+                known,
+            )
+
+
 def rows(owner):
     return [
         owner.execute(f"SELECT count(*) FROM stet.{t}").fetchone()[0] for t in ("facts", "links", "findings")

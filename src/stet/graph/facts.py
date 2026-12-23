@@ -42,7 +42,7 @@ CLOCK = re.compile(r"\b\d{1,2}(?:[:.]\d{2})? ?[ap]\.?m\b", re.I)
 TIME = {"minute", "hour", "day", "month", "week", "year", "working day"}
 # "1.", "(1)", "1.2 Title" and "1 - ", but not "30 days are allowed"
 NUMBERING = re.compile(r"^\s*(?:\(?\d+(?:\.\d+)*[.)]\s+|\d+(?:\.\d+)+\s+(?=[A-Z])|\d+ [-–] )")
-# A number is worth keeping when it counts something: "14 rail depots", but not "section 12" or "PPN 02/20"
+# A number is worth keeping when it counts something: "14 rail depots", but not "section 12" or "note 02/20"
 COUNTED = re.compile(
     rf"(?<![\w/.,£$€-])(?P<number>\d+(?:,\d{{3}})*(?:\.\d+)?|{'|'.join(WORD_VALUES)}) "
     r"(?:(?!and |or |to |of |in |for |the |is |are |was |has |months? |weeks? |days? |years? )[a-z][a-z-]* ){0,2}?"
