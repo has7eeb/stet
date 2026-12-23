@@ -7,7 +7,7 @@ import re
 from datetime import date
 from typing import Literal, NamedTuple
 
-from stet.answer.claims import QUANTITY, plain, quantities
+from stet.answer.claims import WORD_VALUES, plain, quantities
 from stet.answer.sentences import sentences
 
 Kind = Literal["money", "percentage", "duration", "date", "number", "duty"]
@@ -37,13 +37,50 @@ DATE = re.compile(
     re.I | re.A,
 )
 YEAR = re.compile(r"\b(?:by|in|to|until|from|since) ((?:19|20)\d\d)\b", re.I | re.A)
+ADDRESS = re.compile(r"\S*(?:://|www\.|%[0-9A-F]{2})\S*")
 CLOCK = re.compile(r"\b\d{1,2}(?:[:.]\d{2})? ?[ap]\.?m\b", re.I)
 TIME = {"minute", "hour", "day", "month", "week", "year", "working day"}
-NUMBERING = re.compile(r"^\s*\(?\d+(?:\.\d+)*[.)]?\s+(?=\D)")
+# "1.", "(1)", "1.2 Title" and "1 - ", but not "30 days are allowed"
+NUMBERING = re.compile(r"^\s*(?:\(?\d+(?:\.\d+)*[.)]\s+|\d+(?:\.\d+)+\s+(?=[A-Z])|\d+ [-–] )")
+# A number is worth keeping when it counts something: "14 rail depots", but not "section 12" or "PPN 02/20"
+COUNTED = re.compile(
+    rf"(?<![\w/.,£$€-])(?P<number>\d+(?:,\d{{3}})*(?:\.\d+)?|{'|'.join(WORD_VALUES)}) "
+    r"(?:(?!and |or |to |of |in |for |the |is |are |was |has |months? |weeks? |days? |years? )[a-z][a-z-]* ){0,2}?"
+    r"(?P<what>people|staff|children|[a-z]{3,}[^su\W\d_]s)\b(?!:)"
+)
+# The words in front of a number that is a name: "section 12 tells suppliers"
+NAMED = re.compile(
+    r"\b(?:sections?|regulations?|articles?|annex(?:es)?|parts?|paragraphs?|schedules?|clauses?|pages?|notes?|versions?"
+    r"|tables?|lots?|steps?|questions?|figures?|chapters?|stages?|phases?|numbers?|no\.?|appendix|rules?|forms?|levels?"
+    r"|groups?|acts?|tiers?|scopes?|(?-i:[A-Z]{2,}))(?: \d+,?)*(?: and)? $",
+    re.I,
+)
+VERB = {
+    "applies",
+    "lists",
+    "provides",
+    "requires",
+    "sets",
+    "tells",
+    "includes",
+    "contains",
+    "states",
+    "does",
+    "says",
+}
+# "Do not need to", "may not be possible" and "should not" neither order nor forbid anything
+NO_DUTY = re.compile(
+    r"\b(?:do|does|did)(?: not|n['’]t) (?:need|have) to\b|\b(?:not required to|need not|may not|should not|cannot be)\b",
+    re.I,
+)
 DUTY = (
-    (re.compile(r"\b(?:must|shall|may|should) not\b|\bcannot\b|\bnever\b", re.I), "must not"),
+    (
+        re.compile(r"\b(?:must|shall) not\b|\bcannot\b|\bnever\b|\bnot (?:allowed|permitted)\b", re.I),
+        "must not",
+    ),
     (re.compile(r"\bmust\b|\bshall\b|\bneeds? to\b|\bhas to\b|\bhave to\b|\brequired to\b", re.I), "must"),
-    (re.compile(r"\bmay\b|\bcan\b", re.I), "may"),
+    # Something is allowed or possible. Small letters only, because May is also a month.
+    (re.compile(r"\bmay\b|\bcan\b"), "may"),
 )
 
 
@@ -73,27 +110,45 @@ def dates(text: str) -> list[str]:
     return found + YEAR.findall(DATE.sub(" ", text))
 
 
-def _kind(units: frozenset[str]) -> Kind:
+def _kind(units: frozenset[str]) -> Kind | None:
     if units & {"£", "$", "€", "pence"}:
         return "money"
     if "%" in units:
         return "percentage"
-    return "duration" if units & TIME else "number"
+    return "duration" if units & TIME else None
+
+
+def _counts(text: str) -> set[str]:
+    found = set()
+    for m in COUNTED.finditer(text):
+        what, value = m["what"], m["number"].replace(",", "")
+        if what in VERB or NAMED.search(text[: m.start()]) or re.fullmatch(r"(?:19|20)\d\d", value):
+            continue
+        if what.removesuffix("s") not in TIME | {"pound", "mile"}:
+            found.add(f"{WORD_VALUES.get(value.lower(), value)} {what}")
+    return found
 
 
 def facts(body: str) -> list[Fact]:
     found = []
     for start, end in sentences(body):
-        text = NUMBERING.sub("", body[start:end])
+        text = ADDRESS.sub(" ", NUMBERING.sub("", body[start:end]))
+        if "£" in text:
+            text = re.sub(r"£\d{1,3}(?:, \d{3})+\b", lambda m: m[0].replace(" ", ""), text)
         by_kind: dict[Kind, set[str]] = {}
         if days := dates(text):
             by_kind["date"] = set(days)
         rest = CLOCK.sub(" ", YEAR.sub(" ", DATE.sub(" ", text)))
-        if QUANTITY.search(rest):
-            for quantity in quantities(rest):
-                value, units = plain(quantity)
-                by_kind.setdefault(_kind(units), set()).add(" ".join([value, *sorted(units)]))
-        if duty := next((name for words, name in DUTY if words.search(text)), None):
+        for quantity in quantities(rest):
+            value, units = plain(quantity)
+            if "£" in units:
+                units = frozenset({"£"})  # "£5m p.a." is not in pence
+            if kind := _kind(units):
+                by_kind.setdefault(kind, set()).add(" ".join([value, *sorted(units)]))
+        if counts := _counts(rest):
+            by_kind["number"] = counts
+        orders = NO_DUTY.sub(" ", rest)
+        if duty := next((name for words, name in DUTY if words.search(orders)), None):
             by_kind["duty"] = {duty}
         found += [Fact(kind, tuple(sorted(amounts)), start, end) for kind, amounts in by_kind.items()]
     return found
