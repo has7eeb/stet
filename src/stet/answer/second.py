@@ -32,6 +32,8 @@ class Claim(NamedTuple):
     sentence: str
     # The title of each document and the whole sentence that was quoted from it, with the two before it
     sources: tuple[tuple[str, str], ...]
+    # The part of the source with a condition that the sentence does not seem to tell (`Kept.doubt`)
+    doubt: str = ""
 
 
 class Judgement(NamedTuple):
@@ -110,8 +112,7 @@ class Meaning(Protocol):
 class LocalCheck:
     """An open model on our own server. No text leaves it and no answer costs more."""
 
-    # The one soft rule that finds what this model misses: a condition that was left out
-    rules: frozenset[str] | None = HARD | {"a condition in the quote is missing"}
+    rules: frozenset[str] | None = HARD
     # The highest limit that kept nine of ten right sentences in each set that was used for tuning
     LIMIT = 0.8
 
@@ -125,10 +126,19 @@ class LocalCheck:
             (" ".join(f"{title.replace(' > ', ', ')}. {text}" for title, text in c.sources), c.sentence)
             for c in claims
         ]
-        sure = self._model.proves(pairs)
-        return Judged(
-            [Judgement(True) if s >= self.LIMIT else Judgement(False, NOT_CONFIRMED) for s in sure], 0
-        )
+        said = [
+            Judgement(True) if s >= self.LIMIT else Judgement(False, NOT_CONFIRMED)
+            for s in self._model.proves(pairs)
+        ]
+        # "Drivers must stop" follows from "Drivers must stop if it is wet" for this model, but not the other way round.
+        # So where a rule misses the condition, the sentence has to prove the source too.
+        doubts = [n for n, c in enumerate(claims) if c.doubt and said[n].keep]
+        if doubts:
+            back = self._model.proves([(claims[n].sentence, claims[n].doubt) for n in doubts])
+            for n, s in zip(doubts, back, strict=True):
+                if s < self.LIMIT:
+                    said[n] = Judgement(False, "a condition in the quote is missing")
+        return Judged(said, 0)
 
 
 def checker(name: str) -> SecondCheck:
