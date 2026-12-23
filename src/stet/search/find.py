@@ -48,6 +48,9 @@ class Hit:
     valid_to: date | None
     publisher_status: str | None
     publisher_note: str | None
+    # From the links between documents: the first day of what replaced this one, and its title
+    replaced_from: date | None = None
+    replaced_by: str | None = None
 
 
 @dataclass
@@ -85,11 +88,16 @@ MEANING_SQL = "SELECT id FROM stet.passages ORDER BY embedding <=> %s::vector, i
 DETAILS_SQL = """
 SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.ordinal, p.body, p.context,
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
-       v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note
+       v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,
+       r.from_day AS replaced_from, r.title AS replaced_by
 FROM stet.passages p
 JOIN stet.document_versions v ON v.id = p.version_id
 JOIN stet.documents d ON d.id = v.document_id
 JOIN stet.sources s ON s.id = d.source_id
+LEFT JOIN LATERAL (
+  SELECT k.from_day, n.title FROM stet.links k JOIN stet.documents n ON n.id = k.from_document
+  WHERE k.to_document = d.id AND k.kind = 'replaces' ORDER BY k.from_day NULLS LAST, k.id LIMIT 1
+) r ON true
 WHERE p.id = ANY(%s)
 """
 
