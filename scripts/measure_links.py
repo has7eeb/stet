@@ -36,7 +36,7 @@ def main(*args: str) -> None:
     with psycopg.connect(secret.get_secret_value()) as owner:
         made = owner.execute(LINKS_SQL).fetchall()
     if args[:1] == ("--sample",):
-        for kind, one, other, words in random.Random(1).sample([m for m in made if m[0] != "repeats"], int(args[1])):  # noqa: S311  # fmt: skip
+        for kind, one, other, words in random.Random(2).sample([m for m in made if m[0] != "repeats"], int(args[1])):  # noqa: S311  # fmt: skip
             print(f"{one}\n  {kind}: {other}\n  {' '.join(words.split())[:300]}")
         return
     # Which side is "from" matters only for "replaces". For the rest a reader wants to get from one to the other.
