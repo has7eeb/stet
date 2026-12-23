@@ -36,6 +36,7 @@ DATE = re.compile(
     r"|\b(\d{4})-(\d{2})-(\d{2})\b|\b(\d{1,2})/(\d{1,2})/(\d{4})\b",
     re.I | re.A,
 )
+FROM = re.compile(r"\b(?:from|effective|as of|starting|commencing)(?: on)?\s+$", re.I)
 YEAR = re.compile(r"\b(?:by|in|to|until|from|since) ((?:19|20)\d\d)\b", re.I | re.A)
 ADDRESS = re.compile(r"\S*(?:://|www\.|%[0-9A-F]{2})\S*")
 CLOCK = re.compile(r"\b\d{1,2}(?:[:.]\d{2})? ?[ap]\.?m\b", re.I)
@@ -115,6 +116,18 @@ def dates(text: str) -> list[str]:
             continue
         found.append(exact.isoformat() if day or not month else f"{exact:%Y-%m}")
     return found + YEAR.findall(DATE.sub(" ", text))
+
+
+def first_day(sentence: str) -> date | None:
+    """The day after "from". Another date in the sentence can be the day on which something was issued."""
+    days = {
+        d
+        for m in DATE.finditer(sentence)
+        if FROM.search(sentence[: m.start()])
+        for d in dates(m[0])
+        if len(d) == 10
+    }
+    return date.fromisoformat(days.pop()) if len(days) == 1 else None
 
 
 def _value(words: str | None) -> int:

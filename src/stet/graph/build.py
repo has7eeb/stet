@@ -75,7 +75,7 @@ def build(
     vectors = embed([without_numbers(s) for s in statements])
     texts = defaultdict(list)
     for p in passages:
-        texts[p[2]].append(p[6])
+        texts[p[2]].append(f"{p[3]}\n{p[5]}\n{p[6]}")
     made = list(links([Text(p[0], p[1], p[3], p[6], p[2], p[8], p[9] is not None) for p in passages]))
     with conn.transaction():
         for table in ("facts", "links", "findings"):

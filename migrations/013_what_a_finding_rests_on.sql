@@ -14,10 +14,11 @@ CREATE TRIGGER forget_findings_moved BEFORE UPDATE OF access_group_id ON stet.do
 CREATE TRIGGER forget_findings_deleted BEFORE DELETE ON stet.documents
   FOR EACH ROW EXECUTE FUNCTION stet.forget_findings();
 
--- "Repeats an old figure" is only true from the day on which that figure was replaced
+-- "Repeats an old figure" is only true from the day on which that figure was replaced. And a sentence can say itself
+-- that it counts "from 1 January 2027".
 ALTER TABLE stet.findings ADD from_day date;
 COMMENT ON COLUMN stet.findings.from_day IS
-  'For the label "replaced": the day on which the old figure was replaced. Empty when no day is known.';
+  'The day from which the finding counts, when one is known. What it says is only true from that day.';
 
 -- The same view as in 009 with one change: a version that says "this replaces" and gives no day for it does so from
 -- the day on which that version itself starts.

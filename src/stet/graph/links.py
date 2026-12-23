@@ -13,7 +13,7 @@ from typing import Literal, NamedTuple
 
 from stet.answer.claims import denies
 from stet.answer.sentences import sentences
-from stet.graph.facts import DATE, dates
+from stet.graph.facts import first_day
 
 LinkKind = Literal["replaces", "refers to", "applies to", "repeats"]
 CODE = re.compile(r"\b([A-Z]{2,}?)s?\)?[ -]?(\d+(?:/\d+)?)\b")
@@ -27,7 +27,6 @@ PART = re.compile(
     r"\b(?:parts?|sections?|provisions?|paragraphs?|annex(?:es)?|appendix|chapters?|tables?|guidance on)\b",
     re.I,
 )
-FROM = re.compile(r"\b(?:from|effective|as of|starting|commencing)(?: on)?\s+$", re.I)
 APPLIES = re.compile(r"\s+(?:still |also )?appl(?:y|ies)\b", re.I)
 APPLIES_TO = re.compile(r"\bappl(?:y|ies) to (?:the |our )?$", re.I)
 UNDER = re.compile(r"\b(?:under|follows?) (?:the |our )?$", re.I)
@@ -186,14 +185,6 @@ def _known(candidates: list, groups: set[int]) -> list[Mention]:
     return sorted(kept)
 
 
-def _day(text: str) -> date | None:
-    """The day after "from". Another date in the sentence can be the day on which the old document was issued."""
-    days = [
-        d for m in DATE.finditer(text) if FROM.search(text[: m.start()]) for d in dates(m[0]) if len(d) == 10
-    ]
-    return date.fromisoformat(days[0]) if len(set(days)) == 1 else None
-
-
 def _kind(
     text: str, own: int, m: Mention, mentions: list[Mention], one_series: bool
 ) -> tuple[LinkKind, bool]:
@@ -259,7 +250,7 @@ def links(texts: list[Text]) -> Iterator[Link]:
                         )
                         pair = (other, t.document_id) if turned else (t.document_id, other)
                         link = Link(kind, *pair, t.passage_id, start, end)
-                        if kind == "replaces" and (day := _day(text)):
+                        if kind == "replaces" and (day := first_day(text)):
                             days[*pair, t.draft].setdefault(day, link._replace(from_day=day))
                         rank = order.index(kind), t.draft
                         if pair not in best or rank < best[pair][0]:

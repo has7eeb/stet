@@ -22,7 +22,7 @@ import numpy as np
 
 from stet.answer.claims import subjects
 from stet.dates import Status
-from stet.graph.facts import MONTHS, Fact, dates
+from stet.graph.facts import MONTHS, Fact, dates, first_day
 from stet.models.local import Floats
 
 Label = Literal["same meaning", "replaced", "different scope", "not in force yet", "real conflict", "unclear"]
@@ -33,6 +33,8 @@ SURE, SHARED = 0.8, 0.5
 MEASURES = ("money", "percentage", "duration", "date", "number")
 DIGITS = re.compile(r"\d[\d,.]*")
 WORD = re.compile(r"[^\W\d_]+")
+# Words with a capital inside a sentence. At the start of one every word has a capital, so it says nothing there.
+INSIDE = re.compile(r"(?<=[a-z,:] )[A-Z][\w'’-]*(?: [A-Z][\w'’-]*)*")
 ONLY_HERE = re.compile(
     r"\bthis (?:\w+ )?(?:only|one|bid|contract|site|project|case|job)\b|\bonly (?:for|on|at) \w+", re.I
 )
@@ -44,6 +46,8 @@ MOST = re.compile(
 FIELD = re.compile(r"(?:^|; )([^:;.]{2,60}): ")
 # "Dan Foster: the limit is lower now" in a chat
 SPEAKER = re.compile(r"^[A-Z][\w'’-]+ [A-Z][\w'’-]+: ")
+# The heading that the reader of emails makes. Who wrote it and who got it are not its subject.
+WRITERS = re.compile(r"^Email from .+? to .+?, \d{1,2} \w+ \d{4}: ")
 # "Certificate 2025" and "Certificate 2026", or a policy and "a policy, draft of version 4"
 EDITION = re.compile(r"\W*\b(?:(?:19|20)\d\d(?: ?(?:to|[-–/]) ?\d{2,4})?|(?:draft|version)\b.*)$", re.I)
 # Two sentences that share only "within 10 working days before" are not about the same thing
@@ -80,7 +84,7 @@ class Finding(NamedTuple):
     other: int
     reason: str
     decided_by: str = "rules"
-    # For "replaced": the day on which the old figure was replaced, when one is known
+    # The day on which the old figure was replaced, or from which one of the two sentences says that it counts
     from_day: date | None = None
 
 
@@ -93,14 +97,14 @@ class Judge(Protocol):
 
 
 class Words:
-    """Which words a group of documents writes with a capital, and which in small letters."""
+    """Which words a group of documents writes with a capital inside a sentence, and which in small letters."""
 
     def __init__(self, texts: Iterable[str]) -> None:
         self.capital: set[str] = set()
         self.small: set[str] = set()
         for text in texts:
-            for word in WORD.findall(text):
-                (self.capital if word[0].isupper() else self.small).add(word.lower())
+            self.small.update(w for w in WORD.findall(text) if w[0].islower())
+            self.capital.update(w.lower() for run in INSIDE.findall(text) for w in WORD.findall(run))
 
     def always_capital(self, other: "Words") -> set[str]:
         """Words that neither side ever writes in small letters: the names of people, places and customers."""
@@ -148,8 +152,14 @@ def editions(one: str, other: str) -> bool:
     return EDITION.sub("", one) == EDITION.sub("", other)
 
 
+def _later_edition(new: str, past: str) -> bool:
+    """ "Carbon plan 2026" comes after "Carbon plan 2025", also when it does not say so."""
+    years = [re.findall(r"\b(?:19|20)\d\d\b", title) for title in (new, past)]
+    return all(years) and editions(new, past) and max(years[0]) > max(years[1])
+
+
 def _names(s: Statement, names: set[str]) -> set[str]:
-    words = WORD.findall(f"{s.title} {s.heading} {SPEAKER.sub('', s.sentence)}")
+    words = WORD.findall(f"{s.title} {WRITERS.sub('', s.heading)} {SPEAKER.sub('', s.sentence)}")
     return ({w.lower() for w in words} & names) - CALENDAR
 
 
@@ -258,7 +268,7 @@ def on_the_day(
     label: str, reason: str, one: Status, other: Status, *, one_line: bool, started: bool = True
 ) -> tuple[str, str]:
     """The label on one day, from the standing of both on that day. `one_line`: they are editions of one paper.
-    `started`: the old figure of an old copy had been replaced by that day."""
+    `started`: the day that the finding itself names had come."""
     states = {one, other}
     if label in ("same meaning", "unclear") or (label == "different scope" and not one_line):
         return label, reason
@@ -268,8 +278,8 @@ def on_the_day(
         return "not in force yet", "One of the two has not started yet."
     if "replaced" in states:
         return "replaced", "One of the two no longer applies."
-    if label == "replaced" and not started:
-        return "not in force yet", "One repeats a figure that the other document replaces on a later day."
+    if not started and label in ("replaced", "real conflict"):
+        return "not in force yet", "One of the two figures counts only from a later day."
     if label == "real conflict" and "unknown" in states:
         return label, "They give different figures, and one of the two does not say when it applies."
     return label, reason
@@ -282,7 +292,8 @@ def compare(
     replaced: Mapping[tuple[int, int], date | None] = MappingProxyType({}),
     judge: Judge | None = None,
 ) -> list[Finding]:
-    """`texts` holds every passage of each access group, `replaced` the day for an old document and the new one."""
+    """`texts` holds every passage of each access group with its title and heading, `replaced` the day for an old
+    document and the new one."""
     words = {group: Words(bodies) for group, bodies in texts.items()}
     members = defaultdict(list)
     for i, s in enumerate(statements):
@@ -300,9 +311,7 @@ def compare(
                 continue
             for new, past in ((statements[i], statements[j]), (statements[j], statements[i])):
                 if _comes_after(new, past, replaced):
-                    day = new.valid_from
-                    if new.document_id != past.document_id:
-                        day = replaced[past.document_id, new.document_id]
+                    day = replaced.get((past.document_id, new.document_id), new.valid_from)
                     known = old[new].setdefault(past.fact.amounts, day)
                     # No day means that it has happened. Else the first one counts.
                     old[new][past.fact.amounts] = min(known, day) if known and day else None
@@ -320,7 +329,11 @@ def compare(
             if judge and decision[0] in ("unclear", "real conflict"):
                 decision, by = judge(a, b), judge.name
             days = [old[y][x.fact.amounts] for x, y in ((a, b), (b, a)) if repeats_old(x, y)]
-            since = days[0] if decision[0] == "replaced" and days else None
+            if decision[0] == "replaced":
+                since = days[0] if days else None
+            else:
+                starts = [first_day(s.sentence) if s.fact.kind != "date" else None for s in (a, b)]
+                since = next(filter(None, starts), None) if None in starts else None
             found.append(Finding(decision[0], i, j, decision[1], by, since))
     return found
 
@@ -330,4 +343,4 @@ def _comes_after(new: Statement, past: Statement, replaced: Mapping[tuple[int, i
         return False
     if new.document_id == past.document_id:
         return bool(new.valid_from and past.valid_from and new.valid_from > past.valid_from)
-    return (past.document_id, new.document_id) in replaced
+    return (past.document_id, new.document_id) in replaced or _later_edition(new.title, past.title)

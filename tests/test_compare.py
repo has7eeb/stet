@@ -195,6 +195,16 @@ def test_months_and_the_name_of_a_speaker_are_not_the_subject():
     assert label(a, b, 0.9, names, lambda *_: False)[0] == "real conflict"
 
 
+def test_who_wrote_and_who_got_an_email_are_not_its_subject():
+    a = statement(PAY.format(60))._replace(
+        heading="Email from Owen Mill to Dan Lane, 24 November 2026: New terms"
+    )
+    b = statement(PAY.format(45), document=2, title="Notes for buyers")
+    assert label(a, b, 0.9, NAMES, lambda *_: False)[0] == "real conflict"
+    about = a._replace(heading="Email from Dan Lane to Owen, 24 November 2026: Harbour")
+    assert label(about, b, 0.9, NAMES, lambda *_: False)[0] == "different scope"
+
+
 def test_two_texts_of_one_outside_publisher_are_left_open():
     """Its own dates and notes tell what replaced what. Two of its guides are mostly about two different things."""
     assert related(PAY.format(60), PAY.format(45), publisher=7) == "unclear"
@@ -228,7 +238,8 @@ def test_the_label_on_a_day(label, states, one_line, shown):
 
 def test_a_figure_is_not_an_old_copy_before_the_day_on_which_it_was_replaced():
     both = "current", "current"
-    assert on_the_day("replaced", "r", *both, one_line=False, started=False)[0] == "not in force yet"
+    for stored in ("replaced", "real conflict"):
+        assert on_the_day(stored, "r", *both, one_line=False, started=False)[0] == "not in force yet"
     assert on_the_day("replaced", "r", *both, one_line=False, started=True) == ("replaced", "r")
 
 

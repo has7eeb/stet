@@ -315,6 +315,40 @@ def test_a_passage_cannot_have_another_access_group_than_its_document(world):
         world.execute("UPDATE stet.passages SET access_group_id = 3 WHERE id = 1")
 
 
+def test_a_word_that_a_title_writes_in_small_letters_is_not_the_name_of_a_customer(world, pool):
+    add(world, "a", 1, "Notes for managers", PAY.format(60), "Managers sign.")
+    add(world, "b", 1, "Notes on paying", PAY.format(45))
+    build(world, "bids", embed)
+    [finding] = seen(pool, PRIYA)["findings"]
+    assert finding[0] == "real conflict"
+
+
+def test_a_copy_of_the_figure_in_the_plan_of_last_year_is_an_old_copy(world, pool):
+    """No plan says that it replaces the one of the year before. The titles do."""
+    goal = "We reach net zero for all our sites by {}."
+    add(world, "copy", 1, "Notes for bids", goal.format(2045))
+    add(world, "new", 1, "Carbon plan 2026", goal.format(2040))
+    add(world, "old", 1, "Carbon plan 2025", goal.format(2045))
+    build(world, "bids", embed)
+    found = {frozenset((a, b)): label for label, _, _, a, b in seen(pool, PRIYA)["findings"]}
+    assert found[frozenset((goal.format(2045), goal.format(2040)))] == "replaced"
+    rows = world.execute(
+        "SELECT f.label FROM stet.findings f JOIN stet.passages a ON a.id = f.one_passage JOIN stet.passages b"
+        " ON b.id = f.other_passage JOIN stet.document_versions v ON v.id = a.version_id JOIN stet.document_versions w"
+        " ON w.id = b.version_id JOIN stet.documents d ON d.id = v.document_id JOIN stet.documents e ON e.id = w.document_id"
+        " WHERE 'copy' IN (d.key, e.key) AND 'new' IN (d.key, e.key)"
+    ).fetchall()
+    assert rows == [("replaced",)]
+
+
+def test_a_sentence_that_says_from_which_day_it_counts_is_no_conflict_before_that_day(world, pool):
+    add(world, "new", 1, "Notes on the law", "From 1 January 2027 we pay each supplier within 30 days.")
+    add(world, "copy", 1, "Notes on paying", "We pay each supplier within 60 days.")
+    build(world, "bids", embed)
+    assert labels(pool, date(2026, 12, 23)) == ["not in force yet"]
+    assert labels(pool, date(2027, 6, 1)) == ["real conflict"]
+
+
 class Scripted:
     name = "scripted"
 
