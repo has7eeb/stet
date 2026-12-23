@@ -180,9 +180,8 @@ def test_a_known_disagreement_is_shown_with_both_sentences(ask, owner, label, st
     finding(owner, OLD, NEW, label)
     [shown] = ask("ladder limit").disagreements
     answer = ask("ladder limit", Model(("The ladder limit is 9 metres.", 1, OLD)))
-    # These two documents have no dates
-    undated = "They give different figures, and one of the two does not say when it applies."
-    assert (shown.state, shown.reason) == (state, undated if state == "conflicting" else "Rules say so.")
+    # Only the reason that the rules write says more when a document has no date. See tests/test_compare.py.
+    assert (shown.state, shown.reason) == (state, "Rules say so.")
     texts = {answer.sources[q.source].text[q.start : q.end] for q in (shown.one, shown.other)}
     assert texts == {OLD, NEW}
 
