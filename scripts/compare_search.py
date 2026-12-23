@@ -109,27 +109,37 @@ def shorter(vectors: Floats, size: int = 256) -> Floats:
     return cut / np.linalg.norm(cut, axis=-1, keepdims=True)
 
 
+def material(
+    owner: Connection,
+) -> tuple[dict[str, Question], dict[str, set[int]], list, dict[str, np.ndarray]]:
+    """The questions, the right passages of each, all passages, and which of those the asker of each may read."""
+    questions, right = {}, {}
+    for s in SETS:
+        asked = [q for q in read_questions(ROOT / f"data/questions/{s}.yaml") if q.right]
+        questions |= {f"{s}/{q.id}": q for q in asked}
+        right |= {f"{s}/{q}": set().union(*key) for q, key in answer_key(owner, asked).items()}
+    about_codes, of_code = named_by_code(owner)
+    questions, right = questions | about_codes, right | of_code
+    rows = owner.execute(
+        "SELECT p.id, p.context, p.body, p.access_group_id, w.key FROM stet.passages p"
+        " JOIN stet.workspaces w ON w.id = p.workspace_id ORDER BY p.id"
+    ).fetchall()
+    people = {q.who: readable(owner, q.who) for q in questions.values()}
+    allowed = {
+        key: np.array([r[3] in people[q.who] and r[4] == q.workspace for r in rows])
+        for key, q in questions.items()
+    }
+    return questions, right, rows, allowed
+
+
 def main(*args: str) -> None:
     to, urls = destination(args), settings()
     assert urls.owner_url and urls.app_url
-    questions = {
-        f"{s}/{q.id}": q for s in SETS for q in read_questions(ROOT / f"data/questions/{s}.yaml") if q.right
-    }
     with (
         psycopg.connect(urls.owner_url.get_secret_value()) as owner,
         ConnectionPool[Connection](urls.app_url.get_secret_value(), min_size=1, max_size=1) as pool,
     ):
-        right = {}
-        for s in SETS:
-            asked = [q for q in read_questions(ROOT / f"data/questions/{s}.yaml") if q.right]
-            right |= {f"{s}/{q}": set().union(*key) for q, key in answer_key(owner, asked).items()}
-        about_codes, of_code = named_by_code(owner)
-        questions, right = questions | about_codes, right | of_code
-        rows = owner.execute(
-            "SELECT p.id, p.context, p.body, p.access_group_id, w.key FROM stet.passages p"
-            " JOIN stet.workspaces w ON w.id = p.workspace_id ORDER BY p.id"
-        ).fetchall()
-        people = {q.who: readable(owner, q.who) for q in questions.values()}
+        questions, right, rows, allowed = material(owner)
         users = dict(owner.execute("SELECT key, id FROM stet.users").fetchall())
         workspaces = dict(owner.execute("SELECT key, id FROM stet.workspaces").fetchall())
         words = {}
@@ -138,10 +148,6 @@ def main(*args: str) -> None:
                 words[key] = by_words(conn, q.ask, 50)
     ids = np.array([r[0] for r in rows])
     text_of = {r[0]: f"{r[1]}\n{r[2]}" for r in rows}
-    allowed = {
-        key: np.array([r[3] in people[q.who] and r[4] == q.workspace for r in rows])
-        for key, q in questions.items()
-    }
     lists = {"words": words}
     for name in MODELS:
         embed = CachedEmbedder(name)
@@ -186,13 +192,15 @@ def named_by_code(owner: Connection) -> tuple[dict[str, Question], dict[str, set
     return asked, right
 
 
-def second_sort(questions: dict, lists: dict, text_of: dict[int, str]) -> dict[str, dict[int, float]]:
+def second_sort(
+    questions: dict, lists: dict, text_of: dict[int, str], for_codes: tuple[str, ...] = FOR_CODES
+) -> dict[str, dict[int, float]]:
     """The score of the slower model for each passage that any of the lists has for a question."""
     known = json.loads(SCORES.read_text()) if SCORES.exists() else {}
     reranker = Reranker()
     for n, (key, q) in enumerate(questions.items()):
         have = known.setdefault(key, {})
-        asked_of = FOR_CODES if q.kind == "code" else lists
+        asked_of = for_codes if q.kind == "code" else lists
         new = sorted({p for name in asked_of for p in lists[name][key]} - {int(p) for p in have})
         if new:
             scores = reranker.score(q.ask, [text_of[p] for p in new])
@@ -238,14 +246,16 @@ def ways(lists: dict, score: dict[str, dict[int, float]]) -> dict[str, dict[str,
     return out
 
 
-def result(questions: dict, right: dict[str, set[int]], found: dict) -> dict:
+def result(
+    questions: dict, right: dict[str, set[int]], found: dict, parts: dict = PARTS, today: str = NOW
+) -> dict:
     written = [k for k in questions if k.startswith("code/")]
     other_form = [k for k in questions if k.startswith("other form/")]
     questions = {k: q for k, q in questions.items() if q.kind != "code"}
     places = {way: {k: first_right(v, right[k]) for k, v in of.items()} for way, of in found.items()}
     of_set = {s: [k for k in questions if k.startswith(f"{s}/")] for s in SETS}
     count = lambda way, keys, n: sum((places[way][k] or 99) <= n for k in keys)  # noqa: E731
-    now = [places[NOW][k] for k in questions]
+    now = [places[today][k] for k in questions]
     return {
         "questions": {s: len(keys) for s, keys in of_set.items()},
         "questions_that_name_a_code": {"as_in_the_title": len(written), "in_another_form": len(other_form)},
@@ -254,6 +264,7 @@ def result(questions: dict, right: dict[str, set[int]], found: dict) -> dict:
             way: {
                 "within": {str(n): count(way, questions, n) for n in PLACES},
                 "within_8_by_set": {s: count(way, keys, 8) for s, keys in of_set.items()},
+                "within_10_by_set": {s: count(way, keys, 10) for s, keys in of_set.items()},
                 "95%_interval_of_8": [round(x, 3) for x in spread(count(way, questions, 8), len(questions))],
                 "against_today_in_8": changes(now, [of[k] for k in questions], within=8),
                 "against_today_in_10": changes(now, [of[k] for k in questions], within=10),
@@ -272,10 +283,10 @@ def result(questions: dict, right: dict[str, set[int]], found: dict) -> dict:
                 )
                 for n in (8, 10)
             }
-            for part, (new, old) in PARTS.items()
+            for part, (new, old) in parts.items()
         },
         # Question by question for the parts only, because the whole list has twenty thousand lines
-        "places": {way: places[way] for way in sorted({way for pair in PARTS.values() for way in pair})},
+        "places": {way: places[way] for way in sorted({way for pair in parts.values() for way in pair})},
     }
 
 

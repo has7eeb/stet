@@ -66,7 +66,30 @@ With this larger model and no search by words, 8 of the 10 everyday questions ha
 - It finds 120 of 135 documents by their code. The chosen search finds 128.
 - Every database needs new vectors with 768 numbers, and the limits in the graph were set with bge-small.
 
-If everyday words matter more than codes, this is the first thing to try.
+It stays out for now, and it is measured again in the test below.
+
+## Ready to test: the question in formal words
+
+**This is not measured yet.** It needs a paid model, and nothing paid was allowed so far. Stet does not use it.
+
+People ask in everyday words, and the documents use formal ones. In this test the writing model gets the question and nothing else, so it cannot leak a document. It gives up to two other ways to ask it. Stet then searches with the question and with those, and merges the lists as today. The second sort still scores each passage against the question of the person. When the reply is empty or cannot be used, the search is exactly the one of today.
+
+Four ways are compared on the 117 open questions, in the first eight and in the first ten: today's search and arctic-m alone, each without and with the rewording. The 267 questions that name a code are asked too, because a rewording could lose the code.
+
+**The rule** is the one at the top of this page. The rewording stays only if it puts a right passage in the first eight for at least three more questions than it loses. It cannot stay for being cheaper, because it adds a paid call to every question. The codes and the ten everyday questions are reported next to that. The plan has no figure for codes, so a person decides about a loss there.
+
+| Dry run, nothing sent | Calls | Highest cost | Likely cost (a guess) |
+|---|---|---|---|
+| Open questions | 117 | $0.0683 | $0.0254 |
+| Questions that name a code | 267 | $0.1545 | $0.0575 |
+| All | 384 | $0.2228 | $0.0828 |
+
+```
+uv run python scripts/measure_rewording.py --dry-run
+uv run python -u scripts/measure_rewording.py --spend 0.23
+```
+
+The highest cost fits in the $0.30 that the database allows in a day, if little else is spent that day. The database also counts one question for every 12 calls, so all of it takes 32 of them, and the normal limit for one visitor is 20 a day. With that limit the run stops after 240 calls, and the same command goes on the next day. Each reply is saved, so nothing is paid for twice.
 
 ## Time and memory
 
@@ -83,5 +106,5 @@ Search by words takes about 0.1 s of that and search by meaning about 0.07 s, so
 ## Known limits
 
 - **Codes in another form.** "ABC 12" finds "ABC 012" in 64 of 132 cases.
-- **Everyday words.** Four of ten are missed in the first ten. Asking a paid model to write the question in other words was not tried, because nothing paid was allowed yet.
+- **Everyday words.** Four of ten are missed in the first ten. Letting a paid model write the question in formal words is ready to test and not measured yet (see above).
 - **Small sets.** The builder knew the open questions. Only the sealed set can tell how good the search is.
