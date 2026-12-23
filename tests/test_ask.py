@@ -194,15 +194,15 @@ def test_the_version_that_applies_today_is_added_when_only_old_ones_come_first(a
             valid_to=date(2025, 1, n),
             blocks=[Block(text=f"ladder ladder limit {n} metres")],
         )
-        for n in (1, 2, 3)
+        for n in (1, 2, 3, 4)
     ]
     ladders(
-        owner, *old, Version(label="new", valid_from=date(2025, 1, 4), blocks=[Block(text="ladder 4 metres")])
+        owner, *old, Version(label="new", valid_from=date(2025, 1, 5), blocks=[Block(text="ladder 4 metres")])
     )
     answer = ask("ladder limit")
     assert answer.sources[answer.closest[0].source].version == "new"
-    # Three sentences in all. Before, the version that applies was a fourth one, put in after three old ones.
-    assert len(answer.closest) == 3
+    # Four sentences in all. The version that applies is one of them and not a fifth one, put in after the old ones.
+    assert len(answer.closest) == 4
 
 
 def test_documents_that_apply_today_are_shown_even_when_old_ones_come_first(ask, owner):
@@ -225,8 +225,8 @@ def test_documents_that_apply_today_are_shown_even_when_old_ones_come_first(ask,
     load(owner, "bids", docs, Fake().passages, "fake")
     answer = ask("ladder limit")
     shown = [answer.sources[q.source].status for q in answer.closest]
-    # Before, three old ones came along as well, because the search had put them first
-    assert shown == ["current", "current", "current"]
+    # An old one only fills the place that is left, although the search had put four of them first
+    assert shown == ["current", "current", "current", "replaced"]
 
 
 def test_a_sentence_that_leans_on_an_old_version_and_a_new_one_is_marked(ask, owner):
