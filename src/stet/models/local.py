@@ -76,8 +76,8 @@ class Embedder(_Model):
 
     size = 384
 
-    def __init__(self, name: str = EMBEDDING_MODEL, max_tokens: int = 512) -> None:
-        super().__init__(name, max_tokens)
+    def __init__(self, name: str = EMBEDDING_MODEL, max_tokens: int = 512, batch: int = 16) -> None:
+        super().__init__(name, max_tokens, batch)
 
     def passages(self, texts: list[str]) -> Floats:
         vectors = self._run(texts, self.size)

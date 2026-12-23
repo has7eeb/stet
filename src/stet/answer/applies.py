@@ -4,6 +4,7 @@ All of it is plain code and dates. It runs inside `user_session`, so a version, 
 may not read does not exist here.
 """
 
+import re
 from calendar import monthrange
 from datetime import date, timedelta
 
@@ -12,27 +13,43 @@ from psycopg.rows import dict_row
 from pydantic import BaseModel
 
 from stet.dates import Status, status
-from stet.graph.facts import dates
+from stet.graph.compare import editions, on_the_day
+from stet.graph.facts import DATE, dates
 from stet.search.find import Hit, details
 
-VERSIONS_SQL = """
-SELECT v.id, v.valid_from, v.valid_to, v.publisher_status,
-       (SELECT min(k.from_day) FROM stet.links k WHERE k.to_document = d.id AND k.kind = 'replaces') AS replaced_from
-FROM stet.document_versions v JOIN stet.documents d ON d.id = v.document_id
-WHERE d.key = %(key)s
-   OR d.id IN (SELECT k.from_document FROM stet.links k JOIN stet.documents o ON o.id = k.to_document
-               WHERE o.key = %(key)s AND k.kind = 'replaces')
-ORDER BY d.key <> %(key)s, v.valid_from DESC NULLS LAST, v.id DESC
-"""
-NEAREST_SQL = """
-SELECT id FROM stet.passages WHERE version_id = %s
-ORDER BY embedding <=> (SELECT embedding FROM stet.passages WHERE id = %s), id LIMIT 1
+# For a passage, the closest one in each version that could apply instead: the other versions of its document, then the
+# documents that replaced it, one after the other, or for an earlier day the ones that it replaced. UNION drops what it
+# has seen before, so links that go round in a circle end.
+INSTEAD_SQL = """
+WITH RECURSIVE here AS (
+  SELECT p.embedding, v.id AS version, v.document_id AS document
+  FROM stet.passages p JOIN stet.document_versions v ON v.id = p.version_id WHERE p.id = %(passage)s
+), family (id) AS (
+  SELECT document FROM here
+  UNION
+  SELECT CASE WHEN %(state)s = 'replaced' THEN r.from_document ELSE r.to_document END
+  FROM family f JOIN stet.replacements r ON r.confirmed AND %(state)s <> 'draft'
+    AND f.id = CASE WHEN %(state)s = 'replaced' THEN r.to_document ELSE r.from_document END
+)
+SELECT near.id FROM here, family f JOIN stet.document_versions v ON v.document_id = f.id, LATERAL (
+  SELECT p.id, p.embedding <=> here.embedding AS distance FROM stet.passages p
+  WHERE p.version_id = v.id ORDER BY 2, p.id LIMIT 1
+) near
+WHERE v.id <> here.version
+ORDER BY f.id <> here.document, near.distance, near.id
 """
 FINDINGS_SQL = """
 SELECT label, reason, decided_by, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
-FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s) AND label <> 'same meaning'
-ORDER BY label <> 'real conflict', id
+FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s)
+ORDER BY id
 """
+# What the rules leave open is kept for a judge and not shown, because a warning must be right
+NO_WARNING = ("same meaning", "unclear")
+DOES_NOT_APPLY = ("replaced", "not yet in force", "draft")
+# "In the year to March 2025" names a period that a figure is about, not a day on which a rule applied
+PERIOD = re.compile(
+    rf"\b(?:year|quarter|half|months?) (?:to|up to|end(?:ing|ed)(?: on| in)?) (?:{DATE.pattern})", re.I | re.A
+)
 
 
 class Pair(BaseModel):
@@ -51,27 +68,34 @@ class Pair(BaseModel):
 
 def question_date(question: str, today: date) -> date | None:
     """The one day, month or past year that a question names. Several dates, or none, give no answer."""
-    named = set(dates(question))
+    named = set(dates(PERIOD.sub(" ", question)))
     if len(named) != 1:
         return None
+    # shortcut: a month counts as its 15th day and a year as 1 July, show both versions when one changed inside it
     parts = [int(p) for p in named.pop().split("-")]
-    try:
-        if len(parts) == 3:
-            return date(*parts)
-        if len(parts) == 2:
-            return date(parts[0], parts[1], min(15, monthrange(*parts)[1]))
-    except ValueError:
-        return None
+    if len(parts) == 3:
+        return date(*parts)
+    if len(parts) == 2:
+        return date(parts[0], parts[1], min(15, monthrange(*parts)[1]))
     return date(parts[0], 7, 1) if parts[0] < today.year else None
 
 
+def _start(hit: Hit) -> date | None:
+    return hit.valid_from or hit.replaces_from
+
+
 def standing(hit: Hit, on: date, today: date) -> Status:
+    published_later = hit.published_on if hit.published_on and hit.published_on > on else None
     return status(
         on=on,
         today=today,
-        valid_from=hit.valid_from or (hit.published_on if on < today else None),
-        valid_to=hit.valid_to or (hit.replaced_from - timedelta(days=1) if hit.replaced_from else None),
-        publisher_status=hit.publisher_status,
+        valid_from=_start(hit) or published_later,
+        valid_to=hit.valid_to,
+        replaced_from=hit.replaced_from,
+        # Like the label of a publisher, this is known for today only
+        publisher_status="out of date"
+        if hit.replaced_already and hit.publisher_status != "draft"
+        else hit.publisher_status,
     )
 
 
@@ -79,24 +103,46 @@ def _long(day: date) -> str:
     return f"{day.day} {day:%B %Y}"
 
 
+def _last_day(hit: Hit) -> tuple[date | None, bool]:
+    """The last day, and whether it is the day before a replacement."""
+    replaced = hit.replaced_from and hit.replaced_from > date.min and hit.replaced_from - timedelta(days=1)
+    if replaced and (not hit.valid_to or replaced <= hit.valid_to):
+        return replaced, True
+    return hit.valid_to, False
+
+
 def why(hit: Hit, on: date, today: date) -> str:
     """One plain sentence about the standing of a source, made from its dates and links only."""
+    claim = hit.replaced_claim
+    return _why(hit, on, today) + (
+        f" {claim} says that it replaces this, but that is not confirmed." if claim else ""
+    )
+
+
+def _why(hit: Hit, on: date, today: date) -> str:
     state, day = standing(hit, on, today), "today" if on == today else f"on {_long(on)}"
     by = f" by {hit.replaced_by}" if hit.replaced_by else ""
-    end = hit.valid_to or (hit.replaced_from - timedelta(days=1) if hit.replaced_from else None)
+    start, (end, _) = _start(hit), _last_day(hit)
     if state == "draft":
         return "This is a draft. Nobody has approved it."
     if state == "not yet in force":
-        start = hit.valid_from or hit.published_on
-        return f"This starts on {_long(start)}, so it does not apply {day}." if start else ""
+        if start:
+            return f"This starts on {_long(start)}, so it does not apply {day}."
+        return f"This was published on {_long(hit.published_on)}, so it does not apply {day}." if hit.published_on else ""  # fmt: skip
     if state == "replaced":
-        if end:
+        if end and end < on:
             return f"This ended on {_long(end)}{' and was replaced' + by if by else ''}, so it does not apply {day}."
-        return f"The publisher marks this as out of date{'. It was replaced' + by if by else ''}."
+        if hit.publisher_status == "out of date":
+            return f"The publisher marks this as out of date{'. It was replaced' + by if by else ''}."
+        return f"This was replaced{by}."
     if state == "current":
-        if hit.valid_from:
-            return f"This applies from {_long(hit.valid_from)}{f' to {_long(end)}' if end else ''}."
-        return f"The publisher lists this as current{f' until {_long(end)}' if end else ''}."
+        if start:
+            return f"This applies from {_long(start)}{f' to {_long(end)}' if end else ''}."
+        if hit.publisher_status == "current":
+            return f"The publisher lists this as current{f' until {_long(end)}' if end else ''}."
+        return f"This applied until {_long(end)}." if end else ""
+    if hit.publisher_status == "out of date":
+        return "The publisher marks this as out of date now, and does not say when it ended."
     return "The document does not say when it applies" + (
         f". Another document says it was replaced{by}." if by else "."
     )
@@ -107,26 +153,31 @@ def bring_applicable(conn: Connection, hits: list[Hit], on: date, today: date) -
     out: list[Hit] = []
     known = {h.passage_id for h in hits}
     for hit in hits:
-        if standing(hit, on, today) in ("replaced", "not yet in force"):
-            with conn.cursor(row_factory=dict_row) as rows:
-                versions = rows.execute(VERSIONS_SQL, {"key": hit.document}).fetchall()
-            for v in versions:
-                end = v["valid_to"] or (
-                    v["replaced_from"] - timedelta(days=1) if v["replaced_from"] else None
-                )
-                if status(on=on, today=today, valid_from=v["valid_from"], valid_to=end, publisher_status=v["publisher_status"]) != "current":  # fmt: skip
-                    continue
-                near = conn.execute(NEAREST_SQL, (v["id"], hit.passage_id)).fetchone()
-                if near and near[0] not in known:
-                    known.add(near[0])
-                    out += details(conn, [near[0]])
-                break
+        if (state := standing(hit, on, today)) in DOES_NOT_APPLY:
+            rows = conn.execute(INSTEAD_SQL, {"passage": hit.passage_id, "state": state}).fetchall()
+            instead = details(conn, [p for (p,) in rows])
+            found = next((h for h in instead if standing(h, on, today) == "current"), None)
+            if found and found.passage_id not in known:
+                known.add(found.passage_id)
+                out.append(found)
         out.append(hit)
     # What applies comes first. Inside each group the order of the search stays.
-    return sorted(out, key=lambda h: standing(h, on, today) in ("replaced", "not yet in force", "draft"))
+    return sorted(out, key=lambda h: standing(h, on, today) in DOES_NOT_APPLY)
 
 
-def disagreements(conn: Connection, hits: list[Hit]) -> list[Pair]:
-    ids = [h.passage_id for h in hits]
-    with conn.cursor(row_factory=dict_row) as rows:
-        return [Pair(**row) for row in rows.execute(FINDINGS_SQL, {"ids": ids})]
+def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> list[Pair]:
+    """Which of the sources differ, and how on that day. Pairs that both apply and contradict each other come first."""
+    by_id = {h.passage_id: h for h in hits}
+    with conn.cursor(row_factory=dict_row) as cursor:
+        rows = cursor.execute(FINDINGS_SQL, {"ids": list(by_id)}).fetchall()
+    for row in rows:
+        one, other = by_id[row["one_passage"]], by_id[row["other_passage"]]
+        row["label"], row["reason"] = on_the_day(
+            row["label"],
+            row["reason"],
+            standing(one, on, today),
+            standing(other, on, today),
+            one_line=editions(one.title, other.title),
+        )
+    pairs = (Pair(**row) for row in rows if row["label"] not in NO_WARNING)
+    return sorted(pairs, key=lambda p: p.label != "real conflict")

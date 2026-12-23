@@ -2,49 +2,74 @@
 
 Two sentences are compared only when they hold the same kind of amount and are among each other's nearest ones in
 meaning. The numbers are hidden before their meaning is compared, so "60 days" and "30 days" do not push them apart.
-Then dates, the standing of each version and names decide the label. What these rules cannot tell is "unclear".
+Then the versions, the names and the words decide the label. What these rules cannot tell is "unclear".
+
+A pair of two access groups is worked out from the statements of these two groups only. So a document that a person may
+not open never changes a pair that this person sees. The label tells what the two are to each other when both apply.
+Which of them applies depends on the day, so that part is decided when a pair is read: see `on_the_day`.
 """
 
 import re
-from collections.abc import Callable
+from collections import defaultdict
+from collections.abc import Callable, Collection, Iterable, Mapping
 from datetime import date
-from typing import Literal, NamedTuple
+from itertools import combinations_with_replacement
+from typing import Literal, NamedTuple, Protocol
 
 import numpy as np
 
-from stet.dates import Status, status
-from stet.graph.facts import Fact, dates
+from stet.answer.claims import subjects
+from stet.dates import Status
+from stet.graph.facts import MONTHS, Fact, dates
 from stet.models.local import Floats
 
 Label = Literal["same meaning", "replaced", "different scope", "not in force yet", "real conflict", "unclear"]
 # Set on the planted pairs of the example company, before the held-back pairs were used
 CLOSE, NEAREST = 0.73, 3
+# Two sentences answer the same question when they are this close and share this part of their words
+SURE, SHARED = 0.8, 0.5
 MEASURES = ("money", "percentage", "duration", "date", "number")
 DIGITS = re.compile(r"\d[\d,.]*")
 WORD = re.compile(r"[^\W\d_]+")
 ONLY_HERE = re.compile(
     r"\bthis (?:\w+ )?(?:only|one|bid|contract|site|project|case|job)\b|\bonly (?:for|on|at) \w+", re.I
 )
+LEAST = re.compile(r"\bat least\b|\bminimum\b|\bor more\b|\bno (?:less|fewer|earlier) than\b", re.I)
+MOST = re.compile(
+    r"\bat most\b|\bmaximum\b|\bup to\b|\bor (?:less|fewer)\b|\bno (?:more|later) than\b|\bwithin\b", re.I
+)
+# "Closing date: 2027-01-22", or a row of a table: "Lot: 2; Value: £5,000"
+FIELD = re.compile(r"(?:^|; )([^:;.]{2,60}): ")
+# "Dan Foster: the limit is lower now" in a chat
+SPEAKER = re.compile(r"^[A-Z][\w'’-]+ [A-Z][\w'’-]+: ")
+# "Certificate 2025" and "Certificate 2026", or a policy and "a policy, draft of version 4"
+EDITION = re.compile(r"\W*\b(?:(?:19|20)\d\d(?: ?(?:to|[-–/]) ?\d{2,4})?|(?:draft|version)\b.*)$", re.I)
+# Two sentences that share only "within 10 working days before" are not about the same thing
+UNITS = re.compile(
+    r"\b(?:(?:working|calendar) )?(?:hour|day|week|month|year)s?\b"
+    r"|\b(?:thousand|million|billion|within|average|least|most|before|after)\b",
+    re.I,
+)
+AVERAGE = re.compile(r"\baverage\b", re.I)
+# The link between two documents says this already
+REPLACES = re.compile(r"\b(?:replaces|supersedes)\b", re.I)
+CALENDAR = {*MONTHS, "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+OPEN = "The rules cannot tell whether both answer the same question."
 
 
 class Statement(NamedTuple):
     passage_id: int
     document_id: int
+    access_group: int
     title: str
     version: str
     heading: str
     sentence: str
     fact: Fact
     valid_from: date | None
-    valid_to: date | None
-    published_on: date | None
-    publisher_status: str | None
-    authority: int
-
-    def on(self, day: date) -> Status:
-        return status(
-            on=day, valid_from=self.valid_from, valid_to=self.valid_to, publisher_status=self.publisher_status
-        )
+    draft: bool
+    # The outside source that published it, or None when the organisation wrote it itself
+    publisher: int | None = None
 
 
 class Finding(NamedTuple):
@@ -52,29 +77,48 @@ class Finding(NamedTuple):
     one: int
     other: int
     reason: str
+    decided_by: str = "rules"
+
+
+class Judge(Protocol):
+    """Decides a pair that the rules leave open, for example with a language model. It sees the two statements only."""
+
+    name: str
+
+    def __call__(self, one: Statement, other: Statement) -> tuple[Label, str]: ...
+
+
+class Words:
+    """Which words a group of documents writes with a capital, and which in small letters."""
+
+    def __init__(self, texts: Iterable[str]) -> None:
+        self.capital: set[str] = set()
+        self.small: set[str] = set()
+        for text in texts:
+            for word in WORD.findall(text):
+                (self.capital if word[0].isupper() else self.small).add(word.lower())
+
+    def always_capital(self, other: "Words") -> set[str]:
+        """Words that neither side ever writes in small letters: the names of people, places and customers."""
+        return (self.capital | other.capital) - self.small - other.small
 
 
 def without_numbers(s: Statement) -> str:
     return DIGITS.sub("#", f"{s.heading}\n{s.sentence}")
 
 
-def always_capital(texts: list[str]) -> set[str]:
-    """Words that the documents never write in small letters. These are the names of people, places and customers."""
-    capital, small = set(), set()
-    for text in texts:
-        for word in WORD.findall(text):
-            (capital if word[0].isupper() else small).add(word.lower())
-    return capital - small
+def near(statements: list[Statement], vectors: Floats, members: list[int]) -> list[tuple[int, int, float]]:
+    """Pairs of members from different versions that are among the nearest of at least one side, and how near.
 
-
-def near(statements: list[Statement], vectors: Floats) -> list[tuple[int, int]]:
-    """Pairs from different versions that are among the nearest of at least one side."""
-    pairs = set()
-    versions = np.array([hash((s.document_id, s.version)) for s in statements])
+    Each of the two is also the nearest one to the other in its own version. So "central bodies: 30 days" is never held
+    against "other bodies: 90 days" of a document that has a sentence about central bodies too.
+    """
+    pairs = {}
+    version = {(s.document_id, s.version): n for n, s in enumerate(statements)}
+    versions = np.array([version[s.document_id, s.version] for s in statements])
     for kind in MEASURES:
-        rows = np.array([i for i, s in enumerate(statements) if s.fact.kind == kind])
-        if len(rows) < 2:
-            continue
+        found = {}
+        rows = np.array([i for i in members if statements[i].fact.kind == kind], dtype=int)
         for start in range(0, len(rows), 1000):
             part = rows[start : start + 1000]
             close = vectors[part] @ vectors[rows].T
@@ -82,66 +126,169 @@ def near(statements: list[Statement], vectors: Floats) -> list[tuple[int, int]]:
             for i, line in zip(part.tolist(), close, strict=True):
                 for n in np.argsort(-line, kind="stable")[:NEAREST]:
                     if line[n] >= CLOSE:
-                        pairs.add((min(i, int(rows[n])), max(i, int(rows[n]))))
-    return sorted(pairs)
+                        j = int(rows[n])
+                        found[min(i, j), max(i, j)] = float(line[n])
+        of_version = {v: rows[versions[rows] == v] for v in np.unique(versions[rows])}
+        for (i, j), close in found.items():
+            nearest = max((vectors[of_version[versions[y]]] @ vectors[x]).max() for x, y in ((i, j), (j, i)))
+            # Two sentences with the same words are equally near, so a rounding error must not part them
+            if close >= nearest - 1e-6:
+                pairs[i, j] = close
+    return sorted((i, j, near) for (i, j), near in pairs.items())
+
+
+def editions(one: str, other: str) -> bool:
+    """Two titles that differ in their year or version only. A record of certain months is not an edition."""
+    if one != other and any(w.lower() in MONTHS for w in WORD.findall(one)):
+        return False
+    return EDITION.sub("", one) == EDITION.sub("", other)
 
 
 def _names(s: Statement, names: set[str]) -> set[str]:
-    return {w.lower() for w in WORD.findall(f"{s.title} {s.heading} {s.sentence}")} & names
+    words = WORD.findall(f"{s.title} {s.heading} {SPEAKER.sub('', s.sentence)}")
+    return ({w.lower() for w in words} & names) - CALENDAR
 
 
-def _years(s: Statement) -> set[str]:
-    return set(re.findall(r"\b(?:19|20)\d\d\b", s.title)) | {d[:7] for d in dates(s.title)}
+def _periods(s: Statement) -> set[str]:
+    """The years in the title. A sentence about an amount can name its own period: "35 calls in August 2026"."""
+    titled = set(re.findall(r"\b(?:19|20)\d\d\b", s.title)) | {d[:7] for d in dates(s.title)}
+    return titled or (set(dates(s.sentence)) if s.fact.kind != "date" else set())
 
 
-def label(a: Statement, b: Statement, on: date, names: set[str], old_values: Callable) -> tuple[Label, str]:
-    same = a.fact.amounts == b.fact.amounts
-    states = a.on(on), b.on(on)
-    if a.document_id == b.document_id:
-        if same:
-            return "same meaning", "Two versions of one document give the same figure."
-        if "not yet in force" in states:
-            return "not in force yet", "The newer version of this document has not started."
-        return "replaced", "One is an older version of the same document."
-    if same:
+def _own_case(a: Statement, b: Statement) -> bool:
+    """Two forms of one sort: "Rail depot: bid summary" and "Court repairs: bid summary", or a field of two records."""
+    one, other = (s.title.partition(": ") for s in (a, b))
+    if one[2] and other[2] and (one[0] == other[0]) != (one[2] == other[2]):
+        return True
+    fields = FIELD.findall(a.sentence)
+    return (
+        len(fields) == 1
+        and fields == FIELD.findall(b.sentence)
+        and a.publisher is not None
+        and a.publisher == b.publisher
+    )
+
+
+def _same_question(a: Statement, b: Statement, close: float) -> bool:
+    one, other = (subjects(UNITS.sub(" ", s.sentence)) for s in (a, b))
+    if REPLACES.search(a.sentence) and REPLACES.search(b.sentence):
+        return False
+    if close < SURE or not one & other or len(one & other) < SHARED * min(len(one), len(other)):
+        return False
+    # A line without a full stop is a row of a table or a heading. Only the same row of another table answers it.
+    if one != other and not all(s.sentence.rstrip().endswith((".", "?", "!")) for s in (a, b)):
+        return False
+    if a.fact.kind != "number":
+        return True
+    # "14 characters" and "14 days" count two different things
+    counted = ({n.split(" ", 1)[1] for n in s.fact.amounts} for s in (a, b))
+    return next(counted) == next(counted)
+
+
+def label(
+    a: Statement,
+    b: Statement,
+    close: float,
+    names: set[str],
+    repeats_old: Callable,
+    *,
+    replaced: bool = False,
+) -> tuple[Label, str]:
+    """`replaced` says that one of the two documents replaced the other."""
+    if not _same_question(a, b, close):
+        return "unclear", OPEN
+    one, other = set(a.fact.amounts), set(b.fact.amounts)
+    if one == other:
         return "same meaning", "Both give the same figure."
-    if "not yet in force" in states:
-        return "not in force yet", "One of the two has not started yet."
-    if "draft" in states:
-        return "not in force yet", "One of the two is a draft."
-    if "replaced" in states:
-        return "replaced", "One of the two has been replaced."
-    if old_values(a, b) or old_values(b, a):
-        return "replaced", "One repeats a figure from an older version of the other document."
+    if bool(AVERAGE.search(a.sentence)) != bool(AVERAGE.search(b.sentence)):
+        return (
+            "different scope",
+            "One is an average and the other a limit for each case, so both can be true.",
+        )
+    if a.document_id == b.document_id:
+        return "real conflict", "Two versions of one document give different figures."
+    if replaced:
+        return "real conflict", "One document replaced the other and they give different figures."
+    if repeats_old(a, b) or repeats_old(b, a):
+        return "replaced", "One repeats a figure that the other document has replaced."
     if ONLY_HERE.search(a.sentence) or ONLY_HERE.search(b.sentence):
         return "different scope", "One of the two is about a single case only."
-    one, other = _names(a, names), _names(b, names)
-    if one - other or other - one:
+    if _own_case(a, b):
+        return "different scope", "Each gives this for its own case."
+    if _names(a, names) != _names(b, names):
         return "different scope", "They name different customers, places or people."
-    if _years(a) != _years(b) and _years(a) and _years(b):
+    if _periods(a) and _periods(b) and _periods(a) != _periods(b):
         return "different scope", "They are about different periods."
+    if one < other or other < one:
+        return "same meaning", "Both give the same figure, and one adds another."
+    limits = [(bool(LEAST.search(s.sentence)), bool(MOST.search(s.sentence))) for s in (a, b)]
+    if sorted(limits) == [(False, True), (True, False)]:
+        return "different scope", "One gives the least and the other the most, so both can be true."
+    if a.publisher is not None and a.publisher == b.publisher:
+        return "unclear", "One publisher wrote both. Its own dates and notes tell which one applies."
     return "real conflict", "Both seem to apply and they give different figures."
 
 
-def compare(statements: list[Statement], vectors: Floats, on: date, texts: list[str]) -> list[Finding]:
-    names = always_capital(texts)
-    pairs = near(statements, vectors)
-    # For each document, its older statements and the ones nearest to them now
-    old = {}
-    for i, j in pairs:
-        a, b = statements[i], statements[j]
-        if a.document_id == b.document_id and a.fact.amounts != b.fact.amounts:
-            for new, past in ((a, b), (b, a)):
-                if past.on(on) == "replaced" and new.on(on) != "replaced":
-                    old.setdefault((new.document_id, new.fact), set()).add(past.fact.amounts)
-
-    def old_values(copy: Statement, rule: Statement) -> bool:
-        return copy.fact.amounts in old.get((rule.document_id, rule.fact), ())
-
-    return [
-        Finding(*_first(label(statements[i], statements[j], on, names, old_values), i, j)) for i, j in pairs
-    ]
+def on_the_day(label: str, reason: str, one: Status, other: Status, *, one_line: bool) -> tuple[str, str]:
+    """The label on one day, from the standing of both on that day. `one_line`: they are editions of one paper."""
+    states = {one, other}
+    if label in ("same meaning", "unclear") or (label == "different scope" and not one_line):
+        return label, reason
+    if "draft" in states:
+        return "not in force yet", "One of the two is a draft."
+    if "not yet in force" in states:
+        return "not in force yet", "One of the two has not started yet."
+    if "replaced" in states:
+        return "replaced", "One of the two no longer applies."
+    return label, reason
 
 
-def _first(found: tuple[Label, str], i: int, j: int) -> tuple[Label, int, int, str]:
-    return found[0], i, j, found[1]
+def compare(
+    statements: list[Statement],
+    vectors: Floats,
+    texts: Mapping[int, Iterable[str]],
+    replaced: Collection[tuple[int, int]] = (),
+    judge: Judge | None = None,
+) -> list[Finding]:
+    """`texts` holds every passage of each access group, `replaced` pairs of an old document and the new one."""
+    words = {group: Words(bodies) for group, bodies in texts.items()}
+    members = defaultdict(list)
+    for i, s in enumerate(statements):
+        members[s.access_group].append(i)
+    found = []
+    for x, y in combinations_with_replacement(sorted(members), 2):
+        pairs = near(statements, vectors, sorted({*members[x], *members[y]}))
+        names = words[x].always_capital(words[y])
+        # The figures that a statement replaced: from an older version of its document or from a document it replaced
+        old = defaultdict(set)
+        for i, j, close in pairs:
+            if statements[i].document_id != statements[j].document_id and not _same_question(
+                statements[i], statements[j], close
+            ):
+                continue
+            for new, past in ((statements[i], statements[j]), (statements[j], statements[i])):
+                if _comes_after(new, past, replaced):
+                    old[new].add(past.fact.amounts)
+
+        def repeats_old(copy: Statement, rule: Statement, old: dict = old) -> bool:
+            return copy.fact.amounts in old.get(rule, ())
+
+        for i, j, close in pairs:
+            a, b = statements[i], statements[j]
+            if sorted((a.access_group, b.access_group)) != [x, y]:
+                continue
+            line = {(a.document_id, b.document_id), (b.document_id, a.document_id)}
+            decision = label(a, b, close, names, repeats_old, replaced=not line.isdisjoint(replaced))
+            by = "rules"
+            if judge and decision[0] in ("unclear", "real conflict"):
+                decision, by = judge(a, b), judge.name
+            found.append(Finding(decision[0], i, j, decision[1], by))
+    return found
+
+
+def _comes_after(new: Statement, past: Statement, replaced: Collection[tuple[int, int]]) -> bool:
+    if new.fact.amounts == past.fact.amounts or new.draft or past.draft:
+        return False
+    if new.document_id == past.document_id:
+        return bool(new.valid_from and past.valid_from and new.valid_from > past.valid_from)
+    return (past.document_id, new.document_id) in replaced

@@ -48,9 +48,15 @@ class Hit:
     valid_to: date | None
     publisher_status: str | None
     publisher_note: str | None
-    # From the links between documents: the first day of what replaced this one, and its title
+    # The first day of what replaced this version, and its name: a later version, or a document with a confirmed link
     replaced_from: date | None = None
     replaced_by: str | None = None
+    # A document with a confirmed link replaced it, does not say when, and is in use today
+    replaced_already: bool = False
+    # The day from which this version says that it replaces another document
+    replaces_from: date | None = None
+    # A document that says it replaces this one, when that is not confirmed. It changes no date.
+    replaced_claim: str | None = None
 
 
 @dataclass
@@ -89,15 +95,29 @@ DETAILS_SQL = """
 SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.ordinal, p.body, p.context,
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
        v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,
-       r.from_day AS replaced_from, r.title AS replaced_by
+       r.from_day AS replaced_from, r.title AS replaced_by, b.from_day AS replaces_from, c.title AS replaced_claim,
+       EXISTS (SELECT 1 FROM stet.replacements k JOIN stet.document_versions n ON n.document_id = k.from_document
+               WHERE k.to_document = d.id AND k.confirmed AND k.from_day IS NULL
+                 AND n.publisher_status IN ('current', 'out of date')) AS replaced_already
 FROM stet.passages p
 JOIN stet.document_versions v ON v.id = p.version_id
 JOIN stet.documents d ON d.id = v.document_id
 JOIN stet.sources s ON s.id = d.source_id
 LEFT JOIN LATERAL (
-  SELECT k.from_day, n.title FROM stet.links k JOIN stet.documents n ON n.id = k.from_document
-  WHERE k.to_document = d.id AND k.kind = 'replaces' ORDER BY k.from_day NULLS LAST, k.id LIMIT 1
+  SELECT k.from_day, k.title FROM stet.replacements k WHERE k.to_document = d.id AND k.confirmed
+  UNION ALL
+  SELECT coalesce(n.valid_from, n.published_on), n.label FROM stet.document_versions n
+  WHERE n.document_id = d.id AND v.valid_to IS NULL AND n.publisher_status IS DISTINCT FROM 'draft'
+    AND coalesce(n.valid_from, n.published_on) > coalesce(v.valid_from, v.published_on)
+  ORDER BY 1 NULLS LAST, 2 LIMIT 1
 ) r ON true
+LEFT JOIN LATERAL (
+  SELECT min(k.from_day) AS from_day FROM stet.replacements k
+  WHERE k.from_document = d.id AND k.said_by = v.id AND k.confirmed
+) b ON true
+LEFT JOIN LATERAL (
+  SELECT k.title FROM stet.replacements k WHERE k.to_document = d.id AND NOT k.confirmed ORDER BY k.id LIMIT 1
+) c ON true
 WHERE p.id = ANY(%s)
 """
 
