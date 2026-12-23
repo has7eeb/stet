@@ -10,12 +10,12 @@ from stet.agent.investigate import INSTRUCTIONS as STEPS
 from stet.agent.investigate import MAX_STEPS, STEP_TOKENS, investigate, needs_more
 from stet.agent.step import Step
 from stet.agent.tools import MAX_RESULT, Tools, shown_words
-from stet.answer.ask import FOR_THE_ANSWER, FOR_THE_CHECK, INSTRUCTIONS, Ask
+from stet.answer.ask import FOR_THE_ANSWER, INSTRUCTIONS, LONGEST, Ask
 from stet.answer.draft import Draft
-from stet.answer.evidence import MAX_BYTES, MAX_PASSAGES
 from stet.answer.gateway import Reply, most
-from stet.answer.second import BOUNDS, Verdicts
+from stet.answer.second import BOUNDS, Claim, PaidCheck, Verdicts
 from stet.answer.second import INSTRUCTIONS as SECOND
+from stet.answer.second import LONGEST as LONGEST_CHECK
 from stet.db.session import user_session
 from stet.ingest.model import Block, Version
 from stet.search.find import Search, details
@@ -240,11 +240,20 @@ def look(tools, agent, hits=(), **more):
     return investigate(agent, tools, 1, "q", list(hits), **given)
 
 
-def test_it_ends_after_eight_steps_whatever_the_model_wants(tools):
+def test_it_ends_after_eight_decisions_whatever_the_model_wants(tools):
+    """The last one runs nothing, because nobody would read what it finds. So the eighth sees the seventh result."""
     agent, kit = Agent(steps=[step("search", text=f"ladder {n}") for n in range(50)]), tools()
     found = look(kit, agent)
-    assert (found.ended, len(steps(kit)), len(agent.prompts)) == ("steps", MAX_STEPS, MAX_STEPS)
+    assert (found.ended, len(steps(kit)), len(agent.prompts)) == ("steps", MAX_STEPS - 1, MAX_STEPS)
     assert [p["steps_left"] for p in agent.prompts] == [8, 7, 6, 5, 4, 3, 2, 1]
+
+
+def test_the_last_decision_keeps_what_it_names_even_when_it_asks_for_more(tools):
+    agent = Agent(
+        steps=[*(step("search", text=f"ladder {n}") for n in range(7)), step("open", "D1", keep=[1])]
+    )
+    found = look(tools(), agent)
+    assert ([h.document for h in found.kept], found.ended) == (["height"], "steps")
 
 
 def test_the_same_step_again_is_counted_and_not_run(tools, monkeypatch):
@@ -254,6 +263,25 @@ def test_the_same_step_again_is_counted_and_not_run(tools, monkeypatch):
     look(kit, agent)
     assert len(ran) == 1
     assert [d.found for d in steps(kit)][1:] == ["nothing new, because this was already asked"] * 2
+
+
+@pytest.mark.parametrize(
+    ("one", "other", "runs"),
+    [
+        (step("search", text="ladder"), step("search", "D1", "ladder", 1), 1),
+        (step("links", "D1"), step("links", "d1", "ladder", 5), 1),
+        (step("open", "D1", place=0), step("open", "D1", "ladder", 0), 1),
+        (step("open", "D1", place=0), step("open", "D1", place=1), 2),
+        (step("versions", "D1"), step("links", "D1"), 2),
+    ],
+)
+def test_only_what_a_tool_uses_makes_a_step_a_new_one(tools, owner, one, other, runs):
+    kit = tools()
+    with kit._session() as conn:
+        hits = details(conn, [passage(owner, "A ladder may be used for light work.")])
+    look(kit, Agent(steps=[one, other]), hits)
+    again = [d.found for d in steps(kit)].count("nothing new, because this was already asked")
+    assert 2 - again == runs
 
 
 def test_it_ends_when_the_time_is_over(tools):
@@ -381,19 +409,30 @@ def test_the_answer_of_an_investigation_passes_the_same_checks(ask, far):
 
 
 def test_the_money_left_for_the_answer_is_enough_with_the_real_prices():
-    """The largest prompts that the code can make, or close to it: every byte of text used, and long titles."""
-    source = {"passage": 10, "document": "T" * 150, "version": "V" * 24, "source": "S" * 60, "status": "not yet in force", "why": "W" * 200, "heading": "H" * 100, "text": "x" * (MAX_BYTES // MAX_PASSAGES)}  # fmt: skip
-    pair = {
-        "state": "not in force yet",
-        "why": "W" * 200,
-        "between": [{"passage": 10, "text": "x" * 200}] * 2,
-    }
-    text = json.dumps(
-        {"question": "q" * 300, "passages": [source] * MAX_PASSAGES, "disagreements": [pair] * 3}
-    )
-    assert most(HAIKU, INSTRUCTIONS, text, Draft) <= FOR_THE_ANSWER
-    claim = {"number": 5, "sentence": "s" * 200, "sources": [{"document": "T" * 200, "text": "x" * 400}] * 2}
-    assert most(HAIKU, SECOND, json.dumps([claim] * 5), Verdicts, BOUNDS.tokens) <= FOR_THE_CHECK
-    # One step at its largest. Together with the two above it fits in the 12,000 of one question.
-    largest = most(HAIKU, STEPS, "x" * 22_000, Step, STEP_TOKENS)
-    assert largest + FOR_THE_ANSWER + FOR_THE_CHECK < 12_000
+    """One token is at least one byte, and no prompt is longer than its limit. So these are the highest prices."""
+    assert most(HAIKU, INSTRUCTIONS, "x" * LONGEST, Draft) <= FOR_THE_ANSWER
+    assert most(HAIKU, SECOND, "x" * LONGEST_CHECK, Verdicts, BOUNDS.tokens) <= PaidCheck.leave
+    # The first answer with its check, and one step, still fit in the 12,000 of one question
+    step = most(HAIKU, STEPS, "x" * 22_000, Step, STEP_TOKENS)
+    assert step + FOR_THE_ANSWER + PaidCheck.leave < 12_000
+
+
+@pytest.mark.parametrize(
+    ("second", "leave"), [(None, 0), (Second(""), 0), (PaidCheck(Agent()), PaidCheck.leave)]
+)
+def test_the_money_for_the_check_is_kept_back_before_the_answer_is_written(ask, far, second, leave):
+    class Notes(Agent):
+        def write(self, question_id, instructions, prompt, shape, bounds=None):
+            seen.append((shape, bounds.leave))
+            return super().write(question_id, instructions, prompt, shape, bounds)
+
+    seen = []
+    ask("ladder", Notes(steps=[step("search", text="steel plan"), step("finish", keep=[9])]), second=second)
+    assert [n for shape, n in seen if shape is Draft] == [leave, leave]
+    assert {n for shape, n in seen if shape is Step} == {FOR_THE_ANSWER + leave}
+
+
+def test_a_check_that_would_cost_more_than_was_kept_back_is_not_made():
+    claims = [Claim("Rugs are red.", (("Shop", "x" * LONGEST_CHECK),))]
+    agent = Agent()
+    assert PaidCheck(agent).judge(claims, 1) == (None, 0)

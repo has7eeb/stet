@@ -13,10 +13,13 @@ def limits(owner):
         for name, value in values.items():
             owner.execute(f"UPDATE stet.limits SET {name} = %s", (value,))
 
+    # Put back afterwards, because the tests of other files share this row
+    before = owner.execute("SELECT question_micros, question_calls FROM stet.limits").fetchone()
     owner.execute("TRUNCATE stet.questions, stet.calls, stet.answers RESTART IDENTITY")
     set_to(month_micros=4_000_000, day_micros=300_000, visitor_questions=20, day_questions=200)
     set_to(question_micros=300_000, question_calls=12)
-    return set_to
+    yield set_to
+    set_to(question_micros=before[0], question_calls=before[1])
 
 
 @pytest.fixture

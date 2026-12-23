@@ -11,6 +11,7 @@ const answer = (part: Partial<Answer>): Answer => ({
   closest: [],
   disagreements: [],
   notes: [],
+  investigation: null,
   trail: [],
   second_check: "off",
   sources: [{ title: "A" }, { title: "B" }, { title: "C" }] as Source[],

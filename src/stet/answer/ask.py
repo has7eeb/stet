@@ -57,9 +57,9 @@ REVISION = hashlib.sha256(
 # reply: 35 seconds, then at most 12 for the answer and 5 for the second check.
 STEPS_END = 35.0
 LAST = Bounds(seconds=12.0)
-# Money that an investigation leaves for the answer and for the second check, in millionths of a dollar.
-# tests/test_investigate.py compares it with the real prices.
-FOR_THE_ANSWER, FOR_THE_CHECK = 4_000, 1_700
+# The longest prompt for an answer, in bytes, and the most that a call with it can cost, in millionths of a dollar. An
+# investigation leaves this much. tests/test_investigate.py works it out from the real prices.
+LONGEST, FOR_THE_ANSWER = 24_000, 4_000
 
 
 class Line(BaseModel):
@@ -86,7 +86,8 @@ class Answer(BaseModel):
     disagreements: list[Disagreement] = []
     # What is not known about this answer, in fixed sentences
     notes: list[str] = []
-    # The steps of the investigation, when there was one
+    # How the investigation ended, when there was one, and its steps. It can end before the first step.
+    investigation: Ended | None = None
     trail: list[Done] = []
     removed: dict[str, int] = {}
     # Whether a second checker read the sentences that passed the rules
@@ -178,6 +179,7 @@ class Ask:
     ) -> None:
         self._pool, self._search, self._scorer, self._today = pool, search, scorer, today
         self._writer, self._second, self._investigations = writer, second, investigations
+        self._for_the_check = second.leave if second else 0
 
     def __call__(
         self, question: str, *, user_id: int, workspace_id: int, visitor: str, on: date | None = None
@@ -209,6 +211,7 @@ class Ask:
                 except psycopg.Error:
                     # The first answer is ready, so a fault while looking further must not take it away
                     log.exception("an investigation stopped")
+                    answer.investigation = "stopped"
                     answer.notes.append(ENDED["stopped"])
             # Everything is read once more, because a document can move or change while the model works. A sentence
             # about one document can name another one, so the same passages are not enough.
@@ -254,7 +257,7 @@ class Ask:
             asked.question_id,
             asked.question,
             hits,
-            leave=FOR_THE_ANSWER + (FOR_THE_CHECK if self._second else 0),
+            leave=FOR_THE_ANSWER + self._for_the_check,
             until=until,
         )
         # What the model kept comes first, then what the first answer quoted, then the rest of the first search
@@ -278,6 +281,7 @@ class Ask:
         ):
             evidence = wider
             best.sources, best.disagreements = wider.sources, _known(best, wider)
+        best.investigation = found.ended
         if note := ENDED[found.ended]:
             best.notes.append(note)
         return evidence, best, outcome
@@ -311,11 +315,23 @@ class Ask:
     def _draft(self, writer: Writer, asked: Asked, evidence: Evidence, bounds: Bounds) -> Reply[Draft]:
         if not evidence.sources:
             return Reply(Draft(covers="none", statements=[]))
-        return writer.write(asked.question_id, INSTRUCTIONS, self._prompt(asked, evidence), Draft, bounds)
+        text = self._prompt(asked, evidence)
+        if len(text.encode()) > LONGEST:
+            return Reply(None, "unusable")
+        # An answer that cannot be checked is not shown, so it is not paid for either
+        bounds = bounds._replace(leave=self._for_the_check)
+        return writer.write(asked.question_id, INSTRUCTIONS, text, Draft, bounds)
 
     @staticmethod
     def _prompt(asked: Asked, evidence: Evidence) -> str:
-        return prompt(asked.question, evidence.sources, asked.on, asked.today, evidence.disagreements)
+        """The disagreements that matter most come first. When there are too many, the model does not get the last ones,
+        and the page still shows them."""
+        known = list(evidence.disagreements)
+        while True:
+            text = prompt(asked.question, evidence.sources, asked.on, asked.today, known)
+            if len(text.encode()) <= LONGEST or not known:
+                return text
+            known.pop()
 
     def _key(self, writer: Writer, asked: Asked, evidence: Evidence) -> str:
         """Everything that the answer was made from: both days, every passage in full with its standing, and every

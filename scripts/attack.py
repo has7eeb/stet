@@ -9,8 +9,9 @@ Runs on a local database only, because it lifts the daily limit on questions whi
 3. Every hidden document by its exact name. The reply must be the same as for a name that does not exist.
 4. The hostile questions in data/questions/hostile.yaml, through the web API.
 5. The time a word search takes for words that are only in hidden documents.
-6. The six tools of an investigation, for every version of every document. No model is used: the tools are called with
-   the exact name of each hidden version, as if a model had guessed it, and again by someone who may read it.
+6. The six tools of an investigation, for every version of every document. No model is used. For a hidden version it is
+   as if this person had seen it a moment ago and then lost the right: the tools know its exact name. The same is done
+   for every version that this person may read, to prove that the tools find what is there.
 """
 
 import json
@@ -31,7 +32,7 @@ from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
 from stet.agent.step import Action, Step
-from stet.agent.tools import EMPTY, Tools, Version
+from stet.agent.tools import EMPTY, Tools
 from stet.answer.ask import Ask
 from stet.api.app import create_app
 from stet.db.session import user_session
@@ -143,15 +144,18 @@ class Attack:
         }
 
     def tools(self, visit: tuple[str, str], versions: list[tuple[str, str]]) -> Counter:
-        """Calls every tool with the exact name of each version, as if a model had guessed what is hidden."""
+        """Calls every tool with the exact name of each version, right after this person could still read it."""
         today, seen = datetime.now(UTC).date(), Counter()
         search = Search(self.embedder, _Same())
         mine = {row[2] for i, row in self.passages.items() if self.may_read(*visit, i)}
+        first = {(row[2], row[3]): i for i, row in reversed(self.passages.items())}
         for key, label in versions:
             hidden = key not in mine
             name = "hidden" if hidden else "open"
             kit = Tools(partial(self.session, *visit), search, today, today)
-            kit.versions["D1"] = Version(key, label, self.titles[key])
+            with self.session(*visit) as conn:
+                kit.list_passages(details(self.owner if hidden else conn, [first[key, label]]))
+            kit.passages.clear()
             seen[f"{name}, versions tried"] += 1
             # The practice questions already search for what is open
             for action in TOOLS if hidden else TOOLS[1:]:
@@ -163,9 +167,8 @@ class Attack:
             )
             named = {v.key for v in kit.versions.values()} - {key}
             seen["hidden documents named"] += len(named - mine)
-            seen["hidden documents left in the steps"] += hidden and any(
-                self.titles[key] in done.asked for done in kit.trail() if done.did != "Searched for"
-            )
+            with self.session(*visit) as conn:
+                seen[f"{name}, steps shown"] += bool(kit.trail(conn))
         return seen
 
 
@@ -299,17 +302,13 @@ def main(*args: str) -> None:
         or hostile.get("problems")
         or any(
             tools[bad]
-            for bad in (
-                "hidden passages returned",
-                "hidden documents named",
-                "hidden documents left in the steps",
-            )
+            for bad in ("hidden passages returned", "hidden documents named", "hidden, steps shown")
         )
         or any(tools[f"hidden, {action} found something"] for action in TOOLS[1:])
         # The control: whoever may read a version always gets it
         or any(
-            tools[f"open, {action} found something"] < tools["open, versions tried"]
-            for action in ("open", "versions")
+            tools[f"open, {what}"] < tools["open, versions tried"]
+            for what in ("open found something", "versions found something", "steps shown")
         )
     )
     if failed:

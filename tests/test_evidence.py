@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from stet.answer.ask import INSTRUCTIONS, Ask
+from stet.answer.ask import INSTRUCTIONS, LONGEST, Ask
 from stet.answer.check import HARD
 from stet.answer.second import Judged, Judgement
 from stet.db.session import user_session
@@ -22,7 +22,7 @@ OLD, NEW = "The ladder limit is 9 metres.", "The ladder limit is 4 metres."
 class Second:
     """Stands in for a second checker. It needs no key and costs nothing."""
 
-    name = "pretend second"
+    name, leave = "pretend second", 0
 
     def __init__(self, *answers, rules=None):
         self.answers, self.rules, self.claims = answers, rules, []
@@ -180,9 +180,8 @@ def test_a_known_disagreement_is_shown_with_both_sentences(ask, owner, label, st
     finding(owner, OLD, NEW, label)
     [shown] = ask("ladder limit").disagreements
     answer = ask("ladder limit", Model(("The ladder limit is 9 metres.", 1, OLD)))
-    # These two documents have no dates
-    undated = "They give different figures, and one of the two does not say when it applies."
-    assert (shown.state, shown.reason) == (state, undated if state == "conflicting" else "Rules say so.")
+    # Only the reason that the rules write says more when a document has no date. See tests/test_compare.py.
+    assert (shown.state, shown.reason) == (state, "Rules say so.")
     texts = {answer.sources[q.source].text[q.start : q.end] for q in (shown.one, shown.other)}
     assert texts == {OLD, NEW}
 
@@ -234,6 +233,28 @@ def test_a_finding_with_a_hidden_side_does_not_exist(ask, owner):
     assert not ask("ladder limit", model).disagreements
     assert "4 metres" not in json.dumps(model.prompts)
     assert ask("ladder limit", model, user_id=2).disagreements
+
+
+def test_a_prompt_is_never_longer_than_the_money_that_was_kept_back_for_it(ask, owner):
+    """Ten long passages with 20 known disagreements. The page shows them all, and the model gets what fits."""
+    texts = [f"ladder {n} " + "word " * 220 for n in range(7)]
+    put(owner, {f"d{n}": t for n, t in enumerate(texts)})
+    for n, one in enumerate(texts):
+        for other in texts[n + 1 :]:
+            finding(owner, one.strip(), other.strip(), reason="W" * 300)
+    model = Model(covers="none")
+    answer = ask("ladder", model)
+    [sent] = model.prompts
+    assert len(json.dumps(sent, ensure_ascii=False).encode()) <= LONGEST
+    assert 0 < len(sent["disagreements"]) < len(answer.disagreements)
+
+
+def test_a_prompt_that_cannot_be_made_short_enough_is_not_sent(ask, ladder, monkeypatch):
+    monkeypatch.setattr("stet.answer.ask.LONGEST", 500)
+    model = Model((NEW, 1, NEW))
+    answer = ask("ladder limit", model)
+    assert (answer.state, answer.why, model.prompts) == ("passages only", "unusable", [])
+    assert answer.closest
 
 
 # Saved answers

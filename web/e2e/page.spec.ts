@@ -22,7 +22,7 @@ const REPLIES: Record<string, unknown> = {
   sources: [{ name: "Company policies", kind: "files", authority: 3, documents: 22, checked_at: "2026-12-22T10:00:00Z" }],
   ask: {
     state: "passages only", why: "switched off", lines: [], removed: {}, checked_on: "2026-12-22", milliseconds: 900,
-    on: "2026-12-22", disagreements: [], notes: [], trail: [], second_check: "off",
+    on: "2026-12-22", disagreements: [], notes: [], investigation: null, trail: [], second_check: "off",
     closest: [{ source: 0, start: 0, end: NOW.length, lead: "" }, { source: 1, start: AT, end: AT + QUOTE.length, lead: "Older limits:" }],
     sources: [source("Version 2", NOW, "current", "2025-04-01", null), source("Version 1", BEFORE, "replaced", "2023-01-01", "2025-03-31")],
   },
@@ -99,7 +99,7 @@ test("an answer about another day shows its reasons, a disagreement, what is not
     lines: [{ text: "The Commercial Director signs.", quotes: [quote(0, 0, NOW.length), { ...quote(1, AT, AT + QUOTE.length), lead: "Once it was 1,100,000 pounds." }], standing: "replaced" }],
     disagreements: [{ state: "conflicting", reason: "Both apply and the amounts differ.", one: quote(0, 0, NOW.length), other: quote(1, AT, AT + QUOTE.length) }],
     notes: ["The investigation ran out of time, so there may be more in the documents."],
-    trail: [{ did: "Searched for", asked: "“sign bid”", found: "2 passages" }, { did: "Read", asked: "Approvals Policy, Version 1", found: "nothing" }],
+    investigation: "finished", trail: [{ did: "Searched for", asked: "“sign bid”", found: "2 passages" }, { did: "Read", asked: "Approvals Policy, Version 1", found: "nothing" }],
   };
   await page.route("**/api/**", (route) => {
     const name = new URL(route.request().url()).pathname.split("/")[2]!;

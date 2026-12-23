@@ -17,11 +17,14 @@ It works on a local database only, and it removes the saved answers there, so th
 """
 
 import argparse
+import hashlib
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime
 from functools import partial
 from pathlib import Path
+from typing import NamedTuple, Protocol
+from uuid import uuid4
 
 import psycopg
 from psycopg import Connection
@@ -44,6 +47,10 @@ from stet.search.find import Search, check_model
 from stet.settings import settings
 
 PATHS: tuple[Way, ...] = ("simple", "investigator")
+
+
+class Named(Protocol):
+    name: str
 
 
 class Rehearsal(DryRun):
@@ -79,6 +86,28 @@ class Rehearsal(DryRun):
         )
 
 
+class Save(NamedTuple):
+    path: Path
+    commit: str
+    # Everything beside the code that decides what the answers are
+    made_with: dict[str, str | None]
+
+
+def made_with(owner: Connection, file: Path, writer: Named, second: Named | None, *models: Named) -> dict:
+    row = owner.execute(
+        "SELECT md5(string_agg(md5(p.id::text || p.version_id || p.access_group_id || p.body), '' ORDER BY p.id)),"
+        " (SELECT md5(string_agg(md5(l::text), '' ORDER BY id)) FROM stet.links l),"
+        " (SELECT md5(string_agg(md5(f::text), '' ORDER BY id)) FROM stet.findings f) FROM stet.passages p"
+    ).fetchone()
+    return {
+        "questions": hashlib.sha256(file.read_bytes()).hexdigest(),
+        "writer": writer.name,
+        "second": second.name if second else None,
+        "models for search": ", ".join(m.name for m in models),
+        "documents": hashlib.sha256(str(row).encode()).hexdigest(),
+    }
+
+
 class Run:
     """Asks one question after another, on each path, with no answer saved from before."""
 
@@ -92,16 +121,19 @@ class Run:
 
     def ask(self, q: Question, path: Way) -> Answer:
         self.owner.execute("DELETE FROM stet.answers")
+        # A visitor of its own for each question, so the cost can be found again while others ask too
+        self.visitor = f"measurement {uuid4()}"
         try:
             who = {"user_id": self.people[q.who], "workspace_id": self.places[q.workspace]}
-            return self.asks[path](q.ask, **who, visitor="measurement", on=q.on)
+            return self.asks[path](q.ask, **who, visitor=self.visitor, on=q.on)
         finally:
             self.owner.execute("DELETE FROM stet.answers")
 
     def last_cost(self) -> tuple[int, int]:
         row = self.owner.execute(
             "SELECT count(*), coalesce(sum(coalesce(cost, reserved)), 0) FROM stet.calls"
-            " WHERE question_id = (SELECT max(id) FROM stet.questions)"
+            " WHERE question_id = (SELECT id FROM stet.questions WHERE visitor = %s)",
+            (self.visitor,),
         ).fetchone()
         return (int(row[0]), int(row[1])) if row else (0, 0)
 
@@ -152,7 +184,7 @@ def dry_run(run: Run, rehearsal: Rehearsal, second: str | None) -> dict:
     }  # fmt: skip
 
 
-def real_run(run: Run, purse, save: tuple[Path, str] | None) -> tuple[list[Row], str]:
+def real_run(run: Run, purse, save: Save | None) -> tuple[list[Row], str]:
     """Every answer, and why the run stopped before the end, if it did."""
     rows = earlier(save)
     done = {(r.id, r.path) for r in rows}
@@ -172,13 +204,14 @@ def real_run(run: Run, purse, save: tuple[Path, str] | None) -> tuple[list[Row],
     return rows, ""
 
 
-def earlier(save: tuple[Path, str] | None) -> list[Row]:
-    """The answers of a run that stopped. They must come from the same code."""
-    if not save or not save[0].exists():
+def earlier(save: Save | None) -> list[Row]:
+    """The answers of a run that stopped. They must come from the same code, questions, models and documents."""
+    if not save or not save.path.exists():
         return []
-    held = json.loads(save[0].read_text("utf-8"))
-    if held["commit"] != save[1]:
-        raise SystemExit(f"{save[0]} was made by other code ({held['commit']}). Give another name.")
+    held = json.loads(save.path.read_text("utf-8"))
+    now, then = {"commit": save.commit} | save.made_with, {"commit": held["commit"]} | held["made with"]
+    if other := [name for name, value in now.items() if then.get(name) != value]:
+        raise SystemExit(f"{save.path} was made with other {', '.join(other)}. Give another name.")
     return [Row.model_validate(r) for r in held["answers"]]
 
 
@@ -189,15 +222,18 @@ def result(rows: list[Row], stopped: str) -> dict:
     )
 
 
-def keep(rows: list[Row], save: tuple[Path, str] | None, stopped: str = "") -> None:
+def keep(rows: list[Row], save: Save | None, stopped: str = "") -> None:
     if not save:
         return
-    path, commit = save
-    about = {"measured_at": datetime.now(UTC).isoformat(timespec="minutes"), "commit": commit}
+    about = {
+        "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
+        "commit": save.commit,
+        "made with": save.made_with,
+    }
     text = json.dumps(about | result(rows, stopped) | {"answers": [r.model_dump(mode="json") for r in rows]},
                       indent=1, ensure_ascii=False)  # fmt: skip
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text + "\n", "utf-8", newline="\n")
+    save.path.parent.mkdir(parents=True, exist_ok=True)
+    save.path.write_text(text + "\n", "utf-8", newline="\n")
 
 
 def second_check(name: str | None, writer: Writer) -> SecondCheck | None:
@@ -228,17 +264,20 @@ def main(argv: list[str] | None = None) -> None:
     ):
         # Refuses before anything is loaded, asked or removed
         writer = Rehearsal() if args.dry_run else paid(pool, args.spend)
-        save = destination(("--save", args.save) if args.save else ())
+        target = destination(("--save", args.save) if args.save else ())
         embedder, reranker = Embedder(), Reranker()
         check_model(owner, embedder.name)
         second = second_check(args.second, writer)
+        save = (
+            Save(*target, made_with(owner, args.file, writer, second, embedder, reranker)) if target else None
+        )
         make = partial(Ask, pool, Search(embedder, reranker), reranker, writer, second)
         with without_daily_limit(owner):
             run = Run(owner, make, questions, paths)
             if isinstance(writer, Rehearsal):
                 found = dry_run(run, writer, args.second)
                 if save:
-                    save[0].write_text(json.dumps({"commit": save[1]} | found, indent=1) + "\n", "utf-8", newline="\n")  # fmt: skip
+                    save.path.write_text(json.dumps({"commit": save.commit, "made with": save.made_with} | found, indent=1) + "\n", "utf-8", newline="\n")  # fmt: skip
                 found.pop("each question, in millionths of a dollar")
             else:
                 rows, stopped = real_run(run, writer, save)
