@@ -184,9 +184,34 @@ So more text alone does not help. With the whole passage in front of it, the mod
 - **Every sentence read in both directions.** It finds 6 of 12 and 20 of 32, and keeps only 72 of 114.
 - **Another line that says the opposite.** Three more right sentences were lost for two more faults, and each sentence needed about five more readings.
 
+### When the documents hold no answer
+
+| What happens | What the reader sees |
+|---|---|
+| The writer finds no answer | "The passages that were read do not answer this question", the closest sentences, and how many passages from how many documents were read |
+| It answers a part | The answer, and the words of the question that are still open |
+| The checks remove every sentence | That an answer was written and did not pass, and the closest sentences |
+| Only old versions or drafts are quoted | A note that nothing here applies on that day. It is never called a full answer |
+| There is no writer | The closest sentences, which "may not answer the question" |
+
+The writer copies the open words from the question, and code shows them only when they stand there word for word. So a document cannot speak through them. The page says the same when a hidden document has the answer and when no document has it.
+
+**Without a writer Stet cannot tell that an answer is missing.** This was tried on 31 open questions without an answer and 169 with one:
+
+| What would say "no answer" | Finds, of 31 | Refuses wrongly, of 169 |
+|---|---|---|
+| The best passage has a low score, with the limit that reaches 80% | 25 | 74 (44%) |
+| The same with the best sentence | 25 | 97 (57%) |
+| The best passage, when only 5% may be refused wrongly | 1 | 8 |
+| A name or a year of the question stands in no document that this person may open | 5 | 5 |
+
+So none of them was built. "What was our average payment time for July to December 2026?" gets one of the best scores, because the documents have the figure for 2025. A question in everyday words gets a low one, although its answer is there.
+
+**With a writer it is not measured yet.** The stand-in writer said "no answer" for 3 of the 4 final questions without one, and for 2 of 46 that have one. Whether the target of 80% is met, only the real writer can show. `measure_answers.py` counts both kinds of mistake.
+
 ### How far to trust this
 
-The pairs put aside were not used to write rules or to set the limit, but they were looked at while the models were compared, and the second reading was added after that. The written sentences come from another model than the one Stet will use. So two measurements still count: the sealed pairs, once at the end, and sentences of the real writing model.
+The pairs put aside were not used to write rules or to set the limit, but they were looked at while the models were compared, and the second reading was added after that. They were run once more with the final code, and both figures stayed the same. The written sentences come from another model than the one Stet will use. So two measurements still count: the sealed pairs, once at the end, and sentences of the real writing model.
 
 ### What a document can do to it
 

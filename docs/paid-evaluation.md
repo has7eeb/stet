@@ -14,7 +14,7 @@ The parts that need a paid model are the answers themselves, the steps of the in
 | 4 | A second model marks the sentences of step 3 | about 151 sentences | $0.52 | $0.17 |
 | 5 | Up to three more rounds on 38 open questions, while the instructions are improved | 114 answers | $0.26 | $0.09 |
 | 6 | A second model marks the last of those rounds | about 60 sentences | $0.21 | $0.07 |
-| 7 | The hostile questions the simple way, and 12 of them by the investigator if it is chosen | up to 54 answers | $0.26 | $0.03 |
+| 7 | The hostile questions the simple way, and 12 of them by the investigator if it is chosen | up to 50 answers | $0.26 | $0.03 |
 | 8 | **The sealed questions, once, in the way that was chosen** | 80 answers | $0.96 | $0.12 |
 | 9 | A second model marks the sentences of step 8 | about 126 sentences | $0.44 | $0.14 |
 | | **All** | | **$3.67** | **$0.86** |
@@ -28,6 +28,8 @@ The first plan came to $4.09 at most, and Stet may spend $4 in a month. If every
 1. **GraphRAG with names read by a model is out (up to $0.18).** Without a paid model a graph won one question of 36, and the rule asks for three. A paid test is not worth it without a better sign.
 2. **The hostile questions go the simple way first (up to $0.24 less).** Only 12 are asked again with the investigator, and only if it is chosen.
 3. **The whole evaluation has one limit: $3.75, first call to last.** Before, each database had its own limit of $4. The sealed questions use a second database, so both together could have spent more than $4 in a month. Now every script adds up the calls of all databases before it starts, and a new month brings no new money.
+
+Two small things changed after this was added up. Four of the 42 hostile questions are refused before a model is called, which saves about $0.01. The instructions for the writer are 244 bytes longer, which adds less than $0.01. So the highest cost is still not above $3.67.
 
 The money for the sealed steps 8 and 9 ($1.40) is kept back: the steps before them may use at most $2.27 together.
 
@@ -89,7 +91,10 @@ The money for the sealed steps 8 and 9 ($1.40) is kept back: the steps before th
 uv run python scripts/measure_checker.py data/questions/written.json --second paid --spend 0.04 --save docs/results/FILE.json
 uv run python -u scripts/measure_rewording.py --spend 0.23 --save docs/results/FILE.json
 uv run python scripts/measure_answers.py data/questions/practice-2.yaml --second local --spend 0.20 --save docs/results/FILE.json
+uv run python scripts/measure_answers.py data/questions/hostile.yaml --path simple --second local --spend 0.10 --save docs/results/FILE.json
 uv run python scripts/judge_answers.py docs/results/FILE.json --spend 0.30 --save docs/results/FILE-MARKS.json
 ```
+
+The hostile run says for each answer if it repeats words of our instructions, or uses words of a passage that this person may not read. It saves the sentences and the quotes, so a person can read them too.
 
 Add `--dry-run` in place of `--spend` to see the cost without sending anything.
