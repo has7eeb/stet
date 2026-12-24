@@ -60,18 +60,23 @@ def same(words: Sequence[str], texts: Sequence[str]) -> bool:
     return any(stands_in(one, words[0]) and stands_in(other, words[1]) for one, other in (texts, texts[::-1]))
 
 
+def told(labels: Sequence[str]) -> str:
+    """Two sentences can hold two kinds of amount, with a label for each. A person is told about the warning."""
+    return min(labels, key=lambda x: (x in ("same meaning", "unclear"), x), default="nothing")
+
+
 def label(conn: Connection, case: dict, today: date) -> str:
     """What a person would be told about the two statements, or "nothing" when they were not compared."""
     flat = lambda text: " ".join(text.split())  # noqa: E731
+    words, found = [flat(case[side]["words"]) for side in ("a", "b")], []
     for f in reported(conn, today, today):
         texts = []
         for passage, start, end in (f.one, f.other):
             row = conn.execute("SELECT body FROM stet.passages WHERE id = %s", (passage,)).fetchone()
             texts.append(flat(row[0][start:end]) if row else "")
-        words = [flat(case[side]["words"]) for side in ("a", "b")]
         if same(words, texts):
-            return f.label
-    return "nothing"
+            found.append(f.label)
+    return told(found)
 
 
 def main() -> None:
