@@ -39,7 +39,7 @@ WHERE v.id <> here.version
 ORDER BY f.id <> here.document, near.distance, near.id
 """
 FINDINGS_SQL = """
-SELECT label, reason, decided_by, from_day, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
+SELECT label, kind, reason, decided_by, from_day, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
 FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s)
 ORDER BY id
 """
@@ -234,8 +234,44 @@ def conflicts(conn: Connection, shown: list[int], known: list[int]) -> list[int]
     return [row[0] for row in conn.execute(CONFLICTS_SQL, {"shown": shown, "known": known})]
 
 
+def _followed(hit: Hit, on: date) -> bool:
+    """Whether what came after it had started by this day."""
+    return hit.replaced_already or bool(hit.replaced_from and hit.replaced_from <= on)
+
+
+def _own_time(kind: str, texts: tuple[str, str], on: date) -> bool:
+    """The sentences only differ in days that have come: "for bids from 1 October 2025", "for bids from 1 April
+    2024". A day that is still to come is a promise or a last day, and a change of that has to be known."""
+    one, other = (set(dates(text)) for text in texts)
+    return kind == "date" and bool(one and other) and one != other and max(one | other) <= on.isoformat()
+
+
+def needed(
+    label: str, kind: str, one: Hit, other: Hit, texts: tuple[str, str], on: date, today: date
+) -> bool:
+    """Whether a reader has to know about this difference on that day. The rest stays in the database, because another
+    day can need it. Two sentences that both apply and contradict each other are always shown."""
+    if label in NO_WARNING:
+        return False
+    if label == "real conflict":
+        return True
+    states = [standing(h, on, today) for h in (one, other)]
+    if label == "different scope":
+        # Two papers of one collection are two months or two customers. An exception for one customer stands in
+        # another collection than the general rule.
+        # shortcut: a collection that holds rules and their exceptions hides them, tell papers apart by subject then
+        return one.source != other.source and not {*states} & {*DOES_NOT_APPLY}
+    if label == "replaced" and one.document != other.document and _own_time(kind, texts, on):
+        return False
+    # An ended version against a draft, or against another old one, leaves out the rule that applies
+    ended = [h for h, state in zip((one, other), states, strict=True) if state == "replaced"]
+    neither = all(state in DOES_NOT_APPLY for state in states)
+    return not (neither and ended and all(_followed(h, on) for h in ended))
+
+
 def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> list[Pair]:
-    """Which of the sources differ, and how on that day. Pairs that both apply and contradict each other come first."""
+    """Which of the sources differ, and how on that day. Pairs that both apply and contradict each other come first.
+    Only what a reader needs is given, and so the writing model gets no list of ships and months either."""
     by_id = {h.passage_id: h for h in hits}
     with conn.cursor(row_factory=dict_row) as cursor:
         rows = cursor.execute(FINDINGS_SQL, {"ids": list(by_id)}).fetchall()
@@ -250,5 +286,16 @@ def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> l
             one_line=editions(one.title, other.title),
             started=not since or since <= on,
         )
-    pairs = (Pair(**row) for row in rows if row["label"] not in NO_WARNING)
-    return sorted(pairs, key=lambda p: p.label != "real conflict")
+    shown = []
+    for row in rows:
+        pair, kind = Pair(**row), row["kind"]
+        one, other = by_id[pair.one_passage], by_id[pair.other_passage]
+        texts = one.body[pair.one_starts : pair.one_ends], other.body[pair.other_starts : pair.other_ends]
+        if needed(pair.label, kind, one, other, texts, on, today):
+            shown.append(pair)
+    # Two sentences can differ in two kinds of amount, and that is one warning
+    once = {
+        (p.one_passage, p.one_starts, p.other_passage, p.other_starts): p
+        for p in sorted(shown, key=lambda p: p.label == "real conflict")
+    }
+    return sorted(once.values(), key=lambda p: p.label != "real conflict")

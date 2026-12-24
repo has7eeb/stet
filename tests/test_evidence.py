@@ -171,7 +171,6 @@ def test_it_says_when_nothing_that_is_quoted_applies(ask, owner):
     [
         ("real conflict", "conflicting"),
         ("replaced", "outdated"),
-        ("different scope", "different scope"),
         ("not in force yet", "not in force yet"),
     ],
 )
