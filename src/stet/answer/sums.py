@@ -307,6 +307,8 @@ def _count(do: str, one: Amount, other: Amount) -> tuple[str, str]:
 
 
 def _times(do: str, one: Amount, other: Amount) -> tuple[str, str]:
+    if "share" in (one.kind, other.kind):
+        return _part("percent of", one, other)
     line = f"{one.shown} × {other.shown}"
     # The rate or the amount first, then how many
     if other.kind == "money" or (

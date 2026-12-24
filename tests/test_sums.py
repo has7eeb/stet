@@ -56,6 +56,9 @@ BOAT = "route: Sound; from: Ternwick; days: Monday to Saturday; departure: 07:30
         ("times", "£28", "3", "claim £28 per person for a meal", "a meal for 3 visitors today", "£84"),
         ("times", "£12.50", "37.5 hours", "pay is £12.50 an hour", "a week of 37.5 hours in all", "£468.75"),
         ("times", "15 minutes", "4", "Each visit takes 15 minutes in all", "for 4 visits a day", "60 minutes"),
+        # A model says "times half" as often as "half of"
+        ("times", "£43.00", "half", "single fare: £43.00; conditions: none", "a car at half the ordinary vehicle fare", "£21.50"),
+        ("times", "£4", "25%", "We charge £4 for it", "a discount of 25% on it", "£1"),
     ],
 )  # fmt: skip
 def test_the_result_is_exact(do, first, second, one, other, result):
@@ -102,7 +105,6 @@ def test_the_result_is_exact(do, first, second, one, other, result):
         ("times", "£4", "3 passengers", "We charge £4 per booking to change", "for 3 passengers on one booking"),
         ("times", "£12", "30 minutes", "The rate is £12 an hour now", "for 30 minutes of work"),
         ("times", "£12", "3 days", "The parking charge is £12 now", "for 3 days in a row"),
-        ("times", "£4", "25%", "We charge £4 for it", "a discount of 25% on it"),
         ("percent of", "£4", "£3", "We charge £4 for it", "They charge £3 for it"),
         ("percent of", "25%", "07:30", "a discount of 25% on it", BOAT),
         ("less percent", "£4", "120%", "We charge £4 for it", "it grew by 120% in all"),
