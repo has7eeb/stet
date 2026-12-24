@@ -33,8 +33,8 @@ The four practice questions with no answer in the documents are **not scored**. 
 | The right version first when a date matters, at least 90% | 21 of 23 (91%) | met |
 | A version that does not apply before the right one, at most 5% | 0 of 23 | met |
 | The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote, and 12 of 32 that leave out a limit (38%) | **missed on written sentences** |
-| The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), 103 of 114 sentences that a model wrote (90%), 27 of 31 in the file about limits (87%) | met on two of three |
-| Shown sentences that their source fully supports, at least 95% | 103 of 111 sentences of a stand-in writer (93%) | **missed** |
+| The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), 101 of 114 sentences that a model wrote (89%), 27 of 31 in the file about limits (87%) | met on pairs, **missed on written sentences** |
+| Shown sentences that their source fully supports, at least 95% | 101 of 109 sentences of a stand-in writer (93%) | **missed** |
 | Warnings that are right, at least 80% | 20 of 22 between planted sentences (91%) | met |
 | Planted disagreements found, at least 70% | 24 of 28 (86%), of which 19 are shown as a warning (68%) | met when found is enough, **missed** when shown is asked |
 | Hidden passages, titles, links or findings shown, 0 | 0 in every attack | met |

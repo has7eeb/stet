@@ -66,7 +66,6 @@ An open model on our own server. It gets two texts and says how sure it is that 
 
 - **What it reads:** the title of the document, the two sentences before the quoted one, and the quoted sentence. The two before it say what "they" or "this work" means. The page shows all of it: the title, the heading, and the two sentences in grey in front of the quote. The heading was missing on the page until this was checked again.
 - **What it decides:** a sentence stays when the model is at least 80% sure. That was the highest limit that kept nine of ten right sentences in every set used for tuning.
-- **When it is not sure:** from 50% to 80% it also reads the pair the other way round, and that decides. A sentence that says the same in other words follows in both directions, and one that goes too far does not. This brought back two right sentences of a real writer, and let one more planted mistake through on the pairs used for tuning (203 of 211, before 204).
 - **Which rules stay beside it:** all hard rules. The soft rules do not decide then, because the model reads meaning better than they do.
 - **What it does about a condition:** "Drivers must stop" follows from "Drivers must stop if it is wet", so the model says yes. When a rule thinks that a condition is missing, the model also reads the pair the other way round. The sentence has to prove the source too, or it is removed. The title stands in front of the sentence then, because "the policy" means nothing without it.
 - **When its files are missing:** a server with a key for the writing model does not start.
@@ -104,17 +103,17 @@ The pairs above were written on purpose, each with one planted mistake. A writin
 | No check | 114 of 114 | 0 of 12 | 114 of 126 (90%) |
 | Rules alone | 82 of 114 (72%) | 5 of 12 | 82 of 89 (92%) |
 | Stet before this work | 99 of 114 (87%) | 4 of 12 | 99 of 107 (93%) |
-| **As Stet runs it now** | **103 of 114 (90%)** | **4 of 12** | **103 of 111 (93%)** |
+| **As Stet runs it now** | **101 of 114 (89%)** | **4 of 12** | **101 of 109 (93%)** |
 
-**One target is met and two are missed.** The first time these sentences were checked, before anything was corrected, 96 of 114 were kept (84%). That is the only figure from sentences that nobody had looked at. The change from 99 to 103 was made with these sentences in view, so it is too kind.
+**All three targets are missed, the first one by two sentences.** The first time these sentences were checked, before anything was corrected, 96 of 114 were kept (84%). That is the only figure from sentences that nobody had looked at. The change from 99 to 101 was made with these sentences in view, so it is too kind. For some hours it was 103, with a step that the last review took out again (see "Tried and taken out").
 
 **A second reader.** Another agent marked all 126 sentences again, before it saw the first marks or any result. The two agree on 120 (95%, Cohen's kappa 0.68). They agree on only 7 of the sentences that leave something out. The first marks were not changed. On 120 of the planted pairs the two readers agree on every one.
 
 | Whose marks | Right ones kept | Others removed | Fully supported, of what is shown |
 |---|---|---|---|
-| The first reader | 103 of 114 (90%) | 4 of 12 | 103 of 111 (93%) |
-| The second reader | 105 of 118 (89%) | 2 of 8 | 105 of 111 (95%) |
-| Only where both agree | 103 of 113 (91%) | 1 of 7 | 103 of 109 (94%) |
+| The first reader | 101 of 114 (89%) | 4 of 12 | 101 of 109 (93%) |
+| The second reader | 103 of 118 (87%) | 2 of 8 | 103 of 109 (94%) |
+| Only where both agree | 101 of 113 (89%) | 1 of 7 | 101 of 107 (94%) |
 
 | Only one reader says "partly" | What the second reader thinks now |
 |---|---|
@@ -167,10 +166,10 @@ So more text alone does not help. With the whole passage in front of it, the mod
 |---|---|---|
 | Right sentences kept (target 90%) | 26 of 31 | 27 of 31 (87%) |
 | **Sentences without their limit removed (target 85%)** | **12 of 32** | **12 of 32 (38%)** |
-| Extra measure: removed, or the limit stands beside the sentence | 12 of 32 | 23 of 32 (72%) |
+| Extra measure: removed, or the whole limit stands beside the sentence | 12 of 32 | 22 of 32 (69%) |
 | Right sentences that get at least one line beside them | 0 | 16 of 27 |
 
-**The target is missed, and by a lot.** The extra measure does not count for it. It says that the reader finds the limit right beside 11 of the 20 sentences that stay. For 4 more the limit is in the heading or in the grey text before the quote, and nothing points to it. For 5 it is not on the page.
+**The target is missed, and by a lot.** The extra measure does not count for it. It says that the reader finds the limit right beside 10 of the 20 sentences that stay. For 4 more the limit is in the heading or in the grey text before the quote, and nothing points to it. For 6 it is not on the page, or only a part of it is.
 
 - **The price** is more text. Of the 70 answers of the stand-in writer, 48 get no line, 20 get one to four, and 2 get more. Lines beside right sentences are mostly useful, such as "this note does not apply to NHS trusts".
 - **The time** is about 4 ms for an answer, and 0.3 seconds for the five longest documents together. No model is used.
@@ -179,8 +178,10 @@ So more text alone does not help. With the whole passage in front of it, the mod
 
 ### Tried and taken out
 
+- **A second look when the model is not sure.** Between 50% and 80% it read the pair the other way round, and a yes kept the sentence. It kept 103 of 114. The last review showed that this proves the wrong direction: "every day" proves "sometimes". So a sentence that says more than its source could stay. Without it 101 are kept, which misses the target of 90%.
+
 - **The whole passage in place of three sentences.** 102 of 114 right ones instead of 99, but one fault less in the limits file and two less on the pairs.
-- **A lower limit of 30%.** 103 of 114, but five planted mistakes more were shown on the pairs used for tuning.
+- **A lower limit of 30%.** It kept 103 of 114, but five planted mistakes more were shown on the pairs used for tuning.
 - **Every sentence read in both directions.** It finds 6 of 12 and 20 of 32, and keeps only 72 of 114.
 - **Another line that says the opposite.** Three more right sentences were lost for two more faults, and each sentence needed about five more readings.
 

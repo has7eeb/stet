@@ -7,7 +7,7 @@ By the agent that worked on the answer checks, on 23 December 2026. It has not s
 | Figure | Result | True share, 95% range | Target |
 |---|---|---|---|
 | Faulty written sentences removed | 4 of 12 | 14% to 61% | 85% |
-| Right written sentences kept | 103 of 114 | 84% to 95% | 90% |
+| Right written sentences kept | 103 of 114, and 101 after the last review | 84% to 95% | 90% |
 | Planted mistakes removed, pairs put aside | 162 of 172 | 90% to 97% | 85% |
 | A right passage in the first ten | 103 of 117 | 81% to 93% | 85% |
 | The same, everyday words | 6 of 10 | 31% to 83% | 75% |
