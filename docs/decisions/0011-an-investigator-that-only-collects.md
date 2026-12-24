@@ -14,4 +14,6 @@
 
 **What we gave up.** The model cannot follow an idea that the six tools do not cover. An investigation is not saved, so the same question costs its steps again.
 
-**Change this when** the measurement with a real model shows that it does not beat the simple path on the same questions. Then it stays off.
+**It is switched on since 24 December 2026.** The rule was written before: it is used only if it gives more right answers than the simple path. With the real model it gave 25 of 38 and the simple path 22. It costs a bit more than twice as much for each question, and half of the questions take longer. See [the figures](../investigator.md#what-the-real-model-did).
+
+**Change this when** the sealed questions, or new ones, show no gain. Then `STET_INVESTIGATIONS=no` switches it off.

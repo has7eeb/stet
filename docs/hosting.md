@@ -13,7 +13,7 @@
 
 Highest total: £1.14 + £0.03 + £3.75 = £4.92. The target is under £5.
 
-How the £1.14 was worked out: 200 answers a day is our own limit, so 6,000 a month, at 7 seconds each. That is 42,000 processor seconds at $0.000024 ($1.008) and 84,000 GiB-seconds at $0.0000025 ($0.21). Together $1.22, divided by 1.2786, plus 20% tax. The 7 seconds are 3.8 measured ones and 3 for the writing model, which is a guess. Above 7.4 seconds the highest total would pass £5, so this is measured again with the real model.
+How the £1.14 was worked out: 200 answers a day is our own limit, so 6,000 a month, at 7 seconds each. That is 42,000 processor seconds at $0.000024 ($1.008) and 84,000 GiB-seconds at $0.0000025 ($0.21). Together $1.22, divided by 1.2786, plus 20% tax. The 7 seconds were a guess for the simple way. With the investigator and the real model one question takes 11 seconds on average. But it also costs $0.002, so the limit of $4 ends the written answers after about 2,000 in a month. The other 4,000 questions show passages only, in about 3 seconds. That is 2,000 x 11 + 4,000 x 3 = 34,000 seconds, less than the 42,000 above. So the highest total stays under £5.
 
 How the £0.03 was worked out: 0.845 GB less the free 0.5 GB is 0.345 GB, at $0.10 a month.
 
@@ -33,7 +33,7 @@ Measured in the real container with one processor and 2 GB, and a pretend writin
 
 - **2 GB is enough**, and 1 GB is not.
 - **The first visitor after a quiet time waits** about 14 seconds more, because the server is off when nobody uses it.
-- **The target of 6 seconds for one answer** leaves 2.2 seconds for the writing model. That is not measured yet.
+- **The target of 6 seconds for one simple answer** is met by a small step: 2.9 seconds for everything on the server and 2.8 seconds for the writing model, half of the time (372 calls on 24 December). Together that is 5.7 seconds. The two were not measured in one run.
 - The first measurement gave 1,835 MB and 5.2 seconds. Reading the texts one at a time, and not in groups, brought both down. The scores stayed the same.
 
 **With the larger search model** ([decision 13](decisions/0013-a-larger-model-for-the-search-by-meaning.md)) the server with the checking model was measured again on 24 December 2026, and with the old search model in the same way. Other programs used the computer, so the times go up and down.
@@ -48,9 +48,11 @@ Measured in the real container with one processor and 2 GB, and a pretend writin
 
 - **The model makes no difference that can be seen** in time or memory.
 - **One run reached the limit of 2 GB.** It was the first start of a new image. We think that the system kept the model files in memory after it read them, and that it can drop them when it needs the space. No run was stopped for lack of memory. This must be watched on the real server.
-- For these runs the new code and model were put into the image of the last measurement. The image was not built from the start, so its size in the raw result is too high.
+- For these runs the new code and model were put into the image of the last measurement.
 
-The raw results are in [phase-2-server.json](results/phase-2-server.json), [phase-3-server.json](results/phase-3-server.json) and [phase-3-server-2.json](results/phase-3-server-2.json), which holds the first of the three runs in the table.
+**The final code, in an image that was built from the start:** 1,338 MB at most, also in its first start. Ready after 7.3 seconds. One answer takes 2.9 seconds (median) and 4.8 seconds (95 of 100 are faster), without the writing model. Four people at once wait 8.8 seconds.
+
+The raw results are in [phase-2-server.json](results/phase-2-server.json), [phase-3-server.json](results/phase-3-server.json) and [phase-3-server-2.json](results/phase-3-server-2.json), which holds the run with the final code.
 
 Prices checked on 23 December 2026: [Cloud Run](https://cloud.google.com/run/pricing), [Artifact Registry](https://cloud.google.com/artifact-registry/pricing), [Secret Manager](https://cloud.google.com/secret-manager/pricing), [Neon](https://neon.com/pricing). Check them again on the day.
 

@@ -2,7 +2,7 @@
 
 Most questions need one search and one answer. Some need more: the first passages name another document, an old version hides the new one, or two contracts have to be compared. For these there is one small agent that looks further.
 
-It is off by default (`STET_INVESTIGATIONS`). It has to beat the simple path on the same questions before it is switched on, and that needs a real model.
+It is on by default, and `STET_INVESTIGATIONS=no` switches it off. It had to beat the simple path on the same questions first, and [it did](#what-the-real-model-did).
 
 ## What it does
 
@@ -32,7 +32,7 @@ All six only read. There is no tool that writes, sends, opens a web page or runs
 | Decisions of the model | 8. The last one runs nothing, because nobody would read what it finds | The loop |
 | Money for one question, everything included | $0.012 | The database, before each call |
 | Calls for one question | 12 | The database |
-| Money kept back for the answer and for its paid check | $0.0041 and $0.0019, the highest price of the longest prompt. The local check costs nothing | The database, as part of each step |
+| Money kept back for the answer and for its paid check | $0.0052 and $0.0019, the highest price of the longest prompt. The local check costs nothing | The database, as part of each step |
 | Time | No step starts after 35 seconds, and each one gets at most 8 | The loop |
 | The same step again | Counted, and not run | The loop |
 | Size of one result | About 5,000 characters | The tools |
@@ -62,7 +62,30 @@ Under the answer there is a line such as "Looked further in 3 steps". It opens a
 
 - An investigation is not saved. The final answer is, for the same evidence. The same question by the next person costs the steps again.
 - The text of a passage is cut after 700 characters in a step. The answer itself uses the whole passage.
-- It has only been run with a pretend model. That proves the limits and the access rules. It says nothing about whether a real model chooses good steps.
+- Its gain is small and rests on few questions. The same 38 questions gave 25, 26 and 22 right answers in three runs, so a difference of three can be chance.
+- `needs_more` misses some: 4 of the 38 questions were not right on the simple path, and no investigation started, because the first answer looked complete.
+
+## What the real model did
+
+Measured on 24 December 2026 with Claude Haiku 5.5. Right means that the answer quotes the right passage, holds the facts, and a second model (Sonnet 5.6) found every sentence fully supported.
+
+| 38 open questions (practice 2) | Simple | Investigator |
+|---|---|---|
+| Right | 22 | **25** |
+| Quotes from the passage with the right words, of 35 | 29 | 33 |
+| Holds every fact, of 35 | 23 | 28 |
+| Says "no answer" although there is one, of 35 | 2 | 0 |
+| Sentences that the judge calls fully supported | 37 of 44 | 44 of 50 |
+| Cost of one question, mean and highest | $0.0008, $0.0014 | $0.0018, $0.0054 |
+| Seconds, median and longest | 5.0, 10.0 | 6.9, 32.5 |
+
+It started for 17 of the 38 questions and took 3 steps on average, 7 at most. Five questions were right only with it, and two only without it.
+
+**Other instructions did not help.** We asked the writer for sentences that are true when read alone, and for no sums. Two runs gave 26 and 22 right answers, with 46 of 52 and 46 of 56 sentences fully supported. That is no better than before, so the old instructions came back. The runs did show a fault: 6 of 182 answers were cut off, because the model thinks in the same room in which it writes. The room is twice as large now.
+
+**When there is no answer.** On 30 other questions it said so for 19 of the 20 that have none, and never for the 10 that have one. That run used the other instructions, which say the same about missing answers.
+
+The raw results are the files `phase-3-answers-*` and `phase-3-marks-*` in [results](results).
 
 ## Measuring it
 

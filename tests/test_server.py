@@ -72,9 +72,9 @@ def test_behind_another_server_a_key_needs_the_secret(start):
     start(anthropic_key=KEY, proxies=1, visitor_secret=SecretStr("long random text"))
 
 
-def test_investigations_are_off_until_somebody_switches_them_on(start):
-    assert not start(anthropic_key=KEY)[1]["ask"]._investigations
-    assert start(anthropic_key=KEY, investigations=True)[1]["ask"]._investigations
+def test_investigations_can_be_switched_off(start):
+    assert start(anthropic_key=KEY)[1]["ask"]._investigations
+    assert not start(anthropic_key=KEY, investigations=False)[1]["ask"]._investigations
 
 
 def test_the_second_check_can_be_the_paid_model_or_nothing(start):

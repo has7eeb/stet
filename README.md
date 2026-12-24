@@ -20,7 +20,7 @@ Companies keep the same rule in many places: a policy, last year's copy of it, a
 
 A question goes through two searches: by words (BM25) and by meaning (vectors). The results are merged, a second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code and by a local model. When the writing model is off, over budget or cannot be checked, the page shows the closest sentences instead.
 
-When one search is not enough, an investigator can look further with six tools that only read. It has the rights of the person who asked, at most eight steps and at most about one penny. It collects evidence and never writes the answer. It stays off until it has beaten the simple way with a real model.
+When one search is not enough, an investigator can look further with six tools that only read. It has the rights of the person who asked, at most eight steps and at most about one penny. It collects evidence and never writes the answer. On 38 open questions it gave 25 right answers, and the simple way 22.
 
 Facts, links between documents and disagreements are found by plain rules after each load. Everything is in one PostgreSQL database with row-level security. The search models and the checking model are small, open and run on the server's processor.
 
