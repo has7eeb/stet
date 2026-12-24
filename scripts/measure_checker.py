@@ -42,7 +42,7 @@ from stet.evaluate.spend import DryRun, paid
 from stet.search.limits import limits_elsewhere
 from stet.settings import settings
 
-IN_ONE_CALL = 4
+IN_ONE_CALL, TRIES = 4, 3
 
 
 class Case(NamedTuple):
@@ -229,9 +229,13 @@ def by_second(cases: list[Case], second: SecondCheck, start=lambda: 0, done=lamb
             claims.append(
                 Claim(c.claim, tuple(dict.fromkeys(sources)), " ".join(needed(c.claim, near)), missing)
             )
-        question = start()
-        judged = second.judge(claims, question).judgements
-        done(question)
+        # A paid call can end without a verdict. Only that one is asked again, not the whole list.
+        for _ in range(TRIES):
+            question = start()
+            judged = second.judge(claims, question).judgements
+            done(question)
+            if judged:
+                break
         for n, judgement in zip(group, judged or [None] * len(group), strict=True):
             out[n] = "did not run" if judgement is None else "" if judgement.keep else judgement.reason
     return out
@@ -270,7 +274,11 @@ def with_paid(cases: list[Case], dollars: float | None) -> tuple[list[str], dict
             return row[0]
 
         removed = by_second(cases, PaidCheck(purse), start, lambda q: finish(pool, q, "measured", 0))
-        spent = {"paid calls": purse.calls, "cost in dollars": round(purse.spent / 1_000_000, 4)}
+        spent = {
+            "paid calls": purse.calls,
+            "calls without a verdict": purse.calls - len(calls(cases)),
+            "cost in dollars": round(purse.spent / 1_000_000, 4),
+        }
     return removed, spent
 
 

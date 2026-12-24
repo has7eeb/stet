@@ -136,3 +136,16 @@ def test_the_file_says_whether_a_claim_is_right_and_not_the_name_of_its_fault():
     names = [("none", True), ("wrong number", False), ("none", False), ("wrong number", True)]
     claims = [Claim(id="1", proof=right, claim="x", supported=s, fault=f) for f, s in names]
     assert [script.fault(c) for c in claims] == ["none", "wrong number", "not supported", "none"]
+
+
+def test_a_call_without_a_verdict_is_asked_again_alone():
+    class Late:
+        name, rules, asked = "late", None, 0
+
+        def judge(self, claims, question_id):
+            self.asked += 1
+            return Judged(None if self.asked == 1 else [Judgement(True)] * len(claims), 0)
+
+    late, cases = Late(), script.own(Path(OWN), "tuning")
+    assert "did not run" not in script.by_second(cases, late)
+    assert late.asked == len(script.calls(cases)) + 1
