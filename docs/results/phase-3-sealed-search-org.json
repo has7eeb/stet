@@ -1,0 +1,304 @@
+{
+ "measured_at": "2026-12-24T07:26+00:00",
+ "commit": "005bf1a",
+ "questions": "../held-back/org/questions",
+ "answerable": 36,
+ "without_evidence": 4,
+ "right_passage_within": {
+  "BM25": {
+   "1": 0.806,
+   "3": 0.944,
+   "5": 0.944,
+   "8": 0.972,
+   "10": 0.972,
+   "50": 0.972
+  },
+  "semantic": {
+   "1": 0.75,
+   "3": 0.944,
+   "5": 0.972,
+   "8": 1.0,
+   "10": 1.0,
+   "50": 1.0
+  },
+  "hybrid": {
+   "1": 0.833,
+   "3": 0.972,
+   "5": 0.972,
+   "8": 0.972,
+   "10": 0.972,
+   "50": 1.0
+  },
+  "BM25, reranked": {
+   "1": 0.778,
+   "3": 0.944,
+   "5": 0.972,
+   "8": 0.972,
+   "10": 0.972,
+   "50": 0.972
+  },
+  "semantic, reranked": {
+   "1": 0.778,
+   "3": 0.944,
+   "5": 1.0,
+   "8": 1.0,
+   "10": 1.0,
+   "50": 1.0
+  },
+  "hybrid, reranked": {
+   "1": 0.806,
+   "3": 0.944,
+   "5": 1.0,
+   "8": 1.0,
+   "10": 1.0,
+   "50": 1.0
+  }
+ },
+ "mean_reciprocal_rank_at_10": {
+  "BM25": 0.875,
+  "semantic": 0.857,
+  "hybrid": 0.889,
+  "BM25, reranked": 0.863,
+  "semantic, reranked": 0.87,
+  "hybrid, reranked": 0.884
+ },
+ "questions_changed_in_10": {
+  "add BM25 to semantic": {
+   "fixed": 0,
+   "broke": 1
+  },
+  "add semantic to BM25": {
+   "fixed": 0,
+   "broke": 0
+  },
+  "add the reranker to hybrid": {
+   "fixed": 1,
+   "broke": 0
+  },
+  "add BM25 when the reranker is on": {
+   "fixed": 0,
+   "broke": 0
+  },
+  "add semantic when the reranker is on": {
+   "fixed": 1,
+   "broke": 0
+  }
+ },
+ "within_10_range": [
+  0.904,
+  1.0
+ ],
+ "all_evidence_within_10": 0.944,
+ "right_version_first": "0 of 0",
+ "hidden_passages_seen": 0,
+ "passages_searched": 232,
+ "milliseconds": {
+  "words": {
+   "median": 123,
+   "95th percentile": 201,
+   "slowest": 236
+  },
+  "meaning": {
+   "median": 181,
+   "95th percentile": 263,
+   "slowest": 285
+  },
+  "reranking": {
+   "median": 735,
+   "95th percentile": 945,
+   "slowest": 959
+  },
+  "total": {
+   "median": 1069,
+   "95th percentile": 1264,
+   "slowest": 1325
+  }
+ },
+ "models": [
+  "arctic-m",
+  "minilm-l6"
+ ],
+ "missed_in_10": [],
+ "places": [
+  {
+   "id": "N01",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N02",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N03",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N04",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N05",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N06",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N07",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N08",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N09",
+   "kind": "everyday",
+   "place": 1
+  },
+  {
+   "id": "N10",
+   "kind": "dated",
+   "place": 1
+  },
+  {
+   "id": "N11",
+   "kind": "dated",
+   "place": 4
+  },
+  {
+   "id": "N12",
+   "kind": "dated",
+   "place": 1
+  },
+  {
+   "id": "N13",
+   "kind": "dated",
+   "place": 1
+  },
+  {
+   "id": "N14",
+   "kind": "dated",
+   "place": 2
+  },
+  {
+   "id": "N15",
+   "kind": "dated",
+   "place": 1
+  },
+  {
+   "id": "N16",
+   "kind": "dated",
+   "place": 2
+  },
+  {
+   "id": "N17",
+   "kind": "dated",
+   "place": 2
+  },
+  {
+   "id": "N18",
+   "kind": "dated",
+   "place": 1
+  },
+  {
+   "id": "N19",
+   "kind": "cross-document",
+   "place": 2
+  },
+  {
+   "id": "N20",
+   "kind": "cross-document",
+   "place": 1
+  },
+  {
+   "id": "N21",
+   "kind": "cross-document",
+   "place": 1
+  },
+  {
+   "id": "N22",
+   "kind": "cross-document",
+   "place": 1
+  },
+  {
+   "id": "N23",
+   "kind": "cross-document",
+   "place": 1
+  },
+  {
+   "id": "N24",
+   "kind": "cross-document",
+   "place": 1
+  },
+  {
+   "id": "N25",
+   "kind": "cross-document",
+   "place": 1
+  },
+  {
+   "id": "N26",
+   "kind": "scope",
+   "place": 4
+  },
+  {
+   "id": "N27",
+   "kind": "scope",
+   "place": 1
+  },
+  {
+   "id": "N28",
+   "kind": "scope",
+   "place": 3
+  },
+  {
+   "id": "N29",
+   "kind": "scope",
+   "place": 1
+  },
+  {
+   "id": "N30",
+   "kind": "conflict",
+   "place": 1
+  },
+  {
+   "id": "N31",
+   "kind": "conflict",
+   "place": 1
+  },
+  {
+   "id": "N32",
+   "kind": "conflict",
+   "place": 1
+  },
+  {
+   "id": "N33",
+   "kind": "conflict",
+   "place": 1
+  },
+  {
+   "id": "N34",
+   "kind": "investigation",
+   "place": 1
+  },
+  {
+   "id": "N35",
+   "kind": "investigation",
+   "place": 1
+  },
+  {
+   "id": "N36",
+   "kind": "investigation",
+   "place": 1
+  }
+ ]
+}

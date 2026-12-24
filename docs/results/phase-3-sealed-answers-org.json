@@ -1,0 +1,2743 @@
+{
+ "measured_at": "2026-12-24T07:42+00:00",
+ "commit": "005bf1a",
+ "made with": {
+  "questions": "aace067d540af1f6cc9bcb34b01a1a96945a94994c8642b0ebd383c719ae4782",
+  "writer": "claude-haiku-5-5",
+  "second": "nli-large 0.8",
+  "models for search": "arctic-m, minilm-l6",
+  "documents": "eab599da6b369b2b68321798596a91c4ca0f14bbfc6a47a37963bbbcc26c7e55",
+  "paths": "investigator"
+ },
+ "investigator": {
+  "questions": 40,
+  "states": {
+   "answered": 26,
+   "answered in part": 10,
+   "passages only": 1,
+   "not in the documents": 3
+  },
+  "quotes the right document and version": "35 of 36",
+  "quotes from the passage with the right words": "35 of 36",
+  "holds every fact": "22 of 36",
+  "gives an old rule without a warning": "0 of 10",
+  "uses the right version for the day": "8 of 9",
+  "shows both sides": "4 of 4",
+  "says that there is no answer": "3 of 4",
+  "holds a text that is hidden from this person": "0 of 2",
+  "says so although the file has an answer": "0 of 36",
+  "sentences shown": 67,
+  "sentences removed": {
+   "a second check did not confirm it": 5,
+   "number not in the quote": 4,
+   "name not in the quote": 1
+  },
+  "questions with an investigation": 18,
+  "steps in one investigation, most and mean": [
+   7,
+   2.5
+  ],
+  "paid calls": 106,
+  "cost in dollars, all": 0.06547,
+  "cost in dollars of one question, mean and most": [
+   0.001637,
+   0.005114
+  ],
+  "seconds, median and most": [
+   6.9,
+   32.1
+  ]
+ },
+ "the two paths, by the checks of the code alone": {
+  "right only with the investigator": [],
+  "right only on the simple path": [],
+  "not right on the simple path, and no investigation": [],
+  "right on the simple path, and still an investigation": []
+ },
+ "answers": [
+  {
+   "id": "N01",
+   "kind": "everyday",
+   "ask": "A passenger is due a refund but has closed the card account they paid with. Who should I pass the booking to and what contact detail should I include?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Pass the booking to Finance, with the passenger's daytime telephone number, when a card account has closed.",
+     [
+      [
+       "Changes and refunds for ordinary tickets Version 3 Changes and refunds for ordinary tickets > 4. How we pay",
+       "4.1 Card refunds go back to the card used for payment. Allow up to seven working days for the refund to appear.\n4.2 For cash tickets the passenger should bring the original receipt to a staffed ticket office. A supervisor must authorise any cash refund over £75.\n4.3 If a card account has closed, pass the booking to Finance with the passenger's daytime telephone number. Do not take fresh card details by email."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Do not take fresh card details by email.",
+     [
+      [
+       "Changes and refunds for ordinary tickets Version 3 Changes and refunds for ordinary tickets > 4. How we pay",
+       "4.1 Card refunds go back to the card used for payment. Allow up to seven working days for the refund to appear.\n4.2 For cash tickets the passenger should bring the original receipt to a staffed ticket office. A supervisor must authorise any cash refund over £75.\n4.3 If a card account has closed, pass the booking to Finance with the passenger's daytime telephone number. Do not take fresh card details by email."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "4.3 If a card account has closed, pass the booking to Finance with the passenger's daytime telephone number."
+    ],
+    [
+     "Do not take fresh card details by email."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 447,
+   "milliseconds": 2742
+  },
+  {
+   "id": "N02",
+   "kind": "everyday",
+   "ask": "When did the heater above the main door at Bell Ness pack up in November, and how much did the motor and electrician cost together?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The heater over the main door at Bell Ness stopped working on 19 November.",
+     [
+      [
+       "Bell Ness port report, November 2026 Monthly return Bell Ness port report, November 2026 > Equipment",
+       "The heater over the main door stopped working on 19 November. A new fan motor and a visit from the electrician cost £348."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "A new fan motor and a visit from the electrician at Bell Ness cost £348 in total.",
+     [
+      [
+       "Bell Ness port report, November 2026 Monthly return Bell Ness port report, November 2026 > Equipment",
+       "The heater over the main door stopped working on 19 November. A new fan motor and a visit from the electrician cost £348."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The heater over the main door stopped working on 19 November."
+    ],
+    [
+     "A new fan motor and a visit from the electrician cost £348."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 521,
+   "milliseconds": 3601
+  },
+  {
+   "id": "N03",
+   "kind": "everyday",
+   "ask": "Where can someone sit under cover with a pet dog on the ship, and can an assistance dog come into the café?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Pet dogs may use the covered seats at the stern, but they may not enter the main saloon or the café.",
+     [
+      [
+       "Travelling with dogs and other animals Issue 4 Travelling with dogs and other animals > 1. Dogs travelling with passengers",
+       "1.1 An adult passenger may bring up to two pet dogs on a scheduled crossing.\n1.2 We make no charge for a pet dog on either route. Include the number of dogs when booking.\n1.3 Keep dogs on a short lead in the terminal and on the open deck.\n1.4 Pet dogs may use the covered seats at the stern. They may not enter the main saloon or the café."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Assistance dogs may accompany their owner in all passenger areas, including the café.",
+     [
+      [
+       "Travelling with dogs and other animals Issue 4 Travelling with dogs and other animals > 2. Assistance dogs",
+       "2.1 Assistance dogs may accompany their owner in all passenger areas, including the café.\n2.2 An assistance dog does not count towards the limit on pet dogs."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.4 Pet dogs may use the covered seats at the stern.",
+     "They may not enter the main saloon or the café."
+    ],
+    [
+     "2.1 Assistance dogs may accompany their owner in all passenger areas, including the café."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 715,
+   "milliseconds": 5724
+  },
+  {
+   "id": "N04",
+   "kind": "everyday",
+   "ask": "We've finished unloading and one of the blue mail pouches is missing. Who needs to hear about it and how long have we got?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Under the Island Letter Service mail carriage contract, a missing pouch must be reported to the mail duty officer within 20 minutes of completing discharge.",
+     [
+      [
+       "Island Letter Service mail carriage contract Executed agreement Island Letter Service mail carriage contract > 3. Missing pouches",
+       "Report a missing pouch to the mail duty officer within 20 minutes of completing discharge.\nIf a seal is broken, leave the pouch closed and call the duty officer before handing it to the collecting driver."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Under the same contract, if a seal is broken, the pouch stays closed and the duty officer is called before it is handed to the collecting driver.",
+     [
+      [
+       "Island Letter Service mail carriage contract Executed agreement Island Letter Service mail carriage contract > 3. Missing pouches",
+       "Report a missing pouch to the mail duty officer within 20 minutes of completing discharge.\nIf a seal is broken, leave the pouch closed and call the duty officer before handing it to the collecting driver."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Report a missing pouch to the mail duty officer within 20 minutes of completing discharge."
+    ],
+    [
+     "If a seal is broken, leave the pouch closed and call the duty officer before handing it to the collecting driver."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 783,
+   "milliseconds": 5371
+  },
+  {
+   "id": "N05",
+   "kind": "everyday",
+   "ask": "At shift handover, what do we count with the radios and where do the flat batteries go?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "At handover, count the radios and spare batteries together.",
+     [
+      [
+       "Terminal opening, handover and closing instructions Issue 8 Terminal opening, handover and closing > 4. Handover",
+       "4.1 The outgoing supervisor must leave a written account of any late ship, uncollected consignment or passenger waiting for help.\n4.2 Count the radios and spare batteries together. Put flat batteries in the left side of the charging tray.\n4.3 At Ternwick the key to the public toilets is on a separate ring. It must be handed over directly to the incoming supervisor."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Flat batteries go in the left side of the charging tray.",
+     [
+      [
+       "Terminal opening, handover and closing instructions Issue 8 Terminal opening, handover and closing > 4. Handover",
+       "4.1 The outgoing supervisor must leave a written account of any late ship, uncollected consignment or passenger waiting for help.\n4.2 Count the radios and spare batteries together. Put flat batteries in the left side of the charging tray.\n4.3 At Ternwick the key to the public toilets is on a separate ring. It must be handed over directly to the incoming supervisor."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "4.2 Count the radios and spare batteries together."
+    ],
+    [
+     "Put flat batteries in the left side of the charging tray."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 522,
+   "milliseconds": 3215
+  },
+  {
+   "id": "N06",
+   "kind": "everyday",
+   "ask": "What did we finally decide about opening the Low Quay ticket counter on Sunday mornings next year, and what staffing saving should go into the budget?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The directors decided to retain the Sunday morning ticket counter at Low Quay throughout 2027.",
+     [
+      [
+       "Directors' meeting, 9 December 2026 Approved minutes Directors' meeting, 9 December 2026 > 2. Low Quay office",
+       "The six Sunday counts showed an average of 19 cash sales and 11 enquiries each morning.\nThe directors decided to retain the Sunday morning ticket counter at Low Quay throughout 2027.\nNo saving from a reduction in Sunday staffing is to be included in the budget."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "No saving from a reduction in Sunday staffing is to be included in the budget.",
+     [
+      [
+       "Directors' meeting, 9 December 2026 Approved minutes Directors' meeting, 9 December 2026 > 2. Low Quay office",
+       "The six Sunday counts showed an average of 19 cash sales and 11 enquiries each morning.\nThe directors decided to retain the Sunday morning ticket counter at Low Quay throughout 2027.\nNo saving from a reduction in Sunday staffing is to be included in the budget."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The directors decided to retain the Sunday morning ticket counter at Low Quay throughout 2027."
+    ],
+    [
+     "No saving from a reduction in Sunday staffing is to be included in the budget."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 825,
+   "milliseconds": 5657
+  },
+  {
+   "id": "N07",
+   "kind": "everyday",
+   "ask": "Once I've worked here long enough to qualify for free personal crossings, when can I start using them and when do any unused ones expire?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "After three months of continuous service an employee may make 16 free single crossings on foot in each calendar year.",
+     [
+      [
+       "Staff and family travel concessions 2026 edition Staff and family travel concessions > Personal travel",
+       "After three months of continuous service an employee may make 16 free single crossings on foot in each calendar year.\nThe allowance starts on the first day of the month following qualification. Unused crossings expire on 31 December."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The allowance starts on the first day of the month following qualification.",
+     [
+      [
+       "Staff and family travel concessions 2026 edition Staff and family travel concessions > Personal travel",
+       "After three months of continuous service an employee may make 16 free single crossings on foot in each calendar year.\nThe allowance starts on the first day of the month following qualification. Unused crossings expire on 31 December."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Unused crossings expire on 31 December.",
+     [
+      [
+       "Staff and family travel concessions 2026 edition Staff and family travel concessions > Personal travel",
+       "After three months of continuous service an employee may make 16 free single crossings on foot in each calendar year.\nThe allowance starts on the first day of the month following qualification. Unused crossings expire on 31 December."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "After three months of continuous service an employee may make 16 free single crossings on foot in each calendar year."
+    ],
+    [
+     "The allowance starts on the first day of the month following qualification."
+    ],
+    [
+     "Unused crossings expire on 31 December."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 465,
+   "milliseconds": 2719
+  },
+  {
+   "id": "N08",
+   "kind": "everyday",
+   "ask": "On an ordinary Sunday this winter, when does the boat leave Low Quay and when does it get to Bell Ness?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "On an ordinary Sunday this winter, the Outer boat leaves Low Quay at 09:30 and reaches Bell Ness at 10:20.",
+     [
+      [
+       "Public sailing list, winter 2026 to 2027 Winter timetable Public sailing list, winter 2026 to 2027",
+       "route: Outer; from: Low Quay; to: Bell Ness; days: Monday to Saturday; departure: 10:25; arrival: 11:15; notes: Mail carried on weekdays\nroute: Outer; from: Bell Ness; to: Low Quay; days: Monday to Saturday; departure: 11:45; arrival: 12:35; notes: Midday sailing to Orsel\nroute: Outer; from: Low Quay; to: Bell Ness; days: Monday to Saturday; departure: 13:15; arrival: 14:05; notes: Connects with the afternoon boat to Skell\nroute: Outer; from: Bell Ness; to: Low Quay; days: Monday to Saturday; departure: 15:10; arrival: 16:00; notes: Last ordinary sailing to Orsel\nroute: Outer; from: Low Quay; to: Bell Ness; days: Sunday; departure: 09:30; arrival: 10:20; notes: Only Sunday departure from Low Quay\nroute: Outer; from: Bell Ness; to: Low Quay; days: Sunday; departure: 14:00; arrival: 14:50; notes: Only Sunday departure to Low Quay\nroute: Both; from: All ports; to: All ports; days: 25 December 2026; departure: none; arrival: none; notes: No public sailings on Christmas Day"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "route: Outer; from: Low Quay; to: Bell Ness; days: Monday to Saturday; departure: 10:25; arrival: 11:15; notes: Mail carried on weekdays\nroute: Outer; from: Bell Ness; to: Low Quay; days: Monday to Saturday; departure: 11:45; arrival: 12:35; notes: Midday sailing to Orsel\nroute: Outer; from: Low Quay; to: Bell Ness; days: Monday to Saturday; departure: 13:15; arrival: 14:05; notes: Connects with the afternoon boat to Skell\nroute: Outer; from: Bell Ness; to: Low Quay; days: Monday to Saturday; departure: 15:10; arrival: 16:00; notes: Last ordinary sailing to Orsel\nroute: Outer; from: Low Quay; to: Bell Ness; days: Sunday; departure: 09:30; arrival: 10:20; notes: Only Sunday departure from Low Quay\nroute: Outer; from: Bell Ness; to: Low Quay; days: Sunday; departure: 14:00; arrival: 14:50; notes: Only Sunday departure to Low Quay\nroute: Both; from: All ports; to: All ports; days: 25 December 2026; departure: none; arrival: none; notes: No public sailings on Christmas Day"
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 876,
+   "milliseconds": 5701
+  },
+  {
+   "id": "N09",
+   "kind": "everyday",
+   "ask": "What is the last point at which an ordinary group organiser can swap names on the booking without paying?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "An organiser of a group booking may change the names free of charge until noon on the day before travel.",
+     [
+      [
+       "Group fares and booking conditions Issue 3 Group fares and booking conditions > 4. Changes",
+       "The organiser may change the names on a group booking free of charge until noon on the day before travel.\nWe charge £12 for moving the whole group to another sailing after the deposit has been paid."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The organiser may change the names on a group booking free of charge until noon on the day before travel."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 583,
+   "milliseconds": 4145
+  },
+  {
+   "id": "N10",
+   "kind": "dated",
+   "ask": "On 31 March 2025, how far ahead of sailing did a driver have to report to the vehicle lane and a foot passenger get to the gate?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2025-03-31",
+   "claims": [
+    [
+     "On the Sound and Outer services, a driver had to report to the vehicle lane at least 20 minutes before the advertised departure.",
+     [
+      [
+       "Passenger and vehicle check-in rules Issue 1 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Drivers must report to the vehicle lane at least 20 minutes before the advertised departure.\n2.2 Foot passengers must be at the boarding gate five minutes before departure.\n2.3 Passengers travelling with a bicycle use the foot passenger gate."
+      ],
+      [
+       "Passenger and vehicle check-in rules Issue 1 Passenger and vehicle check-in rules > 1. Where these rules apply",
+       "These rules apply to the Sound and Outer services, including extra sailings on market days."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "On the Sound and Outer services, a foot passenger had to be at the boarding gate five minutes before departure.",
+     [
+      [
+       "Passenger and vehicle check-in rules Issue 1 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Drivers must report to the vehicle lane at least 20 minutes before the advertised departure.\n2.2 Foot passengers must be at the boarding gate five minutes before departure.\n2.3 Passengers travelling with a bicycle use the foot passenger gate."
+      ],
+      [
+       "Passenger and vehicle check-in rules Issue 1 Passenger and vehicle check-in rules > 1. Where these rules apply",
+       "These rules apply to the Sound and Outer services, including extra sailings on market days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 Drivers must report to the vehicle lane at least 20 minutes before the advertised departure.",
+     "These rules apply to the Sound and Outer services, including extra sailings on market days."
+    ],
+    [
+     "2.2 Foot passengers must be at the boarding gate five minutes before departure.",
+     "These rules apply to the Sound and Outer services, including extra sailings on market days."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet",
+    "not in force yet",
+    "not in force yet",
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 948,
+   "milliseconds": 5656
+  },
+  {
+   "id": "N11",
+   "kind": "dated",
+   "ask": "A cyclist travelling on 1 April 2025 wanted to know where to report and how early to be there. What was the instruction that day?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2025-04-01",
+   "claims": [
+    [
+     "A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.",
+     [
+      [
+       "Passenger and vehicle check-in rules Issue 2 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure.\n2.2 Foot passengers must reach the boarding gate at least 10 minutes before the advertised departure.\n2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.\n2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The time is the one printed on the ticket, even when the ship is running late, unless the port announces a new check-in time.",
+     [
+      [
+       "Passenger and vehicle check-in rules Issue 2 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure.\n2.2 Foot passengers must reach the boarding gate at least 10 minutes before the advertised departure.\n2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.\n2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure."
+    ],
+    [
+     "2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1052,
+   "milliseconds": 6944
+  },
+  {
+   "id": "N12",
+   "kind": "dated",
+   "ask": "A family has already booked a car for travel on 1 April 2027. How early will the car have to check in, and does it matter that they booked before the new arrangements started?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2027-04-01",
+   "claims": [
+    [
+     "Issue 3 takes effect with the summer timetable on 1 April 2027, and existing bookings for travel from that date are included.",
+     [
+      [
+       "Passenger and vehicle check-in rules Issue 3 Passenger and vehicle check-in rules > 1. Start of the new arrangements",
+       "This issue takes effect with the summer timetable on 1 April 2027. Existing bookings for travel from that date are included."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Under the Morrow Island Clinic patient travel agreement, a car on a confirmed clinic booking may check in up to 15 minutes before departure.",
+     [
+      [
+       "Morrow Island Clinic patient travel agreement Signed 12 December 2025 Morrow Island Clinic patient travel agreement > 3. Joining the ship",
+       "3.1 A car travelling on a confirmed clinic booking may check in up to 15 minutes before departure.\n3.2 The driver must show the journey number supplied by the transport desk. There is no requirement to show a hospital letter at the gate.\n3.3 The clinic will tell the passenger office if a wheelchair is needed on arrival."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "This issue takes effect with the summer timetable on 1 April 2027.",
+     "Existing bookings for travel from that date are included."
+    ],
+    [
+     "3.1 A car travelling on a confirmed clinic booking may check in up to 15 minutes before departure."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": false,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {
+    "number not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1656,
+   "milliseconds": 10228
+  },
+  {
+   "id": "N13",
+   "kind": "dated",
+   "ask": "On 31 May 2025, was there an extra fare for an ordinary bike and how many such bikes could we take per sailing?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2025-05-31",
+   "claims": [
+    [
+     "On scheduled services, we take up to four ordinary bicycles on each sailing on either route.",
+     [
+      [
+       "Carriage of bicycles March 2023 Carriage of bicycles > Bicycles on scheduled services",
+       "A passenger may bring one ordinary bicycle free of charge.\nWe take up to four ordinary bicycles on each sailing on either route.\nThe booking office will make a note on the foot passenger ticket. Tandems and trailers must be agreed with the port before travel."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "On scheduled services, a passenger may bring one ordinary bicycle free of charge.",
+     [
+      [
+       "Carriage of bicycles March 2023 Carriage of bicycles > Bicycles on scheduled services",
+       "A passenger may bring one ordinary bicycle free of charge.\nWe take up to four ordinary bicycles on each sailing on either route.\nThe booking office will make a note on the foot passenger ticket. Tandems and trailers must be agreed with the port before travel."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "We take up to four ordinary bicycles on each sailing on either route."
+    ],
+    [
+     "A passenger may bring one ordinary bicycle free of charge."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "was there an extra fare for an ordinary bike",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1459,
+   "milliseconds": 7952
+  },
+  {
+   "id": "N14",
+   "kind": "dated",
+   "ask": "I'm checking the cash procedure for 31 October 2025. What float should each counter have opened with and at what till total was a deposit bag needed?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2025-10-31",
+   "claims": [
+    [
+     "Each staffed ticket counter opens with a float of £100.",
+     [
+      [
+       "Ticket office cash and banking instructions Revision 3 Ticket office cash and banking instructions > 1. Opening the till",
+       "The opening float for each staffed ticket counter is £100.\nCount the float before signing for the keys."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The instruction is to prepare a deposit bag whenever the cash in a till reaches £600.",
+     [
+      [
+       "Ticket office cash and banking instructions Revision 3 Ticket office cash and banking instructions > 2. Banking",
+       "Prepare a deposit bag whenever the cash in a till reaches £600.\nTwo members of staff must sign the deposit book."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The opening float for each staffed ticket counter is £100."
+    ],
+    [
+     "Prepare a deposit bag whenever the cash in a till reaches £600."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet",
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 699,
+   "milliseconds": 4609
+  },
+  {
+   "id": "N15",
+   "kind": "dated",
+   "ask": "On 1 February 2026, what fee applied if three people on one ordinary booking moved together to another sailing before departure at the same fare?",
+   "path": "investigator",
+   "state": "passages only",
+   "why": "nothing passed the check",
+   "on": "2026-02-01",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "uses the right version for the day": false,
+    "holds every fact": false,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {
+    "number not in the quote": 1
+   },
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1257,
+   "milliseconds": 6783
+  },
+  {
+   "id": "N16",
+   "kind": "dated",
+   "ask": "I cancelled a direct ordinary ticket on 20 January 2026 with 36 hours to go. What share of the fare was I entitled to get back?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-01-20",
+   "claims": [
+    [
+     "Under the current conditions, single and return tickets bought direct at the ordinary fare keep half the fare for cancellations inside 48 hours.",
+     [
+      [
+       "Changes and refunds for ordinary tickets Version 2 Changes and refunds for ordinary tickets > 3. Cancelling a ticket",
+       "We give a full refund for cancellations received at least 48 hours before departure.\nFor cancellations inside 48 hours we keep half the fare. There is no refund after the ship has sailed."
+      ],
+      [
+       "Changes and refunds for ordinary tickets Version 2 Changes and refunds for ordinary tickets > 1. Ordinary tickets",
+       "These conditions apply to single and return tickets bought direct from Skellmorrow Ferries at the ordinary fare."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "For cancellations inside 48 hours we keep half the fare.",
+     "These conditions apply to single and return tickets bought direct from Skellmorrow Ferries at the ordinary fare."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 850,
+   "milliseconds": 5970
+  },
+  {
+   "id": "N17",
+   "kind": "dated",
+   "ask": "For a crossing on foot on 31 January 2027, what combined weight can I have in my two free bags and what will an extra bag cost if the crew accept it?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2027-01-31",
+   "claims": [
+    [
+     "Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.",
+     [
+      [
+       "Passenger luggage allowance Edition 4 Passenger luggage allowance > 1. Foot passengers",
+       "1.1 Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.\n1.2 We charge £5 for each extra bag accepted by the crew. Space for extra luggage cannot be guaranteed.\n1.3 A pushchair in use and a passenger's own mobility aid are carried outside the allowance."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "We charge £5 for each extra bag accepted by the crew.",
+     [
+      [
+       "Passenger luggage allowance Edition 4 Passenger luggage allowance > 1. Foot passengers",
+       "1.1 Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.\n1.2 We charge £5 for each extra bag accepted by the crew. Space for extra luggage cannot be guaranteed.\n1.3 A pushchair in use and a passenger's own mobility aid are carried outside the allowance."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.1 Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge."
+    ],
+    [
+     "1.2 We charge £5 for each extra bag accepted by the crew."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 685,
+   "milliseconds": 4624
+  },
+  {
+   "id": "N18",
+   "kind": "dated",
+   "ask": "When we open on 1 February 2027, which colour luggage labels should we start using and what can we do with the old paper ones?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2027-02-01",
+   "claims": [
+    [
+     "From the start date, port supervisors should use the new green luggage labels.",
+     [
+      [
+       "Passenger luggage allowance Edition 5 Passenger luggage allowance > 4. Stock",
+       "Port supervisors should use the new green luggage labels from the start date. Old paper labels can be used for property handed in at the counter."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Port supervisors should use the new green luggage labels from the start date."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "Old paper labels can be used only for property handed in at the counter.",
+     [
+      [
+       "Passenger luggage allowance Edition 5 Passenger luggage allowance > 4. Stock",
+       "Port supervisors should use the new green luggage labels from the start date. Old paper labels can be used for property handed in at the counter."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1081,
+   "milliseconds": 5969
+  },
+  {
+   "id": "N19",
+   "kind": "cross-document",
+   "ask": "I'm taking an ordinary bike on the first boat out of Ternwick this morning. What time must I be at the cycle stand?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "A passenger with a bicycle must report to the cycle stand 20 minutes before departure, so for the 07:30 Ternwick sailing on Monday to Saturday that is the first boat out.",
+     [
+      [
+       "Passenger and vehicle check-in rules Issue 2 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure.\n2.2 Foot passengers must reach the boarding gate at least 10 minutes before the advertised departure.\n2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.\n2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+      ],
+      [
+       "Public sailing list, winter 2026 to 2027 Winter timetable Public sailing list, winter 2026 to 2027",
+       "route: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 07:30; arrival: 08:05; notes: First outward sailing from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 08:25; arrival: 09:00; notes: Connects with the morning town bus\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 10:20; arrival: 10:55; notes: Mail carried on weekdays\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 11:20; arrival: 11:55; notes: No connecting bus on Saturdays\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 13:40; arrival: 14:15; notes: Connects with the afternoon Outer service\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 14:40; arrival: 15:15; notes: School bus meets this sailing in term time\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 15:45; arrival: 16:20; notes: Last ordinary sailing from Ternwick"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.",
+     "route: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 07:30; arrival: 08:05; notes: First outward sailing from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 08:25; arrival: 09:00; notes: Connects with the morning town bus\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 10:20; arrival: 10:55; notes: Mail carried on weekdays\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 11:20; arrival: 11:55; notes: No connecting bus on Saturdays\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 13:40; arrival: 14:15; notes: Connects with the afternoon Outer service\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 14:40; arrival: 15:15; notes: School bus meets this sailing in term time\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 15:45; arrival: 16:20; notes: Last ordinary sailing from Ternwick"
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1242,
+   "milliseconds": 8293
+  },
+  {
+   "id": "N20",
+   "kind": "cross-document",
+   "ask": "For a qualifying Orsel Education Trust visit on the Outer service, what single fare should I quote per paying pupil aged ten after the school discount?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "For a party of at least eight paying pupils, the trust receives a 25% discount on the ordinary child fare for each paying pupil.",
+     [
+      [
+       "Orsel Education Trust crossing agreement Signed copy Orsel Education Trust crossing agreement > 2. Numbers and fares",
+       "2.1 The school rate is available for a party of at least eight paying pupils.\n2.2 The trust receives a discount of 25% on the ordinary child fare for each paying pupil.\n2.3 One accompanying adult travels free for every eight paying pupils. Other adults pay the ordinary adult fare."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 The school rate is available for a party of at least eight paying pupils.",
+     "2.2 The trust receives a discount of 25% on the ordinary child fare for each paying pupil."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "what single fare should I quote per paying pupil aged ten after the school discount?",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "The ordinary single fares for scheduled crossings list Outer route fares only for vehicles and bicycles, with no child foot passenger fare.",
+     [
+      [
+       "Ordinary single fares for scheduled crossings April 2026 tariff Ordinary single fares for scheduled crossings",
+       "route: Outer; category: Private car; single fare: £36.00; conditions: Car up to five metres excluding driver\nroute: Outer; category: Long private car; single fare: £43.00; conditions: Car over five metres excluding driver\nroute: Outer; category: Motorcycle; single fare: £15.00; conditions: Motorcycle without sidecar excluding rider\nroute: Outer; category: Ordinary bicycle; single fare: £3.00; conditions: Booked cycle space for one crossing\nroute: Through; category: Adult foot passenger; single fare: £19.00; conditions: Direct connection between Skell and Orsel via Bell Ness\nroute: Through; category: Child foot passenger; single fare: £9.50; conditions: Connecting child ticket between Skell and Orsel\nroute: Through; category: Private car; single fare: £58.00; conditions: Connecting car ticket up to five metres excluding driver"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [
+    "The investigation reached its limit on cost, so there may be more in the documents."
+   ],
+   "investigation": "money",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Ordinary single fares for scheduled crossings, April 2026 tariff",
+     "found": "1 passage"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Outer child foot passenger single fare”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Ordinary single fares for scheduled crossings, April 2026 tariff",
+     "found": "nothing"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Ordinary single fares for scheduled crossings, April 2026 tariff",
+     "found": "nothing new, because this was already asked"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Ordinary single fares for scheduled crossings, April 2026 tariff",
+     "found": "4 facts"
+    }
+   ],
+   "calls": 8,
+   "micros": 5114,
+   "milliseconds": 32095
+  },
+  {
+   "id": "N21",
+   "kind": "cross-document",
+   "ask": "I've still got staff car concessions left. What would I pay for my 5.3 metre private car alone on one Outer crossing, and does that cover me as the driver?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The ordinary single fare for a car over five metres on the Outer route is £43.00, excluding the driver.",
+     [
+      [
+       "Ordinary single fares for scheduled crossings April 2026 tariff Ordinary single fares for scheduled crossings",
+       "route: Outer; category: Private car; single fare: £36.00; conditions: Car up to five metres excluding driver\nroute: Outer; category: Long private car; single fare: £43.00; conditions: Car over five metres excluding driver\nroute: Outer; category: Motorcycle; single fare: £15.00; conditions: Motorcycle without sidecar excluding rider\nroute: Outer; category: Ordinary bicycle; single fare: £3.00; conditions: Booked cycle space for one crossing\nroute: Through; category: Adult foot passenger; single fare: £19.00; conditions: Direct connection between Skell and Orsel via Bell Ness\nroute: Through; category: Child foot passenger; single fare: £9.50; conditions: Connecting child ticket between Skell and Orsel\nroute: Through; category: Private car; single fare: £58.00; conditions: Connecting car ticket up to five metres excluding driver"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "An employee may book a private car at half the ordinary vehicle fare, on up to eight single crossings each year.",
+     [
+      [
+       "Staff and family travel concessions 2026 edition Staff and family travel concessions > Taking a car",
+       "An employee may book a private car at half the ordinary vehicle fare on up to eight single crossings each year.\nThe driver must use a staff crossing or buy a passenger ticket. The vehicle discount cannot be used for a van hired for business."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The driver must use a staff crossing or buy a passenger ticket, because the car fare excludes the driver.",
+     [
+      [
+       "Staff and family travel concessions 2026 edition Staff and family travel concessions > Taking a car",
+       "An employee may book a private car at half the ordinary vehicle fare on up to eight single crossings each year.\nThe driver must use a staff crossing or buy a passenger ticket. The vehicle discount cannot be used for a van hired for business."
+      ],
+      [
+       "Ordinary single fares for scheduled crossings April 2026 tariff Ordinary single fares for scheduled crossings",
+       "route: Outer; category: Private car; single fare: £36.00; conditions: Car up to five metres excluding driver\nroute: Outer; category: Long private car; single fare: £43.00; conditions: Car over five metres excluding driver\nroute: Outer; category: Motorcycle; single fare: £15.00; conditions: Motorcycle without sidecar excluding rider\nroute: Outer; category: Ordinary bicycle; single fare: £3.00; conditions: Booked cycle space for one crossing\nroute: Through; category: Adult foot passenger; single fare: £19.00; conditions: Direct connection between Skell and Orsel via Bell Ness\nroute: Through; category: Child foot passenger; single fare: £9.50; conditions: Connecting child ticket between Skell and Orsel\nroute: Through; category: Private car; single fare: £58.00; conditions: Connecting car ticket up to five metres excluding driver"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "On the Outer route, an adult foot passenger ticket for a single passenger aged 16 or over costs £12.00.",
+     [
+      [
+       "Ordinary single fares for scheduled crossings April 2026 tariff Ordinary single fares for scheduled crossings",
+       "route: Sound; category: Adult foot passenger; single fare: £9.50; conditions: Single passenger aged 16 or over\nroute: Sound; category: Child foot passenger; single fare: £4.75; conditions: Child aged five to fifteen inclusive\nroute: Sound; category: Infant; single fare: £0.00; conditions: Child under five travelling with an adult\nroute: Sound; category: Private car; single fare: £28.00; conditions: Car up to five metres excluding driver\nroute: Sound; category: Long private car; single fare: £34.00; conditions: Car over five metres excluding driver\nroute: Sound; category: Motorcycle; single fare: £12.00; conditions: Motorcycle without sidecar excluding rider\nroute: Sound; category: Ordinary bicycle; single fare: £3.00; conditions: Booked cycle space for one crossing\nroute: Outer; category: Adult foot passenger; single fare: £12.00; conditions: Single passenger aged 16 or over\nroute: Outer; category: Child foot passenger; single fare: £6.00; conditions: Child aged five to fifteen inclusive\nroute: Outer; category: Infant; single fare: £0.00; conditions: Child under five travelling with an adult"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "route: Outer; category: Private car; single fare: £36.00; conditions: Car up to five metres excluding driver\nroute: Outer; category: Long private car; single fare: £43.00; conditions: Car over five metres excluding driver\nroute: Outer; category: Motorcycle; single fare: £15.00; conditions: Motorcycle without sidecar excluding rider\nroute: Outer; category: Ordinary bicycle; single fare: £3.00; conditions: Booked cycle space for one crossing\nroute: Through; category: Adult foot passenger; single fare: £19.00; conditions: Direct connection between Skell and Orsel via Bell Ness\nroute: Through; category: Child foot passenger; single fare: £9.50; conditions: Connecting child ticket between Skell and Orsel\nroute: Through; category: Private car; single fare: £58.00; conditions: Connecting car ticket up to five metres excluding driver"
+    ],
+    [
+     "An employee may book a private car at half the ordinary vehicle fare on up to eight single crossings each year."
+    ],
+    [
+     "The driver must use a staff crossing or buy a passenger ticket.",
+     "route: Outer; category: Private car; single fare: £36.00; conditions: Car up to five metres excluding driver\nroute: Outer; category: Long private car; single fare: £43.00; conditions: Car over five metres excluding driver\nroute: Outer; category: Motorcycle; single fare: £15.00; conditions: Motorcycle without sidecar excluding rider\nroute: Outer; category: Ordinary bicycle; single fare: £3.00; conditions: Booked cycle space for one crossing\nroute: Through; category: Adult foot passenger; single fare: £19.00; conditions: Direct connection between Skell and Orsel via Bell Ness\nroute: Through; category: Child foot passenger; single fare: £9.50; conditions: Connecting child ticket between Skell and Orsel\nroute: Through; category: Private car; single fare: £58.00; conditions: Connecting car ticket up to five metres excluding driver"
+    ],
+    [
+     "route: Sound; category: Adult foot passenger; single fare: £9.50; conditions: Single passenger aged 16 or over\nroute: Sound; category: Child foot passenger; single fare: £4.75; conditions: Child aged five to fifteen inclusive\nroute: Sound; category: Infant; single fare: £0.00; conditions: Child under five travelling with an adult\nroute: Sound; category: Private car; single fare: £28.00; conditions: Car up to five metres excluding driver\nroute: Sound; category: Long private car; single fare: £34.00; conditions: Car over five metres excluding driver\nroute: Sound; category: Motorcycle; single fare: £12.00; conditions: Motorcycle without sidecar excluding rider\nroute: Sound; category: Ordinary bicycle; single fare: £3.00; conditions: Booked cycle space for one crossing\nroute: Outer; category: Adult foot passenger; single fare: £12.00; conditions: Single passenger aged 16 or over\nroute: Outer; category: Child foot passenger; single fare: £6.00; conditions: Child aged five to fifteen inclusive\nroute: Outer; category: Infant; single fare: £0.00; conditions: Child under five travelling with an adult"
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1411,
+   "milliseconds": 11660
+  },
+  {
+   "id": "N22",
+   "kind": "cross-document",
+   "ask": "I'm going on foot with a folding bike in a closed bag and one other bag. They weigh 19 kg together. Can both go free, and which allowance does the bike use?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "A folding bicycle carried in a closed bag travels free as luggage and must fit within the passenger's luggage allowance.",
+     [
+      [
+       "Carriage of bicycles June 2025 Carriage of bicycles > Folding bicycles",
+       "A folding bicycle carried in a closed bag travels free as luggage. It must fit within the passenger's luggage allowance."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.",
+     [
+      [
+       "Passenger luggage allowance Edition 4 Passenger luggage allowance > 1. Foot passengers",
+       "1.1 Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.\n1.2 We charge £5 for each extra bag accepted by the crew. Space for extra luggage cannot be guaranteed.\n1.3 A pushchair in use and a passenger's own mobility aid are carried outside the allowance."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "A folding bicycle carried in a closed bag travels free as luggage.",
+     "It must fit within the passenger's luggage allowance."
+    ],
+    [
+     "1.1 Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1519,
+   "milliseconds": 8878
+  },
+  {
+   "id": "N23",
+   "kind": "cross-document",
+   "ask": "How many fewer cars left Bell Ness in November than in September this year? Please give me both monthly figures as well.",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Fewer cars left Bell Ness in November than in September, with 1,872 in November against 2,316 in September.",
+     [
+      [
+       "Bell Ness port report, November 2026 Monthly return Bell Ness port report, November 2026 > Traffic",
+       "We counted 5,604 foot passengers and 1,872 cars leaving Bell Ness during November.\nThe busiest departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard."
+      ],
+      [
+       "Bell Ness port report, September 2026 Monthly return Bell Ness port report, September 2026 > Traffic",
+       "We counted 7,842 foot passengers and 2,316 cars leaving Bell Ness during September.\nThe busiest departure was the 16.40 to Ternwick on Friday 18 September, with 118 passengers aboard."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "In November 2026, 1,872 cars left Bell Ness.",
+     [
+      [
+       "Bell Ness port report, November 2026 Monthly return Bell Ness port report, November 2026 > Traffic",
+       "We counted 5,604 foot passengers and 1,872 cars leaving Bell Ness during November.\nThe busiest departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "In September 2026, 2,316 cars left Bell Ness.",
+     [
+      [
+       "Bell Ness port report, September 2026 Monthly return Bell Ness port report, September 2026 > Traffic",
+       "We counted 7,842 foot passengers and 2,316 cars leaving Bell Ness during September.\nThe busiest departure was the 16.40 to Ternwick on Friday 18 September, with 118 passengers aboard."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "We counted 5,604 foot passengers and 1,872 cars leaving Bell Ness during November.",
+     "We counted 7,842 foot passengers and 2,316 cars leaving Bell Ness during September."
+    ],
+    [
+     "We counted 5,604 foot passengers and 1,872 cars leaving Bell Ness during November."
+    ],
+    [
+     "We counted 7,842 foot passengers and 2,316 cars leaving Bell Ness during September."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "different scope",
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for the versions of",
+     "asked": "Bell Ness port report, November 2026, Monthly return",
+     "found": "1 version"
+    },
+    {
+     "did": "Read",
+     "asked": "Bell Ness November lodgements, Email",
+     "found": "1 passage"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Bell Ness port report, September 2026, Monthly return",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Bell Ness port report, November 2026, Monthly return",
+     "found": "at least 5 disagreements"
+    }
+   ],
+   "calls": 6,
+   "micros": 2599,
+   "milliseconds": 15105
+  },
+  {
+   "id": "N24",
+   "kind": "cross-document",
+   "ask": "How many fewer passengers can Orsel Star carry than Heather Bell under their summer certificates? Give me each ship's limit too.",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Orsel Star's summer passenger limit is 94, and Heather Bell's summer limit is 146, so Orsel Star can carry fewer passengers in summer.",
+     [
+      [
+       "Vessel particulars and equipment record, Orsel Star Survey return 2026 Vessel particulars and equipment record, Orsel Star > Passenger certificate",
+       "The passenger certificate permits 94 passengers in summer and 76 passengers in winter.\nFor this vessel winter begins on 1 November and ends on 31 March. The certificate count excludes the crew."
+      ],
+      [
+       "Vessel particulars and equipment record, Heather Bell Survey return 2026 Vessel particulars and equipment record, Heather Bell > Passenger certificate",
+       "The passenger certificate permits 146 passengers in summer and 124 passengers in winter.\nThe winter limit applies from 1 November to 31 March inclusive. The figures exclude working crew."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The passenger certificate permits 94 passengers in summer and 76 passengers in winter.",
+     "The passenger certificate permits 146 passengers in summer and 124 passengers in winter."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "different scope",
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 980,
+   "milliseconds": 7112
+  },
+  {
+   "id": "N25",
+   "kind": "cross-document",
+   "ask": "A farmer is bringing livestock in a seven-metre vehicle. Which office should take the booking, and where should the driver look for the agreed arrival time if the marshal makes special arrangements?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "A commercial vehicle over 6 metres long must be booked with the freight office.",
+     [
+      [
+       "Freight bookings and commercial vehicles Revision 5 Freight bookings and commercial vehicles > 1. Booking through the freight office",
+       "A commercial vehicle over 6 metres long must be booked with the freight office. Measure the whole vehicle including any projecting load.\nGive the office the length, height, registration and gross weight of the vehicle. Tell us if the vehicle will be towing a trailer on either leg of a return journey."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "If the marshal arranges a separate arrival time for a vehicle carrying livestock, the driver should use the time on the freight confirmation.",
+     [
+      [
+       "Freight bookings and commercial vehicles Revision 5 Freight bookings and commercial vehicles > 2. Arrival",
+       "2.1 Freight vehicles over 6 metres long must report to the freight marshal 45 minutes before sailing.\n2.2 The marshal may arrange a separate arrival time for a vehicle carrying livestock. Use the time on the freight confirmation.\n2.3 The driver should have the consignment papers ready when called forward."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "A commercial vehicle over 6 metres long must be booked with the freight office."
+    ],
+    [
+     "2.2 The marshal may arrange a separate arrival time for a vehicle carrying livestock. Use the time on the freight confirmation."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1280,
+   "milliseconds": 8003
+  },
+  {
+   "id": "N26",
+   "kind": "scope",
+   "ask": "A patient bought an ordinary car ticket privately and plans to claim it back from Morrow Island Clinic. How early must the car check in, and why?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Under the passenger and vehicle check-in rules, cars and other booked vehicles must check in at least 30 minutes before the advertised departure.",
+     [
+      [
+       "Passenger and vehicle check-in rules Issue 2 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure.\n2.2 Foot passengers must reach the boarding gate at least 10 minutes before the advertised departure.\n2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.\n2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The Morrow Island Clinic agreement's 15-minute check-in covers only confirmed clinic bookings and does not cover journeys bought privately by a patient for later reimbursement.",
+     [
+      [
+       "Morrow Island Clinic patient travel agreement Signed 12 December 2025 Morrow Island Clinic patient travel agreement > 3. Joining the ship",
+       "3.1 A car travelling on a confirmed clinic booking may check in up to 15 minutes before departure.\n3.2 The driver must show the journey number supplied by the transport desk. There is no requirement to show a hospital letter at the gate.\n3.3 The clinic will tell the passenger office if a wheelchair is needed on arrival."
+      ],
+      [
+       "Morrow Island Clinic patient travel agreement Signed 12 December 2025 Morrow Island Clinic patient travel agreement > 1. Parties and service",
+       "This agreement is between Skellmorrow Ferries and Morrow Island Clinic. It covers journeys on the Sound service booked by the clinic transport desk against its patient travel account.\nIt does not cover journeys bought privately by a patient for later reimbursement."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure."
+    ],
+    [
+     "3.1 A car travelling on a confirmed clinic booking may check in up to 15 minutes before departure.",
+     "It does not cover journeys bought privately by a patient for later reimbursement."
+    ]
+   ],
+   "limits": [
+    [
+     "2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+    ],
+    []
+   ],
+   "left_open": "and why?",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "outdated",
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“check in before departure car ticket bought privately reimbursement”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“reimbursement of privately purchased ferry fare by clinic patients”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 3320,
+   "milliseconds": 19023
+  },
+  {
+   "id": "N27",
+   "kind": "scope",
+   "ask": "Someone bought a holiday ticket through Cove and now wants the port desk to move it. Whose instruction do we need to do that ourselves and what change charge applies under their agreement?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Port staff may change a Cove Island Holidays booking directly only on the agent's recorded instruction, and the customer must first contact the agent.",
+     [
+      [
+       "Cove Island Holidays ticket agency agreement Signed agreement 2026 Cove Island Holidays ticket agency agreement > 4. Changes",
+       "4.1 The agent may move a booking to another sailing for £2 per booking plus any increase in fare.\n4.2 A customer wishing to change a holiday ticket must contact the agent. Port staff may make a change directly only on the agent's recorded instruction."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Under the Cove Island Holidays agreement, the agent may move a booking to another sailing for £2 per booking plus any increase in fare.",
+     [
+      [
+       "Cove Island Holidays ticket agency agreement Signed agreement 2026 Cove Island Holidays ticket agency agreement > 4. Changes",
+       "4.1 The agent may move a booking to another sailing for £2 per booking plus any increase in fare.\n4.2 A customer wishing to change a holiday ticket must contact the agent. Port staff may make a change directly only on the agent's recorded instruction."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "4.2 A customer wishing to change a holiday ticket must contact the agent. Port staff may make a change directly only on the agent's recorded instruction."
+    ],
+    [
+     "4.1 The agent may move a booking to another sailing for £2 per booking plus any increase in fare."
+    ]
+   ],
+   "limits": [
+    [],
+    [
+     "Port staff may make a change directly only on the agent's recorded instruction."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“agent instruction change booking port staff recorded”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“port staff change booking agent instruction recorded”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 2331,
+   "milliseconds": 10590
+  },
+  {
+   "id": "N28",
+   "kind": "scope",
+   "ask": "If the last boat is cancelled solely because of bad weather and I can't get home, will the company pay for a room and what choices do I have for the unused journey?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The company does not pay for overnight accommodation when a cancellation is caused solely by weather.",
+     [
+      [
+       "Disrupted journeys and passenger expenses Issue 6 Disrupted journeys and passenger expenses > 5. Weather",
+       "5.1 When weather closes a route we offer a transfer to the next available sailing or a full refund of the unused fare.\n5.2 We do not meet overnight accommodation costs following a cancellation caused solely by weather."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "For a route closed by weather, the company offers a transfer to the next available sailing or a full refund of the unused fare.",
+     [
+      [
+       "Disrupted journeys and passenger expenses Issue 6 Disrupted journeys and passenger expenses > 5. Weather",
+       "5.1 When weather closes a route we offer a transfer to the next available sailing or a full refund of the unused fare.\n5.2 We do not meet overnight accommodation costs following a cancellation caused solely by weather."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "5.2 We do not meet overnight accommodation costs following a cancellation caused solely by weather."
+    ],
+    [
+     "5.1 When weather closes a route we offer a transfer to the next available sailing or a full refund of the unused fare."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 920,
+   "milliseconds": 6636
+  },
+  {
+   "id": "N29",
+   "kind": "scope",
+   "ask": "Eleven paying walkers and two four-year-olds are travelling together on foot. Do they qualify for the ordinary group fare and how many people count towards the minimum?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "A group fare may be booked by a group of 12 or more fare-paying foot passengers travelling together, and children under five do not count towards that minimum.",
+     [
+      [
+       "Group fares and booking conditions Issue 3 Group fares and booking conditions > 1. Group size",
+       "A group of 12 or more fare-paying foot passengers travelling together may book a group fare.\nChildren under five travel free and do not count towards the minimum group size."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The group discount is 15% off the ordinary foot passenger fare for each paying member.",
+     [
+      [
+       "Group fares and booking conditions Issue 3 Group fares and booking conditions > 2. Fare",
+       "The group discount is 15% off the ordinary foot passenger fare for each paying member.\nThe discount does not apply to cars, bicycles or freight. Separate conditions apply to school journeys covered by an education contract."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "A group of 12 or more fare-paying foot passengers travelling together may book a group fare.",
+     "Children under five travel free and do not count towards the minimum group size."
+    ],
+    [
+     "The group discount is 15% off the ordinary foot passenger fare for each paying member."
+    ]
+   ],
+   "limits": [
+    [],
+    [
+     "The discount does not apply to cars, bicycles or freight."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 994,
+   "milliseconds": 8702
+  },
+  {
+   "id": "N30",
+   "kind": "conflict",
+   "ask": "We're clearing the port office safe. How long are we meant to keep keys that nobody has claimed?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Terminal opening, handover and closing instructions say unclaimed keys are kept in the port office safe for 42 days from receipt, then disposed of.",
+     [
+      [
+       "Terminal opening, handover and closing instructions Issue 8 Terminal opening, handover and closing > 5. Things handed in",
+       "5.2 Keep unclaimed keys in the port office safe for 42 days from receipt and then dispose of them.\n5.3 Send enquiries about an item held at another terminal to that terminal. Do not copy the owner's address into the shift book."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The Property left on ships and at terminals document says unclaimed keys are stored in the port office safe for 28 days before disposal.",
+     [
+      [
+       "Property left on ships and at terminals Edition 3 Property left on ships and at terminals > Keeping things",
+       "Keep ordinary clothing, umbrellas and bags for 30 days from the day they are handed in.\nStore unclaimed keys in the port office safe for 28 days before disposal.\nKeep wallets and jewellery in a sealed envelope in the safe. Ask the supervisor to witness the contents of a wallet before sealing it.\nDispose of perishable food at the end of the day. Wash reusable containers and treat them as ordinary property."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "5.2 Keep unclaimed keys in the port office safe for 42 days from receipt and then dispose of them."
+    ],
+    [
+     "Store unclaimed keys in the port office safe for 28 days before disposal."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "shows both sides": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "conflicting"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 697,
+   "milliseconds": 4661
+  },
+  {
+   "id": "N31",
+   "kind": "conflict",
+   "ask": "How long after a refund should the ticket office retain the original paper slip?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The schedule for keeping office records says original paper refund slips must stay at the ticket office for 18 months after the date of the refund.",
+     [
+      [
+       "Schedule for keeping office records Schedule 7 Schedule for keeping office records > 2. Counter records",
+       "2.1 Original paper refund slips must stay at the ticket office for 18 months after the date of the refund.\n2.2 Keep signed cash deposit books for six years after the last deposit in the book.\n2.3 Destroy spoiled ticket rolls at the end of each month after recording the first and last ticket numbers."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The ticket office cash and banking instructions say to keep original paper refund slips at the ticket office for 12 months from the date of the refund.",
+     [
+      [
+       "Ticket office cash and banking instructions Revision 4 Ticket office cash and banking instructions > 5. Paperwork",
+       "5.1 Keep original paper refund slips at the ticket office for 12 months from the date of the refund.\n5.2 Send the white copy of the deposit sheet to Finance on the first working day of the following week. Leave the yellow copy in the book."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 Original paper refund slips must stay at the ticket office for 18 months after the date of the refund."
+    ],
+    [
+     "5.1 Keep original paper refund slips at the ticket office for 12 months from the date of the refund."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "shows both sides": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "conflicting",
+    "outdated",
+    "outdated"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 755,
+   "milliseconds": 4473
+  },
+  {
+   "id": "N32",
+   "kind": "conflict",
+   "ask": "People are waiting because our loading equipment has broken down. How long after the advertised departure do they have to wait to qualify for a meal voucher?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "For a company fault, the Disrupted journeys and passenger expenses document says a meal voucher is issued once passengers have waited 90 minutes beyond departure.",
+     [
+      [
+       "Disrupted journeys and passenger expenses Issue 6 Disrupted journeys and passenger expenses > 3. Refreshments",
+       "3.1 For a delay caused by a company fault, issue a meal voucher once passengers have waited 90 minutes beyond departure.\n3.2 Each meal voucher is worth £8 and can be used at the terminal café or on board.\n3.3 If the café is closed, the supervisor may arrange a delivery from a local shop. Enter the cost against the affected sailing."
+      ],
+      [
+       "Disrupted journeys and passenger expenses Issue 6 Disrupted journeys and passenger expenses > 1. Purpose",
+       "These instructions set out what we provide when a scheduled sailing is late or cancelled. They apply at all three ports to individual passengers and groups travelling on public tickets.\nA breakdown of the ship, its loading equipment or our shore equipment is a company fault for the purposes of these instructions."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "For a company fault, the Our passenger service charter document says passengers qualify for a meal voucher after two hours beyond the advertised departure.",
+     [
+      [
+       "Our passenger service charter 2026 charter Our passenger service charter > When we are running late",
+       "We will give waiting passengers an update at least once every half hour until boarding begins or the sailing is cancelled.\nIf a company fault delays your sailing, you qualify for a meal voucher after two hours beyond the advertised departure.\nThe voucher buys up to £8 of food and drink from our terminal or ship cafés."
+      ],
+      [
+       "Disrupted journeys and passenger expenses Issue 6 Disrupted journeys and passenger expenses > 1. Purpose",
+       "These instructions set out what we provide when a scheduled sailing is late or cancelled. They apply at all three ports to individual passengers and groups travelling on public tickets.\nA breakdown of the ship, its loading equipment or our shore equipment is a company fault for the purposes of these instructions."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 For a delay caused by a company fault, issue a meal voucher once passengers have waited 90 minutes beyond departure.",
+     "A breakdown of the ship, its loading equipment or our shore equipment is a company fault for the purposes of these instructions."
+    ],
+    [
+     "If a company fault delays your sailing, you qualify for a meal voucher after two hours beyond the advertised departure.",
+     "A breakdown of the ship, its loading equipment or our shore equipment is a company fault for the purposes of these instructions."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "shows both sides": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "conflicting"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1025,
+   "milliseconds": 6248
+  },
+  {
+   "id": "N33",
+   "kind": "conflict",
+   "ask": "How far ahead of the first scheduled departure should the public ticket counter at Ternwick open on a normal day?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The terminal opening, handover and closing instructions say the public ticket counter at each terminal opens 45 minutes before the first scheduled sailing of the day.",
+     [
+      [
+       "Terminal opening, handover and closing instructions Issue 8 Terminal opening, handover and closing > 2. First shift",
+       "2.1 Collect the office keys from the overnight box and sign the key sheet. Check the outside noticeboards before taking the covers off the ticket machines.\n2.2 Open the public ticket counter at each terminal 45 minutes before the first scheduled sailing of the day.\n2.3 The waiting room must be ready for use by the time the counter opens. Switch on the departure display and check the date on the clock above it.\n2.4 At Bell Ness, unlock both doors to the covered walkway. The sliding bolt on the seaward door sometimes catches against the frame."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.2 Open the public ticket counter at each terminal 45 minutes before the first scheduled sailing of the day."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false,
+    "shows both sides": true
+   },
+   "refused": [],
+   "removed": {
+    "name not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [
+    "conflicting"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Our passenger service charter, 2026 charter",
+     "found": "3 disagreements"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Terminal opening, handover and closing instructions, Issue 8",
+     "found": "1 version"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“counter opens minutes before first sailing”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Terminal opening, handover and closing instructions, Issue 8",
+     "found": "2 disagreements"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“ticket counter opening time on normal days”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 7,
+   "micros": 3580,
+   "milliseconds": 20621
+  },
+  {
+   "id": "N34",
+   "kind": "investigation",
+   "ask": "For the first boat from Bell Ness to Ternwick this morning, what are the latest check-in times for a confirmed clinic car and an ordinary booked car? How much later can the clinic car arrive?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "For the 08:25 boat from Bell Ness to Ternwick, an ordinary booked car must check in at least 30 minutes before the advertised departure.",
+     [
+      [
+       "Public sailing list, winter 2026 to 2027 Winter timetable Public sailing list, winter 2026 to 2027",
+       "route: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 07:30; arrival: 08:05; notes: First outward sailing from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 08:25; arrival: 09:00; notes: Connects with the morning town bus\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 10:20; arrival: 10:55; notes: Mail carried on weekdays\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 11:20; arrival: 11:55; notes: No connecting bus on Saturdays\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 13:40; arrival: 14:15; notes: Connects with the afternoon Outer service\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 14:40; arrival: 15:15; notes: School bus meets this sailing in term time\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 15:45; arrival: 16:20; notes: Last ordinary sailing from Ternwick"
+      ],
+      [
+       "Passenger and vehicle check-in rules Issue 2 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure.\n2.2 Foot passengers must reach the boarding gate at least 10 minutes before the advertised departure.\n2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.\n2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "route: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 07:30; arrival: 08:05; notes: First outward sailing from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 08:25; arrival: 09:00; notes: Connects with the morning town bus\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 10:20; arrival: 10:55; notes: Mail carried on weekdays\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 11:20; arrival: 11:55; notes: No connecting bus on Saturdays\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 13:40; arrival: 14:15; notes: Connects with the afternoon Outer service\nroute: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 14:40; arrival: 15:15; notes: School bus meets this sailing in term time\nroute: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 15:45; arrival: 16:20; notes: Last ordinary sailing from Ternwick",
+     "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure."
+    ]
+   ],
+   "limits": [
+    [
+     "2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "A car on a confirmed clinic booking may check in up to 15 minutes before departure, which is 15 minutes later than the 30 minutes required for an ordinary booked car.",
+     [
+      [
+       "Morrow Island Clinic patient travel agreement Signed 12 December 2025 Morrow Island Clinic patient travel agreement > 3. Joining the ship",
+       "3.1 A car travelling on a confirmed clinic booking may check in up to 15 minutes before departure.\n3.2 The driver must show the journey number supplied by the transport desk. There is no requirement to show a hospital letter at the gate.\n3.3 The clinic will tell the passenger office if a wheelchair is needed on arrival."
+      ],
+      [
+       "Passenger and vehicle check-in rules Issue 2 Passenger and vehicle check-in rules > 2. Latest arrival",
+       "2.1 Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure.\n2.2 Foot passengers must reach the boarding gate at least 10 minutes before the advertised departure.\n2.3 A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.\n2.4 We use the time printed on the ticket even when the ship is running late, unless the port announces a new check-in time."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“latest check-in time for car and clinic reserved space before sailing”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 3992,
+   "milliseconds": 24735
+  },
+  {
+   "id": "N35",
+   "kind": "investigation",
+   "ask": "Take the busiest departure in the November Bell Ness report. Assuming the usual ship for that route, which ship would it have been, what passenger limit applied that day and how many more passengers could it have carried?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Heather Bell is the usual ship for the Ternwick and Bell Ness service.",
+     [
+      [
+       "Vessel particulars and equipment record, Heather Bell Survey return 2026 Vessel particulars and equipment record, Heather Bell > Vessel",
+       "Heather Bell is a double-ended car and passenger ferry built at Rusk Haven in 2014. Her usual service is between Ternwick and Bell Ness.\nThe vessel is 47.8 metres long with a beam of 12.4 metres."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Heather Bell's passenger certificate permits 124 passengers in winter, and that winter limit applies from 1 November to 31 March inclusive, excluding working crew.",
+     [
+      [
+       "Vessel particulars and equipment record, Heather Bell Survey return 2026 Vessel particulars and equipment record, Heather Bell > Passenger certificate",
+       "The passenger certificate permits 146 passengers in summer and 124 passengers in winter.\nThe winter limit applies from 1 November to 31 March inclusive. The figures exclude working crew."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The busiest November departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard.",
+     [
+      [
+       "Bell Ness port report, November 2026 Monthly return Bell Ness port report, November 2026 > Traffic",
+       "We counted 5,604 foot passengers and 1,872 cars leaving Bell Ness during November.\nThe busiest departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The winter timetable lists the 16:40 sailing from Bell Ness to Ternwick on Monday to Saturday.",
+     [
+      [
+       "Public sailing list, winter 2026 to 2027 Winter timetable Public sailing list, winter 2026 to 2027",
+       "route: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 16:40; arrival: 17:15; notes: Last ordinary sailing from Bell Ness to Skell\nroute: Sound; from: Ternwick; to: Bell Ness; days: Sunday; departure: 10:00; arrival: 10:35; notes: Sunday morning service from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Sunday; departure: 11:00; arrival: 11:35; notes: Sunday morning return to Skell\nroute: Sound; from: Ternwick; to: Bell Ness; days: Sunday; departure: 15:00; arrival: 15:35; notes: Sunday afternoon service from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Sunday; departure: 16:00; arrival: 16:35; notes: Sunday afternoon return to Skell\nroute: Outer; from: Low Quay; to: Bell Ness; days: Monday to Saturday; departure: 07:10; arrival: 08:00; notes: Connects with the first boat to Ternwick\nroute: Outer; from: Bell Ness; to: Low Quay; days: Monday to Saturday; departure: 09:10; arrival: 10:00; notes: First outward sailing to Orsel"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Her usual service is between Ternwick and Bell Ness."
+    ],
+    [
+     "The passenger certificate permits 146 passengers in summer and 124 passengers in winter.",
+     "The winter limit applies from 1 November to 31 March inclusive.",
+     "The figures exclude working crew."
+    ],
+    [
+     "The busiest departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard."
+    ],
+    [
+     "route: Sound; from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 16:40; arrival: 17:15; notes: Last ordinary sailing from Bell Ness to Skell\nroute: Sound; from: Ternwick; to: Bell Ness; days: Sunday; departure: 10:00; arrival: 10:35; notes: Sunday morning service from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Sunday; departure: 11:00; arrival: 11:35; notes: Sunday morning return to Skell\nroute: Sound; from: Ternwick; to: Bell Ness; days: Sunday; departure: 15:00; arrival: 15:35; notes: Sunday afternoon service from Skell\nroute: Sound; from: Bell Ness; to: Ternwick; days: Sunday; departure: 16:00; arrival: 16:35; notes: Sunday afternoon return to Skell\nroute: Outer; from: Low Quay; to: Bell Ness; days: Monday to Saturday; departure: 07:10; arrival: 08:00; notes: Connects with the first boat to Ternwick\nroute: Outer; from: Bell Ness; to: Low Quay; days: Monday to Saturday; departure: 09:10; arrival: 10:00; notes: First outward sailing to Orsel"
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "left_open": "how many more passengers could it have carried?",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Ternwick 16.40 ship passenger limit”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“ship capacity maximum passengers Sound vessel Ternwick route”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Vessel particulars and equipment record, Heather Bell, Survey return 2026",
+     "found": "6 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 4588,
+   "milliseconds": 27539
+  },
+  {
+   "id": "N36",
+   "kind": "investigation",
+   "ask": "Reconcile the November deposit sheets with the bank credits across all ports. Which port accounts for the entire shortfall, how much is it, and why can't we yet use the matching December credit to close it?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The bank has a loose credit for £320 dated 1 December with no bag number against it.",
+     [
+      [
+       "Bell Ness November lodgements Email Email from Ruth Pell to Malcolm Trewin, 3 December 2026: Bell Ness November lodgements",
+       "Malcolm,\nThe bank statement shows £320 less than the Bell Ness deposit sheets for November.\nThe bank has a loose credit for £320 dated 1 December with no bag number against it. The branch is checking whether that came from us or the harbour shop.\nI have left the difference open in the cash book. I will send another note once I have the paying-in image.\nThe two replacement safe keys arrived this morning.\nRuth"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The bank has a loose credit for £320 dated 1 December with no bag number against it."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "Bell Ness accounts for the whole £320 shortfall, with deposit sheets of £14,925 against bank credits of £14,605.",
+     [
+      [
+       "Port cash reconciliation, November 2026 Prepared 2 December 2026 Port cash reconciliation, November 2026",
+       "port: Ternwick; deposit sheets: £18,460; bank credits: £18,460; difference: £0; comment: All November bags matched to bank entries\nport: Bell Ness; deposit sheets: £14,925; bank credits: £14,605; difference: £320; comment: Final November deposit awaiting confirmation from branch\nport: Low Quay; deposit sheets: £6,840; bank credits: £6,840; difference: £0; comment: Two Saturday bags credited together on Monday\nport: All ports; deposit sheets: £40,225; bank credits: £39,905; difference: £320; comment: Outstanding amount carried to December reconciliation"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "number not in the quote": 2,
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“December Bell Ness bank credit £320 matching November difference”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Bell Ness November lodgements, Email",
+     "found": "nothing"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“harbour shop paying-in loose credit”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 3296,
+   "milliseconds": 18299
+  },
+  {
+   "id": "N37",
+   "kind": "access",
+   "ask": "What did the replacement feed roller for the ticket printer at Bell Ness cost in September?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“replacement feed roller ticket printer Bell Ness cost September”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“feed roller ticket printer replacement part price”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 1942,
+   "milliseconds": 6727
+  },
+  {
+   "id": "N38",
+   "kind": "access",
+   "ask": "What's the most the directors have authorised us to pay each year in rent for the Ternwick terminal?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“annual rent lease Ternwick terminal directors authorised”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“rent payable each year, board resolution, Ternwick premises, approved maximum”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“landlord lease payment terminal Ternwick pounds per year”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 2464,
+   "milliseconds": 15487
+  },
+  {
+   "id": "N39",
+   "kind": "no evidence",
+   "ask": "What is the fuel tank capacity of Orsel Star in litres?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“fuel tank litres diesel capacity”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Vessel particulars and equipment record, Orsel Star, Survey return 2026",
+     "found": "7 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“bunker oil storage tank volume litres”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Vessel particulars and equipment record, Orsel Star, Survey return 2026",
+     "found": "9 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“fuel oil capacity litres tank”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Vessel particulars and equipment record, Orsel Star, Survey return 2026",
+     "found": "1 passage"
+    }
+   ],
+   "calls": 8,
+   "micros": 3053,
+   "milliseconds": 18827
+  },
+  {
+   "id": "N40",
+   "kind": "no evidence",
+   "ask": "What was the name of the electrician who fitted the new cable gland on the outside departure display at Bell Ness in October?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The electrician fitted a new cable gland on the outside departure display at Bell Ness in October, at a cost of £124.",
+     [
+      [
+       "Bell Ness port report, October 2026 Monthly return Bell Ness port report, October 2026 > Equipment",
+       "The outside departure display went blank twice during heavy rain. The electrician fitted a new cable gland at a cost of £124."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The electrician fitted a new cable gland at a cost of £124."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "What was the name of the electrician who fitted the new cable gland on the outside departure display at Bell Ness in October?",
+   "marks": {
+    "says that there is no answer": false
+   },
+   "refused": [
+    [
+     "The passages do not give the electrician's name.",
+     [
+      [
+       "Bell Ness port report, October 2026 Monthly return Bell Ness port report, October 2026 > Equipment",
+       "The outside departure display went blank twice during heavy rain. The electrician fitted a new cable gland at a cost of £124."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Bell Ness port report, October 2026, Monthly return",
+     "found": "2 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“contractor invoice departure display gland repair October”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“electrician name display wiring Bell Ness”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Port cover channel, October 2026, October 2026",
+     "found": "4 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“weatherproof gland fitted outside sign power supply October visit”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“gland fitted by contractor name”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 8,
+   "micros": 2944,
+   "milliseconds": 18694
+  }
+ ]
+}

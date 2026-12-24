@@ -1,0 +1,66 @@
+{
+ "measured_at": "2026-12-24T07:28+00:00",
+ "commit": "005bf1a",
+ "claims": "claims",
+ "second checker": "local",
+ "rules alone": {
+  "right sentences kept": "62 of 80",
+  "wrong sentences removed": "61 of 79",
+  "removed by kind of mistake": {
+   "condition left out": "7 of 10",
+   "negation": "8 of 10",
+   "number changed": "10 of 10",
+   "other subject": "6 of 9",
+   "swapped": "8 of 10",
+   "time": "6 of 10",
+   "too general": "10 of 10",
+   "wrong conclusion": "6 of 10"
+  },
+  "why right sentences were removed": {
+   "a 'not' in the quote is missing": 6,
+   "a condition in the quote is missing": 6,
+   "a word in the quote is exchanged": 3,
+   "verdict not in the quote": 1,
+   "a conclusion that is not in the quote": 1,
+   "name not in the quote": 1
+  }
+ },
+ "second checker alone": {
+  "right sentences kept": "74 of 80",
+  "wrong sentences removed": "77 of 79",
+  "removed by kind of mistake": {
+   "condition left out": "10 of 10",
+   "negation": "10 of 10",
+   "number changed": "10 of 10",
+   "other subject": "9 of 9",
+   "swapped": "10 of 10",
+   "time": "9 of 10",
+   "too general": "10 of 10",
+   "wrong conclusion": "9 of 10"
+  },
+  "why right sentences were removed": {
+   "a second check did not confirm it": 5,
+   "a condition in the quote is missing": 1
+  }
+ },
+ "both together": {
+  "right sentences kept": "73 of 80",
+  "wrong sentences removed": "77 of 79",
+  "removed by kind of mistake": {
+   "condition left out": "10 of 10",
+   "negation": "10 of 10",
+   "number changed": "10 of 10",
+   "other subject": "9 of 9",
+   "swapped": "10 of 10",
+   "time": "9 of 10",
+   "too general": "10 of 10",
+   "wrong conclusion": "9 of 10"
+  },
+  "why right sentences were removed": {
+   "a second check did not confirm it": 4,
+   "verdict not in the quote": 1,
+   "name not in the quote": 1,
+   "a condition in the quote is missing": 1
+  }
+ }
+}
