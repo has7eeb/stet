@@ -44,7 +44,6 @@ export interface Done {
 
 export interface Limit {
   source: number;
-  /** Null when the line stands in the quoted passage itself. */
   heading: string | null;
   text: string;
 }
