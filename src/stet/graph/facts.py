@@ -39,7 +39,8 @@ DATE = re.compile(
 FROM = re.compile(r"\b(?:from|effective|as of|starting|commencing)(?: on)?\s+$", re.I)
 # "The price will rise in March 2027"
 CHANGES_IN = re.compile(
-    r"\bwill (?:be|become|change|start|begin|rise|fall|drop|increase|decrease|go (?:up|down))\b.*\bin\s+$", re.I
+    r"\bwill (?:be|become|change|start|begin|rise|fall|drop|increase|decrease|go (?:up|down))\b.*\bin\s+$",
+    re.I,
 )
 UNTIL = re.compile(r"\b(?:until|till)(?: and including)?\s+$", re.I)
 YEAR = re.compile(r"\b(?:by|in|to|until|from|since) ((?:19|20)\d\d)\b", re.I | re.A)
