@@ -17,9 +17,9 @@ class Settings(BaseSettings):
     # Without this key no paid model is ever called. It is never read from any other place, so nobody pays by accident.
     anthropic_key: SecretStr | None = None
     # A second checker that can only remove sentences. "local" is the open model of scripts/shrink_model.py, which is
-    # free and needs about 600 MB of memory. "paid" is one more call for each answer. The rules alone let too many
+    # free and needs about 600 MB of memory. The rules alone let too many
     # wrong sentences through (docs/answer-checks.md), so "off" is for tests and comparisons.
-    second_check: Literal["off", "local", "paid"] = "local"
+    second_check: Literal["off", "local"] = "local"
     # Looks further when the first answer does not cover the question. Costs up to one penny. It gave more right answers
     # than the simple way (docs/investigator.md).
     investigations: bool = True

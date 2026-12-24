@@ -142,28 +142,21 @@ The targets count for the sealed set. On the open questions:
 
 With 30 everyday questions, one more or less moves the figure by 3 points.
 
-## Ready to test: the question in formal words
+## The question in formal words
 
-**This is not measured yet.** It needs a paid model, and nothing paid was allowed so far. Stet does not use it.
+**Measured on 24 December 2026, and not used.** People ask in everyday words, and the documents use formal ones. In this test the writing model got the question and nothing else, so it could not leak a document. It gave up to two other ways to ask it. Stet then searched with the question and with those, and merged the lists as today. The second sort still scored each passage against the question of the person.
 
-People ask in everyday words, and the documents use formal ones. In this test the writing model gets the question and nothing else, so it cannot leak a document. It gives up to two other ways to ask it. Stet then searches with the question and with those, and merges the lists as today. The second sort still scores each passage against the question of the person. When the reply is empty or cannot be used, the search is exactly the one of today.
-
-Four ways are compared on the 137 open questions, in the first eight and in the first ten: today's search and the search by meaning alone, each without and with the rewording. The 267 questions that name a code are asked too, because a rewording could lose the code.
-
-**The rule** is the one at the top of this page. The rewording stays only if it puts a right passage in the first eight for at least three more questions than it loses. It cannot stay for being cheaper, because it adds a paid call to every question. The codes and the everyday questions are reported next to that. The plan has no figure for codes, so a person decides about a loss there.
-
-| Dry run, nothing sent | Calls | Highest cost | Likely cost (a guess) |
+| 137 open questions | Today | With the rewording | Won, lost |
 |---|---|---|---|
-| Open questions | 137 | $0.0799 | $0.0297 |
-| Questions that name a code | 267 | $0.1545 | $0.0575 |
-| All | 404 | $0.2344 | $0.0872 |
+| Right passage in the first eight | 116 | 118 | +3, -1 |
+| In the first ten | 119 | 124 | +6, -1 |
+| Everyday words in the first ten, of 30 | 21 (70%) | 24 (80%) | |
+| Document found by its code, as in the title, of 135 | 132 | 131 | |
+| The same with the code in another form, of 132 | 87 | 85 | |
 
-```
-uv run python scripts/measure_rewording.py --dry-run
-uv run python -u scripts/measure_rewording.py --spend 0.24
-```
+The rule at the top of this page asks for three more in the first eight than it loses, and this is two. The rule was written before, so the rewording is out. It is a close call. In the first ten it wins five, and there the everyday words would pass their target on open questions. It costs $0.00007 and about 2 seconds for each question, and a paid model would then read every question before the search. With new questions it is worth a second look, together with gte-small.
 
-The highest cost fits in the $0.30 that the database allows in a day, if little else is spent that day. The database also counts one question for every 12 calls, so all of it takes 34 of them, and the normal limit for one visitor is 20 a day. With that limit the run stops after 240 calls, and the same command goes on the next day. Each reply is saved, so nothing is paid for twice.
+The test cost 3 cents for 404 calls. The figures are in [phase-3-rewording.json](results/phase-3-rewording.json).
 
 ## Time and memory
 
@@ -182,6 +175,6 @@ That was the first round. The larger model of the second round adds 7 ms to a qu
 ## Known limits
 
 - **Codes in another form.** "ABC 12" finds "ABC 012" in 87 of 132 cases.
-- **Everyday words.** 9 of 30 are missed in the first ten. In 3 of them the right passage is not among the best 40. Letting a paid model write the question in formal words is ready to test and not measured yet (see above).
+- **Everyday words.** 9 of 30 are missed in the first ten. In 3 of them the right passage is not among the best 40. Letting a paid model write the question in formal words helps a little, and not enough for the rule (see above).
 - **Another processor.** arctic-m is compressed to 8 bits, and such a model can give slightly other numbers on another kind of processor. The passages get their vectors on the computer that loads, and the questions on the server. This is not measured yet.
 - **Small sets.** The builder knew the open questions. Only the sealed set can tell how good the search is.

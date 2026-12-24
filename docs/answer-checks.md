@@ -58,7 +58,7 @@ The figures are in `docs/results/phase-3-checker-*.json`, one file for each half
 
 ## The second check
 
-`SecondCheck` in `second.py` is one function: it gets the sentences with their sources, and gives back for each one whether to keep it, a reason, and what it cost. `STET_SECOND_CHECK` chooses "local", "paid" or "off", and "local" is the default. Without a key for the writing model there is nothing to check, so nothing is loaded.
+`SecondCheck` in `second.py` is one function: it gets the sentences with their sources, and gives back for each one whether to keep it, a reason, and what it cost. `STET_SECOND_CHECK` is "local", and "off" is for comparisons. Without a key for the writing model there is nothing to check, so nothing is loaded.
 
 ### The local one
 
@@ -210,11 +210,31 @@ The writer copies the open words from the question, and code shows them only whe
 
 So none of them was built. "What was our average payment time for July to December 2026?" gets one of the best scores, because the documents have the figure for 2025. A question in everyday words gets a low one, although its answer is there.
 
-**With a writer it is not measured yet.** The stand-in writer said "no answer" for 3 of the 4 final questions without one, and for 2 of 46 that have one. Whether the target of 80% is met, only the real writer can show. `measure_answers.py` counts both kinds of mistake.
+**With the real writer it works.** Claude Haiku 5.5 was asked 30 open questions that were written for this test, with the investigator switched on:
+
+| | Result | Target |
+|---|---|---|
+| Says "no answer" when there is none | 19 of 20 (95%) | 80% |
+| Says it although there is an answer | 0 of 10 | |
+
+The one that it missed asks for the National Living Wage "from April 2028". It gave the wage from April 2027 and said that this is the date. For one of the ten, the checks removed the whole answer, and the page showed the closest sentences.
 
 ### How far to trust this
 
-The pairs put aside were not used to write rules or to set the limit, but they were looked at while the models were compared, and the second reading was added after that. They were run once more with the final code, and both figures stayed the same. The written sentences come from another model than the one Stet will use. So two measurements still count: the sealed pairs, once at the end, and sentences of the real writing model.
+The pairs put aside were not used to write rules or to set the limit, but they were looked at while the models were compared, and the second reading was added after that. They were run once more with the final code, and both figures stayed the same. The written sentences come from another model than the one Stet uses. The sentences of the real one are below. The sealed pairs count most, and they are used once at the end.
+
+### Sentences of the real writer
+
+On 24 December 2026 Claude Haiku 5.5 answered 48 open questions with the investigator. A second model, Claude Sonnet 5.6, read each sentence beside the whole passages that it quotes, and marked it.
+
+| | Fully supported | Partly | Not at all |
+|---|---|---|---|
+| 66 sentences shown | 57 (86%) | 9 | 0 |
+| 6 sentences that the local check removed | 2 | 4 | 0 |
+
+**The target of 95% is missed by this judge.** It is a strict one. On the 126 written sentences it agrees with the first reader on 111 (88%) and with the second one on 109 (87%), and the two readers agree with each other on 120. It calls 105 fully supported (83%), and the readers called 114 and 118 (90% and 94%). Most of its "partly" marks name a detail that another sentence of the same answer gives, or a small limit. Some are real faults. "If the baby is born early, maternity leave starts the day after the birth, even if you have not yet stopped work" has an end that no source gives.
+
+So "86% by this judge" may be a little above 90% for a person. No person has marked these 66 sentences, so that is a guess.
 
 ### What a document can do to it
 
@@ -261,11 +281,18 @@ Three things that this taught:
 
 ### The paid one
 
-`PaidCheck` is one more call to the paid model for each answer. It has not been measured, because no money may be spent yet. A dry run over all 828 pairs and the 126 written sentences gives 252 calls, at most $0.26, and probably about $0.09. The last figure is a guess. [Decision 12](decisions/0012-a-local-model-checks-the-answers.md) says what it would have to show.
+`PaidCheck` is one more call to the paid model for each answer. It was measured once, on the 126 written sentences:
+
+| | Right ones kept, of 114 | Others removed, of 12 |
+|---|---|---|
+| **The local check with the hard rules (as Stet runs it)** | **101** | **4** |
+| Claude Haiku 5.5 alone | 93 | 6 |
+| Claude Haiku 5.5 with all rules | 66 | 8 |
+
+It had to find three more and lose none, so it is not used ([decision 12](decisions/0012-a-local-model-checks-the-answers.md)). In a first try 2 of 32 calls gave no verdict: one was too slow and one ran out of room. The server cannot use this check any more.
 
 ```
 uv run python scripts/measure_checker.py data/questions/claims-own.yaml aside --second local
-uv run python scripts/measure_checker.py data/questions/claims-own.yaml aside --second paid --dry-run
 ```
 
 ## What the checks do not prove

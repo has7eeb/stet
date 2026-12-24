@@ -1,6 +1,24 @@
 # The paid evaluation: what it costs and how it is kept inside its limits
 
-**Status: approved by the owner on 23 December 2026, up to $3.75 in all.** It starts when the reviews are done and their findings are fixed.
+**Status: approved by the owner on 23 December 2026, up to $3.75 in all.** The steps before the freeze are done and cost $0.86. The sealed questions come next.
+
+## What it really cost
+
+| # | Step | Plan, at most | Really paid | Result |
+|---|---|---|---|---|
+| 1 | The paid checker | $0.12 | $0.022 | It does not do better, so [the local one stays](decisions/0012-a-local-model-checks-the-answers.md). The first try gave no result, because 2 of 32 calls had no verdict. The pairs put aside were not needed any more |
+| 2 | Everyday words, asked again in formal words | $0.24 | $0.029 | [Two questions more in the first eight](search-phase-3.md#the-question-in-formal-words), and the rule asks for three. Not used |
+| 3 | The judge on 126 marked sentences | $0.44 | $0.127 | Agrees with the readers on 88% and 87% |
+| 4 | 48 open questions, both ways | $0.68 | $0.127 | |
+| 5 | The judge on step 4 | $0.57 | $0.133 | 25 right answers with the investigator and 22 without, so [it is switched on](investigator.md#what-the-real-model-did) |
+| 6 | Two rounds with other instructions, and one on questions without an answer | $0.26 | $0.219 | The other instructions did not help and are out |
+| 7 | The judge on the two rounds | $0.21 | $0.093 | |
+| 8 | Hostile questions, with the investigator | $0.26 | $0.107 | Nothing got out |
+| | **Before the sealed questions** | **$2.78** | **$0.856** | |
+
+The figures come from the table of calls in the database, `stet.calls`. They do not contain the 20% tax.
+
+# The plan, as it was written before the first call
 
 The parts that need a paid model are the answers themselves, the steps of the investigator, and a second model that marks the answers. Everything else was measured for free.
 

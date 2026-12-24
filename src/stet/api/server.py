@@ -10,7 +10,7 @@ from psycopg_pool import ConnectionPool
 
 from stet.answer.ask import Ask
 from stet.answer.gateway import Claude
-from stet.answer.second import LocalCheck, PaidCheck
+from stet.answer.second import LocalCheck
 from stet.api.app import create_app
 from stet.db.session import check_login
 from stet.models.local import Embedder, Entailment, Reranker
@@ -53,8 +53,6 @@ def start() -> FastAPI:
                 raise SystemExit(
                     f"The model that checks answers could not be loaded: {error}. Run scripts/shrink_model.py first."
                 ) from error
-        elif config.second_check == "paid":
-            second = PaidCheck(writer)
     site = Path(os.environ.get("STET_SITE", Path(__file__).resolve().parents[3] / "web/dist"))
     secret = config.visitor_secret.get_secret_value().encode() if config.visitor_secret else None
     return create_app(

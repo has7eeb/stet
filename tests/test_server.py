@@ -77,9 +77,7 @@ def test_investigations_can_be_switched_off(start):
     assert not start(anthropic_key=KEY, investigations=False)[1]["ask"]._investigations
 
 
-def test_the_second_check_can_be_the_paid_model_or_nothing(start):
-    ask = start(anthropic_key=KEY, second_check="paid")[1]["ask"]
-    assert ask._second.name == ask._writer.name
+def test_the_second_check_can_be_switched_off_for_a_comparison(start):
     assert start(anthropic_key=KEY, second_check="off")[1]["ask"]._second is None
 
 

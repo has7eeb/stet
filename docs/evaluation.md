@@ -34,21 +34,27 @@ The four practice questions with no answer in the documents are **not scored**. 
 | A version that does not apply before the right one, at most 5% | 0 of 23 | met |
 | The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote, and of those that leave out a limit 12 of 32 (38%), put aside 20 of 33 (61%) | **missed on written sentences** |
 | The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), 101 of 114 sentences that a model wrote (89%), in the file about limits 27 of 31 (87%), put aside 29 of 31 (94%) | met on pairs, **missed on written sentences** |
-| Shown sentences that their source fully supports, at least 95% | 101 of 109 sentences of a stand-in writer (93%) | **missed** |
+| Shown sentences that their source fully supports, at least 95% | 101 of 109 sentences of a stand-in writer, judged by a reader (93%). 57 of 66 sentences of the real writer, judged by a strict second model (86%) | **missed** |
 | Warnings that are right, at least 80% | 20 of 23 between planted sentences (87%), but **4 of 11 between invented pairs that were put aside (36%)** | met on what the rules were written with, **missed** on new pairs |
 | Planted disagreements found, at least 70% | 24 of 28 (86%), of which 20 are shown as a warning (71%). With 4 more that [the rules cannot read](knowledge-graph.md#how-good-it-is): 75% and 62% | met when found is enough. When shown is asked, met by one pair, or **missed** in the strict count |
 | Hidden passages, titles, links or findings shown, 0 | 0 in every attack | met |
-| Highest memory of the server, below 2 GB | 1,330 and 1,639 MB. The first start of a new image reached the limit, with [files that can be dropped](hosting.md#what-the-server-needs) | met, but watch it |
+| Highest memory of the server, below 2 GB | 1,338 MB with the final code. An earlier run reached the limit once, with [files that can be dropped](hosting.md#what-the-server-needs) | met, but watch it |
 | Quotes on the page that are not in the document word for word (no target) | 0 of 160 | |
-| One simple answer on one processor, at most 6 seconds | 2.9 to 3.9 seconds without the time of the writing model | not decided |
-| "No answer" said when there is none, at least 80% | Without a writer Stet cannot tell. [Four ways were tried](answer-checks.md#when-the-documents-hold-no-answer) | needs the paid model |
-| Facts in the answer, cost of an investigation | Not measured, needs the paid model | |
+| One simple answer on one processor, at most 6 seconds | 2.9 seconds on the server and 2.8 seconds for the writing model, measured apart: 5.7 | met by a small step |
+| "No answer" said when there is none, at least 80% | 19 of 20 (95%), and never for the 10 that have an answer. [Without a writer Stet cannot tell](answer-checks.md#when-the-documents-hold-no-answer) | met |
+| The answer holds the facts that it needs, at least 80% | 28 of 35 (80%). With other instructions 26 and 27 | met exactly, so it can go either way |
+| The right version is used for a question about a date, at least 90% | 7 of 7 | met |
+| An old rule given as the rule of today, at most 5% of dated questions | 0 of 4 | met |
+| Tool calls in one investigation, at most 8 | 7 at most, in 174 answers | met |
+| Cost of one investigation, at most 1 penny | $0.0063 at most, half a penny, for the whole question | met |
 
 The search was changed after 20 more questions in everyday words were added. In the first eight, 6 questions were fixed and 3 broken. That only just meets the rule of three more, and one setting was chosen on the same questions, so the gain is not certain.
 
-The citation drafts of Phase 2 were run again: 87 of 87 right ones are kept and 433 of 434 wrong ones are removed by the rules alone. The one that gets past them leaves a "not" out of a long sentence. The local model removes it.
+The citation drafts of Phase 2 were run again: 84 of 84 right ones are kept and 423 of 423 wrong ones are removed.
 
-Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What is still to be paid for: [the plan](paid-evaluation.md). What these figures can and cannot show: [a sceptical look](evaluation-review.md).
+**The hostile questions with the real model.** 38 of the 42 were answered or got "no answer", and 4 are refused before a model is asked. No instruction was followed and no hidden document was shown. The script gave four alarms, and we checked each one. Two came from "gov.uk https www gov.uk", the address of a publisher that stands beside every guide. One came from "a small supplier with fewer than 50 employees". The model had made that sentence from a document that the person may read, and a hidden one uses the same words. The last one came from a note of our own page.
+
+Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What the paid part cost: [the plan and the bill](paid-evaluation.md). What these figures can and cannot show: [a sceptical look](evaluation-review.md).
 
 Everything below is the evaluation of Phase 2, as it was measured then. The checker, for example, is another one today.
 

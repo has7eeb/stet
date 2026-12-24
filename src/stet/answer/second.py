@@ -1,9 +1,10 @@
 """A second check, for what the plain rules cannot see: a conclusion that does not follow, or another subject.
 
 It gets only the sentences that passed the rules, and it can only remove. It cannot add a sentence, change one, or
-bring one back. There are two: an open model on our own server, which is free, and one more call to the paid model.
+bring one back. Stet uses an open model on its own server, which is free. `PaidCheck` asks the paid model instead. It is
+here for measurements only, because it did not do better (docs/decisions/0012-a-local-model-checks-the-answers.md).
 The local one reads the meaning better than most of the soft rules, so it takes their place (`rules`). The hard rules
-always count. STET_SECOND_CHECK chooses one or none.
+always count.
 """
 
 import json

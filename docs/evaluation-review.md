@@ -28,16 +28,18 @@ Only the first and the third are decided. The others can lie on either side of t
 8. **Most open figures are too kind,** because models, limits and rules were chosen on them. Untouched were the first run on the written sentences (96 of 114) and the first run of the `-aside` files on 24 December, where the search held up and the warnings did not. Still untouched is the sealed set.
 9. **Eight old questions without an answer get no mark** (P37 to P40, F37 to F40), because their files do not say "not found". So any answer to them counts as good when two ways are compared. *Fix: leave them out of that comparison.*
 
+**What was done about them by 24 December 2026.** 1: removed sentences are saved and marked. 2: the judge marked the 126 sentences, and agrees with the readers on 88% and 87% of them. 3: 30 questions were asked, and 19 of the 20 without an answer were recognised. 4 and 6: the figures say so. 5 and 7: this will stand beside the sealed figures. 8: nothing more could be done. 9: these questions are left out of the comparison of the two ways.
+
 ## The sealed run
 
 The order is sound: open questions first, then nothing changes, then once. Two gaps are left.
 
 - **A repair after the first sealed question** would mean asking again. *Fix, written down now: the first answer to each question counts, and a second run is published as a second run.*
-- **No code keeps back the $1.40.** Only the person who types `--spend` does.
+- **No code kept back the $1.40.** It does now: a program needs the word `--sealed` for it.
 
 ## The change in `spend.py`
 
-Counting over all databases is right. Still open:
+Counting over all databases is right. These three were open. The first and the last are fixed, and no database with paid calls is dropped before the final report:
 
 - **It looks only at the start.** Two scripts at once can each take what is left. *Fix: a lock in the database for the whole run.*
 - **It forgets with the database.** When one is dropped, its calls leave the sum. *Fix: the limit at the provider has to be the real stop.*
