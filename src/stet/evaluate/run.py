@@ -95,7 +95,10 @@ def measure(name: str) -> dict:
         times: dict[str, list[int]] = defaultdict(list)
         # The first question also loads pages of the database into memory, so it is asked once and not counted
         search(
-            user_session(pool, user_id=people[questions[0].who], workspace_id=workspaces["bids"]), "warm up"
+            user_session(
+                pool, user_id=people[questions[0].who], workspace_id=workspaces[questions[0].workspace]
+            ),
+            "warm up",
         )
         for q in questions:
             here = {"user_id": people[q.who], "workspace_id": workspaces[q.workspace]}

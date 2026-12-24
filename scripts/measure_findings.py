@@ -98,7 +98,7 @@ def reported(owner: Connection, on: date, today: date) -> list[Reported]:
 
 def sentence_places(owner: Connection, right: Right) -> set[Place]:
     """Every sentence of the documents that holds these words."""
-    for workspace in ("bids", "hr"):
+    for (workspace,) in owner.execute("SELECT key FROM stet.workspaces ORDER BY id").fetchall():
         try:
             passages = resolve(owner, workspace, right)
         except QuestionError:
@@ -178,7 +178,8 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
         "right_label_by_label": {k: share(labelled[k], n) for k, n in sorted(total.items())},
         "warnings_between_listed_sentences_and_right": share(right(warnings), len(warnings)),
         "reported_in_all_documents": {
-            w: dict(Counter(f.label for f in found if f.workspace == w).most_common()) for w in ("bids", "hr")
+            w: dict(Counter(f.label for f in found if f.workspace == w).most_common())
+            for w in sorted({f.workspace for f in found})
         },
     }
 
