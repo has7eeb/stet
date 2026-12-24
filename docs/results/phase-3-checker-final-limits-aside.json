@@ -1,0 +1,61 @@
+{
+ "measured_at": "2026-12-24T00:25+00:00",
+ "commit": "f9db511",
+ "claims": "limits-aside",
+ "second checker": "local",
+ "rules alone": {
+  "right sentences kept": "22 of 31",
+  "wrong sentences removed": "17 of 33",
+  "removed by kind of mistake": {
+   "partly": "17 of 33"
+  },
+  "why right sentences were removed": {
+   "a 'not' in the quote is missing": 4,
+   "a condition in the quote is missing": 2,
+   "number not in the quote": 1,
+   "a conclusion that is not in the quote": 1,
+   "two things are exchanged": 1
+  }
+ },
+ "second checker alone": {
+  "right sentences kept": "30 of 31",
+  "wrong sentences removed": "18 of 33",
+  "removed by kind of mistake": {
+   "partly": "18 of 33"
+  },
+  "why right sentences were removed": {
+   "a condition in the quote is missing": 1
+  }
+ },
+ "both together": {
+  "right sentences kept": "29 of 31",
+  "wrong sentences removed": "20 of 33",
+  "removed by kind of mistake": {
+   "partly": "20 of 33"
+  },
+  "why right sentences were removed": {
+   "number not in the quote": 1,
+   "a condition in the quote is missing": 1
+  }
+ },
+ "limits beside the sentence": {
+  "removed, or the missing limit stands beside it": "24 of 33",
+  "each sentence that leaves a limit out": {
+   "heading: only in the source note": 2,
+   "heading: removed": 3,
+   "not shown": 4,
+   "only in the source note": 5,
+   "other section: not shown": 3,
+   "other section: removed": 6,
+   "other section: shown beside the sentence": 1,
+   "removed": 20,
+   "same passage: not shown": 1,
+   "same passage: only in the source note": 3,
+   "same passage: removed": 11,
+   "same passage: shown beside the sentence": 3,
+   "shown beside the sentence": 4
+  },
+  "right sentences with at least one line beside them": "11 of 29",
+  "lines beside right sentences": 21
+ }
+}
