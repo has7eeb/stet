@@ -26,10 +26,40 @@ TODAY = date(2026, 12, 22)
         ("In 2024, what was the limit?", date(2024, 7, 1)),
         ("How many audits were there in the year to March 2025?", None),
         ("What were the sales for the year ending 31 March 2025?", None),
+        # The edge of a month or a year is one day
+        ("How long did we take to pay at the end of September 2026?", date(2026, 9, 30)),
+        ("What must we publish by the end of February 2024?", date(2024, 2, 29)),
+        ("What was the limit at the start of March 2025?", date(2025, 3, 1)),
+        ("What was the limit at the beginning of 2025?", date(2025, 1, 1)),
+        ("What was the limit at the end of 2025?", date(2025, 12, 31)),
+        ("What was the limit early in March 2025?", date(2025, 3, 1)),
+        ("What was the limit late in March 2025?", date(2025, 3, 31)),
+        # The first months of a year are no day, and an end in a later year is often a goal
+        ("What was the limit early in 2025?", None),
+        ("How many vans will be electric by the end of 2030?", None),
+        ("What was the limit at the end of March?", None),
+        # Counted from today
+        ("What was the limit last month?", date(2026, 11, 15)),
+        ("What was the limit at the end of last month?", date(2026, 11, 30)),
+        ("What did last year's certificate leave out?", date(2025, 7, 1)),
+        ("What was the limit at the end of last year?", date(2025, 12, 31)),
+        ("What was the limit in June last year?", date(2025, 6, 15)),
+        ("What was the limit at the start of June last year?", date(2025, 6, 1)),
+        # A period or a comparison
+        ("How many audits were there in the last year?", None),
+        ("Is the limit higher than last year?", None),
+        ("How many audits were there in the year to the end of March 2025?", None),
+        ("How many invoices did we pay between July and December 2025?", None),
+        ("What was our average for July to December 2025?", None),
+        ("What has changed since March 2025?", None),
     ],
 )
 def test_the_day_that_a_question_names(question, day):
     assert question_date(question, TODAY) == day
+
+
+def test_last_month_in_january_is_in_the_year_before():
+    assert question_date("What was the limit last month?", date(2027, 1, 5)) == date(2026, 12, 15)
 
 
 @pytest.fixture

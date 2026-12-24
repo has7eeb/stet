@@ -5,6 +5,7 @@ may not read does not exist here.
 """
 
 import re
+from calendar import monthrange
 from datetime import date, timedelta
 
 from psycopg import Connection
@@ -13,7 +14,7 @@ from pydantic import BaseModel
 
 from stet.dates import Status, status
 from stet.graph.compare import editions, on_the_day
-from stet.graph.facts import DATE, dates
+from stet.graph.facts import DATE, MONTHS, dates
 from stet.search.find import Hit, details
 
 # For a passage, the closest one in each version that could apply instead: the other versions of its document, then the
@@ -52,9 +53,23 @@ AND (one_passage = ANY(%(shown)s) AND other_passage <> ALL(%(known)s)
 # What the rules leave open is kept for a judge and not shown, because a warning must be right
 NO_WARNING = ("same meaning", "unclear")
 DOES_NOT_APPLY = ("replaced", "not yet in force", "draft")
-# "In the year to March 2025" names a period that a figure is about, not a day on which a rule applied
+MONTH = "|".join(MONTHS)
+# "In the year to March 2025", "between July and December 2025" and "since March 2025" name a period that a figure is
+# about, not a day on which a rule applied
 PERIOD = re.compile(
-    rf"\b(?:year|quarter|half|months?) (?:to|up to|end(?:ing|ed)(?: on| in)?) (?:{DATE.pattern})", re.I | re.A
+    rf"\b(?:year|quarter|half|months?) (?:to|up to|end(?:ing|ed)(?: on| in)?) (?:the )?(?:end of )?(?:{DATE.pattern})"
+    rf"|\b(?:{MONTH})(?: to | and | ?[-–] ?)(?:{MONTH}) \d{{4}}\b|\bsince (?:{DATE.pattern})",
+    re.I | re.A,
+)
+# "In June last year". "The last year" is a period, and "higher than last year" compares.
+LAST = re.compile(
+    rf"\b(?:(the|this time|than|since|from|to|with|and|or|as|until) )?(?:({MONTH}) )?last (month|year)\b",
+    re.I,
+)
+# "At the end of March 2025" is one day. The first months of a year are not.
+EDGE = re.compile(
+    rf"\b(end of|late(?: in)?|start of|beginning of|early(?: in)?) (?:in )?(?:({MONTH}) )?((?:19|20)\d\d)\b",
+    re.I | re.A,
 )
 
 
@@ -74,7 +89,27 @@ class Pair(BaseModel):
 
 def question_date(question: str, today: date) -> date | None:
     """The one day, month or past year that a question names. Several dates, or none, give no answer."""
-    named = set(dates(PERIOD.sub(" ", question)))
+
+    def counted_back(m: re.Match[str]) -> str:
+        if m[1]:
+            return m[0]
+        if m[3].lower() == "month":
+            return f"{today.replace(day=1) - timedelta(days=1):%B %Y}"
+        return f"{m[2] or 'in'} {today.year - 1}"
+
+    def edge(m: re.Match[str]) -> str:
+        last, year = m[1].lower().startswith(("end", "late")), int(m[3])
+        if not m[2]:
+            # Nobody can say which day is "early in 2025", and the end of a later year is often a goal
+            return (
+                f"{year}-{'12-31' if last else '01-01'}"
+                if m[1].lower().endswith("of") and year <= today.year
+                else " "
+            )
+        month = MONTHS[m[2].lower()]
+        return f"{year}-{month:02}-{monthrange(year, month)[1] if last else 1:02}"
+
+    named = set(dates(EDGE.sub(edge, PERIOD.sub(" ", LAST.sub(counted_back, question)))))
     if len(named) != 1:
         return None
     # shortcut: a month counts as its 15th day and a year as 1 July, so a change inside it is only seen in the dates of
