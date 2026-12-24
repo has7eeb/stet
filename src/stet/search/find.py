@@ -3,6 +3,7 @@
 Every query here runs inside `user_session`, so the database removes hidden passages before any ranking happens.
 """
 
+import re
 import time
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
@@ -173,9 +174,13 @@ def check_model(conn: Connection, name: str) -> None:
         )
 
 
+QUOTATION = re.compile(r'["“][^"“”]*\w[^"“”]*["”]')
+
+
 class Search:
     """The search by meaning, then a slower and more careful sort of the best ones. A code such as "ABC 05/11" says
-    little about a meaning, so a question that holds one is searched by its words as well."""
+    little about a meaning, and a quotation asks for its very words, so a question with one of them is searched by its
+    words as well."""
 
     def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 40) -> None:
         self._embedder, self._reranker, self._pool = embedder, reranker, pool
@@ -187,7 +192,9 @@ class Search:
         vector = self._embedder.question(question)
         embedding, start = clock() - start, clock()
         with session as conn:
-            words = by_words(conn, question, self._pool) if codes(question) else []
+            words = (
+                by_words(conn, question, self._pool) if codes(question) or QUOTATION.search(question) else []
+            )
             times["words"], start = round((clock() - start) * 1000), clock()
             meaning = by_meaning(conn, vector, self._pool)
             hits = details(conn, merge([words, meaning])[: self._pool])

@@ -61,12 +61,20 @@ def keys(pool, search, question, user_id=1):
     return [hit.document for hit in found.kept]
 
 
-def test_only_a_question_with_a_code_is_searched_by_its_words_too(pool, searchable, search, monkeypatch):
+def test_only_a_question_with_a_code_or_a_quotation_is_searched_by_its_words_too(
+    pool, searchable, search, monkeypatch
+):
     asked = []
     monkeypatch.setattr("stet.search.find.by_words", lambda conn, text, k: asked.append(text) or [])
-    for question in ("invoice terms", "What does PPN 018 say?", "What does PPN 18 say?"):
+    exact = [
+        "What does PPN 018 say?",
+        "What does PPN 18 say?",
+        'Who says "within 30 days"?',
+        "Who says “30 days”?",
+    ]
+    for question in ("invoice terms", "the client's and the buyer's terms", 'a 5" pipe', *exact):
         keys(pool, search, question)
-    assert asked == ["What does PPN 018 say?", "What does PPN 18 say?"]
+    assert asked == exact
 
 
 def test_a_rare_word_counts_for_more_than_a_common_one(pool, world):
