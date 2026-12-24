@@ -12,6 +12,8 @@
 
 **What we saw too late.** gte-small, a model as small as the old one, did better with far more closeness: 122 of 137, with 10 fixed and 1 broken. That way was found at the very end, as the best of about 200 on the same questions, so it is not in use.
 
-**Change this when** the questions that were put aside, or the sealed ones, do not show the gain. Then go back to bge-small, which needs a new migration and a new load. Try gte-small first when there are new questions to test it with.
+**The questions that were put aside show the gain.** 20 questions in everyday words were run once, after the choice: 12 and not 8 have a right passage in the first eight, and none was lost.
+
+**Change this when** the sealed questions do not show it. Then go back to bge-small, which needs a new migration and a new load. Try gte-small first when there are new questions to test it with.
 
 All figures are in [search-phase-3.md](../search-phase-3.md).

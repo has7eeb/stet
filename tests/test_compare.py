@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from stet.graph.compare import BOTH, Statement, editions, label, near, on_the_day
-from stet.graph.facts import facts
+from stet.graph.facts import facts, first_day
 
 NAMES = {"harbour", "mill", "lane", "owen"}
 
@@ -53,6 +53,8 @@ def test_the_same_figure_is_no_conflict(one, other):
         ("The adult fee is £40 and the child fee is £10.", "The adult fee is £10 and the child fee is £40."),
         ("The child fee is £40.", "The adult fee is £40 and the child fee is £10."),
         ("The deposit must be at least £500.", "The deposit must be at most £500."),
+        # Ten working days are often 14 days, and not always
+        ("Your repair is ready within 10 working days.", "Your repair is ready within 14 days."),
         # Found by review: the same figure, and another price
         ("The yearly fee is £100 including VAT.", "The yearly fee is £100 excluding VAT."),
     ],
@@ -314,3 +316,25 @@ def test_a_rule_for_another_case_is_no_old_copy():
     a = statement(words.format(40), title="South depot: bid summary")
     b = statement(words.format(60), title="North depot: bid summary", document=2)
     assert label(a, b, 0.95, NAMES, lambda *_: True)[0] == "different scope"
+
+
+def test_two_papers_of_one_place_are_not_two_cases():
+    """Found by the pairs that were put aside: a price list and a guide of one barn answer the same question."""
+    words = "Pay {}% of the price when you book the barn."
+    a = statement(words.format(25), title="Wedding barn: booking conditions")
+    b = statement(words.format(20), title="Wedding barn: guide for the office", document=2)
+    assert label(a, b, 0.95, NAMES, lambda *_: False)[0] == "real conflict"
+
+
+@pytest.mark.parametrize(
+    ("sentence", "day"),
+    [
+        ("The price of a school meal will rise to £2.95 in March 2027.", date(2027, 3, 1)),
+        ("From March 2027 a school meal costs £2.95.", date(2027, 3, 1)),
+        # What happened in a month is no first day
+        ("A school meal cost £2.95 on average in March 2026.", None),
+        ("We will report the £2.95 that we paid in March 2026.", None),
+    ],
+)
+def test_a_month_can_be_the_first_day(sentence, day):
+    assert first_day(sentence) == day

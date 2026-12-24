@@ -37,6 +37,10 @@ DATE = re.compile(
     re.I | re.A,
 )
 FROM = re.compile(r"\b(?:from|effective|as of|starting|commencing)(?: on)?\s+$", re.I)
+# "The price will rise in March 2027"
+CHANGES_IN = re.compile(
+    r"\bwill (?:be|become|change|start|begin|rise|fall|drop|increase|decrease|go (?:up|down))\b.*\bin\s+$", re.I
+)
 UNTIL = re.compile(r"\b(?:until|till)(?: and including)?\s+$", re.I)
 YEAR = re.compile(r"\b(?:by|in|to|until|from|since) ((?:19|20)\d\d)\b", re.I | re.A)
 ADDRESS = re.compile(r"\S*(?:://|www\.|%[0-9A-F]{2})\S*")
@@ -121,13 +125,14 @@ def dates(text: str) -> list[str]:
 
 def first_day(sentence: str, words: re.Pattern[str] = FROM) -> date | None:
     """The day after "from", or after `words`. Another date in the sentence can be the day on which something was
-    issued."""
+    issued. A month alone starts on its first day. When it ends something, nobody knows on which day."""
+    starts = words is FROM
     days = {
-        d
+        d if len(d) == 10 else f"{d}-01"
         for m in DATE.finditer(sentence)
-        if words.search(sentence[: m.start()])
+        if words.search(before := sentence[: m.start()]) or (starts and CHANGES_IN.search(before))
         for d in dates(m[0])
-        if len(d) == 10
+        if len(d) == 10 or starts
     }
     return date.fromisoformat(days.pop()) if len(days) == 1 else None
 

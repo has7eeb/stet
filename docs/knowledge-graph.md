@@ -90,8 +90,9 @@ Measured on 23 December 2026. "By hand" means that the builder read the sentence
 | Facts that are right | Random 120, 20 of each kind, by hand | 115 of 120 |
 | Planted pairs found | 28 pairs made from the answer key of the example company | 24 of 28 (86%), and 20 of 28 (71%) as a warning. Before the last round 19 (68%) |
 | Warnings between planted sentences that have the right label | The same key | 20 of 23 (87%). A warning about another amount in the same two sentences does not count since the last review. Before, it was 21 |
-| Invented pairs with the right label | 18 pairs that somebody else wrote, open while the rules were changed | 12 of 18 (67%), before 9 (50%) |
-| Warnings between these pairs that are right | The same 18 | 11 of 13 (85%), before 9 of 14 (64%). All 12 pairs that differ are shown |
+| Invented pairs with the right label | 18 pairs that somebody else wrote, open while the rules were changed | 11 of 18 (61%), before 9 (50%) |
+| Warnings between these pairs that are right | The same 18 | 10 of 13 (77%), before 9 of 14 (64%). All 12 pairs that differ are shown |
+| **Invented pairs that were put aside, run once** | 18 other pairs by the same writer, unseen while the rules were changed | **6 of 18 have the right label (33%), 4 of 11 warnings are right (36%).** 10 of the 12 pairs that differ are shown |
 | All warnings that are right | Random 40 of all, by hand, another 40 after the change | 39 of 40, before 36 of 40 |
 | Warnings "replaced" that are right | All 38 that were in no earlier sample, by hand | 29 of 38 (76%) |
 | Warnings "different scope" that are right | Random 40 that were in no earlier sample, by hand | 38 of 40 (95%) |
@@ -104,6 +105,10 @@ The targets were 80% of the warnings right and 70% of the planted ones found.
 
 - **Planted ones:** 86% are found and 71% are shown as a warning, so the target is met, by one pair. Another 21 pairs of quotes in the answer key hold no amount that the rules read, and in about 4 of those both sides do give a figure, such as "average days to pay: 53". Counted with these, 24 of 32 are found (75%) and 20 of 32 are shown (62%). The rule that won this pair is general, but it was made after looking at the pair. The list that is put aside must confirm it.
 - **Warnings that are right:** 87% between planted sentences. In all documents the target is met only when the easy label "different scope" is counted too. "Replaced" (76%) and "real conflict" (2 of 4) alone **miss it**.
+
+- **New pairs:** the rules find most disagreements in texts that they have not seen (10 of 12), and often name the wrong kind. The target is **missed** there by far. Treat the label as a hint, and read the two sentences, which always stand next to it.
+
+After that run we read the mistakes and changed three things: two papers of one place ("Wedding barn: booking conditions" and "Wedding barn: guide for the office") are no longer two cases, "will rise in March 2027" is a first day, and working days are not held against calendar days. The same 18 pairs then give 9 right labels and 6 of 10 right warnings. That is no fair test any more. The change cost one label on the pairs that were open before, because it was right there for the wrong reason. The planted pairs did not change.
 
 The files are [phase-3-links.json](results/phase-3-links.json), [phase-3-findings.json](results/phase-3-findings.json) and [phase-3-cases-tuning.json](results/phase-3-cases-tuning.json). The invented pairs are loaded one by one into an empty database of their own by `scripts/measure_cases.py`.
 

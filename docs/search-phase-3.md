@@ -39,7 +39,17 @@ So more words for each passage, or a list of words that say the same thing, was 
 | Document found by its code, as in the title, of 135 | 128 | 132 | |
 | The same with the code in another form, of 132 | 64 | 87 | |
 
-**How sure this is: not very.** The rule asks for three more, and the change wins exactly three: 6 fixed and 3 broken. It only just meets the rule. If the change did nothing, 6 or more of 9 would still go its way about one time in four. The weight of 10 was also chosen on these same questions, after many ways were tried, so the figures are too kind. Two things speak for it. Every weight from 5 to 20 gives the same 116, and the right passage reaches the second model more often (130 and not 122), also for codes. The questions that are put aside have to confirm it.
+**How sure this is: not very.** The rule asks for three more, and the change wins exactly three: 6 fixed and 3 broken. It only just meets the rule. If the change did nothing, 6 or more of 9 would still go its way about one time in four. The weight of 10 was also chosen on these same questions, after many ways were tried, so the figures are too kind. Two things speak for it. Every weight from 5 to 20 gives the same 116, and the right passage reaches the second model more often (130 and not 122), also for codes. The questions that were put aside had to confirm it.
+
+**They do.** 20 more questions in everyday words were put aside before the work began, and both ways were run on them once, after everything was chosen:
+
+| 20 questions put aside | Before | Now | Won, lost |
+|---|---|---|---|
+| Right passage in first place | 6 | 8 | |
+| In the first eight | 8 | 12 | +4, -0 |
+| In the first ten | 8 (40%) | 13 (65%) | +5, -0 |
+
+So the gain is real, and the target of 75% is still missed. On all 50 questions in everyday words it is 34 (68%). The figures are in [phase-3-search-aside.json](results/phase-3-search-aside.json).
 
 **The target for everyday words is still missed** on open questions: 70%, and 75% is asked.
 

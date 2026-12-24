@@ -25,7 +25,7 @@ Only the first and the third are decided. The others can lie on either side of t
 5. **Some answer keys are too narrow.** Of the 14 misses in 117 questions, at least two have a right passage in the first ten that the key does not list: Q16 (the same rule on two pages) and E05 (the pricing page of the playbook). *Fix: publish the sealed figure with the key as it is. List such cases after it, under another name.*
 6. **Codex has three roles.** It wrote the sealed set and the sentences on which the checks were tuned, and it does the last review. *Fix: say so beside the result.*
 7. **Three measures do not match their words.** The writer reads the first eight passages, not ten (102 of 117, not 103). Of 28 planted disagreements 24 are found, but 20 are shown. "Holds the facts" looks for listed words, so other words count as missing. *Fix: the figure of the code comes first, and any other reading gets its own name.*
-8. **Most open figures are too kind,** because models, limits and rules were chosen on them. Untouched are the first run on the written sentences (96 of 114), the `-aside` files until they are run, and the sealed set.
+8. **Most open figures are too kind,** because models, limits and rules were chosen on them. Untouched were the first run on the written sentences (96 of 114) and the first run of the `-aside` files on 24 December, where the search held up and the warnings did not. Still untouched is the sealed set.
 9. **Eight old questions without an answer get no mark** (P37 to P40, F37 to F40), because their files do not say "not found". So any answer to them counts as good when two ways are compared. *Fix: leave them out of that comparison.*
 
 ## The sealed run

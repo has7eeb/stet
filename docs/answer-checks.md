@@ -167,6 +167,8 @@ So more text alone does not help. With the whole passage in front of it, the mod
 | Right sentences kept (target 90%) | 26 of 31 | 27 of 31 (87%) |
 | **Sentences without their limit removed (target 85%)** | **12 of 32** | **12 of 32 (38%)** |
 | Extra measure: removed, or the whole limit stands beside the sentence | 12 of 32 | 22 of 32 (69%) |
+
+The other half of this file was put aside and run once, with the final code: 29 of 31 right ones kept (94%), 20 of 33 removed (61%), and 24 of 33 in the extra measure (73%). So the half used for the work was the harder one, and the target of 85% is missed on both.
 | Right sentences that get at least one line beside them | 0 | 16 of 27 |
 
 **The target is missed, and by a lot.** The extra measure does not count for it. It says that the reader finds the limit right beside 10 of the 20 sentences that stay. For 4 more the limit is in the heading or in the grey text before the quote, and nothing points to it. For 6 it is not on the page, or only a part of it is.

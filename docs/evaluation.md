@@ -29,13 +29,13 @@ The four practice questions with no answer in the documents are **not scored**. 
 | Target | On open material | |
 |---|---|---|
 | A right passage in the first ten, at least 85% | 119 of 137 (87%) | met |
-| The same for everyday words, at least 75% | 21 of 30 (70%) | **missed** |
+| The same for everyday words, at least 75% | 21 of 30 (70%). On 20 questions put aside, run once: 13 (65%), and 8 before the change | **missed** |
 | The right version first when a date matters, at least 90% | 21 of 23 (91%) | met |
 | A version that does not apply before the right one, at most 5% | 0 of 23 | met |
-| The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote, and 12 of 32 that leave out a limit (38%) | **missed on written sentences** |
-| The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), 101 of 114 sentences that a model wrote (89%), 27 of 31 in the file about limits (87%) | met on pairs, **missed on written sentences** |
+| The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote, and of those that leave out a limit 12 of 32 (38%), put aside 20 of 33 (61%) | **missed on written sentences** |
+| The checks keep a right sentence, at least 90% | 142 of 145 pairs (98%), 101 of 114 sentences that a model wrote (89%), in the file about limits 27 of 31 (87%), put aside 29 of 31 (94%) | met on pairs, **missed on written sentences** |
 | Shown sentences that their source fully supports, at least 95% | 101 of 109 sentences of a stand-in writer (93%) | **missed** |
-| Warnings that are right, at least 80% | 20 of 23 between planted sentences (87%) | met |
+| Warnings that are right, at least 80% | 20 of 23 between planted sentences (87%), but **4 of 11 between invented pairs that were put aside (36%)** | met on what the rules were written with, **missed** on new pairs |
 | Planted disagreements found, at least 70% | 24 of 28 (86%), of which 20 are shown as a warning (71%). With 4 more that [the rules cannot read](knowledge-graph.md#how-good-it-is): 75% and 62% | met when found is enough. When shown is asked, met by one pair, or **missed** in the strict count |
 | Hidden passages, titles, links or findings shown, 0 | 0 in every attack | met |
 | Highest memory of the server, below 2 GB | 1,330 and 1,639 MB. The first start of a new image reached the limit, with [files that can be dropped](hosting.md#what-the-server-needs) | met, but watch it |

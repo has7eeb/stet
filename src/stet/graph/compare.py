@@ -180,9 +180,9 @@ def _periods(s: Statement) -> set[str]:
 def _own_case(a: Statement, b: Statement) -> bool:
     """Two forms of one sort: "Rail depot: bid summary" and "Court repairs: bid summary", or a field of two records."""
     one, other = (s.title.partition(": ") for s in (a, b))
-    if one[2] and other[2] and (one[0] == other[0]) != (one[2] == other[2]):
+    if one[2] and one[2] == other[2] and one[0] != other[0]:
         # "ABC 02/23: Steel" is a later note than "ABC 11/16: Steel", not the same form for another case
-        return not (codes(one[0]) and codes(other[0]) and one[2] == other[2])
+        return not (codes(one[0]) and codes(other[0]))
     fields = FIELD.findall(a.sentence)
     return (
         len(fields) == 1
@@ -197,6 +197,10 @@ def _vat(s: Statement) -> str:
     if s.fact.kind != "money" or not re.search(r"\bVAT\b", s.sentence):
         return ""
     return "without" if WITHOUT_VAT.search(s.sentence) else "with"
+
+
+def _working_days(s: Statement) -> bool:
+    return any(amount.endswith(" working day") for amount in s.fact.amounts)
 
 
 def _words(s: Statement) -> str:
@@ -274,7 +278,7 @@ def label(
         return "different scope", "They name different customers, places or people."
     if _periods(a) and _periods(b) and _periods(a) != _periods(b):
         return "different scope", "They are about different periods."
-    if one < other or other < one or _vat(a) != _vat(b):
+    if one < other or other < one or _vat(a) != _vat(b) or _working_days(a) != _working_days(b):
         return "unclear", OPEN
     if least_and_most:
         if (fits := _fits(*((b, a) if limits[0][1] else (a, b)))) is None:
