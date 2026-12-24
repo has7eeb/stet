@@ -1,0 +1,349 @@
+{
+ "measured": "the arithmetic alone, as if the sentences about both figures had passed the checks. Phase 3 has no sums",
+ "phase 3.1": {
+  "counts": {
+   "refused, but it can be worked out": 12,
+   "right": 22,
+   "refused, as it should be": 13,
+   "shown, but it must be refused": 1
+  },
+  "rows": [
+   {
+    "id": "K01",
+    "do": "plus",
+    "key": "7,730 tonnes of carbon dioxide equivalent",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K02",
+    "do": "plus",
+    "key": "£1,440,000",
+    "shown": "£1,150,000 + £290,000 = £1,440,000",
+    "verdict": "right"
+   },
+   {
+    "id": "K03",
+    "do": "minus",
+    "key": "£1,100,000",
+    "shown": "£1,300,000 − £200,000 = £1,100,000",
+    "verdict": "right"
+   },
+   {
+    "id": "K04",
+    "do": "times",
+    "key": "£31,000,000",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K05",
+    "do": "before",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K06",
+    "do": "percent of",
+    "key": "£28,924.21",
+    "shown": "35% of £82,640.60 = £28,924.21",
+    "verdict": "right"
+   },
+   {
+    "id": "K07",
+    "do": "less percent",
+    "key": "£17,896.50",
+    "shown": "£18,450 less 3% = £17,896.50 per month",
+    "verdict": "right"
+   },
+   {
+    "id": "K08",
+    "do": "plus",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K09",
+    "do": "before",
+    "key": "06:30",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K10",
+    "do": "after",
+    "key": "18 December 2026",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K11",
+    "do": "percent of",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K12",
+    "do": "plus",
+    "key": "44 supplier audits",
+    "shown": "18 supplier audits + 26 supplier audits = 44 audits",
+    "verdict": "right"
+   },
+   {
+    "id": "K13",
+    "do": "minus",
+    "key": "12 jobs",
+    "shown": "23 jobs − 11 jobs = 12 jobs",
+    "verdict": "right"
+   },
+   {
+    "id": "K15",
+    "do": "times",
+    "key": "£3,451",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K16",
+    "do": "percent of",
+    "key": "£110.76",
+    "shown": "80% of £138.45 = £110.76 per week",
+    "verdict": "right"
+   },
+   {
+    "id": "K17",
+    "do": "times",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K18",
+    "do": "less percent",
+    "key": "£8,648,000",
+    "shown": "£9,400,000 less 8% = £8,648,000",
+    "verdict": "right"
+   },
+   {
+    "id": "K19",
+    "do": "before",
+    "key": "19 January 2027",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K20",
+    "do": "after",
+    "key": "02:35 the next day",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K21",
+    "do": "before",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K22",
+    "do": "plus",
+    "key": "429 other jobs",
+    "shown": "211 other jobs + 218 other jobs = 429 jobs",
+    "verdict": "right"
+   },
+   {
+    "id": "K23",
+    "do": "minus",
+    "key": "£221,180",
+    "shown": "£884,720 − £663,540 = £221,180",
+    "verdict": "right"
+   },
+   {
+    "id": "K24",
+    "do": "plus",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K25",
+    "do": "times",
+    "key": "£770",
+    "shown": "£110 a night × seven nights = £770",
+    "verdict": "right"
+   },
+   {
+    "id": "K26",
+    "do": "percent of",
+    "key": "£72,500",
+    "shown": "a quarter of £290,000 = £72,500",
+    "verdict": "right"
+   },
+   {
+    "id": "K27",
+    "do": "less percent",
+    "key": "£467,500",
+    "shown": "£550,000 less 15% = £467,500",
+    "verdict": "right"
+   },
+   {
+    "id": "K28",
+    "do": "minus",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K29",
+    "do": "before",
+    "key": "4 March 2027",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K30",
+    "do": "after",
+    "key": "09:45",
+    "shown": "60 minutes after 08:45 = 09:45",
+    "verdict": "right"
+   },
+   {
+    "id": "K31",
+    "do": "plus",
+    "key": "£765,000",
+    "shown": "£300,000 + £465,000 = £765,000",
+    "verdict": "right"
+   },
+   {
+    "id": "K33",
+    "do": "minus",
+    "key": "£25.57",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K34",
+    "do": "times",
+    "key": "£61.65",
+    "shown": "45p a mile × 137 miles = £61.65",
+    "verdict": "right"
+   },
+   {
+    "id": "K35",
+    "do": "less percent",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K36",
+    "do": "percent of",
+    "key": "25 points",
+    "shown": "10% of 250 points = 25",
+    "verdict": "right"
+   },
+   {
+    "id": "K37",
+    "do": "less percent",
+    "key": "£145.20 a night",
+    "shown": "£165 a night less 12% = £145.20",
+    "verdict": "right"
+   },
+   {
+    "id": "K38",
+    "do": "minus",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K39",
+    "do": "before",
+    "key": "1:30pm",
+    "shown": "90 minutes before 3pm = 1.30pm",
+    "verdict": "right"
+   },
+   {
+    "id": "K40",
+    "do": "after",
+    "key": "09:30",
+    "shown": "20 minutes after 09:10 = 09:30",
+    "verdict": "right"
+   },
+   {
+    "id": "K41",
+    "do": "minus",
+    "key": "refuse",
+    "shown": "211 other jobs − 8 = 203",
+    "verdict": "shown, but it must be refused"
+   },
+   {
+    "id": "K42",
+    "do": "plus",
+    "key": "17 working days",
+    "shown": "2 working days + 15 working days = 17 working days",
+    "verdict": "right"
+   },
+   {
+    "id": "K43",
+    "do": "minus",
+    "key": "£47,000",
+    "shown": "£132,000 − £85,000 = £47,000",
+    "verdict": "right"
+   },
+   {
+    "id": "K44",
+    "do": "percent of",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K45",
+    "do": "times",
+    "key": "£5,400,000",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K46",
+    "do": "plus",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K47",
+    "do": "percent of",
+    "key": "£225.50",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K48",
+    "do": "percent of",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   },
+   {
+    "id": "K49",
+    "do": "minus",
+    "key": "1,870 tonnes of carbon dioxide equivalent",
+    "shown": "",
+    "verdict": "refused, but it can be worked out"
+   },
+   {
+    "id": "K50",
+    "do": "after",
+    "key": "refuse",
+    "shown": "",
+    "verdict": "refused, as it should be"
+   }
+  ]
+ }
+}

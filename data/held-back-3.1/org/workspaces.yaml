@@ -1,0 +1,24 @@
+# Mothwicket Edition Rooms is an invented printmaking studio and publishers' co-operative.
+# All the people and places are invented.
+workspaces:
+  second:
+    name: "Mothwicket Edition Rooms"
+    groups:
+      rooms: "All members of staff"
+      print-team: "Printers and tutors"
+      front-desk: "Bookings and customer accounts"
+      accounts: "Finance"
+      council: "Members of the governing council"
+    sources:
+      room-papers: {name: "Approved rules and published rates", kind: "files", authority: 1}
+      signed-agreements: {name: "Signed agreements", kind: "files", authority: 1}
+      studio-records: {name: "Studio registers and teaching records", kind: "database", authority: 2}
+      office-records: {name: "Office records and council papers", kind: "files", authority: 2}
+      room-wiki: {name: "Staff reference pages", kind: "wiki", authority: 4}
+      messages: {name: "Letters and staff conversations", kind: "files", authority: 5}
+people:
+  orla: {name: "Orla Vennick", role: "Director", demo: true, groups: ["rooms", "print-team", "front-desk", "accounts", "council"]}
+  lio: {name: "Lio Pindle", role: "Gallery attendant", demo: true, groups: ["rooms"]}
+  fen: {name: "Fen Rullock", role: "Edition printer", demo: true, groups: ["rooms", "print-team"]}
+  nessa: {name: "Nessa Cloveby", role: "Finance and bookings manager", demo: true, groups: ["rooms", "front-desk", "accounts"]}
+  kit: {name: "Kit Werrin", role: "Teaching co-ordinator", demo: true, groups: ["rooms", "print-team", "front-desk"]}

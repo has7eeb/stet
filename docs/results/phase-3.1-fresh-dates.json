@@ -1,0 +1,242 @@
+{
+ "phase 3": {
+  "Halvenstow and public": {
+   "measured_at": "2026-12-24T13:51+00:00",
+   "commit": "8279547",
+   "questions": 5,
+   "right_version_first": 4,
+   "one_that_did_not_apply_before_it": 0,
+   "another_version_before_it": 0,
+   "found": 4,
+   "rows": [
+    {
+     "id": "../fresh/questions/U17",
+     "day": "2025-05-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/questions/U18",
+     "day": "2025-09-30",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/questions/U19",
+     "day": "2026-01-01",
+     "right_version_first": false,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": false
+    },
+    {
+     "id": "../fresh/questions/U20",
+     "day": "2025-03-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/questions/U21",
+     "day": "2027-01-01",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    }
+   ]
+  },
+  "second company": {
+   "measured_at": "2026-12-24T13:51+00:00",
+   "commit": "8279547",
+   "questions": 7,
+   "right_version_first": 7,
+   "one_that_did_not_apply_before_it": 0,
+   "another_version_before_it": 0,
+   "found": 7,
+   "rows": [
+    {
+     "id": "../fresh/org/questions/T08",
+     "day": "2026-03-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T09",
+     "day": "2026-10-01",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T10",
+     "day": "2025-06-15",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T11",
+     "day": "2025-05-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T12",
+     "day": "2026-06-30",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T13",
+     "day": "2026-12-21",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T14",
+     "day": "2027-01-09",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    }
+   ]
+  }
+ },
+ "phase 3.1": {
+  "Halvenstow and public": {
+   "measured_at": "2026-12-24T13:54+00:00",
+   "commit": "4af47e2",
+   "questions": 5,
+   "right_version_first": 4,
+   "one_that_did_not_apply_before_it": 0,
+   "another_version_before_it": 0,
+   "found": 4,
+   "rows": [
+    {
+     "id": "../fresh/questions/U17",
+     "day": "2025-05-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/questions/U18",
+     "day": "2025-09-30",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/questions/U19",
+     "day": "2026-01-01",
+     "right_version_first": false,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": false
+    },
+    {
+     "id": "../fresh/questions/U20",
+     "day": "2025-03-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/questions/U21",
+     "day": "2027-01-01",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    }
+   ]
+  },
+  "second company": {
+   "measured_at": "2026-12-24T13:54+00:00",
+   "commit": "4af47e2",
+   "questions": 7,
+   "right_version_first": 7,
+   "one_that_did_not_apply_before_it": 0,
+   "another_version_before_it": 0,
+   "found": 7,
+   "rows": [
+    {
+     "id": "../fresh/org/questions/T08",
+     "day": "2026-03-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T09",
+     "day": "2026-10-01",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T10",
+     "day": "2025-06-15",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T11",
+     "day": "2025-05-31",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T12",
+     "day": "2026-06-30",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T13",
+     "day": "2026-12-21",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    },
+    {
+     "id": "../fresh/org/questions/T14",
+     "day": "2027-01-09",
+     "right_version_first": true,
+     "one_that_did_not_apply_before_it": false,
+     "another_version_before_it": false,
+     "found": true
+    }
+   ]
+  }
+ }
+}
