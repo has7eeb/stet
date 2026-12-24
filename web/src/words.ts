@@ -84,8 +84,8 @@ export function message(answer: Answer): string | null {
   if (answer.state === "answered in part") {
     const open = answer.left_open && ` Still open: “${answer.left_open}”.`;
     if (!Object.keys(answer.removed).length)
-      return `The passages that were read answer only part of the question.${open || " Which part is open was not named, so compare the answer with your question."}`;
-    return `This answer is not complete, because some of it did not pass the check. ${instead ? "Where a sentence was removed, the words of its source are shown." : "The main point may be missing."}${open}`;
+      return `The passages that were read answer only part of the question.${open || " What is missing was not named, so compare the answer with your question."}`;
+    return `This answer is not complete, because some of it did not pass the check. The main point may be missing.${instead ? " Where the source of a removed sentence was found, its own words are shown." : ""}${open}`;
   }
   const text =
     answer.state === "not in the documents"

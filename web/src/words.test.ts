@@ -136,9 +136,9 @@ describe("messages", () => {
     const written = { kind: "written" as const, text: "1", quotes: [q(0)], standing: "current" as const, limits: [], asked: [] };
     const source = { ...written, kind: "document" as const };
     const part = (more: Partial<Answer>) => message(answer({ state: "answered in part", ...more }));
-    expect(part({ lines: [written] })).toContain("Which part is open was not named");
+    expect(part({ lines: [written] })).toContain("What is missing was not named");
     expect(part({ lines: [written], removed: { "no quote": 1 } })).toContain("The main point may be missing.");
-    expect(part({ lines: [source, written], removed: { "no quote": 1 } })).toContain("the words of its source are shown");
+    expect(part({ lines: [source, written], removed: { "no quote": 1 } })).toMatch(/main point may be missing.*its own words are shown/);
     const why = "nothing passed the check" as const;
     const nothing = message(answer({ state: "passages only", why, lines: [source] }));
     expect(nothing).toContain("no sentence passed the check");
