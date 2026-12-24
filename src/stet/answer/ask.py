@@ -27,6 +27,7 @@ from stet.agent.investigate import Ended, investigate, needs_more
 from stet.agent.tools import Done, Tools
 from stet.answer.applies import DOES_NOT_APPLY, conflicts, question_date
 from stet.answer.check import Kept, check, locate
+from stet.answer.claims import quantities
 from stet.answer.draft import Draft, Sum
 from stet.answer.evidence import (
     Disagreement,
@@ -43,7 +44,7 @@ from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
 from stet.answer.nearby import limits_of
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
 from stet.answer.sentences import before, in_context, in_full, sentences, whole_sentence
-from stet.answer.sums import work_out
+from stet.answer.sums import places, work_out
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
@@ -400,25 +401,34 @@ class Ask:
         instead = {r.place: r.quotes for r in (*checked.removed, *checked.kept) if r.place not in passed}
         given = [q for k in passed.values() for q in k.quotes]
         told = {k.text for k in passed.values()}
-        lines = []
+        lines: list[Line] = []
         for place, statement in enumerate(draft.statements):
             if place in passed:
                 lines.append(_line(sources, "written", passed[place].text, passed[place].quotes))
             for n, start, end in instead.get(place, ()):
-                if span := _not_given(sources[n].text, start, end, [(a, b) for m, a, b in given if m == n]):
+                for span in _not_given(sources[n].text, start, end, [(a, b) for m, a, b in given if m == n]):
                     given.append((n, *span))
-                    if (text := in_full(sources[n].text, *span)) not in told:
-                        told.add(text)
-                        lines.append(_line(sources, "document", text, [(n, *span)]))
+                    line = _line(sources, "document", in_full(sources[n].text, *span), [(n, *span)])
+                    # Two versions can say the same. Both stay as sources, because a contradiction can hang on one.
+                    if same := next((x for x in lines if (x.kind, x.text) == (line.kind, line.text)), None):
+                        same.quotes += line.quotes
+                        same.standing = min(same.standing, line.standing, key=ORDER.index)
+                    elif line.text not in told:
+                        lines.append(line)
             if statement.sum:
-                if line := _worked_out(asked.question, sources, statement.sum):
-                    lines.append(line)
-                else:
+                line = _worked_out(asked.question, sources, statement.sum, passed.get(place))
+                if not line:
                     removed[SUM_REFUSED] += 1
+                elif line not in lines:
+                    lines.append(line)
         # The words of a document are no answer that Stet has written
         written = any(line.kind != "document" for line in lines)
         # What no longer applies, or does not yet, is no full answer, whatever the model says
-        applies = any(sources[q.source].status not in DOES_NOT_APPLY for line in lines for q in line.quotes)
+        today = [[sources[q.source].status not in DOES_NOT_APPLY for q in line.quotes] for line in lines]
+        # A sum with one figure that no longer applies is no sum of today
+        applies = any(map(any, today)) and all(
+            all(some) for line, some in zip(lines, today, strict=True) if line.kind == "sum"
+        )
         left_open = _own_words(asked.question, draft.left_open) if written else ""
         if written:
             whole = draft.covers == "all" and not left_open and applies and not removed
@@ -492,32 +502,45 @@ def _line(
     )
 
 
-def _not_given(body: str, start: int, end: int, given: list[tuple[int, int]]) -> tuple[int, int] | None:
-    """The part of a quote that the reader does not see yet, from its first sentence to its last one."""
-    new = [
-        (a, b)
-        for a, b in sentences(body)
-        if start <= a and b <= end and not any(x <= a and b <= y for x, y in given)
-    ]
-    return (new[0][0], new[-1][1]) if new else None
+def _not_given(body: str, start: int, end: int, given: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """The parts of a quote that the reader does not see yet. Sentences that follow each other are one part."""
+    parts: list[tuple[int, int]] = []
+    goes_on = False
+    for a, b in sentences(body):
+        new = start <= a and b <= end and not any(x <= a and b <= y for x, y in given)
+        if new and goes_on:
+            parts[-1] = (parts[-1][0], b)
+        elif new:
+            parts.append((a, b))
+        goes_on = new
+    return parts
 
 
-def _worked_out(question: str, sources: list[Source], asked: Sum) -> Line | None:
-    """The line for a sum, or nothing when a figure does not stand where the model says, or when code refuses it. Each
-    figure is read in its whole sentence, so a model cannot cut off the "up to" in front of it."""
+def _worked_out(question: str, sources: list[Source], asked: Sum, said: Kept | None) -> Line | None:
+    """The line for a sum, or nothing. `said` is the sentence that tells what the two figures are. It has passed both
+    checks, it names every figure of a document, and it quotes the place. Without that, a sum with the fare of an adult
+    could answer a question about a child. Each figure is read in its whole sentence, so a model cannot cut off the "up
+    to" in front of it."""
+    if not said:
+        return None
+    named = {q[:2] for q in quantities(said.text)}
     words, quotes, from_question = [], [], []
     for figure in (asked.first, asked.second):
         n = figure.passage - 1
         body = question if n == -1 else sources[n].text if 0 <= n < len(sources) else ""
         found = locate(body, figure.words)
-        if not found or " ".join(figure.figure.split()) not in " ".join(body[slice(*found)].split()):
+        if not found or not places(figure.figure, body[slice(*found)]):
             return None
         span = whole_sentence(body, *found)
         words.append(in_full(body, *span))
         if n == -1:
             from_question.append(figure.figure)
-        else:
+        elif {q[:2] for q in quantities(figure.figure)} <= named and any(
+            m == n and a <= span[0] and span[1] <= b for m, a, b in said.quotes
+        ):
             quotes.append((n, *span))
+        else:
+            return None
     result = work_out(asked.do, asked.first.figure, asked.second.figure, *words)
     if result.refused or not quotes:
         return None

@@ -14,7 +14,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from stet.agent.tools import Done
-from stet.answer.ask import Answer, full_title
+from stet.answer.ask import SUM_REFUSED, Answer, full_title
 from stet.answer.evidence import Disagreement
 from stet.answer.second import Claim
 from stet.evaluate.questions import Question, Right
@@ -249,7 +249,12 @@ def summary(rows: list[Row]) -> dict:
         "sentences shown": sum(len(r.claims) for r in rows),
         "sums shown": sum(len(r.sums) for r in rows),
         "shown in the words of the document": sum(len(r.in_the_words_of_the_document) for r in rows),
-        "sentences removed": dict(sum((Counter(r.removed) for r in rows), Counter()).most_common()),
+        "sums left out": sum(r.removed.get(SUM_REFUSED, 0) for r in rows),
+        "sentences removed": dict(
+            Counter(
+                why for r in rows for why, n in r.removed.items() for _ in range(n) if why != SUM_REFUSED
+            ).most_common()
+        ),
         "questions with an investigation": len(steps),
         "steps in one investigation, most and mean": [max(steps), round(mean(steps), 1)] if steps else [0, 0],
         "paid calls": sum(r.calls for r in rows),

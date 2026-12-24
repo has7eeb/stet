@@ -376,10 +376,11 @@ def places(ask, question="shed"):
 
 
 def with_sum(model, do, *figures, statement=0):
+    """The statement also quotes what its sum rests on, as the instructions ask."""
     first, second = ({"figure": f, "passage": p, "words": w} for f, p, w in figures)
-    model.reply.draft.statements[statement].sum = Sum.model_validate(
-        {"do": do, "first": first, "second": second}
-    )
+    told = model.reply.draft.statements[statement]
+    told.sum = Sum.model_validate({"do": do, "first": first, "second": second})
+    told.quotes += [Quote(passage=p, words=w) for _, p, w in figures if p]
     return model
 
 
@@ -426,7 +427,11 @@ def test_a_good_quote_beside_a_wrong_one_is_still_shown(ask, sheds):
 
 def test_code_works_out_a_sum_and_shows_where_each_figure_stands(ask, sheds):
     _, fees = places(ask)
-    text = ("A large shed has a higher fee than a small one.", fees, "shed: Large; fee: £20.00")
+    text = (
+        "The fee for a large shed is £20.00 and £12.50 for a small one.",
+        fees,
+        "shed: Large; fee: £20.00",
+    )
     figures = ("£20.00", fees, "shed: Large; fee: £20.00"), ("£12.50", fees, "shed: Small; fee: £12.50")
     answer = ask("shed", with_sum(Model(text), "minus", *figures))
     assert said(answer) == [("written", text[0]), ("sum", "£20.00 − £12.50 = £7.50")]
@@ -437,7 +442,7 @@ def test_code_works_out_a_sum_and_shows_where_each_figure_stands(ask, sheds):
 
 def test_a_figure_can_come_from_the_question_and_the_page_can_say_so(ask, sheds):
     _, fees = places(ask)
-    text = ("A small shed has a fee for each month.", fees, "shed: Small; fee: £12.50; note: per month")
+    text = ("A small shed has a fee of £12.50.", fees, "shed: Small; fee: £12.50; note: per month")
     figures = ("£12.50", fees, "fee: £12.50; note: per month"), ("3", 0, "for 3 months")
     # The fee says "per month" in another column, and code cannot see that it belongs to the fee
     assert ask("shed for 3 months", with_sum(Model(text), "times", *figures)).removed == {SUM_REFUSED: 1}
@@ -446,16 +451,75 @@ def test_a_figure_can_come_from_the_question_and_the_page_can_say_so(ask, sheds)
     assert (answer.lines[1].text, answer.lines[1].asked) == ("£12.50 × 3 sheds = £37.50", ["3 sheds"])
 
 
-def test_the_result_is_shown_also_when_the_model_wrote_it_itself_and_lost_its_sentence(ask, sheds):
+LARGE, SMALL = "shed: Large; fee: £20.00", "shed: Small; fee: £12.50"
+
+
+@pytest.mark.parametrize(
+    ("text", "quotes", "reasons"),
+    [
+        # The model wrote the result itself, so its sentence is removed and nobody has checked what the figures are
+        ("A large shed costs £7.50 more.", (LARGE, SMALL), {"number not in the quote": 1, SUM_REFUSED: 1}),
+        # The sentence is right, and does not say what the second figure is, or does not quote it
+        ("The fee for a large shed is £20.00.", (LARGE, SMALL), {SUM_REFUSED: 1}),
+        ("The fee for a large shed is £20.00.", (LARGE,), {SUM_REFUSED: 1}),
+    ],
+)
+def test_a_sum_needs_a_checked_sentence_that_tells_what_both_figures_are(ask, sheds, text, quotes, reasons):
     _, fees = places(ask)
-    text = ("A large shed costs £7.50 more.", fees, "shed: Large; fee: £20.00")
-    figures = ("£20.00", fees, "shed: Large; fee: £20.00"), ("£12.50", fees, "shed: Small; fee: £12.50")
-    answer = ask("shed", with_sum(Model(text), "minus", *figures))
-    assert said(answer) == [
-        ("document", "shed: Large; fee: £20.00; note: per month"),
-        ("sum", "£20.00 − £12.50 = £7.50"),
+    figures = ("£20.00", fees, LARGE), ("£12.50", fees, SMALL)
+    model = with_sum(Model((text, fees, LARGE)), "minus", *figures)
+    model.reply.draft.statements[0].quotes = [Quote(passage=fees, words=w) for w in quotes]
+    answer = ask("shed", model)
+    assert "sum" not in [line.kind for line in answer.lines]
+    assert (answer.removed, answer.state == "answered") == (reasons, False)
+
+
+def test_a_figure_is_read_where_the_model_says_and_nowhere_else(ask, owner):
+    ladders(owner, Version(blocks=[Block(text="The ladder base is £150 and the ladder fee is £50.")]))
+    text = (
+        "The ladder base is £150 and the ladder fee is £50.",
+        1,
+        "ladder base is £150 and the ladder fee is £50",
+    )
+    model = with_sum(Model(text), "plus", ("50", 1, "ladder base is £150"), ("£50", 1, "ladder fee is £50"))
+    assert ask("ladder", model).removed == {SUM_REFUSED: 1}
+
+
+def test_the_same_sum_twice_is_shown_once(ask, sheds):
+    _, fees = places(ask)
+    text = ("The fee for a large shed is £20.00 and £12.50 for a small one.", fees, LARGE)
+    figures = ("£20.00", fees, LARGE), ("£12.50", fees, SMALL)
+    model = with_sum(Model(text, text), "minus", *figures)
+    answer = ask("shed", with_sum(model, "minus", *figures, statement=1))
+    assert [line.kind for line in answer.lines].count("sum") == 1
+
+
+def test_a_sum_with_a_figure_that_ended_is_no_full_answer(ask, owner):
+    ladders(
+        owner,
+        Version(label="v1", valid_from=date(2020, 1, 1), blocks=[Block(text="The ladder fee is £40.")]),
+        Version(label="v2", valid_from=date(2025, 1, 1), blocks=[Block(text="The ladder deposit is £10.")]),
+    )
+    old, new = ([s.version for s in ask("ladder fee deposit").sources].index(v) + 1 for v in ("v1", "v2"))
+    text = ("The ladder fee is £40 and the ladder deposit is £10.", old, "ladder fee is £40")
+    figures = ("£40", old, "ladder fee is £40"), ("£10", new, "ladder deposit is £10")
+    answer = ask("ladder fee deposit", with_sum(Model(text), "plus", *figures))
+    assert [line.kind for line in answer.lines] == ["written", "sum"]
+    assert answer.state == "answered in part"
+
+
+def test_what_is_shown_already_is_not_shown_again_in_the_middle_of_a_longer_quote(ask, owner):
+    ladders(owner, Version(blocks=[Block(text="A ladder is steel. A ladder is red. A ladder is long.")]))
+    model = Model(
+        ("A ladder is red.", 1, "A ladder is red."),
+        ("A ladder in Leeds is steel.", 1, "A ladder is steel. A ladder is red. A ladder is long."),
+    )
+    shown = [
+        ("written", "A ladder is red."),
+        ("document", "A ladder is steel."),
+        ("document", "A ladder is long."),
     ]
-    assert (answer.state, answer.removed) == ("answered in part", {"number not in the quote": 1})
+    assert said(ask("ladder", model)) == shown
 
 
 @pytest.mark.parametrize(
@@ -473,9 +537,11 @@ def test_the_result_is_shown_also_when_the_model_wrote_it_itself_and_lost_its_se
 def test_a_sum_that_cannot_be_checked_is_not_shown_and_the_answer_says_so(ask, sheds, first, second):
     rules, _ = places(ask, "shed 4 or 5")
     figures = [(f, rules if p is None else p, w) for f, p, w in (first, second)]
-    model = with_sum(Model(("Sheds hold 12 bikes.", rules, "Sheds hold 12 bikes")), "minus", *figures)
+    text = ("Sheds hold 12 bikes and 3 trailers.", rules, "Sheds hold 12 bikes and 3 trailers")
+    model = with_sum(Model(text), "minus", *figures)
+    del model.reply.draft.statements[0].quotes[1:]
     answer = ask("shed 4 or 5", model)
-    assert said(answer) == [("written", "Sheds hold 12 bikes.")]
+    assert said(answer) == [("written", text[0])]
     assert (answer.state, answer.removed) == ("answered in part", {SUM_REFUSED: 1})
 
 

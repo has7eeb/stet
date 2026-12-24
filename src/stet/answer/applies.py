@@ -39,7 +39,7 @@ WHERE v.id <> here.version
 ORDER BY f.id <> here.document, near.distance, near.id
 """
 FINDINGS_SQL = """
-SELECT label, kind, reason, decided_by, from_day, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
+SELECT label, reason, decided_by, from_day, one_passage, one_starts, one_ends, other_passage, other_starts, other_ends
 FROM stet.findings WHERE one_passage = ANY(%(ids)s) AND other_passage = ANY(%(ids)s)
 ORDER BY id
 """
@@ -239,16 +239,7 @@ def _followed(hit: Hit, on: date) -> bool:
     return hit.replaced_already or bool(hit.replaced_from and hit.replaced_from <= on)
 
 
-def _own_time(kind: str, texts: tuple[str, str], on: date) -> bool:
-    """The sentences only differ in days that have come: "for bids from 1 October 2025", "for bids from 1 April
-    2024". A day that is still to come is a promise or a last day, and a change of that has to be known."""
-    one, other = (set(dates(text)) for text in texts)
-    return kind == "date" and bool(one and other) and one != other and max(one | other) <= on.isoformat()
-
-
-def needed(
-    label: str, kind: str, one: Hit, other: Hit, texts: tuple[str, str], on: date, today: date
-) -> bool:
+def needed(label: str, one: Hit, other: Hit, on: date, today: date) -> bool:
     """Whether a reader has to know about this difference on that day. The rest stays in the database, because another
     day can need it. Two sentences that both apply and contradict each other are always shown."""
     if label in NO_WARNING:
@@ -261,9 +252,8 @@ def needed(
         # another collection than the general rule.
         # shortcut: a collection that holds rules and their exceptions hides them, tell papers apart by subject then
         return one.source != other.source and not {*states} & {*DOES_NOT_APPLY}
-    if label == "replaced" and one.document != other.document and _own_time(kind, texts, on):
-        return False
-    # An ended version against a draft, or against another old one, leaves out the rule that applies
+    # An ended version against a draft, or against another old one, leaves out the rule that applies. That one is brought
+    # to the reader by `bring_applicable`, and its own differences are shown.
     ended = [h for h, state in zip((one, other), states, strict=True) if state == "replaced"]
     neither = all(state in DOES_NOT_APPLY for state in states)
     return not (neither and ended and all(_followed(h, on) for h in ended))
@@ -286,13 +276,8 @@ def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> l
             one_line=editions(one.title, other.title),
             started=not since or since <= on,
         )
-    shown = []
-    for row in rows:
-        pair, kind = Pair(**row), row["kind"]
-        one, other = by_id[pair.one_passage], by_id[pair.other_passage]
-        texts = one.body[pair.one_starts : pair.one_ends], other.body[pair.other_starts : pair.other_ends]
-        if needed(pair.label, kind, one, other, texts, on, today):
-            shown.append(pair)
+    pairs = [Pair(**row) for row in rows]
+    shown = [p for p in pairs if needed(p.label, by_id[p.one_passage], by_id[p.other_passage], on, today)]
     # Two sentences can differ in two kinds of amount, and that is one warning
     once = {
         (p.one_passage, p.one_starts, p.other_passage, p.other_starts): p

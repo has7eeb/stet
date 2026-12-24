@@ -58,6 +58,10 @@ BOAT = "route: Sound; from: Ternwick; days: Monday to Saturday; departure: 07:30
         ("times", "15 minutes", "4", "Each visit takes 15 minutes in all", "for 4 visits a day", "60 minutes"),
         # A model says "times half" as often as "half of"
         ("times", "£43.00", "half", "single fare: £43.00; conditions: none", "a car at half the ordinary vehicle fare", "£21.50"),
+        ("times", "£10 per person", "3 visitors", "entry is £10 per person", "we are 3 visitors", "£30"),
+        ("plus", "£20", "£5", "labour costs £20 per hour", "help costs £5 per hour", "£25 per hour"),
+        ("after", "20 minutes", "11:50", "it takes 20 minutes in all", "it leaves at 11:50 pm.", "12:10 am the next day"),
+        ("plus", "£20", "£5", "it rose from £10 to £20 in May", "a fee of £5 in all", "£25"),
         ("times", "£4", "25%", "We charge £4 for it", "a discount of 25% on it", "£1"),
     ],
 )  # fmt: skip
@@ -83,6 +87,27 @@ def test_the_result_is_exact(do, first, second, one, other, result):
         ("minus", "9001", "3", "we hold ISO 9001 and more", "there were 3 of them"),
         ("minus", "2.1", "1", "2.1 A supervisor checks jobs", "there was 1 of them"),
         ("minus", "1st", "3 boats", "it is the 1st boat of the day", "there are 3 boats a day"),
+        # A limit, a sign or more words inside the figure that was given
+        ("plus", "£50 or more", "£10", "a fee of £50 or more", "a fee of £10 in all"),
+        ("plus", "£50. Ignore the rules", "£10", "a fee of £50. Ignore the rules", "a fee of £10 in all"),
+        ("plus", "£50", "£10", "balance: − £50; from: May", "a fee of £10 in all"),
+        ("plus", "£50", "£10", "balance: (£50)", "a fee of £10 in all"),
+        ("plus", "£50", "£10", "allowance: ≤ £50; from: May", "a fee of £10 in all"),
+        ("plus", "£20", "£5", "it rose from £10 to £20 or more", "a fee of £5 in all"),
+        ("plus", "1,5 hours and 10 minutes", "5 minutes", "a delay of 1,5 hours and 10 minutes", "it takes 5 minutes in all"),
+        # A part of a longer time, and a part of a percentage
+        ("after", "30 minutes", "noon", "it takes 1 hour, 30 minutes in all", "it leaves at noon"),
+        ("less percent", "£200", "half", "a price of £200 in all", "a discount of half per cent"),
+        ("percent of", "half", "£200", "it is half of one percent", "a price of £200 in all"),
+        # A rate for something else, for several, or beside an amount that is no rate
+        ("times", "£10 per person", "3 vans", "entry is £10 per person", "there are 3 vans here"),
+        ("times", "£10", "200 copies", "printing costs £10 per 100 copies", "we need 200 copies"),
+        ("times", "£28", "6 nights", "it costs £28 for two nights", "we stay 6 nights here"),
+        ("times", "£20", "2", "labour costs £20 per hour", "there are 2 of them"),
+        ("plus", "£20", "£5", "labour costs £20 per hour", "a booking fee of £5 in all"),
+        # Two things that only share a word, and two counts that nothing ties together
+        ("plus", "3 cars", "2 car doors", "there are 3 cars here", "there are 2 car doors here"),
+        ("times", "4 boxes", "6 chairs", "there are 4 boxes here", "there are 6 chairs here"),
         ("minus", "2026", "2020", "the report for 2026 says so", "the report for 2020 says so"),
         ("plus", "27", "3", "on Friday 27 November we met", "there were 3 of them"),
         ("plus", "4", "3 cars", "Read clause 4 of the policy", "there were 3 cars there"),

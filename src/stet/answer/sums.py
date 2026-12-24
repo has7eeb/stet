@@ -7,7 +7,7 @@ the right two figures for the question, so the page always shows the working.
 """
 
 import re
-from decimal import Context, Decimal, Inexact
+from decimal import Context, Decimal, Inexact, localcontext
 from typing import Literal, NamedTuple, get_args
 
 from stet.answer.claims import (
@@ -65,7 +65,8 @@ CLOCK = re.compile(
 SHARE = re.compile(r"(?:a |one )?(half)|(?:a|one) quarter", re.I)
 # "Half an hour" and "a quarter past" are no shares
 NO_SHARE = re.compile(
-    r"[\s-]*(?:(?:of )?an?\b|hour|day|week|month|year|term|time|way|past|to\b|dozen|million|\d)", re.I
+    r"[\s-]*(?:(?:of )?(?:an?\b|(?:one |1 ?)?(?:per ?cent|%))|hour|day|week|month|year|term|time|way|past|to\b|dozen|million|\d)",
+    re.I,
 )
 PART_OF_TIME = re.compile(r"\b(?:first|second|last|next|other|each|every|per|this|and a) $", re.I)
 HOUR = re.compile(r"(?:an?|one) ((?:minute|hour|day|week|month|year)s?)", re.I)
@@ -78,15 +79,23 @@ RATE = re.compile(
 RATES = {"hourly": "hour", "daily": "day", "weekly": "week", "monthly": "month", "yearly": "year", "annual": "year"}  # fmt: skip
 # "£12.50", and not "£3.2 million"
 PENCE = re.compile(rf"\.\d\d(?!\d| ?(?:{'|'.join(SIZES)})\b)", re.I)
-PEOPLE = {"person", "people", "head"}
+MANY = re.compile(
+    rf"\s*(?:/|(?:per|every|for(?: every| each)?)\b)\s*(?:\d|(?:{'|'.join(w for w in WORD_VALUES if w != 'one')}|hundred|thousand|dozen|couple)\b)",
+    re.I,
+)
 LENGTHS = {"minute", "hour", "day", "working day", "week", "month", "year"}
 # The words behind a number that name what it counts end here
 ENDS = re.compile(
     r"\b(?:in|on|at|to|of|for|from|with|by|per|an?|the|and|or|but|than|that|which|who|is|are|was|were|be|can|could|may|might"
     r"|must|will|would|should|have|has|had|left|during|each|every|aboard|only|more|less|fewer|not|no|if|when|as|so|there|here"
-    r"|before|after|until|over|under|out|up|then|now|(?<=\w )\w+ing)\b",
+    r"|before|after|until|over|under|out|up|then|now|longer|shorter|higher|lower|wider|heavier|lighter|(?<=\w )\w+ing)\b",
     re.I,
 )  # fmt: skip
+
+
+# "Balance: − £50" and "≤ £50"
+SIGNED = re.compile(r"(?:[<>≤≥~±−]|(?:^|[:;(,|]) ?[-–])\s*$")
+BESIDE = "a word or a sign beside a figure makes it a limit, a guess or a part of another one"
 
 
 class Refused(Exception):
@@ -102,6 +111,8 @@ class Amount(NamedTuple):
     unit: str = ""
     # What a rate is for, such as "hour" in "£12 per hour"
     per: str = ""
+    # "£10 per 100 copies" and "£28 for two nights"
+    many: bool = False
 
 
 class Result(NamedTuple):
@@ -117,24 +128,29 @@ def work_out(do: str, first: str, second: str, first_words: str, second_words: s
     try:
         if do not in get_args(Do):
             raise Refused("no such operation")
-        one, other = _read(first, first_words, do), _read(second, second_words, do)
-        text, line = _SUMS.get(do, _count)(do, one, other)
-        return Result(text, f"{line} = {text}")
+        with localcontext(EXACT):
+            one, other = _read(first, first_words, do), _read(second, second_words, do)
+            text, line = _SUMS.get(do, _count)(do, one, other)
+            return Result(text, f"{line} = {text}")
     except Refused as why:
         return Result(refused=str(why))
     except Inexact:
         return Result(refused="the number is too long")
 
 
-def _read(figure: str, words: str, do: str) -> Amount:
-    figure, words = " ".join(figure.split()), re.sub(r"[^\S\n]+", " ", words)
+def places(figure: str, words: str) -> list[tuple[int, int]]:
+    """Where a figure stands as a whole, so "50" is not in "£150"."""
     if not re.search(r"\w", figure):
-        raise Refused("there is no figure")
+        return []
     lines = r"\s+".join(map(re.escape, figure.split()))
-    places = [m.span() for m in re.finditer(rf"{WHOLE_BEFORE}(?:[£$€]\s?)?{lines}{WHOLE_AFTER}", words, re.I)]
-    if not places:
+    return [m.span() for m in re.finditer(rf"{WHOLE_BEFORE}(?:[£$€]\s?)?{lines}{WHOLE_AFTER}", words, re.I)]
+
+
+def _read(figure: str, words: str, do: str) -> Amount:
+    words = re.sub(r"[^\S\n]+", " ", words)
+    if not (found := places(figure, words)):
         raise Refused("a figure does not stand in its words as a whole")
-    read = [_amount(words, a, b, do) for a, b in places]
+    read = [_amount(words, a, b, do) for a, b in found]
     if any(amount != read[0] for amount in read):
         raise Refused("the figure stands there more than once with another meaning")
     return read[0]
@@ -144,9 +160,16 @@ def _amount(words: str, start: int, end: int, do: str) -> Amount:
     # A line can break anywhere in a sentence. Only a rule number and the name of a column need the start of a line.
     flat = words.replace("\n", " ")
     before, piece, behind = flat[:start], flat[start:end], flat[end:]
+    if re.search(r"\d$", piece) and (half := re.match(r"\s?[ap](?:m\b|\.m\.)", behind, re.I)):
+        # "11:50" was given and "11:50 pm" stands there
+        end += half.end()
+        piece, behind = flat[start:end], flat[end:]
     lowest = piece[0] in "£$€" and re.search(r"\bfrom $", before, re.I)
-    if not MOVED.search(before) and (lowest or CHANGED.search(before) or CHANGED_BEHIND.match(behind)):
-        raise Refused("a word beside a figure makes it a limit, a guess or a part of another one")
+    moved = MOVED.search(before)
+    changed = CHANGED_BEHIND.match(behind) and not (moved and re.match(r"(?: \w+)? to ", behind))
+    signed = SIGNED.search(before) or (re.search(r": ?\($", before) and behind.startswith(")"))
+    if changed or signed or (not moved and (lowest or CHANGED.search(before))):
+        raise Refused(BESIDE)
     if any(m.start() < end and start < m.end() for m in WHOLE_DATE.finditer(flat)):
         raise Refused("a figure is a part of a date")
     if (clock := CLOCK.fullmatch(piece)) and not re.match(r"\s*(?:hours|minutes|metres|%|per ?cent)", behind):
@@ -166,9 +189,11 @@ def _amount(words: str, start: int, end: int, do: str) -> Amount:
         return Amount("length", hours * 60 + minutes, piece, "minute")
     told = HOUR.sub(r"1 \1", HALVES.sub(lambda m: f"{WORD_VALUES.get(m[1].lower(), m[1])}.5 {m[2]}", piece))
     found = QUANTITY.match(told)
-    # What is left is a second number, or the end of "1st"
-    if not found or re.search(r"^\w|\d", told[found.end() :]):
+    # Only the words for what is counted may follow in the figure, not a second number and not the end of "1st"
+    if not found or not re.fullmatch(r"(?:(?: ?/ ?|[ -])[^\W\d_][^\W\d_'’]*){0,4}", told[found.end() :]):
         raise Refused("a figure is not one number")
+    if CHANGED_BEHIND.match(told[found.end() :]):
+        raise Refused(BESIDE)
     # The unit can stand just behind the figure that was given. A size, such as "million", would change it.
     rest = QUANTITY.match(flat, start) if told == piece else None
     if rest and (rest["size"] or "") != (found["size"] or ""):
@@ -176,8 +201,9 @@ def _amount(words: str, start: int, end: int, do: str) -> Amount:
     if rest and rest["unit"] and rest.end() > end:
         end, found = rest.end(), rest
         told = piece = flat[start:end]
-    if re.match(r",? (?:and )?\S+ minutes?\b", flat[end:]) and re.fullmatch(
-        "hours?", found["unit"] or "", re.I
+    unit = (found["unit"] or "").lower().removesuffix("s")
+    if (unit == "hour" and re.match(r",? (?:and )?\S+ minutes?\b", flat[end:], re.I)) or (
+        unit == "minute" and re.search(r"\bhours?,?(?: and)? $", before, re.I)
     ):
         raise Refused("a figure is a part of a longer time")
     return _with_unit(found, told[found.end() :] + words[end:], piece, words[:start])
@@ -186,33 +212,35 @@ def _amount(words: str, start: int, end: int, do: str) -> Amount:
 def _with_unit(found: re.Match[str], behind: str, shown: str, before: str) -> Amount:
     value = _number(found["digits"] or found["word"] or f"{found['tens']} {found['rest'] or ''}")
     size = (found["size"] or "").lower()
-    value = EXACT.multiply(value, SIZES.get(SAME_UNIT.get(size, size), 1))
+    value *= SIZES.get(SAME_UNIT.get(size, size), 1)
     unit = " ".join((found["unit"] or "").lower().split()).removeprefix("calendar ").removesuffix("s")
     unit = SAME_UNIT.get(unit, unit)
     money = (found["money"] or "").strip()
-    rate = RATE.match(behind)
+    rate, many = RATE.match(behind), bool(MANY.match(behind))
     per = _phrase(rate[1]) if rate else ""
     if unit in LENGTHS:
-        return Amount("length", value, shown, unit, per)
+        return Amount("length", value, shown, unit, per, many)
     if unit == "%":
         return Amount("share", value, shown, "%")
     if money or unit in ("£", "$", "€", "pence"):
-        value = EXACT.divide(value, 100) if unit == "pence" else value
+        value = value / 100 if unit == "pence" else value
         per = per or next((RATES[w] for w in re.findall(r"\w+", before.lower()) if w in RATES), "")
-        return Amount("money", value, shown, money or ("£" if unit == "pence" else unit), per)
+        return Amount("money", value, shown, money or ("£" if unit == "pence" else unit), per, many)
     digits = found["digits"] or ""
     numbered = NUMBERED.search(before) and re.match(r"[.)]? [A-Z]", behind)
     if size in ("m", "k") or A_NAME.search(before) or numbered:
         raise Refused("a figure is the name or the number of something")
     if re.fullmatch(r"(?:19|20)\d\d", digits):
         raise Refused("a figure looks like a year")
-    return Amount("count", value, shown, unit or _noun(behind) or _label(before), per)
+    return Amount("count", value, shown, unit or _noun(behind) or _label(before), per, many)
 
 
 def _number(text: str) -> Decimal:
-    text = text.lower().replace(",", "").strip()
+    text = text.lower().strip()
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", text):
+        text = text.replace(",", "")
     if re.fullmatch(r"\d+(?:\.\d+)?", text):
-        return EXACT.plus(Decimal(text))
+        return +Decimal(text)
     parts = re.split(r"[\s-]+", text)
     if not all(p in WORD_VALUES for p in parts):
         raise Refused("a figure is not one number")
@@ -231,6 +259,14 @@ def _phrase(words: str) -> str:
 
 def _key(word: str) -> str:
     return root(word.removesuffix("s"))
+
+
+PEOPLE = {
+    _key(word)
+    for word in ("person", "people", "head", "adult", "child", "children", "visitor", "passenger", "guest", "employee", "member", "pupil", "student",
+                 "customer", "worker", "colleague", "delegate", "attendee", "traveller", "staff", "user", "participant", "volunteer", "driver",
+                 "resident", "player", "parent")
+}  # fmt: skip
 
 
 def _label(before: str) -> str:
@@ -254,7 +290,8 @@ def _same(one: Amount, other: Amount) -> tuple[Decimal, Decimal, str]:
     """Both values in one unit, or a refusal."""
     if one.kind != other.kind:
         raise Refused("the two figures are not of the same kind")
-    if one.per and other.per and not _fits(one.per, other.per):
+    different = one.per and other.per and not _fits(one.per, other.per)
+    if different or (one.per != other.per and {one.per, other.per} & LENGTHS):
         raise Refused("the two figures are for different things")
     if one.kind == "count":
         return one.value, other.value, _shared(one, other)
@@ -269,7 +306,7 @@ def _same(one: Amount, other: Amount) -> tuple[Decimal, Decimal, str]:
 
 def _smaller(amount: Amount) -> tuple[Decimal, str]:
     many, unit = LONGER.get(amount.unit, (1, amount.unit))
-    return EXACT.multiply(amount.value, many), unit
+    return amount.value * many, unit
 
 
 def _shared(one: Amount, other: Amount) -> str:
@@ -277,17 +314,15 @@ def _shared(one: Amount, other: Amount) -> str:
     a, b = one.unit.split(), other.unit.split()
     if not a or not b:
         return ""
-    for word in reversed(a):
-        same = next((w for w in b if _key(w) == _key(word)), None)
-        if same and (word == a[-1] or same == b[-1]):
-            # The word as it stands beside a number that is not one
-            return next((w for w, x in ((word, one), (same, other)) if x.value != 1), "")
-    raise Refused("the units do not fit")
+    if _key(a[-1]) != _key(b[-1]):
+        raise Refused("the units do not fit")
+    # The word as it stands beside a number that is not one
+    return next((word for word, x in ((a[-1], one), (b[-1], other)) if x.value != 1), "")
 
 
 def _fits(per: str, counted: str) -> bool:
     each, things = {_key(w) for w in per.split()}, {_key(w) for w in counted.split()}
-    return bool(each & things or (each & {_key(p) for p in PEOPLE} and not things & LENGTHS))
+    return bool(each & things or (each & PEOPLE and things & PEOPLE))
 
 
 def _count(do: str, one: Amount, other: Amount) -> tuple[str, str]:
@@ -295,15 +330,19 @@ def _count(do: str, one: Amount, other: Amount) -> tuple[str, str]:
     if one.kind == other.kind == "clock" and do == "minus":
         if one.value <= other.value:
             raise Refused("the first time is not after the second one")
-        return _told(EXACT.subtract(one.value, other.value), "length", "minute"), line
+        return _told(one.value - other.value, "length", "minute"), line
     if "clock" in (one.kind, other.kind):
         raise Refused("a time of day does not fit this operation")
     a, b, unit = _same(one, other)
-    result = EXACT.add(a, b) if do == "plus" else EXACT.subtract(a, b)
+    result = a + b if do == "plus" else a - b
     pence = one.kind == "money" and any(PENCE.search(x.shown) for x in (one, other))
     if one.kind == "share" and do == "minus":
         return f"{_plain(result)} percentage points", line
-    return _told(result, one.kind, unit, pence), line
+    return _told(result, one.kind, unit, pence) + _each(one), line
+
+
+def _each(amount: Amount) -> str:
+    return f" per {amount.per}" if amount.per in LENGTHS else ""
 
 
 def _times(do: str, one: Amount, other: Amount) -> tuple[str, str]:
@@ -315,17 +354,21 @@ def _times(do: str, one: Amount, other: Amount) -> tuple[str, str]:
         one.kind == "count" and (other.kind == "length" or (other.per and not one.per))
     ):
         one, other = other, one
+    if one.many or other.many:
+        raise Refused("the rate is for several of them")
     if one.kind == "money" and other.kind == "length":
         if one.per != other.unit:
             raise Refused("the rate is not for this unit of time")
     elif one.kind not in ("money", "length", "count") or other.kind != "count":
         raise Refused("these two cannot be multiplied")
-    elif one.per and other.unit and not _fits(one.per, other.unit):
+    elif one.per and (other.unit or one.per in LENGTHS) and not _fits(one.per, other.unit):
         raise Refused("the rate is for something else")
+    elif one.kind == "count" and one.unit and other.unit and not one.per:
+        raise Refused("nothing says that each of one has as many of the other")
     unit = one.unit if one.kind != "count" or one.per or not other.unit else "" if one.unit else other.unit
     if one.kind == "count":
         unit = unit.split()[-1] if unit and other.value != 1 != one.value else ""
-    return _told(EXACT.multiply(one.value, other.value), one.kind, unit, bool(PENCE.search(one.shown))), line
+    return _told(one.value * other.value, one.kind, unit, bool(PENCE.search(one.shown))), line
 
 
 def _part(do: str, one: Amount, other: Amount) -> tuple[str, str]:
@@ -335,10 +378,10 @@ def _part(do: str, one: Amount, other: Amount) -> tuple[str, str]:
     if do == "less percent" and share.value > 100:
         raise Refused("nothing can be more than 100% less")
     percent = share.value if do == "percent of" else 100 - share.value
-    result = EXACT.divide(EXACT.multiply(whole.value, percent), 100)
+    result = whole.value * percent / 100
     line = f"{share.shown} of {whole.shown}" if do == "percent of" else f"{whole.shown} less {share.shown}"
     unit = whole.unit.split()[-1] if whole.kind == "count" and whole.unit and whole.value != 1 else whole.unit
-    return _told(result, whole.kind, unit, bool(PENCE.search(whole.shown))), line
+    return _told(result, whole.kind, unit, bool(PENCE.search(whole.shown))) + _each(whole), line
 
 
 def _moved(do: str, one: Amount, other: Amount) -> tuple[str, str]:
@@ -371,7 +414,7 @@ def _moved(do: str, one: Amount, other: Amount) -> tuple[str, str]:
 
 
 def _plain(value: Decimal, places: int = 0) -> str:
-    places = max(places, -int(EXACT.normalize(value).as_tuple().exponent))
+    places = max(places, -int(value.normalize().as_tuple().exponent))
     return f"{value:,.{places}f}"
 
 
@@ -384,7 +427,7 @@ def _told(value: Decimal, kind: str, unit: str, pence: bool = False) -> str:
     if kind == "length":
         return f"{_plain(value)} {unit}{'' if abs(value) == 1 else 's'}"
     # The name of a column, such as "limit", does not fit behind a number
-    many = unit if re.search(r"[^s]s$", unit) else ""
+    many = unit if re.search(r"[^s]s$|^k[gm]$", unit) else ""
     return f"{_plain(value)} {many.removesuffix('s') if abs(value) == 1 else many}".strip()
 
 

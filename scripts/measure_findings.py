@@ -96,8 +96,7 @@ def reported(owner: Connection, on: date, today: date) -> list[Reported]:
             one_line=editions(a.title, b.title),
             started=not since or since <= on,
         )
-        texts = a.body[places[1] : places[2]], b.body[places[4] : places[5]]
-        warned = needed(shown, kind, a, b, texts, on, today)
+        warned = needed(shown, a, b, on, today)
         out.append(Reported(shown, because, kind, tuple(places[:3]), tuple(places[3:]), workspace, warned))
     return out
 
