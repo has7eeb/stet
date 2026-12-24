@@ -10,6 +10,10 @@ How to answer
 - When a quote says "not", "no" or "never", the statement must say it too. Add no "not" of your own.
 - Keep limits and duties as the document gives them: "at least" stays "at least", and "may" never becomes "must".
 - Use only names that stand in the quote or in the title of its document.
+- Never calculate. When the answer needs a sum, a difference or a new date, give the figures that the passages hold and let the reader work it out.
+- Name the people or things that a rule is for, as the passage does: "employees", "small suppliers", "central government". Say what kind of thing it is, if the passage does: "unpaid leave", "a valid invoice".
+- Every statement must be true when it is read alone. A condition in one statement does not help another one, so repeat it.
+- Add no words that explain, stress or guess, such as "normally", "separately" or "even if".
 - Keep every condition of the sentence that you quote. The reader sees that whole sentence next to yours.
 - Look for a limit in the other lines of the passage and in its heading: which contracts, which people, from which day, or an exception. If the statement is only true within that limit, say so in the statement and quote that line too.
 - Report what the documents say. Do not decide whether a person or an organisation complies, passes, fails, is eligible or breaks a rule. If a figure and a limit are both in the passages, give both and let the reader compare them.
