@@ -142,12 +142,10 @@ export interface Proof {
 /** Every source that is quoted, numbered in the order in which the reader meets it. */
 export function proofs(answer: Answer): Proof[] {
   const order = new Map<number, Quote[]>();
-  for (const quote of [...answer.lines.flatMap((l) => l.quotes), ...answer.closest]) {
-    order.set(quote.source, [...(order.get(quote.source) ?? []), quote]);
-  }
-  for (const quote of answer.disagreements.flatMap((d) => [d.one, d.other])) {
+  const disputed = answer.disagreements.flatMap((d) => [d.one, d.other]);
+  for (const quote of [...answer.lines.flatMap((l) => l.quotes), ...answer.closest, ...disputed]) {
     const known = order.get(quote.source) ?? [];
-    // The answer often quotes one side of a disagreement already
+    // Two lines can rest on one sentence, and the answer often quotes one side of a disagreement already
     if (!known.some((k) => k.start === quote.start && k.end === quote.end)) order.set(quote.source, [...known, quote]);
   }
   return [...order].map(([index, quotes], i) => ({ number: i + 1, source: answer.sources[index]!, quotes }));

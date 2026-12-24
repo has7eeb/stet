@@ -94,13 +94,13 @@ describe("what the page says about a sentence whose source may not apply", () =>
 });
 
 describe("proofs", () => {
-  it("numbers the sources in reading order and lists each one once", () => {
+  it("numbers the sources in reading order and shows each sentence once", () => {
     const lines = [
       { kind: "written" as const, text: "1", quotes: [q(2), q(0)], standing: "current" as const, limits: [], asked: [] },
       { kind: "written" as const, text: "2", quotes: [q(2)], standing: "current" as const, limits: [], asked: [] },
     ];
     expect(proofs(answer({ lines })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
-      [1, "C", 2],
+      [1, "C", 1],
       [2, "A", 1],
     ]);
   });
