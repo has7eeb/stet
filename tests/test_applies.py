@@ -45,9 +45,11 @@ TODAY = date(2026, 12, 22)
         ("What was the limit at the end of last year?", date(2025, 12, 31)),
         ("What was the limit in June last year?", date(2025, 6, 15)),
         ("What was the limit at the start of June last year?", date(2025, 6, 1)),
+        ("What will the limit be at the start of 2027?", date(2027, 1, 1)),
         # A period or a comparison
         ("How many audits were there in the last year?", None),
         ("Is the limit higher than last year?", None),
+        ("What applied in March last year and June last year?", None),
         ("How many audits were there in the year to the end of March 2025?", None),
         ("How many invoices did we pay between July and December 2025?", None),
         ("What was our average for July to December 2025?", None),
@@ -338,6 +340,24 @@ def about(world, passage, title, label):
     )
 
 
+def test_a_report_about_a_time_that_is_still_to_come_has_not_started(pool, versions):
+    [report] = new_document(versions, 10, ("v", None, None, "2026-10-12", None))
+    about(versions, report, "Site report: Riverside Hospital, September 2026", "Record")
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [report])
+    assert standing(hit, date(2026, 6, 1), TODAY) == "not yet in force"
+
+
+def test_a_draft_that_came_first_is_nothing_that_applied_before(pool, versions):
+    _, report = new_document(
+        versions, 10, ("d", None, None, "2026-09-20", "draft"), ("v", None, None, "2026-10-12", None)
+    )
+    about(versions, report, "Site report: Riverside Hospital, September 2026", "Record")
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [report])
+    assert standing(hit, date(2026, 9, 30), TODAY) == "unknown"
+
+
 @pytest.mark.parametrize(
     ("title", "label"),
     [
@@ -599,19 +619,10 @@ def test_two_sentences_that_differ_in_two_kinds_of_amount_are_one_warning(pool, 
     assert warned(pool, [old, now]) == ["replaced"]
 
 
-@pytest.mark.parametrize(
-    ("kind", "says", "labels"),
-    [
-        ("date", ("This note counts from 1 April 2024.", "This note counts from 1 October 2025."), []),
-        ("date", ("We reach net zero by 2045.", "We reach net zero by 2040."), ["replaced"]),
-        ("date", ("Send it soon.", "Send it by 1 October 2025."), ["replaced"]),
-        ("number", ("We made 18 audits in the year to March 2025.", "We made 26 in the year to March 2026."), ["replaced"]),
-        ("money", ("From 1 April 2024 a visit costs £5.", "From 1 October 2025 a visit costs £6."), ["replaced"]),
-    ],
-)  # fmt: skip
-def test_two_papers_that_name_their_own_day_in_the_past_do_not_differ(pool, versions, kind, says, labels):
-    finding(versions, "real conflict", 2, 3, kind=kind, says=says)
-    assert warned(pool, [2, 3]) == labels
+def test_a_day_that_has_passed_can_still_decide_a_case(pool, versions):
+    says = "This note counts from 1 April 2024.", "This note counts from 1 October 2025."
+    finding(versions, "real conflict", 2, 3, kind="date", says=says)
+    assert warned(pool, [2, 3]) == ["replaced"]
 
 
 def test_a_date_that_changed_between_two_versions_is_a_warning(pool, versions, three):

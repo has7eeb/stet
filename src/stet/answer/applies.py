@@ -65,7 +65,7 @@ PERIOD = re.compile(
 )
 # "In June last year". "The last year" is a period, and "higher than last year" compares.
 LAST = re.compile(
-    rf"\b(?:(the|this time|than|since|from|to|with|and|or|as|until) )?(?:({MONTH}) )?last (month|year)\b",
+    rf"\b(?:(the|this time|than|since|from|to|with|as|until) )?(?:({MONTH}) )?last (month|year)\b",
     re.I,
 )
 # "At the end of March 2025" is one day. The first months of a year are not.
@@ -103,11 +103,8 @@ def question_date(question: str, today: date) -> date | None:
         last, year = m[1].lower().startswith(("end", "late")), int(m[3])
         if not m[2]:
             # Nobody can say which day is "early in 2025", and the end of a later year is often a goal
-            return (
-                f"{year}-{'12-31' if last else '01-01'}"
-                if m[1].lower().endswith("of") and year <= today.year
-                else " "
-            )
+            one_day = m[1].lower().endswith("of") and not (last and year > today.year)
+            return f"{year}-{'12-31' if last else '01-01'}" if one_day else " "
         month = MONTHS[m[2].lower()]
         return f"{year}-{month:02}-{monthrange(year, month)[1] if last else 1:02}"
 
@@ -129,9 +126,9 @@ def _start(hit: Hit) -> date | None:
 
 
 def _looks_back(hit: Hit, on: date) -> bool:
-    """A record that was published after this day and is about a time that was over by then, such as "Site report,
-    October 2026". It is no rule, so it does not start on the day of its publication. When something else came before
-    it, that applied instead."""
+    """A record that was published after this day and is about a time that had begun by this day and was over when it
+    was published, such as "Site report, October 2026". It is no rule, so it does not start on the day of its
+    publication. When something else came before it, that applied instead."""
     published = hit.published_on
     if not published or published <= on or _start(hit) or hit.follows:
         return False
@@ -139,7 +136,8 @@ def _looks_back(hit: Hit, on: date) -> bool:
     named = [d.split("-") for d in dates(YEAR_TO.sub(" ", f"{hit.title}, {hit.version}")) if len(d) > 4]
     # The day itself can be the one on which it was published: "Reported 14 July 2026"
     return any(
-        date(y, m, *day) < published if day else date(y, m, monthrange(y, m)[1]) <= published
+        date(y, m, *(day or [1])) <= on
+        and (date(y, m, *day) < published if day else date(y, m, monthrange(y, m)[1]) <= published)
         for y, m, *day in ([int(part) for part in d] for d in named)
     )
 

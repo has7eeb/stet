@@ -169,7 +169,7 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
         labels = {f.label for f in same}
         hit[p.label] += bool(labels)
         # Only a warning reaches the reader, so a pair that says the same is not in this figure
-        seen = {label for pair, _ in both for label in total if (pair, label) in warned}
+        seen = {label for pair, label in warned if any(pair == place for place, _ in both)}
         shown += p.label not in NO_WARNING and bool(labels and seen)
         labelled[p.label] += p.label in labels
         told[p.label] += p.label in labels and p.label in seen

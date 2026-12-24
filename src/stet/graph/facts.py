@@ -56,9 +56,10 @@ COUNTED = re.compile(
     r"(?P<what>people|staff|children|[a-z]{3,}[^su\W\d_]s)\b(?!:)"
 )
 FREE = re.compile(
-    r"\bfree of charge\b|\b(?:no|without)(?: (?:extra|additional|further))? (?:charge|fare|fee|cost)\b", re.I
+    r"(?<!not )(?<!never )\bfree of charge\b|\b(?:no|without)(?: (?:extra|additional|further))? (?:charge|fare|fee|cost)\b",
+    re.I,
 )
-WEIGHT = re.compile(r"(?<![\w.,-])(\d+(?:\.\d+)?) ?(?:kg|kilos?|kilograms?)\b", re.I)
+WEIGHT = re.compile(r"(?<![\w.,-])(\d+(?:,\d{3})*(?:\.\d+)?) ?(?:kg|kilos?|kilograms?)\b ?", re.I)
 # The words in front of a number that is a name: "section 12 tells suppliers"
 NAMED = re.compile(
     r"\b(?:sections?|regulations?|articles?|annex(?:es)?|parts?|paragraphs?|schedules?|clauses?|pages?|notes?|versions?"
@@ -163,8 +164,8 @@ def _kind(units: frozenset[str]) -> Kind | None:
 
 
 def _counts(text: str) -> set[str]:
-    found = {f"{m[1]} kg" for m in WEIGHT.finditer(text)}
-    for m in COUNTED.finditer(text := WEIGHT.sub(" ", text)):
+    found = {f"{plain((m[1].replace(',', ''), '', frozenset()))[0]} kg" for m in WEIGHT.finditer(text)}
+    for m in COUNTED.finditer(text := WEIGHT.sub("", text)):
         what, value = m["what"], m["number"].replace(",", "")
         if what in VERB or NAMED.search(text[: m.start()]) or re.fullmatch(r"(?:19|20)\d\d", value):
             continue
