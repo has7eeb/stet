@@ -34,16 +34,16 @@ METHODS = (
     "hybrid",
     "BM25, reranked",
     "semantic, reranked",
-    "hybrid, reranked",
+    # The real search: by meaning, with BM25 only for a question that holds a code, then the reranker and the closeness
+    "Stet",
 )
 STET = METHODS[-1]
 # What each part adds, as a step from one method to the next
 STEPS = {
     "add BM25 to semantic": ("semantic", "hybrid"),
     "add semantic to BM25": ("BM25", "hybrid"),
-    "add the reranker to hybrid": ("hybrid", STET),
-    "add BM25 when the reranker is on": ("semantic, reranked", STET),
-    "add semantic when the reranker is on": ("BM25, reranked", STET),
+    "from semantic to Stet": ("semantic", STET),
+    "from hybrid to Stet": ("hybrid", STET),
 }
 
 

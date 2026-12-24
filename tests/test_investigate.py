@@ -423,7 +423,8 @@ def test_an_investigation_brings_new_evidence_to_the_answer(ask, far):
 
 
 def test_the_first_answer_stays_when_the_investigation_leads_to_less(ask, far):
-    first = Model(("A ladder ladder ladder rule 0.", 1, "ladder ladder ladder rule"), covers="part")
+    place = [s.text for s in ask("ladder", None).sources].index("ladder ladder ladder rule 0.") + 1
+    first = Model(("A ladder ladder ladder rule 0.", place, "ladder ladder ladder rule"), covers="part")
     first.reply.draft.statements[0].text = "A ladder ladder ladder rule."
     agent = Agent(
         drafts=[first], steps=[step("search", text="steel plan", keep=[]), step("finish", keep=[9, 10])]

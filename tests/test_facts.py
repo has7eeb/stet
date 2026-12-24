@@ -16,6 +16,11 @@ from stet.graph.facts import dates, facts
         ("Give three weeks of notice.", "duration", ("21 day",)),
         ("Bring it back within a fortnight.", "duration", ("14 day",)),
         ("Use at least 14 characters.", "number", ("14 characters",)),
+        ("A passenger may bring one bicycle free of charge.", "money", ("0 £",)),
+        ("There is no extra fare for a bicycle.", "money", ("0 £",)),
+        ("A bicycle costs £3 and there is no extra charge for a helmet.", "money", ("3 £",)),
+        ("A parcel may weigh 15kg at most.", "number", ("15 kg",)),
+        ("We take two bags of no more than 12.5 kilograms.", "number", ("12.5 kg",)),
         ("We would maintain 38 court buildings in the north.", "number", ("38 buildings",)),
         ("The bid covers fourteen rail depots and 1,200 staff.", "number", ("1200 staff", "14 depots")),
         # A number that starts a sentence is not the number of a paragraph

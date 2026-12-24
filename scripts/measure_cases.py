@@ -65,8 +65,8 @@ def told(labels: Sequence[str]) -> str:
     return min(labels, key=lambda x: (x in ("same meaning", "unclear"), x), default="nothing")
 
 
-def label(conn: Connection, case: dict, today: date) -> str:
-    """What a person would be told about the two statements, or "nothing" when they were not compared."""
+def label(conn: Connection, case: dict, today: date) -> tuple[str, bool]:
+    """How the two statements differ, or "nothing" when they were not compared, and whether a reader is shown it."""
     flat = lambda text: " ".join(text.split())  # noqa: E731
     words, found = [flat(case[side]["words"]) for side in ("a", "b")], []
     for f in reported(conn, today, today):
@@ -75,8 +75,8 @@ def label(conn: Connection, case: dict, today: date) -> str:
             row = conn.execute("SELECT body FROM stet.passages WHERE id = %s", (passage,)).fetchone()
             texts.append(flat(row[0][start:end]) if row else "")
         if same(words, texts):
-            found.append(f.label)
-    return told(found)
+            found.append(f)
+    return told([f.label for f in found]), any(f.shown for f in found)
 
 
 def main() -> None:
@@ -106,12 +106,14 @@ def main() -> None:
                     got[case["id"]] = label(conn, case, today)
         finally:
             admin.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
+    shown = {key: seen for key, (_, seen) in got.items()}
+    got = {key: found for key, (found, _) in got.items()}
+    warned = [c for c in cases if shown[c["id"]]]
     if args.show:
         for c in cases:
             print(
-                f"{c['id']}: {c['label']}, reported as {got[c['id']]}: {c['a']['words']} | {c['b']['words']}"
+                f"{c['id']}: {c['label']}, reported as {got[c['id']]}, {'' if shown[c['id']] else 'not '}shown: {c['a']['words']} | {c['b']['words']}"
             )
-    warned = [c for c in cases if got[c["id"]] not in (*NO_WARNING, "nothing")]
     differ = [c for c in cases if c["label"] not in NO_WARNING]
     right = lambda some: sum(c["label"] == got[c["id"]] for c in some)  # noqa: E731
     total, same = (

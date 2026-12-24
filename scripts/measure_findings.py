@@ -7,8 +7,9 @@ Without --pairs it uses the planted facts of the example company (data/halvensto
 in the database, so run `python -m stet.graph.build bids hr` first. It prints totals only. Only --show and --sample
 print a text or an id, and an error never does without them, so it can be used on a list that must stay sealed.
 
-A listed pair is found when the graph holds the same two sentences, whatever the label. Most found pairs are warnings.
-The rest are "same meaning" or "unclear", which nobody is shown. A reported pair is right when the list has the same two
+A listed pair is found when the graph holds the same two sentences, whatever the label. A reader is shown only the
+pairs that change what to do (`needed` in src/stet/answer/applies.py). The pairs that matter are the ones with the label
+"real conflict", "replaced" or "not in force yet". A reported pair is right when the list has the same two
 sentences with the same label. A list cannot hold every pair of the documents, so only
 reported pairs between two listed sentences are counted there.
 """
@@ -25,7 +26,7 @@ import psycopg
 import yaml
 from psycopg import Connection
 
-from stet.answer.applies import NO_WARNING, standing
+from stet.answer.applies import NO_WARNING, needed, standing
 from stet.answer.check import locate
 from stet.answer.sentences import whole_sentence
 from stet.evaluate.questions import Pair, QuestionError, Right, parse_right, read_pairs, resolve
@@ -37,6 +38,7 @@ from stet.settings import settings
 
 LABELS = {"conflict": "real conflict", "old copy": "replaced", "replaced": "replaced", "changed": "replaced", "scope": "different scope",
           "coming": "not in force yet", "agree": "same meaning", "not proof": "not in force yet"}  # fmt: skip
+MATTERS = ("real conflict", "replaced", "not in force yet")
 FINDINGS = """
 SELECT f.label, f.reason, f.kind, f.from_day, f.one_passage, f.one_starts, f.one_ends, f.other_passage, f.other_starts, f.other_ends,
        w.key
@@ -52,6 +54,8 @@ class Reported(NamedTuple):
     one: Place
     other: Place
     workspace: str
+    # Whether a reader gets it as a warning
+    shown: bool
 
 
 def planted() -> tuple[list[Pair], int]:
@@ -92,7 +96,9 @@ def reported(owner: Connection, on: date, today: date) -> list[Reported]:
             one_line=editions(a.title, b.title),
             started=not since or since <= on,
         )
-        out.append(Reported(shown, because, kind, tuple(places[:3]), tuple(places[3:]), workspace))
+        texts = a.body[places[1] : places[2]], b.body[places[4] : places[5]]
+        warned = needed(shown, kind, a, b, texts, on, today)
+        out.append(Reported(shown, because, kind, tuple(places[:3]), tuple(places[3:]), workspace, warned))
     return out
 
 
@@ -152,34 +158,51 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
     by_places: dict[tuple[frozenset[Place], str], list[Reported]] = defaultdict(list)
     for f in found:
         by_places[frozenset((f.one, f.other)), f.kind].append(f)
-    hit, shown, labelled, total = Counter(), 0, Counter(), Counter(p.label for p in amounts)
+    # A reader gets one warning about two sentences, whatever kind of amount it came from
+    warned = {(frozenset((f.one, f.other)), f.label) for f in found if f.shown}
+    hit, labelled, total = Counter(), Counter(), Counter(p.label for p in amounts)
+    shown, told = 0, Counter()
     expected: dict[tuple[frozenset[Place], str], str] = {}
     for p in amounts:
         both = [(frozenset((a, b)), p.measure) for a in places[p.id][0] for b in places[p.id][1]]
         expected |= dict.fromkeys(both, p.label)
-        labels = {f.label for pair in both for f in by_places.get(pair, [])}
+        same = [f for pair in both for f in by_places.get(pair, [])]
+        labels = {f.label for f in same}
         hit[p.label] += bool(labels)
         # Only a warning reaches the reader, so a pair that says the same is not in this figure
-        shown += p.label not in NO_WARNING and bool(labels.difference(NO_WARNING))
+        seen = {label for pair, _ in both for label in total if (pair, label) in warned}
+        shown += p.label not in NO_WARNING and bool(labels and seen)
         labelled[p.label] += p.label in labels
+        told[p.label] += p.label in labels and p.label in seen
         if show and p.label not in labels:
             print(f"{p.id}: {p.label}, reported as {sorted(labels) or 'nothing'}: {p.a.words} | {p.b.words}")
+        elif show and p.label in MATTERS and not seen:
+            print(f"{p.id}: {p.label}, found and not shown: {p.a.words} | {p.b.words}")
     known = {place for pair, _ in expected for place in pair}
     between = [f for f in found if f.one in known and f.other in known]
-    warnings = [f for f in between if f.label not in NO_WARNING]
+    warnings = [f for f in between if f.shown]
     right = lambda pairs: sum(expected.get((frozenset((f.one, f.other)), f.kind)) == f.label for f in pairs)  # noqa: E731
     return {
         "listed": len(amounts),
         "listed_about_words_only": len(listed) - len(amounts),
         "found": share(hit.total(), len(amounts)),
         "found_and_shown": share(shown, sum(p.label not in NO_WARNING for p in amounts)),
+        "pairs_that_matter_shown_with_the_right_label": share(
+            sum(told[k] for k in MATTERS), sum(total[k] for k in MATTERS)
+        ),
         "found_with_the_right_label": share(labelled.total(), len(amounts)),
         "found_by_label": {k: share(hit[k], n) for k, n in sorted(total.items())},
         "right_label_by_label": {k: share(labelled[k], n) for k, n in sorted(total.items())},
         "warnings_between_listed_sentences_and_right": share(right(warnings), len(warnings)),
-        "reported_in_all_documents": {
-            w: dict(Counter(f.label for f in found if f.workspace == w).most_common())
-            for w in sorted({f.workspace for f in found})
+        **{
+            name: {
+                w: dict(Counter(f.label for f in some if f.workspace == w).most_common())
+                for w in sorted({f.workspace for f in found})
+            }
+            for name, some in (
+                ("reported_in_all_documents", found),
+                ("shown_in_all_documents", [f for f in found if f.shown]),
+            )
         },
     }
 
@@ -188,7 +211,7 @@ def sample(owner: Connection, found: list[Reported], size: int, seed: int) -> No
     chosen = random.Random(seed)  # noqa: S311
     warnings = defaultdict(list)
     for f in found:
-        if f.label not in NO_WARNING:
+        if f.shown:
             warnings[f.label].append(f)
     for f in [
         f for _, group in sorted(warnings.items()) for f in chosen.sample(group, min(size, len(group)))

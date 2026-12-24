@@ -13,6 +13,7 @@ import numpy as np
 from psycopg import Connection
 from psycopg.rows import class_row
 
+from stet.graph.links import codes
 from stet.models.local import Floats
 from stet.search.merge import merge
 
@@ -58,6 +59,8 @@ class Hit:
     replaces_from: date | None = None
     # A document that says it replaces this one, when that is not confirmed. It changes no date.
     replaced_claim: str | None = None
+    # An earlier version, or a document with a confirmed link, applied before this one
+    follows: bool = False
 
 
 @dataclass
@@ -102,6 +105,8 @@ SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.hea
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
        v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,
        r.from_day AS replaced_from, r.title AS replaced_by, b.from_day AS replaces_from, c.title AS replaced_claim,
+       b.any OR EXISTS (SELECT 1 FROM stet.document_versions e WHERE e.document_id = d.id
+                        AND coalesce(e.valid_from, e.published_on) < coalesce(v.valid_from, v.published_on)) AS follows,
        -- The version that says it must be in use. When the old document says it, any version of the newer one will do.
        EXISTS (SELECT 1 FROM stet.replacements k JOIN stet.document_versions n ON n.document_id = k.from_document
                JOIN stet.document_versions said ON said.id = k.said_by AND said.document_id IN (d.id, n.document_id)
@@ -121,7 +126,7 @@ LEFT JOIN LATERAL (
   ORDER BY 1 NULLS LAST, 2 LIMIT 1
 ) r ON true
 LEFT JOIN LATERAL (
-  SELECT min(k.from_day) AS from_day FROM stet.replacements k
+  SELECT min(k.from_day) AS from_day, count(*) > 0 AS any FROM stet.replacements k
   WHERE k.from_document = d.id AND k.said_by = v.id AND k.confirmed
 ) b ON true
 LEFT JOIN LATERAL (
@@ -169,7 +174,8 @@ def check_model(conn: Connection, name: str) -> None:
 
 
 class Search:
-    """Two searches, one merged list, then a slower and more careful sort of the best ones."""
+    """The search by meaning, then a slower and more careful sort of the best ones. A code such as "ABC 05/11" says
+    little about a meaning, so a question that holds one is searched by its words as well."""
 
     def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 40) -> None:
         self._embedder, self._reranker, self._pool = embedder, reranker, pool
@@ -181,7 +187,7 @@ class Search:
         vector = self._embedder.question(question)
         embedding, start = clock() - start, clock()
         with session as conn:
-            words = by_words(conn, question, self._pool)
+            words = by_words(conn, question, self._pool) if codes(question) else []
             times["words"], start = round((clock() - start) * 1000), clock()
             meaning = by_meaning(conn, vector, self._pool)
             hits = details(conn, merge([words, meaning])[: self._pool])

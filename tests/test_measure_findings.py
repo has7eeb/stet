@@ -16,7 +16,7 @@ def test_a_disagreement_about_another_amount_is_not_the_planted_one(monkeypatch)
     pair = Pair(id="P", label="real conflict", measure="money", about="", a=Right("a", "", "£5"), b=Right("b", "", "£6"), why="")  # fmt: skip
 
     def found(kind):
-        told = script.Reported("real conflict", "", kind, ONE, OTHER, "bids")
+        told = script.Reported("real conflict", "", kind, ONE, OTHER, "bids", True)
         out = script.measure(None, [pair], [told], show=False)
         return [out[k] for k in ("found", "found_and_shown", "warnings_between_listed_sentences_and_right")]
 

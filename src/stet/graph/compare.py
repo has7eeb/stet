@@ -277,7 +277,7 @@ def label(
     if not one_publisher and _names(a, names) != _names(b, names):
         return "different scope", "They name different customers, places or people."
     if _periods(a) and _periods(b) and _periods(a) != _periods(b):
-        return "different scope", "They are about different periods."
+        return "different scope", PERIODS
     if one < other or other < one or _vat(a) != _vat(b) or _working_days(a) != _working_days(b):
         return "unclear", OPEN
     if least_and_most:
@@ -290,6 +290,7 @@ def label(
     return "real conflict", BOTH
 
 
+PERIODS = "They are about different periods."
 ENDS = "One of the two figures counts only until a day that it names."
 
 
@@ -299,7 +300,10 @@ def on_the_day(
     """The label on one day, from the standing of both on that day. `one_line`: they are editions of one paper.
     `started`: the day that the finding itself names had come."""
     states = {one, other}
-    if label in ("same meaning", "unclear") or (label == "different scope" and not one_line):
+    # Of two editions the later one counts, but an average and a limit in them are still two things
+    if label in ("same meaning", "unclear") or (
+        label == "different scope" and not (one_line and reason == PERIODS)
+    ):
         return label, reason
     if "draft" in states:
         return "not in force yet", "One of the two is a draft."
