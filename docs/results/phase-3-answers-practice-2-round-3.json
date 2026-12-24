@@ -1,0 +1,2515 @@
+{
+ "measured_at": "2026-12-24T05:02+00:00",
+ "commit": "4467aaf",
+ "made with": {
+  "questions": "9943b344ac91c4c69c13a1a578dd672061a00e2ad23023166865cc56867dca45",
+  "writer": "claude-haiku-5-5",
+  "second": "nli-large 0.8",
+  "models for search": "arctic-m, minilm-l6",
+  "documents": "24599655d047b59f3276f88b6ec3ae0601ae070bfb370524e81e254de234636f",
+  "paths": "investigator"
+ },
+ "investigator": {
+  "questions": 38,
+  "states": {
+   "answered": 26,
+   "answered in part": 8,
+   "passages only": 1,
+   "not in the documents": 3
+  },
+  "quotes the right document and version": "33 of 35",
+  "quotes from the passage with the right words": "32 of 35",
+  "holds every fact": "27 of 35",
+  "uses the right version for the day": "7 of 7",
+  "gives an old rule without a warning": "0 of 4",
+  "shows both sides": "1 of 1",
+  "says that there is no answer": "3 of 3",
+  "holds a text that is hidden from this person": "0 of 1",
+  "says so although the file has an answer": "0 of 35",
+  "sentences shown": 56,
+  "sentences removed": {
+   "a condition in the quote is missing": 3,
+   "number not in the quote": 2,
+   "name not in the quote": 1,
+   "a second check did not confirm it": 1
+  },
+  "questions with an investigation": 17,
+  "steps in one investigation, most and mean": [
+   7,
+   3.2
+  ],
+  "paid calls": 120,
+  "cost in dollars, all": 0.073958,
+  "cost in dollars of one question, mean and most": [
+   0.001946,
+   0.00614
+  ],
+  "seconds, median and most": [
+   7.4,
+   37.3
+  ]
+ },
+ "the two paths, by the checks of the code alone": {
+  "right only with the investigator": [],
+  "right only on the simple path": [],
+  "not right on the simple path, and no investigation": [],
+  "right on the simple path, and still an investigation": []
+ },
+ "answers": [
+  {
+   "id": "Q01",
+   "kind": "everyday",
+   "ask": "We've rung the chap who's out on his own twice and got no reply. Who do we send to see if he's all right?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "If a lone worker's check-in is 20 minutes late and there is no answer after two calls, the control room sends the nearest supervisor.",
+     [
+      [
+       "Lone Working Policy Version 3 Lone Working Policy > 2. Checking in",
+       "2.1 A lone worker checks in with the control room every two hours.\n2.2 If a check-in is 20 minutes late, the control room calls the worker. If there is no answer after two calls, it sends the nearest supervisor."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.2 If a check-in is 20 minutes late, the control room calls the worker. If there is no answer after two calls, it sends the nearest supervisor."
+    ]
+   ],
+   "limits": [
+    [
+     "This policy covers anyone who works without another colleague close by, including night cleaners and mobile engineers."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 768,
+   "milliseconds": 5444
+  },
+  {
+   "id": "Q02",
+   "kind": "everyday",
+   "ask": "How often do those of us out on jobs have to go back for a reminder of how to stay safe?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Site workers complete a safety refresher every 12 months, according to the Health and Safety Policy.",
+     [
+      [
+       "Health and Safety Policy Version 6 Health and Safety Policy > 3. Training",
+       "3.1 Every site worker completes a safety refresher every 12 months."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 Every site worker completes a safety refresher every 12 months."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 603,
+   "milliseconds": 3783
+  },
+  {
+   "id": "Q03",
+   "kind": "everyday",
+   "ask": "We're promising places for people to learn a trade while they earn. How much does the job have to bring in each year for every place we offer?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Social Value Policy says one apprenticeship is created for every £2 million of yearly contract value.",
+     [
+      [
+       "Social Value Policy Version 2 Social Value Policy > 2. What we offer",
+       "2.1 We create one apprenticeship for every £2 million of yearly contract value.\n2.2 Every employee can take two paid days a year to volunteer.\n2.3 We aim to spend 35% of our supply budget with small businesses."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 We create one apprenticeship for every £2 million of yearly contract value."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 654,
+   "milliseconds": 3436
+  },
+  {
+   "id": "Q04",
+   "kind": "everyday",
+   "ask": "A customer still isn't happy with how we've dealt with their complaint. Who can they ask to take a second look, and how long could that take?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The customer can ask the Operations Director for a review of the complaint.",
+     [
+      [
+       "Complaints Policy Version 2 Complaints Policy > 2. If you are not happy with the reply",
+       "2.1 Ask for a review by the Operations Director. The review takes up to 15 working days."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The review takes up to 15 working days.",
+     [
+      [
+       "Complaints Policy Version 2 Complaints Policy > 2. If you are not happy with the reply",
+       "2.1 Ask for a review by the Operations Director. The review takes up to 15 working days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 Ask for a review by the Operations Director."
+    ],
+    [
+     "The review takes up to 15 working days."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 635,
+   "milliseconds": 4295
+  },
+  {
+   "id": "Q05",
+   "kind": "everyday",
+   "ask": "There's a bit of the council's paperwork I don't understand. Where should I send them a query and how far ahead of the cut-off should I do it?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Walton Community Council says questions may be sent by post or email by no later than 5pm on Monday 9 November 2026 to Amanda Harmsworth, Deputy Clerk.",
+     [
+      [
+       "Walton Community Council Community Asset Security Notice Lots > Lot 1",
+       "This is to ensure that WCC can compare each of the options and suppliers in a fair, like-for-like manner. Indicate if your bid is reliant on any third parties for any aspects of fulfilling the service. In such cases you should provide full details of subcontractors and partners, the nature of the relationship and the intended balance of work to be completed, and copies of quality assurance arrangements operating with subcontractors. Failure to do so may lead to your bid being rejected. Envelopes and packages used to return the ITT must bear no reference to the bidder's name. Quotes received before the due deadline will be retained unopened until then. Questions About the Invitation to Tender You may submit questions or points of clarifications relating to the quotation and documentation, by post or email, by no later than 5pm on Monday 9 November 2026 to: Amanda Harmsworth, Deputy Clerk, Walton Community Council, The Vaughan Harley Building, The Open University, Walton Hall, Milton Keynes, MK7 6AA Email: [email removed]"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The closing date for tenders in the Walton Community Council notice is 2026-11-20.",
+     [
+      [
+       "Walton Community Council Community Asset Security Notice Dates",
+       "Closing date for tenders: 2026-11-20\nNotice published: 2026-10-21"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The Bid Playbook advises sending questions to the buyer at least 10 days before the closing date.",
+     [
+      [
+       "Bid Playbook: questions to the buyer Edit 1 Questions to the buyer",
+       "Send all questions through the tender portal, never by email. Send questions at least 10 days before the closing date. Buyers often stop replying after that. Assume that every other bidder will see the question and the answer."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Questions About the Invitation to Tender You may submit questions or points of clarifications relating to the quotation and documentation, by post or email, by no later than 5pm on Monday 9 November 2026 to: Amanda Harmsworth, Deputy Clerk, Walton Community Council, The Vaughan Harley Building, The Open University, Walton Hall, Milton Keynes, MK7 6AA Email: [email removed]"
+    ],
+    [
+     "Closing date for tenders: 2026-11-20"
+    ],
+    [
+     "Send questions at least 10 days before the closing date."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "how far ahead of the cut-off should I do it?",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "conflicting"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Questions About the Invitation to Tender deadline”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Walton Community Council Community Asset Security, Notice",
+     "found": "1 passage"
+    },
+    {
+     "did": "Read",
+     "asked": "Walton Community Council Community Asset Security, Notice",
+     "found": "nothing new, because this was already asked"
+    },
+    {
+     "did": "Read",
+     "asked": "Walton Community Council Community Asset Security, Notice",
+     "found": "nothing new, because this was already asked"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“deadline for clarification questions to the buyer before closing date”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Walton Community Council Community Asset Security, Notice",
+     "found": "13 facts"
+    }
+   ],
+   "calls": 10,
+   "micros": 6140,
+   "milliseconds": 37304
+  },
+  {
+   "id": "Q06",
+   "kind": "everyday",
+   "ask": "We've brought in a firm to give us a hand. They want to get somebody else in to do part of the job. What do they have to do first?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The supplier must provide an exhaustive list of all their intended sub-contractors in the supply chain proposed for the contract.",
+     [
+      [
+       "Guidance: Exclusions (HTML) Published version Individuals and entities connected to or associated with the supplier > Sub-contractors",
+       "47. The supplier must provide an exhaustive list of all their intended sub-contractors in the supply chain proposed for the contract. However, this does not include every supplier with whom the supplier has a commercial relationship; for example, an existing supply contract where there is no intention to specifically sub-contract all or part of the contract to that supplier. If a sub-contractor is unknown at the start of the procedure (or brought in during it), this should be made clear by the supplier and relevant details of the sub-contractor should be provided once their identity and role is confirmed. This information should be shared with the contracting authority as soon as possible and at least by final tenders. In a competitive flexible procedure, which is likely to include multiple stages, it is best practice to seek updated details of sub-contractors at each stage."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Sub-contractor information should be shared with the contracting authority as soon as possible and at least by final tenders.",
+     [
+      [
+       "Guidance: Exclusions (HTML) Published version Individuals and entities connected to or associated with the supplier > Sub-contractors",
+       "47. The supplier must provide an exhaustive list of all their intended sub-contractors in the supply chain proposed for the contract. However, this does not include every supplier with whom the supplier has a commercial relationship; for example, an existing supply contract where there is no intention to specifically sub-contract all or part of the contract to that supplier. If a sub-contractor is unknown at the start of the procedure (or brought in during it), this should be made clear by the supplier and relevant details of the sub-contractor should be provided once their identity and role is confirmed. This information should be shared with the contracting authority as soon as possible and at least by final tenders. In a competitive flexible procedure, which is likely to include multiple stages, it is best practice to seek updated details of sub-contractors at each stage."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "47. The supplier must provide an exhaustive list of all their intended sub-contractors in the supply chain proposed for the contract."
+    ],
+    [
+     "This information should be shared with the contracting authority as soon as possible and at least by final tenders."
+    ]
+   ],
+   "limits": [
+    [
+     "However, this does not include every supplier with whom the supplier has a commercial relationship; for example, an existing supply contract where there is no intention to specifically sub-contract all or part of the contract to that supplier.",
+     "If a sub-contractor is unknown at the start of the procedure (or brought in during it), this should be made clear by the supplier and relevant details of the sub-contractor should be provided once their identity and role is confirmed."
+    ],
+    []
+   ],
+   "left_open": "What do they have to do first?",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Guidance: Exclusions (HTML), Published version",
+     "found": "12 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 4473,
+   "milliseconds": 24688
+  },
+  {
+   "id": "Q07",
+   "kind": "everyday",
+   "ask": "We're quoting for four years of work. What should we tie the annual increase in our charges to?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Bid Playbook says to add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years.",
+     [
+      [
+       "Bid Playbook: pricing Edit 1 Pricing",
+       "Our minimum margin is 6% on public sector work and 9% on private work. Show all prices without VAT unless the tender says otherwise. Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years."
+    ]
+   ],
+   "limits": [
+    [
+     "Show all prices without VAT unless the tender says otherwise."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 759,
+   "milliseconds": 4671
+  },
+  {
+   "id": "Q08",
+   "kind": "everyday",
+   "ask": "The people doing the job now might be coming over to us. How far ahead of taking over should we ask their old firm for their details?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Guide to staff transfers says to ask the current supplier for staff details at least 28 days before the contract starts.",
+     [
+      [
+       "Guide to staff transfers 2025 edition Guide to staff transfers > Information we need",
+       "Ask the current supplier for staff details at least 28 days before the contract starts."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The Guide to staff transfers says that when we win a contract, the people who already do the work may move to us with their current terms.",
+     [
+      [
+       "Guide to staff transfers 2025 edition Guide to staff transfers > When staff move to us",
+       "When we win a contract, the people who already do the work may move to us with their current terms."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Ask the current supplier for staff details at least 28 days before the contract starts."
+    ],
+    [
+     "When we win a contract, the people who already do the work may move to us with their current terms."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 752,
+   "milliseconds": 4988
+  },
+  {
+   "id": "Q09",
+   "kind": "everyday",
+   "ask": "I'm taking one of the firm's vans up the motorway. What speed is it set to stop me going past?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Company vans are limited to 68 miles an hour under the Company Vehicle Policy.",
+     [
+      [
+       "Company Vehicle Policy Version 3 Company Vehicle Policy > 1. Speed and tracking",
+       "1.1 Vans are limited to 68 miles an hour and carry a tracker."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.1 Vans are limited to 68 miles an hour and carry a tracker."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 599,
+   "milliseconds": 3227
+  },
+  {
+   "id": "Q10",
+   "kind": "everyday",
+   "ask": "Where did we come on that job for the school kitchens, and how many points were we behind the firm that got it?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "We came second with 78 points out of 100.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > Result",
+       "We came second with 78 points out of 100. The winner had 84."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The winner had 84 points out of 100.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > Result",
+       "We came second with 78 points out of 100. The winner had 84."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "We came second with 78 points out of 100."
+    ],
+    [
+     "We came second with 78 points out of 100. The winner had 84."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 755,
+   "milliseconds": 5306
+  },
+  {
+   "id": "Q11",
+   "kind": "everyday",
+   "ask": "My wife's expecting our first baby. How many of her check-ups can I go along to in work time, and how long can I be away each time?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The father can accompany the woman to 2 appointments of up to 6 and a half hours each.",
+     [
+      [
+       "Statutory Paternity Pay and Leave: employer guide Published version Entitlement > Leave for antenatal appointments",
+       "Employees can take unpaid leave to accompany a pregnant woman to antenatal appointments if they are:\nthe baby’s father\nthe expectant mother’s spouse or civil partner\nin a long term relationship with the expectant mother\nthe intended parent (if they’re having a baby through a surrogacy arrangement)\nThey can accompany the woman to 2 appointments of up to 6 and a half hours each."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "They can accompany the woman to 2 appointments of up to 6 and a half hours each."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "The baby's father can take unpaid leave to accompany a pregnant woman to antenatal appointments.",
+     [
+      [
+       "Statutory Paternity Pay and Leave: employer guide Published version Entitlement > Leave for antenatal appointments",
+       "Employees can take unpaid leave to accompany a pregnant woman to antenatal appointments if they are:\nthe baby’s father\nthe expectant mother’s spouse or civil partner\nin a long term relationship with the expectant mother\nthe intended parent (if they’re having a baby through a surrogacy arrangement)\nThey can accompany the woman to 2 appointments of up to 6 and a half hours each."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“”",
+     "found": "nothing"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“antenatal appointments partner time off policy”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Statutory Paternity Pay and Leave: employer guide, Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Statutory Paternity Pay and Leave: employer guide, Published version",
+     "found": "2 links"
+    }
+   ],
+   "calls": 7,
+   "micros": 2719,
+   "milliseconds": 13831
+  },
+  {
+   "id": "Q12",
+   "kind": "everyday",
+   "ask": "I put in to change my hours but I've had second thoughts. How should I let the boss know I want to take it back?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Employees should tell their employer in writing if they want to withdraw their application.",
+     [
+      [
+       "Flexible working Published version Applying for flexible working > Withdrawing an application",
+       "Employees should tell their employer in writing if they want to withdraw their application.\nThe employer can treat an application as withdrawn if the employee misses 2 meetings to discuss an application or appeal without good reason, for example sickness.\nThe employer must tell the employee they are treating the request as withdrawn."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Employees should tell their employer in writing if they want to withdraw their application."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“withdraw or cancel request to change working hours”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 2245,
+   "milliseconds": 12029
+  },
+  {
+   "id": "Q13",
+   "kind": "everyday",
+   "ask": "I need half a day off next month to look after my disabled dad. How much warning do I have to give work?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "For half a day or a day of carer's leave, the notice period must be at least 3 days.",
+     [
+      [
+       "Unpaid carer’s leave Published version Summary > How to take carer’s leave",
+       "Employees need to give their employer notice before they want their leave to start.\nIf the request is for half a day or a day, the notice period must be at least 3 days.\nIf the request is for more than one day, the notice period must be at least twice as long as the requested leave. For example, if the request is for 2 days, the notice period must be at least 4 days.\nThe notice period needs to be in full days, even if the request includes half day amounts.\nThe request does not have to be in writing.\nEmployees do not need to give evidence of their dependant’s care needs.\nIf you need to look after someone in an emergency, you can take time off for this without giving a notice period."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The notice period needs to be in full days, even if the request includes half day amounts.",
+     [
+      [
+       "Unpaid carer’s leave Published version Summary > How to take carer’s leave",
+       "Employees need to give their employer notice before they want their leave to start.\nIf the request is for half a day or a day, the notice period must be at least 3 days.\nIf the request is for more than one day, the notice period must be at least twice as long as the requested leave. For example, if the request is for 2 days, the notice period must be at least 4 days.\nThe notice period needs to be in full days, even if the request includes half day amounts.\nThe request does not have to be in writing.\nEmployees do not need to give evidence of their dependant’s care needs.\nIf you need to look after someone in an emergency, you can take time off for this without giving a notice period."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The request for carer's leave does not have to be in writing.",
+     [
+      [
+       "Unpaid carer’s leave Published version Summary > How to take carer’s leave",
+       "Employees need to give their employer notice before they want their leave to start.\nIf the request is for half a day or a day, the notice period must be at least 3 days.\nIf the request is for more than one day, the notice period must be at least twice as long as the requested leave. For example, if the request is for 2 days, the notice period must be at least 4 days.\nThe notice period needs to be in full days, even if the request includes half day amounts.\nThe request does not have to be in writing.\nEmployees do not need to give evidence of their dependant’s care needs.\nIf you need to look after someone in an emergency, you can take time off for this without giving a notice period."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "If the request is for half a day or a day, the notice period must be at least 3 days."
+    ],
+    [
+     "The notice period needs to be in full days, even if the request includes half day amounts."
+    ],
+    [
+     "The request does not have to be in writing."
+    ]
+   ],
+   "limits": [
+    [
+     "If the request is for more than one day, the notice period must be at least twice as long as the requested leave.",
+     "If you need to look after someone in an emergency, you can take time off for this without giving a notice period."
+    ],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "Employees are entitled to unpaid carer's leave to care for a dependant who has a disability (as defined in the Equality Act 2010).",
+     [
+      [
+       "Unpaid carer’s leave Published version Summary",
+       "Employees are entitled to unpaid leave to give or arrange care for a ‘dependant’ who has:\na physical or mental illness or injury that means they’re expected to need care for more than 3 months\na disability (as defined in the Equality Act 2010)\ncare needs because of their old age\nThe dependant does not have to be a family member. It can be anyone who relies on them for care.\nEmployees are entitled to carer’s leave from their first day of work for their employer. Their employment rights (like holidays and returning to their job) are protected during carer’s leave."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Carer's leave covers a dependant with a disability as defined in the Equality Act 2010.",
+     [
+      [
+       "Unpaid carer’s leave Published version Summary",
+       "Employees are entitled to unpaid leave to give or arrange care for a ‘dependant’ who has:\na physical or mental illness or injury that means they’re expected to need care for more than 3 months\na disability (as defined in the Equality Act 2010)\ncare needs because of their old age\nThe dependant does not have to be a family member. It can be anyone who relies on them for care.\nEmployees are entitled to carer’s leave from their first day of work for their employer. Their employment rights (like holidays and returning to their job) are protected during carer’s leave."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Unpaid carer’s leave, Published version",
+     "found": "6 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 2460,
+   "milliseconds": 12564
+  },
+  {
+   "id": "Q14",
+   "kind": "everyday",
+   "ask": "My baby's arrived a fortnight sooner than anyone thought and I hadn't stopped going in to work yet. When does my time off start?",
+   "path": "investigator",
+   "state": "passages only",
+   "why": "nothing passed the check",
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "Leave will also start the day after the birth if the baby is early.",
+     [
+      [
+       "Maternity pay and leave Published version Leave > Start date and early births",
+       "Usually, the earliest you can start your leave is 11 weeks before the expected week of childbirth. Leave will also start:\nthe day after the birth if the baby is early\nautomatically if you’re off work for a pregnancy-related illness in the 4 weeks before the week (Sunday to Saturday) that your baby is due"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1189,
+   "milliseconds": 7474
+  },
+  {
+   "id": "Q15",
+   "kind": "everyday",
+   "ask": "I'm 32 and usually do nine to five in the office. If I'm kept on till eight tonight, what's the earliest I'm normally meant to be back at my desk tomorrow?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Workers have the right to 11 hours rest between working days.",
+     [
+      [
+       "Rest breaks at work Published version Overview > Daily rest",
+       "Workers have the right to 11 hours rest between working days. For example, if they finish work at 8pm, they should not start work again until 7am the next day."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "If work finishes at 8pm, workers should not start work again until 7am the next day, according to the guide's example.",
+     [
+      [
+       "Rest breaks at work Published version Overview > Daily rest",
+       "Workers have the right to 11 hours rest between working days. For example, if they finish work at 8pm, they should not start work again until 7am the next day."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Workers have the right to 11 hours rest between working days."
+    ],
+    [
+     "For example, if they finish work at 8pm, they should not start work again until 7am the next day."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 861,
+   "milliseconds": 7423
+  },
+  {
+   "id": "Q16",
+   "kind": "everyday",
+   "ask": "Work says I don't qualify for the usual money while I'm off having a baby. What bit of paperwork should they give me to say why, and how soon?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "If your employer decides you are not eligible, they must give you form SMP1 within 7 days of that decision and explain why.",
+     [
+      [
+       "Maternity pay and leave Published version How to claim > Statutory Maternity Pay (SMP)",
+       "Tell your employer you want to stop work to have a baby and the day you want your SMP to start. You must give them at least 28 days’ notice (in writing if they ask for it) and proof that you’re pregnant.\nYour employer must confirm within 28 days how much SMP you’ll get and when it will start and stop.\nIf they decide you’re not eligible, they must give you form SMP1 within 7 days of making their decision and explain why."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "If they decide you’re not eligible, they must give you form SMP1 within 7 days of making their decision and explain why."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": false,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 891,
+   "milliseconds": 6167
+  },
+  {
+   "id": "Q17",
+   "kind": "everyday",
+   "ask": "I used six weeks of unpaid time off under the parents' scheme at my old firm to look after my son. How many weeks have I got left for him altogether if I qualify here?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "An employee is entitled to 18 weeks' parental leave for each child, and this applies to each child rather than to an individual's job.",
+     [
+      [
+       "Unpaid parental leave Published version Entitlement",
+       "Parental leave is unpaid. You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.\nThe limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise).\nYou must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled. You do not have to take all the leave at once.\nA ‘week’ equals the length of time an employee normally works over 7 days.\nExample\nIf an employee works 3 days a week, one ‘week’ of parental leave equals 3 days. If an employee works irregular weeks the number of days in a ‘week’ is the total number of days they work a year divided by 52."
+      ],
+      [
+       "Unpaid parental leave Published version Entitlement > Carrying leave over from a previous job",
+       "Parental leave applies to each child, not to an individual’s job.\nExample\nAn employee is entitled to 18 weeks. They’ve used 10 with a previous employer. They can use up to 8 weeks with their new employer if they’re eligible."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The limit on parental leave each parent can take in a year is 4 weeks for each child, unless the employer agrees otherwise.",
+     [
+      [
+       "Unpaid parental leave Published version Entitlement",
+       "Parental leave is unpaid. You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.\nThe limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise).\nYou must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled. You do not have to take all the leave at once.\nA ‘week’ equals the length of time an employee normally works over 7 days.\nExample\nIf an employee works 3 days a week, one ‘week’ of parental leave equals 3 days. If an employee works irregular weeks the number of days in a ‘week’ is the total number of days they work a year divided by 52."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.",
+     "Parental leave applies to each child, not to an individual’s job."
+    ],
+    [
+     "The limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise)."
+    ]
+   ],
+   "limits": [
+    [
+     "You must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled."
+    ],
+    [
+     "If an employee works 3 days a week, one ‘week’ of parental leave equals 3 days."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {
+    "number not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Unpaid parental leave, Published version",
+     "found": "at least 1 disagreement"
+    }
+   ],
+   "calls": 3,
+   "micros": 2014,
+   "milliseconds": 12840
+  },
+  {
+   "id": "Q18",
+   "kind": "everyday",
+   "ask": "We're having twins. What's the most time I can take off as their dad under the usual rules, without sharing any of their mum's time?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Statutory paternity leave is 1 or 2 weeks, and the amount of time is the same even with twins.",
+     [
+      [
+       "Statutory Paternity Pay and Leave: employer guide Published version Entitlement > Statutory Paternity Leave",
+       "Employees can take either 1 or 2 weeks’ leave. If the employee is taking 2 weeks they can either be taken consecutively or separately. The amount of time is the same even if they have more than one child (for example twins).\nLeave cannot start before the birth. The start date must be one of the following:\nthe actual date of birth\na specified number of days after the birth\na set date which is after the date of birth\nLeave must finish within 52 weeks of the birth (or due date, if the baby is early).\nThe start and end dates are different if the employee is adopting.\nThere are different rules if you’re in Northern Ireland."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Parental leave is unpaid, and each parent can take up to 4 weeks for each child in a year, unless the employer agrees otherwise.",
+     [
+      [
+       "Unpaid parental leave Published version Entitlement",
+       "Parental leave is unpaid. You’re entitled to 18 weeks’ leave for each child and adopted child, up to their 18th birthday.\nThe limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise).\nYou must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled. You do not have to take all the leave at once.\nA ‘week’ equals the length of time an employee normally works over 7 days.\nExample\nIf an employee works 3 days a week, one ‘week’ of parental leave equals 3 days. If an employee works irregular weeks the number of days in a ‘week’ is the total number of days they work a year divided by 52."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Employees can take either 1 or 2 weeks’ leave.",
+     "The amount of time is the same even if they have more than one child (for example twins)."
+    ],
+    [
+     "Parental leave is unpaid.",
+     "The limit on how much parental leave each parent can take in a year is 4 weeks for each child (unless the employer agrees otherwise)."
+    ]
+   ],
+   "limits": [
+    [],
+    [
+     "You must take parental leave as whole weeks (for example 1 week or 2 weeks) rather than individual days, unless your employer agrees otherwise or if your child is disabled.",
+     "If an employee works 3 days a week, one ‘week’ of parental leave equals 3 days."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1092,
+   "milliseconds": 7295
+  },
+  {
+   "id": "Q19",
+   "kind": "dated",
+   "ask": "Who was responsible for reviewing the Supplier Payment Policy, and how often were they meant to do it?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2023-12-29",
+   "claims": [
+    [
+     "The Head of Procurement is responsible for reviewing the Supplier Payment Policy every three years.",
+     [
+      [
+       "Supplier Payment Policy Version 1 Supplier Payment Policy > 4. Review",
+       "4.1 The Head of Procurement reviews this policy every three years."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "4.1 The Head of Procurement reviews this policy every three years."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet",
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 651,
+   "milliseconds": 4367
+  },
+  {
+   "id": "Q20",
+   "kind": "dated",
+   "ask": "What total emissions figure did our most recently published carbon plan give for its reporting year?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-05-12",
+   "claims": [
+    [
+     "The Carbon Reduction Plan 2025 gave total emissions of 4,120 tonnes of carbon dioxide equivalent for the year to March 2025.",
+     [
+      [
+       "Carbon Reduction Plan 2025 Published 2025 Carbon Reduction Plan 2025 > Emissions",
+       "Our total emissions in the year to March 2025 were 4,120 tonnes of carbon dioxide equivalent."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Our total emissions in the year to March 2025 were 4,120 tonnes of carbon dioxide equivalent."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet",
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 899,
+   "milliseconds": 5059
+  },
+  {
+   "id": "Q21",
+   "kind": "dated",
+   "ask": "What was the threshold for a works contract under the Public Contracts Regulations 2015, including subsidised works?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2022-08-15",
+   "claims": [
+    [
+     "Procurement Policy Note 10/21 gives the threshold for works, including subsidised works contracts, as £5,336,937 for all bodies.",
+     [
+      [
+       "Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT Published version Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT > Action PPN 10/21 December 2021 > The Public Contracts Regulations",
+       "Supplies & Services (except subsidised services contracts) Central Government bodies1 £138,760\nOthers £213,477\nSubsidised services contracts All bodies £213,477\nWorks (including subsidised works contracts) All bodies £5,336,937"
+      ],
+      [
+       "Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT Published version Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT > Action PPN 10/21 December 2021 > Timing",
+       "4. In-Scope Organisations must apply the provisions of this Procurement Policy Note from 1 January 2022."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Works (including subsidised works contracts) All bodies £5,336,937",
+     "4. In-Scope Organisations must apply the provisions of this Procurement Policy Note from 1 January 2022."
+    ]
+   ],
+   "limits": [
+    [
+     "Supplies & Services (except subsidised services contracts) Central Government bodies1 £138,760",
+     "3. The contents of this PPN apply to all contracting authorities, as defined by the Regulations."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for the versions of",
+     "asked": "Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT, Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“works threshold 2015 regulations 2015 applies from 2022 to 2023”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“works threshold £5,336,937 in force from 1 January 2022”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT, Published version",
+     "found": "5 links"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Procurement Policy Note 10/21 – Thresholds and Inclusion of VAT, Published version",
+     "found": "at least 20 facts"
+    }
+   ],
+   "calls": 9,
+   "micros": 5570,
+   "milliseconds": 27718
+  },
+  {
+   "id": "Q22",
+   "kind": "dated",
+   "ask": "A problem with the handling of a flexible working request arose on 30 September 2026. What shorter time limit might apply for taking it to an employment tribunal?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-09-30",
+   "claims": [
+    [
+     "Where the problem happened before 1 October 2026, an employee may need to complain to an employment tribunal within 3 months.",
+     [
+      [
+       "Flexible working Published version Appeals > Going to an employment tribunal",
+       "Employees can complain to an employment tribunal if the employer:\ndid not handle the request in a ‘reasonable manner’\nwrongly treated the employee’s application as withdrawn\ndismissed or treated an employee poorly because of their flexible working request, for example refused a promotion or pay rise\nrefused an application based on incorrect facts\nEmployees cannot complain to a tribunal just because their flexible working request was refused.\nAn employee should usually complain to the tribunal within 6 months of:\nhearing their employer’s decision on their application or appeal\nhearing their request was treated as withdrawn\nthe date the employer should have responded to their request (but failed to do so)\nIf the problem happened before 1 October 2026, they may need to complain within 3 months.\nIf an employer or employee is unsure of their rights, they should get legal advice."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "If the problem happened before 1 October 2026, they may need to complain within 3 months."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 729,
+   "milliseconds": 4592
+  },
+  {
+   "id": "Q23",
+   "kind": "dated",
+   "ask": "A new employee's baby was due on 20 June 2026. He had less than 26 weeks' service in the qualifying week. Which paternity leave notice requirement was waived and how much notice did he still have to give about the dates and length of his leave?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-06-20",
+   "claims": [
+    [
+     "Employees with a baby due 5 April 2026 and 25 July 2026 and under 26 weeks' service do not need 15 weeks notice of the due date.",
+     [
+      [
+       "Statutory Paternity Pay and Leave: employer guide Published version Notice period > Statutory Paternity Leave > When a new employee can give less notice",
+       "From 6 April 2026, employees will be eligible for Paternity Leave from their first day of employment.\nTo allow for this change, from 18 February 2026 until 25 July 2026, some employees (including those using a surrogate) will not need to give the usual 15 weeks’ notice of their baby’s due date.\nAn employee does not need to give 15 weeks notice if both of the following apply:\ntheir baby is due between 5 April 2026 and 25 July 2026\nthey’ll have been employed for less than 26 weeks up to any day in the ‘qualifying week’\nThe qualifying week is the 15th week before the baby is due.\nThey’ll still need to give 28 days notice of when they want their leave to start and how much leave they want to take.\nIf the baby is due on or after 26 July 2026, both the usual notice periods will apply."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "They still need to give 28 days notice of when their leave starts and how much leave they want to take.",
+     [
+      [
+       "Statutory Paternity Pay and Leave: employer guide Published version Notice period > Statutory Paternity Leave > When a new employee can give less notice",
+       "From 6 April 2026, employees will be eligible for Paternity Leave from their first day of employment.\nTo allow for this change, from 18 February 2026 until 25 July 2026, some employees (including those using a surrogate) will not need to give the usual 15 weeks’ notice of their baby’s due date.\nAn employee does not need to give 15 weeks notice if both of the following apply:\ntheir baby is due between 5 April 2026 and 25 July 2026\nthey’ll have been employed for less than 26 weeks up to any day in the ‘qualifying week’\nThe qualifying week is the 15th week before the baby is due.\nThey’ll still need to give 28 days notice of when they want their leave to start and how much leave they want to take.\nIf the baby is due on or after 26 July 2026, both the usual notice periods will apply."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "An employee does not need to give 15 weeks notice if both of the following apply:\ntheir baby is due between 5 April 2026 and 25 July 2026\nthey’ll have been employed for less than 26 weeks up to any day in the ‘qualifying week’",
+     "An employee does not need to give 15 weeks notice if both of the following apply:\ntheir baby is due between 5 April 2026 and 25 July 2026\nthey’ll have been employed for less than 26 weeks up to any day in the ‘qualifying week’",
+     "An employee does not need to give 15 weeks notice if both of the following apply:\ntheir baby is due between 5 April 2026 and 25 July 2026\nthey’ll have been employed for less than 26 weeks up to any day in the ‘qualifying week’"
+    ],
+    [
+     "They’ll still need to give 28 days notice of when they want their leave to start and how much leave they want to take."
+    ]
+   ],
+   "limits": [
+    [
+     "To allow for this change, from 18 February 2026 until 25 July 2026, some employees (including those using a surrogate) will not need to give the usual 15 weeks’ notice of their baby’s due date.",
+     "If the baby is due on or after 26 July 2026, both the usual notice periods will apply."
+    ],
+    [
+     "From 6 April 2026, employees will be eligible for Paternity Leave from their first day of employment."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1481,
+   "milliseconds": 10163
+  },
+  {
+   "id": "Q24",
+   "kind": "dated",
+   "ask": "A government department started a tender on 14 February 2025. Which policy note should I look at for the Armed Forces Covenant wording for that tender?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2025-02-14",
+   "claims": [
+    [
+     "For procurements commenced before 24 February 2025, the note to refer to is PPN 06/16.",
+     [
+      [
+       "PPN 008: Armed Forces Covenant Published version PPN 008: Armed Forces Covenant (HTML) > Dissemination and scope",
+       "3. The contents of this PPN apply to all central government departments, their executive agencies and non-departmental public bodies. Together these are referred to in this PPN as ‘in-scope organisations’. Please circulate this PPN within your organisation, drawing it to the attention of those with a purchasing role.\n4. This PPN has been updated to reflect new terminology introduced by the Procurement Act 2023 and the Procurement Regulations 2024. The Procurement Act 2023 and the Procurement Regulations 2024 apply to procurements commenced on or after 24 February 2025. For more detail on the meaning of ‘commenced’ please refer to the Procurement Act 2023 Guidance on Transitional and Savings Arrangements.\n5. The Procurement Act 2023 does not apply to procurements commenced before 24 February 2025 or to contracts awarded prior to this date (including via frameworks, dynamic purchasing systems or qualification systems established under the previous legislation). For procurements commenced and contracts awarded before this date, please refer to PPN 06/16."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Procurement policy note 06/16 says departments should consider including the Armed Forces Covenant text at Annex A in tender documents.",
+     [
+      [
+       "Procurement policy note 06/16: Armed Forces Covenant Published version Procurement policy note 06/16: Armed Forces Covenant > Procurement Policy Note – Armed Forces Covenant > Information Note 06/16 25 June 2016 > To Note for Information:",
+       "Departments should be aware of the Armed Forces Covenant and of Government’s desire to encourage communities, charities and businesses to sign it. They should consider encouraging suppliers to sign the Covenant by including the text at Annex A in their Invitation to Tender documents."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "5. The Procurement Act 2023 does not apply to procurements commenced before 24 February 2025 or to contracts awarded prior to this date (including via frameworks, dynamic purchasing systems or qualification systems established under the previous legislation).",
+     "For procurements commenced and contracts awarded before this date, please refer to PPN 06/16."
+    ],
+    [
+     "They should consider encouraging suppliers to sign the Covenant by including the text at Annex A in their Invitation to Tender documents."
+    ]
+   ],
+   "limits": [
+    [
+     "3. The contents of this PPN apply to all central government departments, their executive agencies and non-departmental public bodies.",
+     "For more detail on the meaning of ‘commenced’ please refer to the Procurement Act 2023 Guidance on Transitional and Savings Arrangements."
+    ],
+    [
+     "The contents of this PPN apply to all Central Government Departments, their Executive Agencies and Non Departmental Public Bodies."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1221,
+   "milliseconds": 9511
+  },
+  {
+   "id": "Q26",
+   "kind": "dated",
+   "ask": "An English county council started a procurement on 2 June 2023 and couldn't estimate its value. Under the changes announced in PPN 05/23, what value was it supposed to assume and which set of rules would that bring into play?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2023-06-02",
+   "claims": [
+    [
+     "Once the SI comes into effect, contracting authorities must treat contracts whose value cannot be estimated as equal to the relevant threshold, and thus subject to the full regime.",
+     [
+      [
+       "PPN 05/23: Implementing new Free Trade Agreements Published version Procurement Policy Note – Changes to Public Procurement Obligations Arising from the Australia and New Zealand Free Trade Agreements (HTML) > What will change for contracting authorities? > Unknown contract value",
+       "11. Current procurement regulations provide various methods for estimating the value of contracts in order to determine whether the relevant thresholds apply.\n12. Once the SI comes into effect, contracts whose value cannot be estimated must be treated as being equal to the relevant threshold by contracting authorities, and thus subject to the full regime."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The PPN's provisions should be applied to new procurements once the relevant secondary legislation comes into force on 25 May 2023.",
+     [
+      [
+       "PPN 05/23: Implementing new Free Trade Agreements Published version Procurement Policy Note – Changes to Public Procurement Obligations Arising from the Australia and New Zealand Free Trade Agreements (HTML) > Timing",
+       "6. The provisions of this PPN should be applied to new procurements once the relevant secondary legislation comes into force on 25 May 2023."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "12. Once the SI comes into effect, contracts whose value cannot be estimated must be treated as being equal to the relevant threshold by contracting authorities, and thus subject to the full regime."
+    ],
+    [
+     "6. The provisions of this PPN should be applied to new procurements once the relevant secondary legislation comes into force on 25 May 2023."
+    ]
+   ],
+   "limits": [
+    [
+     "4. This PPN does not apply to contracting authorities whose functions are wholly or mainly Scottish, Welsh and Northern Irish devolved functions as defined by regulation 1(7) and 1(8) Public Contracts Regulations 2015 (PCRs)."
+    ],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“PPN 05/23 estimated value threshold Procurement Act transitional”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "PPN 05/23: Implementing new Free Trade Agreements, Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Read",
+     "asked": "PPN 05/23: Implementing new Free Trade Agreements, Published version",
+     "found": "11 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 3748,
+   "milliseconds": 19203
+  },
+  {
+   "id": "Q27",
+   "kind": "cross-document",
+   "ask": "If we use Swale Pest Control for the University of Strathclyde job, how quickly would they have to respond to an emergency in student accommodation, and when does their current public liability cover end?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Swale Pest Control's public liability policy ends on 24 May 2027.",
+     [
+      [
+       "Supplier record: Swale Pest Control Record Supplier record: Swale Pest Control > Insurance",
+       "Public liability cover: £10 million. The policy ends on 24 May 2027."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The policy ends on 24 May 2027."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {
+    "name not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for the versions of",
+     "asked": "Supplier record: Swale Pest Control, Record",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Provision of Pest Control & Associated Services (2027-31), Notice",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Provision of Pest Control & Associated Services (2027-31), Notice",
+     "found": "nothing"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Swale Pest Control public liability insurance policy end date”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Provision of Pest Control & Associated Services (2027-31), Notice",
+     "found": "6 facts"
+    },
+    {
+     "did": "Read",
+     "asked": "Framework Agreement for the Provision of Pest Control Services, Notice",
+     "found": "2 passages"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Provision of Pest Control & Associated Services (2027-31), Notice",
+     "found": "at least 6 disagreements"
+    }
+   ],
+   "calls": 9,
+   "micros": 4092,
+   "milliseconds": 24747
+  },
+  {
+   "id": "Q28",
+   "kind": "cross-document",
+   "ask": "For the rail depot cleaning bid, which cyber certificate will the buyer ask for and how many days after the closing date is our assessment booked?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The buyer will also ask for Cyber Essentials Plus.",
+     [
+      [
+       "Rail depot cleaning: bid summary Version 1 Rail depot cleaning: bid summary > What the buyer will check",
+       "PPN 018 applies. The buyer will also ask for Cyber Essentials Plus."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Our assessment is booked for 19 January 2027.",
+     [
+      [
+       "Cyber certificate: renewal date Email Email from Ravi Shah to Sam Carter, 5 October 2026: Cyber certificate: renewal date",
+       "Sam,\nThe assessor cannot visit before the new year. Our assessment is booked for 19 January 2027.\nUntil then we do not have a valid certificate to attach to a bid.\nRavi"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The closing date for the rail depot cleaning tender is 8 January 2027.",
+     [
+      [
+       "Rail depot cleaning: bid summary Version 1 Rail depot cleaning: bid summary > The contract",
+       "A central government body wants one supplier to clean 14 rail depots for four years.\nThe tender notice was published on 19 October 2026. The closing date is 8 January 2027.\nThe estimated value is £7.4 million a year including VAT."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The buyer will also ask for Cyber Essentials Plus."
+    ],
+    [
+     "Our assessment is booked for 19 January 2027."
+    ],
+    [
+     "The closing date is 8 January 2027."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 728,
+   "milliseconds": 5117
+  },
+  {
+   "id": "Q29",
+   "kind": "cross-document",
+   "ask": "Someone has been ill for eight days in a row. What does our sickness policy ask them to send us, and can we withhold Statutory Sick Pay just because it arrives late?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Sickness Policy asks the employee to send a fit note if they are ill for more than seven days in a row.",
+     [
+      [
+       "Sickness Policy Version 3 Sickness Policy > 3. Doctor's notes",
+       "3.1 Send a fit note if you are ill for more than seven days in a row."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "You cannot withhold SSP if the employee is late sending you a fit note.",
+     [
+      [
+       "Statutory Sick Pay (SSP): employer guide Published version Notice and fit notes > Fit notes and asking for proof",
+       "You can only ask for a fit note if your employee is off work for more than 7 days in a row (including non-working days).\nYou cannot withhold SSP if the employee is late sending you a fit note.\nIf your employee is off sick frequently or for a long time, HMRC has information about getting medical advice."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 Send a fit note if you are ill for more than seven days in a row."
+    ],
+    [
+     "You cannot withhold SSP if the employee is late sending you a fit note."
+    ]
+   ],
+   "limits": [
+    [],
+    [
+     "You can only ask for a fit note if your employee is off work for more than 7 days in a row (including non-working days)."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 966,
+   "milliseconds": 7172
+  },
+  {
+   "id": "Q30",
+   "kind": "cross-document",
+   "ask": "Who's down as responsible for the biggest risk on the court estates bid, and how often did the board say that person would report progress on the payment action plan?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Marcus Webb is named as owner of the largest risk to the court estates maintenance bid.",
+     [
+      [
+       "Court estates maintenance: risk list Version 2 Court estates maintenance: risk list > Payment performance",
+       "Our last reported average is above the limit in PPN 018. This is the largest risk to the bid. Owner: Marcus Webb."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The board minutes say Marcus Webb will report progress on the payment action plan every month.",
+     [
+      [
+       "Board minutes, 2 December 2026 Approved Board minutes, 2 December 2026 > Payment action plan",
+       "The board approved the payment action plan. Marcus Webb will report progress every month."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "This is the largest risk to the bid.",
+     "Owner: Marcus Webb."
+    ],
+    [
+     "Marcus Webb will report progress every month."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“progress report payment action plan board”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Board minutes, 2 December 2026, Approved",
+     "found": "nothing"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Court estates maintenance: risk list, Version 2",
+     "found": "1 version"
+    }
+   ],
+   "calls": 6,
+   "micros": 2864,
+   "milliseconds": 17691
+  },
+  {
+   "id": "Q31",
+   "kind": "cross-document",
+   "ask": "How long does Halvenstow allow for a flexible working decision including an appeal, and if we agree to the change, how soon afterwards does GOV.UK say we should update the contract?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Flexible working document says the employer should change the employee's contract as soon as possible but no later than 28 days after the request was approved.",
+     [
+      [
+       "Flexible working Published version After the application > Agreeing the application",
+       "The employer should write to the employee with:\na statement of the agreed changes\na start date for flexible working\nAcas has a flexible working request outcome template that employers can use.\nThe employer should also change the employee’s contract to include the new terms and conditions.\nThis should be done as soon as possible but no later than 28 days after the request was approved."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "This should be done as soon as possible but no later than 28 days after the request was approved."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "Halvenstow's Flexible Working Policy says it decides flexible working requests within two months, including any appeal.",
+     [
+      [
+       "Flexible Working Policy Version 3 Flexible Working Policy > 2. Our decision",
+       "2.1 We decide within two months, including any appeal."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1062,
+   "milliseconds": 5562
+  },
+  {
+   "id": "Q32",
+   "kind": "scope",
+   "ask": "We've checked 100 finished jobs and six have failed. Under our quality rules, who needs to draw up a plan and how long have they got?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days.",
+     [
+      [
+       "Quality Policy Version 4 Quality Policy > 2. Checks",
+       "2.1 A supervisor checks one in every ten completed jobs.\n2.2 If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "A supervisor checks one in every ten completed jobs.",
+     [
+      [
+       "Quality Policy Version 4 Quality Policy > 2. Checks",
+       "2.1 A supervisor checks one in every ten completed jobs.\n2.2 If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.2 If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days."
+    ],
+    [
+     "2.1 A supervisor checks one in every ten completed jobs."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 953,
+   "milliseconds": 5573
+  },
+  {
+   "id": "Q33",
+   "kind": "scope",
+   "ask": "For a utilities contract under the Procurement Act, where can the buyer keep its reasons for deciding against separate lots if it leaves them out of the tender notice?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "For utilities contracts, the contracting authority may keep its own record of its reasons for dividing a procurement into lots, instead of putting them in the tender notice.",
+     [
+      [
+       "Guidance: Lots (HTML) Published version Key points and policy intent",
+       "12. Possible reasons for choosing not to split the procurement into lots may include where this could increase technical risk to delivery of the requirement or where having different suppliers could undermine the contract liability and/or management or make the requirement disproportionately expensive to manage. It may be helpful to use pre-market engagement to test the market and understand the supplier base which may inform the decision on the appropriateness of dividing the contract into lots.\n13. In terms of providing reasons for not splitting a procurement into lots, for contracts other than light touch contracts and utilities contracts, regulations 18(2)(q) and 19(2)(a)) require that these are set out in the tender notice. For light touch contracts and utilities contracts the reasons may be included in the tender notice or the contracting authority may keep its own record."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "For light touch contracts and utilities contracts the reasons may be included in the tender notice or the contracting authority may keep its own record."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 910,
+   "milliseconds": 5737
+  },
+  {
+   "id": "Q34",
+   "kind": "scope",
+   "ask": "We already know an employee will still be ill when their Statutory Sick Pay runs out. By what point must we send them form SSP1 in that situation?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "If SSP is expected to end before the sickness does, you must send form SSP1 on or before the beginning of the 23rd week.",
+     [
+      [
+       "Statutory Sick Pay (SSP): employer guide Published version Eligibility and form SSP1 > If an employee is not eligible or their SSP ends",
+       "Employees may be able to apply for Universal Credit or Employment and Support Allowance (ESA). They use form SSP1 to support their application.\nIf your employee’s SSP is ending you must send them form SSP1 either:\nwithin 7 days of their SSP ending, if it ends unexpectedly while they’re still sick\non or before the beginning of the 23rd week, if their SSP is expected to end before their sickness does\nIf your employee does not qualify for SSP you must send them form SSP1 within 7 days of their first day off sick.\nIf your employee thinks this is unfair, they can appeal to HMRC - the form tells them how to do this."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "If your employee’s SSP is ending you must send them form SSP1 either:\nwithin 7 days of their SSP ending, if it ends unexpectedly while they’re still sick\non or before the beginning of the 23rd week, if their SSP is expected to end before their sickness does"
+    ]
+   ],
+   "limits": [
+    [
+     "If your employee does not qualify for SSP you must send them form SSP1 within 7 days of their first day off sick."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 749,
+   "milliseconds": 4909
+  },
+  {
+   "id": "Q35",
+   "kind": "scope",
+   "ask": "My partner and I are adopting a child from abroad. Which event starts the 52-week window for taking paternity leave in our case?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "For an overseas adoption, paternity leave must be taken within 52 weeks of the child's arrival in England, Scotland or Wales.",
+     [
+      [
+       "Statutory Paternity Pay and Leave: employer guide Published version Adoption > Leave start date",
+       "An employee taking Paternity Leave because they’re adopting can start their leave:\non the date of placement\nan agreed number of days after the date of placement\non the date the child arrives in England, Scotland or Wales or an agreed number of days after this (overseas adoptions)\nLeave must be taken within 52 weeks of the date of:\nthe child’s placement\nthe child’s arrival in England, Scotland or Wales (for overseas adoptions)\nThe rules on when Paternity Leave can start and finish are different in Northern Ireland."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The rules on when Paternity Leave can start and finish are different in Northern Ireland.",
+     [
+      [
+       "Statutory Paternity Pay and Leave: employer guide Published version Adoption > Leave start date",
+       "An employee taking Paternity Leave because they’re adopting can start their leave:\non the date of placement\nan agreed number of days after the date of placement\non the date the child arrives in England, Scotland or Wales or an agreed number of days after this (overseas adoptions)\nLeave must be taken within 52 weeks of the date of:\nthe child’s placement\nthe child’s arrival in England, Scotland or Wales (for overseas adoptions)\nThe rules on when Paternity Leave can start and finish are different in Northern Ireland."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Leave must be taken within 52 weeks of the date of:\nthe child’s placement\nthe child’s arrival in England, Scotland or Wales (for overseas adoptions)",
+     "Leave must be taken within 52 weeks of the date of:\nthe child’s placement\nthe child’s arrival in England, Scotland or Wales (for overseas adoptions)"
+    ],
+    [
+     "The rules on when Paternity Leave can start and finish are different in Northern Ireland."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {
+    "number not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Statutory Paternity Pay and Leave: employer guide, Published version",
+     "found": "1 version"
+    }
+   ],
+   "calls": 5,
+   "micros": 2910,
+   "milliseconds": 15536
+  },
+  {
+   "id": "Q37",
+   "kind": "conflict",
+   "ask": "A new supplier with 18 employees has already had its request for shorter terms agreed. If we send our usual welcome letter unchanged, will the payment period it promises match the one in our policy? What does each say?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "They differ: the policy pays a small supplier within 30 days once the request is agreed, while the welcome letter promises payment 60 days after receipt of valid invoices.",
+     [
+      [
+       "Supplier Payment Policy Version 3 Supplier Payment Policy > 2. Payment terms",
+       "2.1 Our standard terms are 60 days from receipt of a valid invoice.\n2.2 Small suppliers may ask for shorter terms. A small supplier has fewer than 50 employees. We pay small suppliers within 30 days once the request is agreed.\n2.3 A valid invoice shows a purchase order number, a description of the work and the site. An invoice without a purchase order number is returned and the payment period does not start."
+      ],
+      [
+       "Letter to new suppliers 2026 letter Letter to new suppliers > Getting paid",
+       "We pay valid invoices 60 days after we receive them. Please quote the purchase order number on every invoice."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Under the Supplier Payment Policy, a small supplier has fewer than 50 employees.",
+     [
+      [
+       "Supplier Payment Policy Version 3 Supplier Payment Policy > 2. Payment terms",
+       "2.1 Our standard terms are 60 days from receipt of a valid invoice.\n2.2 Small suppliers may ask for shorter terms. A small supplier has fewer than 50 employees. We pay small suppliers within 30 days once the request is agreed.\n2.3 A valid invoice shows a purchase order number, a description of the work and the site. An invoice without a purchase order number is returned and the payment period does not start."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The policy's standard terms are 60 days from receipt of a valid invoice.",
+     [
+      [
+       "Supplier Payment Policy Version 3 Supplier Payment Policy > 2. Payment terms",
+       "2.1 Our standard terms are 60 days from receipt of a valid invoice.\n2.2 Small suppliers may ask for shorter terms. A small supplier has fewer than 50 employees. We pay small suppliers within 30 days once the request is agreed.\n2.3 A valid invoice shows a purchase order number, a description of the work and the site. An invoice without a purchase order number is returned and the payment period does not start."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "We pay small suppliers within 30 days once the request is agreed.",
+     "We pay valid invoices 60 days after we receive them."
+    ],
+    [
+     "A small supplier has fewer than 50 employees."
+    ],
+    [
+     "2.1 Our standard terms are 60 days from receipt of a valid invoice."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "shows both sides": true
+   },
+   "refused": [
+    [
+     "The 2026 welcome letter to new suppliers says only: Thank you for agreeing to work with Halvenstow.",
+     [
+      [
+       "Letter to new suppliers 2026 letter Letter to new suppliers > Welcome",
+       "Thank you for agreeing to work with Halvenstow."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "outdated",
+    "outdated"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Letter to new suppliers, 2026 letter",
+     "found": "2 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“small suppliers 30-day terms agreed”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 3563,
+   "milliseconds": 21156
+  },
+  {
+   "id": "Q38",
+   "kind": "access",
+   "ask": "In the Finance review at the end of September 2026, how long did Brightwater Plumbing wait on average for payment and what held things up?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-09-15",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Brightwater Plumbing late payment delay reason invoice dispute”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Brightwater average days to pay supplier figures”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Brightwater Plumbing invoices held queried late paid days”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Payment performance, January to June 2026, Reported 14 July 2026",
+     "found": "1 passage"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Payment performance, January to June 2026, Reported 14 July 2026",
+     "found": "nothing"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Supplier record: Brightwater Plumbing, Record",
+     "found": "5 facts"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Payment performance, January to June 2026, Reported 14 July 2026",
+     "found": "3 facts"
+    }
+   ],
+   "calls": 10,
+   "micros": 6007,
+   "milliseconds": 33664
+  },
+  {
+   "id": "Q39",
+   "kind": "no evidence",
+   "ask": "How much extra does Halvenstow pay someone for being on call on Christmas Day?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Halvenstow on-call allowance Christmas Day bank holiday premium”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“standby call-out payment rate per hour”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 2302,
+   "milliseconds": 8226
+  },
+  {
+   "id": "Q40",
+   "kind": "no evidence",
+   "ask": "What make and model of pressure washer is ScotRail currently using at Haymarket depot?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Haymarket depot pressure washer make model”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Haymarket depot washer manufacturer and model name”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "PQQ for Lease of Pressure Washer Equipment, Notice",
+     "found": "1 version"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Haymarket depot pressure washer supplier contract award lease model”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 2944,
+   "milliseconds": 14723
+  }
+ ]
+}
