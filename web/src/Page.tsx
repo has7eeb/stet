@@ -1,7 +1,7 @@
 import { Fragment, useState } from "react";
 import type { Place } from "./DocumentReader";
 import type { Answer, Quote } from "./types";
-import { cut, DIFFERENCE, flag, lead, longDate, message, OUTDATED, onDay, type Proof, proofs, removed, standing, where } from "./words";
+import { cut, DIFFERENCE, flag, lead, longDate, message, origin, OUTDATED, onDay, type Proof, proofs, removed, standing, where } from "./words";
 
 export function Page({ question, answer, open }: { question: string; answer: Answer; open: (p: Place) => void }) {
   const [lit, setLit] = useState<number | null>(null);
@@ -75,10 +75,21 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
         <div className="page">
           {text && <p className={answer.lines.length ? "note after" : "note"}>{text}</p>}
           {answer.lines.map((line, i) => (
-            <Fragment key={line.text}>
-              <p className={i ? undefined : "big"}>
-                <span className="st">{line.text}</span>
+            <Fragment key={`${line.kind} ${line.text}`}>
+              {origin(line) && line.kind !== answer.lines[i - 1]?.kind && <p className="note origin">{origin(line)}</p>}
+              <p className={line.kind === "document" ? "doc" : line.kind === "written" && !i ? "big" : undefined}>
+                {line.kind === "document" ? (
+                  line.quotes.map((quote) => (
+                    <q key={quote.start}>
+                      <span className="lead">{lead(answer.sources[quote.source]!.text, quote)}</span>
+                      {words(quote)}
+                    </q>
+                  ))
+                ) : (
+                  <span className="st">{line.text}</span>
+                )}
                 {marks(line.quotes)}
+                {line.asked.length > 0 && <small className="note"> {line.asked.join(" and ")} comes from your question.</small>}
                 {flag(line, answer) && <em className="flag">{flag(line, answer)}</em>}
               </p>
               {line.limits.map((limit) => (

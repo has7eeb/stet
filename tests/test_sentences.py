@@ -74,3 +74,12 @@ def test_a_new_line_above_a_list_counts_and_so_does_a_paragraph_inside_it():
 )
 def test_the_letter_of_a_list_item_is_no_sentence_of_its_own(text, several):
     assert more_than_one(text) == several
+
+
+def test_each_row_of_a_table_is_a_sentence_of_its_own():
+    """The names of the columns can start with a small letter, and then the whole table was one sentence."""
+    rows = ["route: Sound; fare: £12.00; notes: Adult", "route: Outer; fare: £43.00; notes: Car over 5 m"]
+    body = "\n".join(rows)
+    assert [body[a:b] for a, b in sentences(body)] == rows
+    wrapped = "Pay is monthly, and\nnote: this line goes on."
+    assert len(sentences(wrapped)) == 1

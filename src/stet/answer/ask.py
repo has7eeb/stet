@@ -11,7 +11,7 @@ import logging
 import re
 import time
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import UTC, date, datetime
 from functools import partial
 from importlib.resources import files
@@ -26,8 +26,8 @@ from pydantic import BaseModel
 from stet.agent.investigate import Ended, investigate, needs_more
 from stet.agent.tools import Done, Tools
 from stet.answer.applies import DOES_NOT_APPLY, conflicts, question_date
-from stet.answer.check import Kept, check
-from stet.answer.draft import Draft
+from stet.answer.check import Kept, check, locate
+from stet.answer.draft import Draft, Sum
 from stet.answer.evidence import (
     Disagreement,
     Evidence,
@@ -42,7 +42,8 @@ from stet.answer.evidence import (
 from stet.answer.gateway import FULL, Bounds, Reply, Writer, finish
 from stet.answer.nearby import limits_of
 from stet.answer.second import NOT_CONFIRMED, Claim, SecondCheck
-from stet.answer.sentences import before, in_context, in_full, sentences
+from stet.answer.sentences import before, in_context, in_full, sentences, whole_sentence
+from stet.answer.sums import work_out
 from stet.dates import Status
 from stet.db.session import user_session
 from stet.graph.facts import dates
@@ -75,11 +76,16 @@ class Limit(BaseModel):
 
 
 class Line(BaseModel):
+    # "written" by the model and checked, the words of a "document" in the place of a sentence that was removed, or a
+    # "sum" that code has worked out
+    kind: Literal["written", "document", "sum"] = "written"
     text: str
     quotes: list[Quote]
     # The weakest standing among the versions it is quoted from
     standing: Status
     limits: list[Limit] = []
+    # The figures of a sum that come from the question and from no document
+    asked: list[str] = []
 
 
 class Answer(BaseModel):
@@ -117,6 +123,7 @@ class TooManyQuestions(Exception):
 
 ORDER: list[Status] = ["current", "unknown", "not yet in force", "replaced", "draft"]
 STATES = ["answered", "answered in part", "not in the documents", "passages only"]
+SUM_REFUSED = "a sum that code could not check"
 ENDED: dict[Ended, str] = {
     "finished": "",
     "steps": "The investigation reached its largest number of steps, so there may be more in the documents.",
@@ -289,7 +296,8 @@ class Ask:
         if set(more.passages) != set(evidence.passages):
             longer, its_outcome = self._written(asked, more, LAST)
             # The first answer stays when the second one says less
-            if STATES.index(longer.state) <= STATES.index(first.state):
+            says_less = STATES.index(longer.state) > STATES.index(first.state)
+            if not says_less and (longer.lines or not first.lines):
                 evidence, best, outcome = more, longer, its_outcome
         # What is known against a sentence counts whichever answer won, also when the other side was too long to send
         with asked.session() as conn:
@@ -387,29 +395,39 @@ class Ask:
             return {"state": "passages only", "why": "not checked"}
         # It can only remove, and it is asked only about what the rules let through
         refused = judged or [""] * len(checked.kept)
-        lines = [
-            Line(
-                text=k.text,
-                quotes=[
-                    Quote(source=s, start=a, end=b, lead=before(sources[s].text, a)) for s, a, b in k.quotes
-                ],
-                standing=max((sources[s].status for s, _, _ in k.quotes), key=ORDER.index),
-            )
-            for k, reason in zip(checked.kept, refused, strict=True)
-            if not reason
-        ]
         removed = Counter(r.reason for r in checked.removed) + Counter(filter(None, refused))
+        passed = {k.place: k for k, reason in zip(checked.kept, refused, strict=True) if not reason}
+        instead = {r.place: r.quotes for r in (*checked.removed, *checked.kept) if r.place not in passed}
+        given = [q for k in passed.values() for q in k.quotes]
+        told = {k.text for k in passed.values()}
+        lines = []
+        for place, statement in enumerate(draft.statements):
+            if place in passed:
+                lines.append(_line(sources, "written", passed[place].text, passed[place].quotes))
+            for n, start, end in instead.get(place, ()):
+                if span := _not_given(sources[n].text, start, end, [(a, b) for m, a, b in given if m == n]):
+                    given.append((n, *span))
+                    if (text := in_full(sources[n].text, *span)) not in told:
+                        told.add(text)
+                        lines.append(_line(sources, "document", text, [(n, *span)]))
+            if statement.sum:
+                if line := _worked_out(asked.question, sources, statement.sum):
+                    lines.append(line)
+                else:
+                    removed[SUM_REFUSED] += 1
+        # The words of a document are no answer that Stet has written
+        written = any(line.kind != "document" for line in lines)
         # What no longer applies, or does not yet, is no full answer, whatever the model says
         applies = any(sources[q.source].status not in DOES_NOT_APPLY for line in lines for q in line.quotes)
-        left_open = _own_words(asked.question, draft.left_open) if lines else ""
-        if lines:
+        left_open = _own_words(asked.question, draft.left_open) if written else ""
+        if written:
             whole = draft.covers == "all" and not left_open and applies and not removed
             state, why = ("answered" if whole else "answered in part"), None
         elif removed:
             state, why = "passages only", "nothing passed the check"
         else:
             state, why = "not in the documents", None
-        if lines and not saved:
+        if written and not saved:
             record = Jsonb(Saved(draft=draft, judged=judged).model_dump())
             with self._pool.connection() as conn:
                 conn.execute("SELECT stet.save_answer(%s, %s)", (key, record))
@@ -457,6 +475,55 @@ class Ask:
             if n not in best or scores[i] > scores[best[n]]:
                 best[n] = i
         return [quote(sources, *spans[i]) for i in best.values()]
+
+
+def _line(
+    sources: list[Source],
+    kind: Literal["written", "document", "sum"],
+    text: str,
+    quotes: Iterable[tuple[int, int, int]],
+) -> Line:
+    shown = [Quote(source=s, start=a, end=b, lead=before(sources[s].text, a)) for s, a, b in quotes]
+    return Line(
+        kind=kind,
+        text=text,
+        quotes=shown,
+        standing=max((sources[q.source].status for q in shown), key=ORDER.index),
+    )
+
+
+def _not_given(body: str, start: int, end: int, given: list[tuple[int, int]]) -> tuple[int, int] | None:
+    """The part of a quote that the reader does not see yet, from its first sentence to its last one."""
+    new = [
+        (a, b)
+        for a, b in sentences(body)
+        if start <= a and b <= end and not any(x <= a and b <= y for x, y in given)
+    ]
+    return (new[0][0], new[-1][1]) if new else None
+
+
+def _worked_out(question: str, sources: list[Source], asked: Sum) -> Line | None:
+    """The line for a sum, or nothing when a figure does not stand where the model says, or when code refuses it. Each
+    figure is read in its whole sentence, so a model cannot cut off the "up to" in front of it."""
+    words, quotes, from_question = [], [], []
+    for figure in (asked.first, asked.second):
+        n = figure.passage - 1
+        body = question if n == -1 else sources[n].text if 0 <= n < len(sources) else ""
+        found = locate(body, figure.words)
+        if not found or " ".join(figure.figure.split()) not in " ".join(body[slice(*found)].split()):
+            return None
+        span = whole_sentence(body, *found)
+        words.append(in_full(body, *span))
+        if n == -1:
+            from_question.append(figure.figure)
+        else:
+            quotes.append((n, *span))
+    result = work_out(asked.do, asked.first.figure, asked.second.figure, *words)
+    if result.refused or not quotes:
+        return None
+    line = _line(sources, "sum", result.working, dict.fromkeys(quotes))
+    line.asked = from_question
+    return line
 
 
 def _own_words(question: str, words: str) -> str:

@@ -314,7 +314,8 @@ def test_a_second_check_that_a_document_has_won_over_cannot_bring_a_sentence_bac
     """It says yes to everything. What the rules removed never reaches it."""
     second = Second("")
     answer = ask("ladder limit", Agent(drafts=[Model(SWAPPED), Model(SWAPPED)]), second=second)
-    assert not answer.lines and second.claims == []
+    # The reader gets the sentence of the document in its place
+    assert [(line.kind, line.text) for line in answer.lines] == [("document", NEW)] and second.claims == []
 
 
 def test_the_reason_of_a_second_check_is_never_the_words_of_its_model(ask, falcon, owner):
