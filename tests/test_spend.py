@@ -10,7 +10,7 @@ from stet.answer.draft import Draft
 from stet.answer.gateway import Bounds, Reply, most
 from stet.db.migrate import migrate
 from stet.evaluate import spend
-from stet.evaluate.spend import DAY, KEPT, WHOLE, DryRun, Purse, higher_day, paid, room
+from stet.evaluate.spend import KEPT, WHOLE, DryRun, Purse, higher_day, paid, room
 
 NAME = "claude-haiku-5-5"
 ONE = most(NAME, "i", "p", Draft, 100)
@@ -108,14 +108,16 @@ def test_a_new_month_brings_no_new_money_for_the_evaluation(owner_url, other):
 
 
 def test_it_refuses_more_than_what_is_left(monkeypatch, owner_url, other, pool):
-    call(other, DAY - 19_000)
+    # The other databases on this server can hold real calls of today
+    call(other, room(owner_url) - 19_000)
     login = SimpleNamespace(anthropic_key=SecretStr("pretend"), owner_url=SecretStr(owner_url))
     monkeypatch.setattr(spend, "settings", lambda: login)
     with pytest.raises(SystemExit, match=r"at most \$0\.01\."):
         paid(pool, 0.02)
 
 
-def test_the_money_for_the_sealed_questions_is_kept_until_they_are_asked(owner_url, other):
+def test_the_money_for_the_sealed_questions_is_kept_until_they_are_asked(monkeypatch, owner_url, other):
+    monkeypatch.setattr(spend, "DAY", WHOLE)
     call(other, WHOLE - KEPT - 500, ago="2 days")
     assert room(owner_url) <= 500 < room(owner_url, sealed=True)
 

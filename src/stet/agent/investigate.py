@@ -20,7 +20,7 @@ from stet.search.find import Hit
 INSTRUCTIONS = files("stet.agent").joinpath("instructions.txt").read_text("utf-8")
 MAX_STEPS = 8
 MAX_KEPT = 10
-STEP_TOKENS = 600
+STEP_TOKENS = 1_000
 STEP_SECONDS = 8.0
 Ended = Literal["finished", "steps", "money", "time", "stopped"]
 

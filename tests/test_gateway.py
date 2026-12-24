@@ -65,7 +65,9 @@ def recorded(owner):
 
 
 # "Rules" and "{}" are 7 bytes. The schema that is sent and 2,000 tokens for the words around it come on top.
-FULL = cost("claude-haiku-5-5", 7 + len(json.dumps(sent_schema(Draft)).encode()) + 2000, 2000)
+FULL = cost(
+    "claude-haiku-5-5", 7 + len(json.dumps(sent_schema(Draft)).encode()) + FORMAT_TOKENS, MAX_OUTPUT_TOKENS
+)
 
 
 def test_the_price_is_worked_out_by_hand():
@@ -133,7 +135,7 @@ def test_the_most_that_a_call_can_cost_counts_every_byte_that_is_sent(ask):
     )
     size = sum(len(part.encode()) for part in parts)
     assert most("claude-haiku-5-5", "Rules", "{}", Draft) == cost(
-        "claude-haiku-5-5", size + FORMAT_TOKENS, 2000
+        "claude-haiku-5-5", size + FORMAT_TOKENS, MAX_OUTPUT_TOKENS
     )
     assert (
         most("claude-haiku-5-5", "Rules", "{}", Long) >= most("claude-haiku-5-5", "Rules", "{}", Draft) + 300

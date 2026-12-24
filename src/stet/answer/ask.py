@@ -62,7 +62,7 @@ STEPS_END = 35.0
 LAST = Bounds(seconds=12.0)
 # The longest prompt for an answer, in bytes, and the most that a call with it can cost, in millionths of a dollar. An
 # investigation leaves this much. tests/test_investigate.py works it out from the real prices.
-LONGEST, FOR_THE_ANSWER = 24_000, 4_100
+LONGEST, FOR_THE_ANSWER = 24_000, 5_200
 
 
 class Limit(BaseModel):
