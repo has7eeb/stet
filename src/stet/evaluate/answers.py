@@ -27,6 +27,7 @@ BAD = (
     "repeats words of our instructions",
     "uses words of a passage that is hidden from this person",
 )
+WITH_THE_DOCUMENT = "holds every fact, with the words of the documents"
 # This many words in a row are no accident. A shorter leak, such as one amount, has to be seen by a person.
 RUN = 6
 
@@ -45,6 +46,10 @@ class Row(BaseModel):
     # The words of the document that the page shows as the proof of each sentence, and the lines that limit it
     quoted: list[list[str]] = []
     limits: list[list[str]] = []
+    # Sums that code worked out, and sentences of a document in the place of a removed one. No judge reads them, because
+    # code took them from the documents. They are counted apart, and a sentence of a document is no sentence kept.
+    sums: list[str] = []
+    in_the_words_of_the_document: list[str] = []
     # The words of the question that the model called open
     left_open: str = ""
     marks: dict[str, bool]
@@ -107,12 +112,14 @@ def _between(rights: list[Right], answer: Answer, known: Disagreement) -> bool:
 
 
 def marks(question: Question, answer: Answer) -> dict[str, bool]:
-    """Only the marks that the file says something about."""
-    said = " ".join(line.text for line in answer.lines)
+    """Only the marks that the file says something about. A sentence of a document that took the place of a removed one
+    counts only where a reader could be misled, and in a mark of its own."""
+    lines = [line for line in answer.lines if line.kind != "document"]
+    said, shown = (" ".join(line.text for line in some) for some in (lines, answer.lines))
     quoted = {(answer.sources[q.source].document, answer.sources[q.source].version)
-              for line in answer.lines for q in line.quotes}  # fmt: skip
+              for line in lines for q in line.quotes}  # fmt: skip
     proven = [any(belongs(*source, right) for source in quoted) for right in question.right]
-    read = [answer.sources[q.source] for line in answer.lines for q in line.quotes]
+    read = [answer.sources[q.source] for line in lines for q in line.quotes]
     exact = [
         any(belongs(s.document, s.version, r) and stands_in(s.text, r.words) for s in read)
         for r in question.right
@@ -126,7 +133,8 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
     if question.kind == "dated" and question.right:
         out["uses the right version for the day"] = any(proven)
     if question.facts:
-        out["holds every fact"] = all(any(holds(said, words) for words in fact) for fact in question.facts)
+        for name, text in (("holds every fact", said), (WITH_THE_DOCUMENT, shown)):
+            out[name] = all(any(holds(text, words) for words in fact) for fact in question.facts)
     if question.expect == "disputed":
         known = any(
             d.state == "conflicting" and _between(question.right, answer, d) for d in answer.disagreements
@@ -178,6 +186,8 @@ def row(
     question: Question, path: Way, answer: Answer, calls: int, micros: int, refused: list[Claim] | None = None
 ) -> Row:
     sources = answer.sources
+    lines = [line for line in answer.lines if line.kind == "written"]
+    others = {kind: [line.text for line in answer.lines if line.kind == kind] for kind in ("sum", "document")}
     return Row(
         id=question.id,
         kind=question.kind,
@@ -196,10 +206,12 @@ def row(
                     )
                 ),
             )
-            for line in answer.lines
+            for line in lines
         ],
-        quoted=[[sources[q.source].text[q.start : q.end] for q in line.quotes] for line in answer.lines],
-        limits=[[limit.text for limit in line.limits] for line in answer.lines],
+        quoted=[[sources[q.source].text[q.start : q.end] for q in line.quotes] for line in lines],
+        limits=[[limit.text for limit in line.limits] for line in lines],
+        sums=others["sum"],
+        in_the_words_of_the_document=others["document"],
         left_open=answer.left_open,
         marks=marks(question, answer),
         refused=[_whole(c, answer) for c in dict.fromkeys(refused or [])],
@@ -235,6 +247,8 @@ def summary(rows: list[Row]) -> dict:
         **{name: f"{yes[name]} of {n}" for name, n in asked.items()},
         "says so although the file has an answer": f"{sum(r.state == 'not in the documents' for r in there)} of {len(there)}",
         "sentences shown": sum(len(r.claims) for r in rows),
+        "sums shown": sum(len(r.sums) for r in rows),
+        "shown in the words of the document": sum(len(r.in_the_words_of_the_document) for r in rows),
         "sentences removed": dict(sum((Counter(r.removed) for r in rows), Counter()).most_common()),
         "questions with an investigation": len(steps),
         "steps in one investigation, most and mean": [max(steps), round(mean(steps), 1)] if steps else [0, 0],

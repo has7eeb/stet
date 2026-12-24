@@ -3,7 +3,8 @@
 import re
 from itertools import pairwise
 
-_STOP = re.compile(r"[.!?](?=\s|$)|\n(?![a-z])")
+# A small letter goes on with the sentence of the line above, but not in a row of a table, such as "fee: £4; from: May"
+_STOP = re.compile(r"[.!?](?=\s|$)|\n(?![a-z])|\n(?=[a-z][^:;.\n]{0,40}: [^;\n]*; [^:;\n]{1,40}: )")
 _SHORT = {"approx", "art", "cf", "dr", "e.g", "etc", "i.e", "mr", "mrs", "ms", "st", "vs"}
 # These end a sentence too, so they only count as short forms when a number follows
 _BEFORE_NUMBER = {"art", "no", "nos", "p", "para", "paras", "pp", "reg", "s"}
