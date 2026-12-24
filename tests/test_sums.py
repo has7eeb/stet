@@ -26,6 +26,7 @@ BOAT = "route: Sound; from: Ternwick; days: Monday to Saturday; departure: 07:30
         ("plus", "75p", "£2.50", "A bag costs 75p to store", "A ticket costs £2.50 each way", "£3.25"),
         ("plus", "£9,600", "£400", "The deposit was £9,600 then", "The fee was £400 then", "£10,000"),
         ("minus", "£15 million", "£250,000", "a value of £15 million in all", "a value of £250,000 in all", "£14,750,000"),
+        ("plus", "£3.2 million", "£400,000", "a value of £3.2 million in all", "an option of £400,000 later", "£3,600,000"),
         ("plus", "36.00", "£12.00", "single fare: £36.00; conditions: none", "single fare: £12.00; conditions: none", "£48.00"),
         # Lengths of time
         ("minus", "30 minutes", "15 minutes", "check in 30 minutes before", "check in 15 minutes before", "15 minutes"),
@@ -78,6 +79,7 @@ def test_the_result_is_exact(do, first, second, one, other, result):
         ("minus", "014", "3", "see HR-014 for the rule", "there were 3 of them"),
         ("minus", "9001", "3", "we hold ISO 9001 and more", "there were 3 of them"),
         ("minus", "2.1", "1", "2.1 A supervisor checks jobs", "there was 1 of them"),
+        ("minus", "1st", "3 boats", "it is the 1st boat of the day", "there are 3 boats a day"),
         ("minus", "2026", "2020", "the report for 2026 says so", "the report for 2020 says so"),
         ("plus", "27", "3", "on Friday 27 November we met", "there were 3 of them"),
         ("plus", "4", "3 cars", "Read clause 4 of the policy", "there were 3 cars there"),

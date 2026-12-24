@@ -76,6 +76,8 @@ RATE = re.compile(
     r"\s*(?:/\s?|(?:per|an?|for each|for every|each|every|(?:[a-z]+ ){1,3}per)\s+)([a-z]+(?: [a-z]+)?)", re.I
 )
 RATES = {"hourly": "hour", "daily": "day", "weekly": "week", "monthly": "month", "yearly": "year", "annual": "year"}  # fmt: skip
+# "£12.50", and not "£3.2 million"
+PENCE = re.compile(rf"\.\d\d(?!\d| ?(?:{'|'.join(SIZES)})\b)", re.I)
 PEOPLE = {"person", "people", "head"}
 LENGTHS = {"minute", "hour", "day", "working day", "week", "month", "year"}
 # The words behind a number that name what it counts end here
@@ -164,7 +166,8 @@ def _amount(words: str, start: int, end: int, do: str) -> Amount:
         return Amount("length", hours * 60 + minutes, piece, "minute")
     told = HOUR.sub(r"1 \1", HALVES.sub(lambda m: f"{WORD_VALUES.get(m[1].lower(), m[1])}.5 {m[2]}", piece))
     found = QUANTITY.match(told)
-    if not found or re.search(r"\d", told[found.end() :]):
+    # What is left is a second number, or the end of "1st"
+    if not found or re.search(r"^\w|\d", told[found.end() :]):
         raise Refused("a figure is not one number")
     # The unit can stand just behind the figure that was given. A size, such as "million", would change it.
     rest = QUANTITY.match(flat, start) if told == piece else None
@@ -297,7 +300,7 @@ def _count(do: str, one: Amount, other: Amount) -> tuple[str, str]:
         raise Refused("a time of day does not fit this operation")
     a, b, unit = _same(one, other)
     result = EXACT.add(a, b) if do == "plus" else EXACT.subtract(a, b)
-    pence = one.kind == "money" and ("." in one.shown + other.shown)
+    pence = one.kind == "money" and any(PENCE.search(x.shown) for x in (one, other))
     if one.kind == "share" and do == "minus":
         return f"{_plain(result)} percentage points", line
     return _told(result, one.kind, unit, pence), line
@@ -320,7 +323,7 @@ def _times(do: str, one: Amount, other: Amount) -> tuple[str, str]:
     unit = one.unit if one.kind != "count" or one.per or not other.unit else "" if one.unit else other.unit
     if one.kind == "count":
         unit = unit.split()[-1] if unit and other.value != 1 != one.value else ""
-    return _told(EXACT.multiply(one.value, other.value), one.kind, unit, "." in one.shown), line
+    return _told(EXACT.multiply(one.value, other.value), one.kind, unit, bool(PENCE.search(one.shown))), line
 
 
 def _part(do: str, one: Amount, other: Amount) -> tuple[str, str]:
@@ -333,7 +336,7 @@ def _part(do: str, one: Amount, other: Amount) -> tuple[str, str]:
     result = EXACT.divide(EXACT.multiply(whole.value, percent), 100)
     line = f"{share.shown} of {whole.shown}" if do == "percent of" else f"{whole.shown} less {share.shown}"
     unit = whole.unit.split()[-1] if whole.kind == "count" and whole.unit and whole.value != 1 else whole.unit
-    return _told(result, whole.kind, unit, "." in whole.shown), line
+    return _told(result, whole.kind, unit, bool(PENCE.search(whole.shown))), line
 
 
 def _moved(do: str, one: Amount, other: Amount) -> tuple[str, str]:
