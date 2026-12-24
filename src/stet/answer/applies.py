@@ -271,7 +271,7 @@ def needed(
 
 def disagreements(conn: Connection, hits: list[Hit], on: date, today: date) -> list[Pair]:
     """Which of the sources differ, and how on that day. Pairs that both apply and contradict each other come first.
-    Only what a reader needs is given, and so the writing model gets no list of ships and months either."""
+    Only what a reader needs is given, and so the writing model gets no list of customers and months either."""
     by_id = {h.passage_id: h for h in hits}
     with conn.cursor(row_factory=dict_row) as cursor:
         rows = cursor.execute(FINDINGS_SQL, {"ids": list(by_id)}).fetchall()

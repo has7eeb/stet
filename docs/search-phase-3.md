@@ -45,7 +45,7 @@ A right passage in the first eight. "W" is the search by words. The last two row
 | Reading the passages | 26 ms | 83 ms |
 | Second model | 1,340 ms | 3,078 ms |
 
-The two seen sets, the names and the phrases were asked by a script that is not kept. The open questions and the codes can be asked again with `scripts/compare_search.py`.
+The place of each question in each way is in [phase-3.1-search.json](results/phase-3.1-search.json). The script that made it is not kept. The open questions of Phase 3 and the codes can be asked again with `scripts/compare_search.py`, which gives the same counts for the ways with a second model.
 
 ## Phase 3.1: the day of a question
 
