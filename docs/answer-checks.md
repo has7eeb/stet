@@ -167,6 +167,8 @@ The pairs above were written on purpose, each with one planted mistake. A writin
 
 The marks are in [`written.json`](../data/questions/written.json) and [`marks-second-reader.json`](../data/questions/marks-second-reader.json).
 
+Since Phase 3.1 each row of a table counts as one sentence. Before, a table whose column names start with a small letter was read as one long sentence. That keeps one more right sentence, 102 of 114, and changes nothing on the pairs.
+
 ### Why only 4 of 12 were removed
 
 | Sentence | What is missing | Where it stands | What the check did |
@@ -227,6 +229,18 @@ The other half of this file was put aside and run once, with the final code: 29 
 - **A lower limit of 30%.** It kept 103 of 114, but five planted mistakes more were shown on the pairs used for tuning.
 - **Every sentence read in both directions.** It finds 6 of 12 and 20 of 32, and keeps only 72 of 114.
 - **Another line that says the opposite.** Three more right sentences were lost for two more faults, and each sentence needed about five more readings.
+
+**In Phase 3.1 more rules were tried, and none was built.** The faulty sentences of the sealed run were read first. Many were true copies with a limit in another sentence. Some had one added word, such as "current" or "because". The words of the rules come from that reading, so only the other material counts: 503 right sentences and 59 faults that are missed today.
+
+| One more rule | Sealed run (seen): faults caught, right ones lost | Other material: faults caught, right ones lost |
+|---|---|---|
+| "current" is not in the source | 2 of 16, 0 | 0 of 59, 0 |
+| "because", "so" or "therefore" is not in the source | 2 of 16, 1 | 0 of 59, 5 |
+| "only" is not in the source | 1 of 16, 0 | 0 of 59, 6 |
+| All of these, with "all", "always", "every", "never" and "any" | 5 of 16, 1 | 7 of 59, 31 |
+| The next sentence of the document holds a limit | 6 of 16, 19 | 16 of 59, 74 |
+
+The last one would keep 83 of the 114 right written sentences (73%). The first four help only where they were found. The figures are in `docs/results/phase-3.1-checker-tried.json`.
 
 ### When the documents hold no answer
 

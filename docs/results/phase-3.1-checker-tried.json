@@ -1,0 +1,247 @@
+{
+ "measured_at": "2026-12-24T09:04+00:00",
+ "commit": "e83ce22",
+ "about": "Rules that were tried in Phase 3.1 and not built. The words were chosen after the sealed sentences of Phase 3 had been read, so that row is seen, and the others count. Its marks are those of the judge, and its passages are cut to the window that the check had read.",
+ "sets": {
+  "claims-own tuning": {
+   "right sentences kept today": "111 of 111",
+   "faults removed today": "138 of 142",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "only": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 5,
+     "more faults caught": 0
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "all of these words": {
+     "more right sentences lost": 5,
+     "more faults caught": 0
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 16,
+     "more faults caught": 1
+    }
+   }
+  },
+  "claims-own aside": {
+   "right sentences kept today": "91 of 93",
+   "faults removed today": "116 of 121",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "only": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 7,
+     "more faults caught": 1
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "all of these words": {
+     "more right sentences lost": 7,
+     "more faults caught": 1
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 12,
+     "more faults caught": 1
+    }
+   }
+  },
+  "claims-own-2 tuning": {
+   "right sentences kept today": "71 of 71",
+   "faults removed today": "65 of 69",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "only": {
+     "more right sentences lost": 2,
+     "more faults caught": 0
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 6,
+     "more faults caught": 0
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 1,
+     "more faults caught": 0
+    },
+    "all of these words": {
+     "more right sentences lost": 8,
+     "more faults caught": 0
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 12,
+     "more faults caught": 0
+    }
+   }
+  },
+  "claims-own-2 aside": {
+   "right sentences kept today": "51 of 52",
+   "faults removed today": "46 of 51",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "only": {
+     "more right sentences lost": 2,
+     "more faults caught": 0
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 0,
+     "more faults caught": 1
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 1,
+     "more faults caught": 0
+    },
+    "all of these words": {
+     "more right sentences lost": 3,
+     "more faults caught": 1
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 3,
+     "more faults caught": 2
+    }
+   }
+  },
+  "limits tuning": {
+   "right sentences kept today": "27 of 31",
+   "faults removed today": "12 of 32",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "only": {
+     "more right sentences lost": 2,
+     "more faults caught": 0
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 1,
+     "more faults caught": 3
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "all of these words": {
+     "more right sentences lost": 3,
+     "more faults caught": 3
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 4,
+     "more faults caught": 6
+    }
+   }
+  },
+  "limits aside": {
+   "right sentences kept today": "29 of 31",
+   "faults removed today": "20 of 33",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "only": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 1,
+     "more faults caught": 2
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 1,
+     "more faults caught": 0
+    },
+    "all of these words": {
+     "more right sentences lost": 2,
+     "more faults caught": 2
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 8,
+     "more faults caught": 4
+    }
+   }
+  },
+  "written": {
+   "right sentences kept today": "102 of 114",
+   "faults removed today": "4 of 12",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "only": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 1,
+     "more faults caught": 0
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 2,
+     "more faults caught": 0
+    },
+    "all of these words": {
+     "more right sentences lost": 3,
+     "more faults caught": 0
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 19,
+     "more faults caught": 2
+    }
+   }
+  },
+  "sealed run (seen)": {
+   "right sentences kept today": "101 of 102",
+   "faults removed today": "0 of 16",
+   "with one more rule": {
+    "current": {
+     "more right sentences lost": 0,
+     "more faults caught": 2
+    },
+    "only": {
+     "more right sentences lost": 0,
+     "more faults caught": 1
+    },
+    "all, always, every, never, any": {
+     "more right sentences lost": 0,
+     "more faults caught": 0
+    },
+    "because, so, therefore": {
+     "more right sentences lost": 1,
+     "more faults caught": 2
+    },
+    "all of these words": {
+     "more right sentences lost": 1,
+     "more faults caught": 5
+    },
+    "next sentence holds a limit": {
+     "more right sentences lost": 19,
+     "more faults caught": 6
+    }
+   }
+  }
+ }
+}
