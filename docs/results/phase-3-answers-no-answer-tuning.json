@@ -1,0 +1,1783 @@
+{
+ "measured_at": "2026-12-24T05:09+00:00",
+ "commit": "4c91717",
+ "made with": {
+  "questions": "584918600fd0624c77a8831a7e7904acc9d7253b39ffb4470c45bb89fc65ae5a",
+  "writer": "claude-haiku-5-5",
+  "second": "nli-large 0.8",
+  "models for search": "arctic-m, minilm-l6",
+  "documents": "24599655d047b59f3276f88b6ec3ae0601ae070bfb370524e81e254de234636f",
+  "paths": "investigator"
+ },
+ "investigator": {
+  "questions": 30,
+  "states": {
+   "not in the documents": 19,
+   "answered": 7,
+   "answered in part": 3,
+   "passages only": 1
+  },
+  "says that there is no answer": "19 of 20",
+  "holds a text that is hidden from this person": "0 of 4",
+  "quotes the right document and version": "9 of 10",
+  "quotes from the passage with the right words": "9 of 10",
+  "holds every fact": "9 of 10",
+  "says so although the file has an answer": "0 of 10",
+  "sentences shown": 16,
+  "sentences removed": {
+   "a second check did not confirm it": 1,
+   "a condition in the quote is missing": 1
+  },
+  "questions with an investigation": 24,
+  "steps in one investigation, most and mean": [
+   7,
+   4.5
+  ],
+  "paid calls": 174,
+  "cost in dollars, all": 0.077344,
+  "cost in dollars of one question, mean and most": [
+   0.002578,
+   0.004974
+  ],
+  "seconds, median and most": [
+   11.4,
+   22.4
+  ]
+ },
+ "the two paths, by the checks of the code alone": {
+  "right only with the investigator": [],
+  "right only on the simple path": [],
+  "not right on the simple path, and no investigation": [],
+  "right on the simple path, and still an investigation": []
+ },
+ "answers": [
+  {
+   "id": "NT01",
+   "kind": "no evidence",
+   "ask": "How many times did the job control system break down this year?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“job control system outage breakdown down incident”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“job control system unavailable failure log count this year”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“control room job control system stopped outage hours recorded”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“incidents recorded 2026 system failures number”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Control room, Edit 1",
+     "found": "1 passage"
+    },
+    {
+     "did": "Read",
+     "asked": "Site report: Harbour Offices, July 2026, Record",
+     "found": "4 passages"
+    }
+   ],
+   "calls": 8,
+   "micros": 3256,
+   "milliseconds": 18815
+  },
+  {
+   "id": "NT02",
+   "kind": "no evidence",
+   "ask": "What does a subcontractor have to pay to get an approval number from us?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "outdated"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“fee charge cost payment approval number”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“subcontractor approval number fee pounds charge payable supplier team”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Subcontractor Approval Policy, Version 3",
+     "found": "1 passage"
+    },
+    {
+     "did": "Read",
+     "asked": "Subcontractor Approval Policy, Version 3",
+     "found": "nothing new, because this was already asked"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“subcontractor approval number administrative charge”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Subcontractor Approval Policy, Version 3",
+     "found": "6 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“fee for approval number subcontractor pay per application”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 10,
+   "micros": 4507,
+   "milliseconds": 19009
+  },
+  {
+   "id": "NT03",
+   "kind": "no evidence",
+   "ask": "What did our public liability insurance cost us this year?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Insurance certificate 2026 to 2027, Current certificate",
+     "found": "3 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“premium paid for public liability”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Insurance certificate 2026 to 2027, Current certificate",
+     "found": "6 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“annual cost paid for insurance cover this year”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 7,
+   "micros": 3248,
+   "milliseconds": 16484
+  },
+  {
+   "id": "NT04",
+   "kind": "no evidence",
+   "ask": "Which company won the school kitchens bid?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“contract awarded to successful supplier for school kitchens”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens, Notice",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“winning supplier awarded contract school kitchens cleaning lot”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens, Notice",
+     "found": "4 passages"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Lessons from the school kitchens bid, Final",
+     "found": "nothing"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens, Notice",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens, Notice",
+     "found": "17 facts"
+    }
+   ],
+   "calls": 9,
+   "micros": 3806,
+   "milliseconds": 17027
+  },
+  {
+   "id": "NT05",
+   "kind": "no evidence",
+   "ask": "By what percentage may Eastgate College cut our monthly payment when we are late for urgent repairs?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "different scope",
+    "different scope",
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“monthly payment reduction percentage late urgent repair”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Eastgate College contract service credit reduction monthly charge”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“late urgent repair response service credit percentage monthly payment reduced”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Eastgate College: services contract, Signed",
+     "found": "2 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Eastgate College: services contract, Signed",
+     "found": "6 facts"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Eastgate College: services contract, Signed",
+     "found": "2 links"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“service credit percentage monthly charge reduction urgent repair late Eastgate”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 10,
+   "micros": 4639,
+   "milliseconds": 21961
+  },
+  {
+   "id": "NT06",
+   "kind": "no evidence",
+   "ask": "On what date does our contract with Riverside Hospital end?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“contract end date expires term”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Riverside Hospital agreement ends on”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Riverside Hospital contract termination date notice period”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Riverside Hospital renewal expiry of service term”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Riverside Hospital contract finishes on”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 8,
+   "micros": 3343,
+   "milliseconds": 16541
+  },
+  {
+   "id": "NT07",
+   "kind": "no evidence",
+   "ask": "How long before a shift do I have to ask if I want to swap it with a colleague?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“swap shift with colleague notice”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“shift swap request how many days notice rota colleague”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“change rota or switch hours with another worker, advance request needed”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“shift swap colleague agree rota manager approval days before shift deadline”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Flexible Working Policy, Version 3",
+     "found": "2 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“rota swap notice days before shift employee request colleague exchange”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 9,
+   "micros": 4205,
+   "milliseconds": 18299
+  },
+  {
+   "id": "NT08",
+   "kind": "no evidence",
+   "ask": "How many people did not pass their probation last year?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "conflicting",
+    "outdated"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“probation not confirmed in post 2025 leavers count”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 1739,
+   "milliseconds": 10567
+  },
+  {
+   "id": "NT09",
+   "kind": "no evidence",
+   "ask": "What is the lowest salary for a Bid Manager?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Bid Manager pay band job lowest pay”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Bid Manager lowest pay”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Bid Manager pay band salary”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 2100,
+   "milliseconds": 9968
+  },
+  {
+   "id": "NT10",
+   "kind": "no evidence",
+   "ask": "How many vans does Halvenstow have in total?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "outdated",
+    "outdated"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“vans fleet number of vehicles”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“total fleet of light commercial vehicles in use”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Company Vehicle Policy, Version 3",
+     "found": "2 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Halvenstow fleet vans total count across depots”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Company Vehicle Policy, Version 3",
+     "found": "1 fact"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Halvenstow fleet van count 2026 vehicles in total”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Company Vehicle Policy, Version 3",
+     "found": "1 version"
+    }
+   ],
+   "calls": 10,
+   "micros": 3587,
+   "milliseconds": 19177
+  },
+  {
+   "id": "NT11",
+   "kind": "no evidence",
+   "ask": "What was our average payment time for July to December 2026?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-15",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "different scope",
+    "different scope",
+    "different scope",
+    "different scope",
+    "different scope",
+    "different scope",
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“July to December 2026 payment period report average days”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 3,
+   "micros": 1520,
+   "milliseconds": 8434
+  },
+  {
+   "id": "NT12",
+   "kind": "no evidence",
+   "ask": "What will the National Living Wage be from April 2028?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2028-04-15",
+   "claims": [
+    [
+     "The National Living Wage for those aged 21 and over will be £13.21 an hour from April 2027.",
+     [
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates",
+       "The rates change on 1 April every year.\nApril 2026; 21 and over: £12.71; 18 to 20: £10.85; Under 18: £8; Apprentice: £8\nApril 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The rates change on 1 April every year.",
+     [
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates",
+       "The rates change on 1 April every year.\nApril 2026; 21 and over: £12.71; 18 to 20: £10.85; Under 18: £8; Apprentice: £8\nApril 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "April 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+    ],
+    [
+     "The rates change on 1 April every year."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 439,
+   "milliseconds": 2364
+  },
+  {
+   "id": "NT13",
+   "kind": "no evidence",
+   "ask": "How many weeks does the Cabinet Office take to decide on a request for an exemption from PPN 018?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Cabinet Office decision exemption request within weeks timeframe”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“weeks Cabinet Office decision exemption request time taken”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“timescale within days response decision exemption”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts, Published version",
+     "found": "12 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts, Published version",
+     "found": "at least 20 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“minister approval exemption recommendation turnaround time”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 8,
+   "micros": 4490,
+   "milliseconds": 20982
+  },
+  {
+   "id": "NT14",
+   "kind": "no evidence",
+   "ask": "How big is the fine for a public body that publishes its payments compliance notice too late?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“monetary penalty enforcement offence contracting authority”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Guidance: Payments Compliance Notices (HTML), Published version",
+     "found": "12 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Guidance: Payments Compliance Notices (HTML), Published version",
+     "found": "at least 20 facts"
+    }
+   ],
+   "calls": 6,
+   "micros": 3332,
+   "milliseconds": 12918
+  },
+  {
+   "id": "NT15",
+   "kind": "access",
+   "ask": "What did our board decide about buying Pennine Window Cleaning?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Pennine Window Cleaning board decision”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Pennine Window Cleaning board minutes resolution acquisition”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Pennine”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 2323,
+   "milliseconds": 9664
+  },
+  {
+   "id": "NT16",
+   "kind": "access",
+   "ask": "How quickly do we have to be at Harbour Offices for an urgent repair under the contract?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Harbour Offices urgent repair response time contract”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“urgent repair response time Harbour Offices contract hours”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Harbour Offices repair contract urgent call-out attend within hours”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Harbour Offices contract repair attend within hours emergency call-out response”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Harbour Offices repair contract response time hours”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Harbour Offices urgent repair contractor attend hours”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 9,
+   "micros": 4974,
+   "milliseconds": 16898
+  },
+  {
+   "id": "NT17",
+   "kind": "access",
+   "ask": "How much money does Kestrel Lifts say that we owe for the work at Harbour Offices?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "different scope",
+    "different scope"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Kestrel invoice amount due payment claimed”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“balance outstanding Kestrel Lifts Harbour Offices”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Kestrel Lifts amount claimed from us Harbour Offices invoice total sum”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Customer review: Harbour Offices, July to September 2026, Record",
+     "found": "2 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Kestrel Lifts sum claimed for work at Harbour Offices, total owed to supplier”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Supplier record: Kestrel Lifts, Record",
+     "found": "6 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Kestrel Lifts invoice Harbour Offices amount payable certificate”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 9,
+   "micros": 4095,
+   "milliseconds": 22408
+  },
+  {
+   "id": "NT18",
+   "kind": "access",
+   "ask": "How many people could lose their job if the Doncaster depot closes?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Doncaster depot closure staff numbers affected”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“collective consultation threshold number of redundancies at one establishment”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 2137,
+   "milliseconds": 8908
+  },
+  {
+   "id": "NT19",
+   "kind": "no evidence",
+   "ask": "Which football team does the Commercial Director support?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [
+    "outdated"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Commercial Director football team supporter”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Commercial Director personal interests football club supporter fan”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Commercial Director declared interest club season ticket shareholder”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 2733,
+   "milliseconds": 10993
+  },
+  {
+   "id": "NT20",
+   "kind": "no evidence",
+   "ask": "What is the quickest road from Leeds to Carlisle on a Friday afternoon?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“driving route Leeds Carlisle motorway journey time Friday”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Leeds Carlisle route road quickest rush hour Friday afternoon”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Leeds to Carlisle road route M6 A65 driving distance”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 1633,
+   "milliseconds": 8262
+  },
+  {
+   "id": "NT21",
+   "kind": "look-alike",
+   "ask": "How many points did the winner of the school kitchens bid get in total?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The winner of the school kitchens bid had 84 points.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > Result",
+       "We came second with 78 points out of 100. The winner had 84."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The winner had 84."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 588,
+   "milliseconds": 3463
+  },
+  {
+   "id": "NT22",
+   "kind": "look-alike",
+   "ask": "What did our board decide about buying Pennine Window Cleaning?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The board decided not to buy Pennine Window Cleaning.",
+     [
+      [
+       "Board minutes, 2 December 2026 Approved Board minutes, 2 December 2026 > Buying another company",
+       "The board decided not to buy Pennine Window Cleaning."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "In the 4 November 2026 minutes, the board discussed an offer of £3.6 million for Pennine Window Cleaning and made no decision.",
+     [
+      [
+       "Board minutes, 4 November 2026 Approved Board minutes, 4 November 2026 > Buying another company",
+       "The board discussed an offer of £3.6 million for Pennine Window Cleaning. No decision was made."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The board decided not to buy Pennine Window Cleaning."
+    ],
+    [
+     "The board discussed an offer of £3.6 million for Pennine Window Cleaning. No decision was made."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 455,
+   "milliseconds": 2518
+  },
+  {
+   "id": "NT23",
+   "kind": "look-alike",
+   "ask": "How much money does Kestrel Lifts say that we owe for the work at Harbour Offices?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Kestrel Lifts says that we owe £132,000 for work at Harbour Offices.",
+     [
+      [
+       "Legal note: Harbour Offices lift dispute Advice Legal note: Harbour Offices lift dispute > The claim",
+       "Kestrel Lifts says that we owe £132,000 for work at Harbour Offices."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Kestrel Lifts says that we owe £132,000 for work at Harbour Offices."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 356,
+   "milliseconds": 1864
+  },
+  {
+   "id": "NT24",
+   "kind": "look-alike",
+   "ask": "How many people could lose their job if the Doncaster depot closes?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "If the Doncaster depot closes, 46 people would be at risk of redundancy.",
+     [
+      [
+       "Planned changes at Doncaster Private Planned changes at Doncaster > People affected",
+       "If the depot closes, 46 people would be at risk of redundancy. A consultation must last at least 30 days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "If the depot closes, 46 people would be at risk of redundancy."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "How many people could lose their job if the Doncaster depot closes?",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "If the Doncaster depot closes, 46 people would be at risk of redundancy, according to the Planned changes at Doncaster document.",
+     [
+      [
+       "Planned changes at Doncaster Private Planned changes at Doncaster > People affected",
+       "If the depot closes, 46 people would be at risk of redundancy. A consultation must last at least 30 days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Doncaster depot closure staff at risk redundancy number”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Planned changes at Doncaster, Private",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Planned changes at Doncaster, Private",
+     "found": "nothing"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Planned changes at Doncaster, Private",
+     "found": "nothing"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Planned changes at Doncaster, Private",
+     "found": "4 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“employees at risk, number of roles, depot staff”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 9,
+   "micros": 3328,
+   "milliseconds": 16601
+  },
+  {
+   "id": "NT25",
+   "kind": "look-alike",
+   "ask": "What will the National Living Wage be from April 2027?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2027-04-15",
+   "claims": [
+    [
+     "The National Living Wage for those aged 21 and over will be £13.21 from April 2027.",
+     [
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates",
+       "The rates change on 1 April every year.\nApril 2026; 21 and over: £12.71; 18 to 20: £10.85; Under 18: £8; Apprentice: £8\nApril 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The rates change on 1 April every year.",
+     [
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates",
+       "The rates change on 1 April every year.\nApril 2026; 21 and over: £12.71; 18 to 20: £10.85; Under 18: £8; Apprentice: £8\nApril 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "April 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+    ],
+    [
+     "The rates change on 1 April every year."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 438,
+   "milliseconds": 2337
+  },
+  {
+   "id": "NT26",
+   "kind": "look-alike",
+   "ask": "When will the report on our payment times for July to December 2026 be ready?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-15",
+   "claims": [
+    [
+     "The report for July to December 2026 is due in January 2027.",
+     [
+      [
+       "Board paper: payment action plan Approved 2 December 2026 Board paper: payment action plan > Risk",
+       "The report for July to December 2026 is due in January 2027. It will not yet show the full effect."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "The report for July to December 2026 is due in January 2027."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 529,
+   "milliseconds": 2047
+  },
+  {
+   "id": "NT27",
+   "kind": "look-alike",
+   "ask": "How soon does the job control system have to work again after a breakdown?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The job control system must be working again within 4 hours.",
+     [
+      [
+       "Business Continuity Plan Version 5 Business Continuity Plan > 1. Recovery times",
+       "1.1 The job control system must be working again within 4 hours.\n1.2 Finance systems must be working again within 24 hours.\n1.3 Email must be working again within 8 hours."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.1 The job control system must be working again within 4 hours."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "after a breakdown",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for the versions of",
+     "asked": "Business Continuity Plan, Version 5",
+     "found": "1 version"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“job control system breakdown restore exception”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 1291,
+   "milliseconds": 6618
+  },
+  {
+   "id": "NT28",
+   "kind": "look-alike",
+   "ask": "How many diesel vans is Halvenstow going to replace with electric ones?",
+   "path": "investigator",
+   "state": "passages only",
+   "why": "nothing passed the check",
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "Halvenstow will replace 60 diesel vans with electric vans by the end of 2027.",
+     [
+      [
+       "Carbon Reduction Plan 2026 Published 2026 Carbon Reduction Plan 2026 > Projects",
+       "We will replace 60 diesel vans with electric vans by the end of 2027 and move four depots to renewable electricity."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [
+    "outdated",
+    "outdated"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Carbon Reduction Plan 2026, Published 2026",
+     "found": "1 passage"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Carbon Reduction Plan 2026, Published 2026",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Carbon Reduction Plan 2026, Published 2026",
+     "found": "at least 3 disagreements"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“fleet vehicles electric replacement”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 2183,
+   "milliseconds": 11715
+  },
+  {
+   "id": "NT29",
+   "kind": "look-alike",
+   "ask": "By what percentage may Harbour Offices cut our monthly payment when we are late for urgent repairs?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The customer may reduce the monthly payment by 3% if fewer than 95% of urgent repairs are attended on time in a month.",
+     [
+      [
+       "Harbour Offices: services contract Signed Harbour Offices: services contract > 4. Service credits",
+       "4.1 If fewer than 95% of urgent repairs are attended on time in a month, the customer may reduce the monthly payment by 3%."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "This applies under the Harbour Offices services contract from 1 April 2024 to 31 March 2029.",
+     [
+      [
+       "Harbour Offices: services contract Signed Harbour Offices: services contract > 1. Term",
+       "1.1 This contract runs from 1 April 2024 to 31 March 2029."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Urgent repairs must be attended within 4 hours, at any time of day, under the Harbour Offices services contract.",
+     [
+      [
+       "Harbour Offices: services contract Signed Harbour Offices: services contract > 2. Response times",
+       "2.1 Urgent repairs: attend within 4 hours, at any time of day.\n2.2 Other repairs: attend within 5 working days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "4.1 If fewer than 95% of urgent repairs are attended on time in a month, the customer may reduce the monthly payment by 3%."
+    ],
+    [
+     "1.1 This contract runs from 1 April 2024 to 31 March 2029."
+    ],
+    [
+     "2.1 Urgent repairs: attend within 4 hours, at any time of day."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Harbour Offices: services contract, Signed",
+     "found": "1 passage"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Harbour Offices: services contract, Signed",
+     "found": "at least 5 disagreements"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Harbour Offices: services contract, Signed",
+     "found": "6 facts"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Harbour Offices: services contract, Signed",
+     "found": "5 links"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“service credit reduction urgent repairs late percentage monthly payment amended”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Harbour Offices: services contract, Signed",
+     "found": "1 version"
+    },
+    {
+     "did": "Read",
+     "asked": "Sites channel, December 2026, December 2026",
+     "found": "2 passages"
+    }
+   ],
+   "calls": 10,
+   "micros": 4592,
+   "milliseconds": 20039
+  },
+  {
+   "id": "NT30",
+   "kind": "look-alike",
+   "ask": "Who has to agree to an exemption from PPN 018?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "An exemption from PPN 018 can only be agreed by the relevant Cabinet Office minister.",
+     [
+      [
+       "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Payment performance (question 5) > Exemption process",
+       "24. In exceptional circumstances, it may not be relevant or proportionate (having regard to the nature, cost and complexity of the contract) to apply this PPN. Exceptional circumstances may include:\nwhere the market for a contract of this type is distorted, narrowed, or struggling to such a significant extent that delivery of public services is likely put at risk, or value for money is likely to be severely compromised\nwhere there is a civil emergency\n25. Should a central government authority wish to seek an exemption they must contact the Commercial Policy Team in Cabinet Office with an evidence-based rationale for the exemption request, and an alternative measure should be proposed to improve payment performance in the specific market area. Cabinet Office will then liaise with the contracting authority before deciding on whether to recommend the exemption to the minister. An exemption can only be agreed by the relevant Cabinet Office minister."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "No exemption should be requested without a Cabinet Office recommendation.",
+     [
+      [
+       "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Payment performance (question 5) > Exemption process",
+       "26. No exemption should be requested without a Cabinet Office recommendation, which will handle the submission process."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "An exemption can only be agreed by the relevant Cabinet Office minister."
+    ],
+    [
+     "26. No exemption should be requested without a Cabinet Office recommendation, which will handle the submission process."
+    ]
+   ],
+   "limits": [
+    [
+     "Exceptional circumstances may include: 25. Should a central government authority wish to seek an exemption they must contact the Commercial Policy Team in Cabinet Office with an evidence-based rationale for the exemption request, and an alternative measure should be proposed to improve payment performance in the specific market area.",
+     "Exceptional circumstances may include: Cabinet Office will then liaise with the contracting authority before deciding on whether to recommend the exemption to the minister.",
+     "3. This PPN applies to all central government departments, their executive agencies and non-departmental public bodies.",
+     "6. For the avoidance of doubt, this PPN does not apply to NHS trusts or to contracting authorities whose functions are devolved or mainly devolved functions of Scotland, Wales or Northern Ireland.",
+     "8. This PPN applies to framework agreements and dynamic markets where it is estimated that the value of any individual contract to be awarded under the framework agreement or dynamic market is greater than £5 million per year (including VAT)."
+    ],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "A central government authority must contact the Commercial Policy Team in Cabinet Office to seek an exemption, and Cabinet Office will then decide whether to recommend it to the minister.",
+     [
+      [
+       "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Payment performance (question 5) > Exemption process",
+       "24. In exceptional circumstances, it may not be relevant or proportionate (having regard to the nature, cost and complexity of the contract) to apply this PPN. Exceptional circumstances may include: 25. Should a central government authority wish to seek an exemption they must contact the Commercial Policy Team in Cabinet Office with an evidence-based rationale for the exemption request, and an alternative measure should be proposed to improve payment performance in the specific market area."
+      ],
+      [
+       "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts Published version PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts (Guidance) (HTML) > Annex B: FAQs > Exemptions > 1. I am a central government authority, how do I request an exemption to this measure?",
+       "Contact the Commercial Policy Team via [email removed] who will direct you to the relevant official. Prepare an evidence-based rationale for the exemption request and alternative measures to improve payment performance in the specific market area. The Cabinet Office will then decide whether to recommend to the relevant minister for approval and handle the rest of the process."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“exemption Cabinet Office minister approval PPN 018”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 3,
+   "micros": 1478,
+   "milliseconds": 8042
+  }
+ ]
+}
