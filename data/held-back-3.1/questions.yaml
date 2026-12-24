@@ -1,0 +1,278 @@
+- id: "U01"
+  who: "priya"
+  in: "bids"
+  kind: "code"
+  ask: "In ScotRail notice 076330-2026, how many pressure washers are earmarked for Haymarket and how many for Shields?"
+  right: ["find-a-tender/076330-2026 | | Corkerhill (1), Eastfield (1), Haymarket (4), Inverness (1) and Shields (2)."]
+  facts: [["4", "four"], ["2", "two"]]
+  expect: "answered"
+
+- id: "U02"
+  who: "jo"
+  in: "bids"
+  kind: "code"
+  ask: "Which standard does Public Services Delivery Scotland specify for water management in notice 110101-2026?"
+  right: ["find-a-tender/110101-2026 | | reactive response arrangements in accordance with SHTM 04, ensuring healthcare water systems remain safe"]
+  facts: [["SHTM 04", "SHTM04", "SHTM-04", "SHTM 4", "Scottish Health Technical Memorandum 04"]]
+  expect: "answered"
+
+- id: "U03"
+  who: "marcus"
+  in: "bids"
+  kind: "code"
+  ask: "For Inverness Town House Catering, who supplies the drinks and bar equipment, and what does the contractor have to provide for the bar?"
+  right: ["find-a-tender/065315-2026 | | The Highland Council will provide all stock and necessary equipment", "find-a-tender/065315-2026 | | The provision of a bar service is for staffing only", "find-a-tender/065315-2026 | | There will be a requirement for a bar to be staffed by suitably trained members of the team."]
+  facts: [["Highland Council", "the council"], ["staff", "personnel", "bartenders", "bar team", "people to run the bar", "members of the team", "team members"], ["trained", "training", "suitably qualified", "appropriately qualified"]]
+  expect: "answered"
+
+- id: "U04"
+  who: "helen"
+  in: "bids"
+  kind: "code"
+  ask: "Which firm holds approval number HS-1505 and what work is it approved to do?"
+  right: ["supplier-wellandine-waste | | Wellandine Waste is approved for waste collection. Approval number: HS-1505."]
+  facts: [["Wellandine Waste"], ["waste collection", "collect waste", "collects waste", "collecting waste", "collection of waste", "waste removal", "removal of waste", "refuse collection", "rubbish collection", "collecting rubbish", "collect rubbish"]]
+  expect: "answered"
+
+- id: "U05"
+  who: "priya"
+  in: "bids"
+  kind: "code"
+  ask: "When does the public liability cover for Ridley Painters expire?"
+  right: ["supplier-ridley-painters | | Public liability cover: £10 million. The policy ends on 11 October 2027."]
+  facts: [["11 October 2027", "11th October 2027", "11th of October 2027", "11 Oct 2027", "11th Oct 2027", "11 Oct. 2027", "11 October, 2027", "October 11, 2027", "October 11th, 2027", "October 11 2027", "Oct 11, 2027", "11/10/2027", "11/10/27", "11-10-2027", "11-10-27", "11.10.2027", "11.10.27", "2027-10-11", "2027/10/11", "11-Oct-2027", "11-Oct-27", "eleventh of October 2027"]]
+  expect: "answered"
+
+- id: "U06"
+  who: "helen"
+  in: "bids"
+  kind: "code"
+  ask: "Which four earlier procurement notes did PPN 06/23 replace?"
+  right: ["govuk-procurement/ppn-0623-the-commercial-playbooks | | This PPN replaces and consolidates PPN 02/22, PPN 03/21, PPN 09/20 and PPN 05/20."]
+  facts: [["02/22", "2/22", "02/2022", "2/2022", "02-22", "02 of 2022", "2 of 2022"], ["03/21", "3/21", "03/2021", "3/2021", "03-21", "03 of 2021", "3 of 2021"], ["09/20", "9/20", "09/2020", "9/2020", "09-20", "09 of 2020", "9 of 2020"], ["05/20", "5/20", "05/2020", "5/2020", "05-20", "05 of 2020", "5 of 2020"]]
+  expect: "answered"
+
+- id: "U07"
+  who: "marcus"
+  in: "bids"
+  kind: "code"
+  ask: "According to Action Note 3/19, what happens if a contract covered by the electronic invoicing rules leaves out the clause on accepting electronic invoices?"
+  right: ["govuk-procurement/procurement-policy-note-0319-the-public-procurement-electronic-invoices-etc-regulations | | In the absence of an express term relating to electronic invoicing, such a term will be implied."]
+  facts: [["implied", "implies the term", "implies the clause", "imply the term", "imply the clause", "implies such a term", "implies an obligation", "read into the contract", "treated as included", "treated as if it were included", "deemed to be included", "deemed included", "automatically included", "applies automatically", "automatically applies", "still applies", "still has to accept", "must still accept", "must still be accepted", "still obliged to accept", "still required to accept", "still bound to accept"]]
+  expect: "answered"
+
+- id: "U08"
+  who: "jo"
+  in: "hr"
+  kind: "code"
+  ask: "When would I use form SC2 to claim sick pay?"
+  right: ["govuk-employment/statutory-sick-pay | | If your employer needs something in writing, you can use form SC2."]
+  facts: [["in writing", "written", "in written form", "on paper", "write to", "write down", "put it down in writing"]]
+  expect: "answered"
+
+- id: "U09"
+  who: "helen"
+  in: "bids"
+  kind: "code"
+  ask: "Under the Eastgate College services contract, how much notice would we have to give to end the agreement and in what form?"
+  right: ["eastgate-college-contract | | Either side may end this contract by giving six months' written notice."]
+  facts: [["six months", "6 months", "six-month", "6-month", "six month", "6 month", "half a year"], ["written", "in writing", "write to", "by letter", "in a letter", "in written form"]]
+  expect: "answered"
+
+- id: "U10"
+  who: "jo"
+  in: "bids"
+  kind: "everyday"
+  ask: "I think I've sent a customer's details to the wrong email address. Who here needs to know and how soon?"
+  right: ["data-protection-policy | | Tell the Data Protection Lead within 24 hours of finding a possible breach."]
+  facts: [["Data Protection Lead", "lead for data protection", "lead on data protection"], ["24 hours", "24 hour", "24-hour", "24 hrs", "24hrs", "24h", "twenty-four hours", "twenty four hours", "twenty-four-hour", "within a day", "within one day", "within 1 day"]]
+  expect: "answered"
+
+- id: "U11"
+  who: "priya"
+  in: "bids"
+  kind: "everyday"
+  ask: "We're taking over a job next week. Where do I put the details of all the kit on site, and when does that need doing?"
+  right: ["mobilisation-checklist | | Load the list of equipment into the job control system before day one."]
+  facts: [["job control system", "job-control system"], ["before day one", "before day 1", "before the first day", "before the start", "before work starts", "before the contract starts", "before the job starts", "before you start", "before we start", "before it starts", "before starting", "before the contract begins", "before the job begins", "before work begins", "before taking over", "before you take over", "before we take over", "before the takeover", "before the handover", "before commencement", "prior to", "ahead of", "in advance of", "by the day before", "in place by day one", "in place by day 1"]]
+  expect: "answered"
+
+- id: "U12"
+  who: "marcus"
+  in: "hr"
+  kind: "everyday"
+  ask: "Under the usual terms for new starters, how far away from the place they hired me for can the firm ask me to go and do my job?"
+  right: ["contract-template | | may be asked to work at another site within 20 miles."]
+  facts: [["20 miles", "twenty miles", "20-mile", "twenty-mile", "20 mile", "twenty mile", "20 mi"]]
+  expect: "answered"
+
+- id: "U13"
+  who: "priya"
+  in: "hr"
+  kind: "everyday"
+  ask: "Dad's usual helper hasn't turned up and I've had to dash out of work to look after him. Do I need to put anything on paper or show my boss something to back up what I say?"
+  right: ["govuk-employment/time-off-for-dependants | | a child minder or carer does not turn up to look after a dependant", "govuk-employment/time-off-for-dependants | | You do not have to do this in writing or give written proof."]
+  facts: [["no", "neither", "not have to", "don't have to", "don’t have to", "do not need", "don't need", "don’t need", "need not", "needn't", "needn’t", "not required", "isn't required", "isn’t required", "aren't required", "aren’t required", "not necessary", "isn't necessary", "isn’t necessary", "without written", "verbally is enough", "telling your employer is enough", "just tell", "only need to tell", "only have to tell"]]
+  expect: "answered"
+
+- id: "U14"
+  who: "jo"
+  in: "hr"
+  kind: "everyday"
+  ask: "My boss and I are getting someone neutral in to help settle a row at work. If we can't see eye to eye, can that person make us go along with what they suggest?"
+  right: ["govuk-employment/raise-grievance-at-work | | The mediator cannot force you or your employer to accept a solution - both parties must agree"]
+  facts: [["cannot", "can't", "can’t", "no", "voluntary", "not binding", "non-binding", "not compulsory", "must both agree", "both must agree", "both parties must agree", "both sides must agree", "both have to agree", "both need to agree", "both consent", "mutual agreement", "mutual consent", "everyone must agree", "each side must agree", "only if you both agree", "only with your agreement", "free to reject", "free to refuse"]]
+  expect: "answered"
+
+- id: "U15"
+  who: "helen"
+  in: "hr"
+  kind: "everyday"
+  ask: "I've been sent home while the boss looks into something I'm supposed to have done wrong. What should I normally get in my wage packet in the meantime?"
+  right: ["govuk-employment/disciplinary-procedures-and-action-at-work | | To show that it’s not a punishment the suspension will normally be on full pay."]
+  facts: [["full pay", "full wages", "full salary", "normal pay", "normal wages", "normal salary", "usual pay", "usual wages", "usual salary", "regular pay", "regular wages", "regular salary", "paid in full", "paid as normal", "paid as usual", "paid normally", "paid the same", "same pay", "same wages", "same salary", "100% of", "100 per cent of", "no reduction in pay", "without loss of pay"]]
+  expect: "answered"
+
+- id: "U16"
+  who: "priya"
+  in: "bids"
+  kind: "everyday"
+  ask: "We're sending in a quote for some work. If the customer hasn't said either way, do I roll the tax into the figures I give them or leave it out?"
+  right: ["bid-playbook-pricing | | Show all prices without VAT unless the tender says otherwise."]
+  facts: [["without VAT", "excluding VAT", "exclude VAT", "excludes VAT", "excluded from", "VAT excluded", "VAT is excluded", "VAT should be excluded", "exclusive of VAT", "before VAT", "ex VAT", "ex-VAT", "excl. VAT", "excl VAT", "net of VAT", "plus VAT", "leave VAT out", "leave out VAT", "leave it out", "leave the tax out", "leave out the tax", "without tax", "excluding tax", "exclude tax", "before tax", "do not include VAT", "don't include VAT", "don’t include VAT", "not include VAT", "VAT is not included", "VAT should not be included", "VAT isn't included", "VAT isn’t included", "omit VAT", "omit the VAT", "VAT-free prices"]]
+  expect: "answered"
+
+- id: "U17"
+  who: "jo"
+  in: "bids"
+  kind: "dated"
+  on: 2025-05-31
+  ask: "At the end of May last year, what was the most the company would pay per night for a hotel in Bristol?"
+  right: ["travel-and-expenses-policy | Version 1 | The most we pay for a hotel is £140 a night in London and £95 a night elsewhere."]
+  facts: [["£95", "£ 95", "95 pounds", "GBP 95", "GBP95", "95 GBP", "ninety-five pounds", "ninety five pounds"]]
+  outdated: ["£110"]
+  expect: "answered"
+
+- id: "U18"
+  who: "grace"
+  in: "bids"
+  kind: "dated"
+  on: 2025-09-30
+  ask: "At the end of September last year, how often did our information security rules require me to change my password?"
+  right: ["information-security-policy | Version 6 | A password must have at least 10 characters and must be changed every 90 days."]
+  facts: [["90 days", "90-day", "90 day", "ninety days", "ninety-day", "ninety day", "90 calendar days", "ninety calendar days", "90 days’", "every 90th day", "every ninetieth day"]]
+  outdated: ["unless we ask you to", "only when asked", "only if asked"]
+  expect: "answered"
+
+- id: "U19"
+  who: "marcus"
+  in: "bids"
+  kind: "dated"
+  on: 2026-01-01
+  ask: "At the start of this year, which six months did our latest published payment figures cover and what percentage of invoices had we paid within 30 days?"
+  right: ["payment-performance-2025-h1 |  | period: January to June 2025; average days to pay: 55; paid within 30 days: 27%; paid within 60 days: 84%; paid after 60 days: 16%"]
+  facts: [["January to June 2025", "January–June 2025", "January-June 2025", "January – June 2025", "January - June 2025", "January through June 2025", "January until June 2025", "January 2025 to June 2025", "January 2025–June 2025", "January 2025 - June 2025", "January 2025 through June 2025", "Jan to Jun 2025", "Jan–Jun 2025", "Jan-Jun 2025", "Jan – Jun 2025", "Jan - Jun 2025", "Jan to June 2025", "Jan–June 2025", "Jan-June 2025", "Jan 2025 to Jun 2025", "Jan 2025–Jun 2025", "first half of 2025", "first half 2025", "first six months of 2025", "first 6 months of 2025", "six months to June 2025", "six months ending June 2025", "six months ended June 2025", "six months to 30 June 2025", "six months ended 30 June 2025", "six months ending 30 June 2025", "1 January to 30 June 2025", "1 January 2025 to 30 June 2025", "1 January 2025 – 30 June 2025", "1 Jan 2025 to 30 Jun 2025", "01/01/2025 to 30/06/2025", "2025-01-01 to 2025-06-30", "H1 2025", "H1 of 2025", "2025 H1", "2025-H1", "1H 2025", "1H2025"], ["27%", "27 %", "27 per cent", "27 percent", "27.0%", "twenty-seven per cent", "twenty seven per cent", "twenty-seven percent", "twenty seven percent"]]
+  outdated: ["29%", "33%"]
+  expect: "answered"
+
+- id: "U20"
+  who: "priya"
+  in: "bids"
+  kind: "dated"
+  on: 2025-03-31
+  ask: "At the end of March 2025, what was the highest total bid value a Bid Manager could sign off alone?"
+  right: ["approvals-policy | Version 1 | A Bid Manager can approve a bid with a total value up to £100,000."]
+  facts: [["£100,000", "£100000", "£100 000", "£100k", "£100 k", "£100 thousand", "£0.1 million", "£0.1m", "100,000 pounds", "100000 pounds", "GBP 100,000", "GBP 100000", "100,000 GBP", "one hundred thousand pounds", "a hundred thousand pounds"]]
+  outdated: ["£250,000", "£500,000"]
+  expect: "answered"
+
+- id: "U21"
+  who: "helen"
+  in: "bids"
+  kind: "dated"
+  on: 2027-01-01
+  ask: "At the start of next year, what will the threshold including VAT be for a utility works contract under the Procurement Act?"
+  right: ["govuk-procurement/guidance-thresholds-html | | Type of contract: Utility works contract; Thresholds (including VAT): 1 January 2026 to 31 December 2027: £5,193,000"]
+  facts: [["£5,193,000", "£5193000", "£5 193 000", "£5.193 million", "£5.193m", "£5.193 m", "£5,193k", "£5193k", "5,193,000 pounds", "5193000 pounds", "GBP 5,193,000", "GBP 5193000", "5,193,000 GBP", "5.193 million pounds", "five million one hundred and ninety-three thousand", "five million one hundred and ninety three thousand", "five million, one hundred and ninety-three thousand", "five million one hundred ninety-three thousand"]]
+  expect: "answered"
+
+- id: "U22"
+  who: "priya"
+  in: "bids"
+  kind: "sum"
+  ask: "How many jobs were still open at Eastgate College at the end of September and at the end of November 2026? How many fewer were open in November?"
+  right: ["site-report-eastgate-2026-09 | | We finished 236 other jobs. 13 jobs were still open at the end of the month.", "site-report-eastgate-2026-11 | | We finished 150 other jobs. 7 jobs were still open at the end of the month."]
+  facts: [["13", "thirteen"], ["7", "seven"], ["6 fewer", "six fewer", "6 jobs fewer", "six jobs fewer", "6 less", "six less", "down by 6", "down by six", "down 6", "down six", "drop of 6", "drop of six", "reduction of 6", "reduction of six", "decrease of 6", "decrease of six", "fall of 6", "fall of six", "difference of 6", "difference of six", "fell by 6", "fell by six", "dropped by 6", "dropped by six", "decreased by 6", "decreased by six", "reduced by 6", "reduced by six", "declined by 6", "declined by six", "6 jobs", "six jobs", "6-job", "six-job", "fewer by 6", "fewer by six", "difference was 6", "difference was six", "difference is 6", "difference is six", "= 6", "= six", "−6", "-6"]]
+  expect: "answered"
+
+- id: "U23"
+  who: "marcus"
+  in: "bids"
+  kind: "sum"
+  ask: "On Falkirk Council's cleaning framework, what are the separate values of the Void Properties and Homeless Properties lots, and what are they worth together before VAT?"
+  right: ["find-a-tender/091811-2026 | | Lot value: £2,200,000 excluding VAT", "find-a-tender/091811-2026 | | Lot value: £680,000 excluding VAT"]
+  facts: [["2,200,000", "2200000", "2 200 000", "2.2 million", "2.20 million", "2.2m", "2.20m", "2.2 m", "2,200k", "2200k", "two million two hundred thousand", "two million, two hundred thousand", "two point two million"], ["680,000", "680000", "680 000", "680k", "680 k", "680 thousand", "0.68 million", "0.680 million", "0.68m", "0.680m", "0.68 m", "six hundred and eighty thousand", "six hundred eighty thousand"], ["2,880,000", "2880000", "2 880 000", "2.88 million", "2.880 million", "2.88m", "2.880m", "2.88 m", "2,880k", "2880k", "two million eight hundred and eighty thousand", "two million, eight hundred and eighty thousand", "two million eight hundred eighty thousand", "two point eight eight million"]]
+  expect: "answered"
+
+- id: "U24"
+  who: "grace"
+  in: "hr"
+  kind: "sum"
+  ask: "If we have grounds to postpone leave, how far from the original date can the new date be for carer's leave and for unpaid parental leave? What's the difference in months?"
+  right: ["govuk-employment/carers-leave | | agree another date within one month of the requested date for the leave", "govuk-employment/parental-leave | | must suggest a new start date - this must be within 6 months of the requested start date"]
+  facts: [["one month", "1 month", "a month", "one-month", "1-month", "one calendar month", "1 calendar month", "a calendar month"], ["six months", "6 months", "six-month", "6-month", "six calendar months", "6 calendar months", "half a year"], ["five months", "5 months", "five-month", "5-month", "five calendar months", "5 calendar months", "five more months", "5 more months", "five extra months", "5 extra months", "five additional months", "5 additional months"]]
+  expect: "answered"
+
+- id: "U25"
+  who: "priya"
+  in: "bids"
+  kind: "sum"
+  ask: "For the Registers of Scotland cleaning job, what are the estimated totals before VAT for the initial term and for the full term with all extensions? How much would the extensions add?"
+  right: ["find-a-tender/091005-2026 | | Estimated value of the 36 month contract is GBP 1,710,000.00 excluding VAT.", "find-a-tender/091005-2026 | | Estimated value of the contract should all optional extensions be taken is GBP 2,850,000.00 excluding VAT."]
+  facts: [["1,710,000", "1710000", "1 710 000", "1.71 million", "1.710 million", "1.71m", "1.710m", "1.71 m", "1,710k", "1710k", "one million seven hundred and ten thousand", "one million, seven hundred and ten thousand", "one million seven hundred ten thousand", "one point seven one million"], ["2,850,000", "2850000", "2 850 000", "2.85 million", "2.850 million", "2.85m", "2.850m", "2.85 m", "2,850k", "2850k", "two million eight hundred and fifty thousand", "two million, eight hundred and fifty thousand", "two million eight hundred fifty thousand", "two point eight five million"], ["1,140,000", "1140000", "1 140 000", "1.14 million", "1.140 million", "1.14m", "1.140m", "1.14 m", "1,140k", "1140k", "one million one hundred and forty thousand", "one million, one hundred and forty thousand", "one million one hundred forty thousand", "one point one four million"]]
+  expect: "answered"
+
+- id: "U26"
+  who: "helen"
+  in: "bids"
+  kind: "sum"
+  ask: "What quality scores did Skarrow Signs and Caldrow Roofing get at their last reviews, and how many points separated them?"
+  right: ["supplier-skarrow-signs | | Quality score at the last review: 93 out of 100.", "supplier-caldrow-roofing | | Quality score at the last review: 96 out of 100."]
+  facts: [["93", "ninety-three", "ninety three"], ["96", "ninety-six", "ninety six"], ["3 points", "three points", "3-point", "three-point", "3 percentage points", "three percentage points", "3 pts", "three pts", "3pts", "by 3", "by three", "gap of 3", "gap of three", "difference of 3", "difference of three", "difference is 3", "difference is three", "difference was 3", "difference was three", "3 marks", "three marks", "= 3", "= three"]]
+  expect: "answered"
+
+- id: "U27"
+  who: "jo"
+  in: "hr"
+  kind: "scope"
+  ask: "I'm on call overnight and have to stay at the depot the whole time. Do the quiet hours between calls count towards my weekly working hours?"
+  right: ["govuk-employment/maximum-weekly-working-hours | | time spent on call at the workplace"]
+  facts: [["yes", "counts", "they count", "hours count", "does count", "do count", "count towards", "count as", "counted as", "counted towards", "included", "includes time spent on call", "include the whole", "include all", "treated as working time", "considered working time", "classed as working time", "qualifies as working time", "is working time", "are working time", "forms part of", "part of your working week", "part of your working hours", "part of your working time", "all the time", "entire shift", "whole shift"]]
+  expect: "answered"
+
+- id: "U28"
+  who: "priya"
+  in: "bids"
+  kind: "scope"
+  ask: "A cracked cupboard door at Harbour Offices has been logged as a non-urgent repair. Under our contract, how long have we got to get someone there?"
+  right: ["harbour-offices-contract | | Other repairs: attend within 5 working days."]
+  facts: [["5 working days", "five working days", "5 business days", "five business days", "5 working day", "five working day", "5-working-day", "five-working-day", "5-business-day", "five-business-day", "5 workdays", "five workdays", "fifth working day", "5th working day", "fifth business day", "5th business day"]]
+  expect: "answered"
+
+- id: "U29"
+  who: "grace"
+  in: "hr"
+  kind: "no evidence"
+  ask: "How many days of paid leave does Halvenstow give staff who are moving house?"
+  right: []
+  facts: []
+  expect: "not found"
+
+- id: "U30"
+  who: "jo"
+  in: "bids"
+  kind: "no evidence"
+  ask: "How many litres of water per minute does ScotRail require each of the new pressure washers to deliver?"
+  right: []
+  facts: []
+  expect: "not found"

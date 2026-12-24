@@ -12,6 +12,8 @@
 - The checks may become stricter or softer only where a measurement shows it. No target is lowered.
 - Written on 24 December 2026, before any code of this phase.
 
+**Where it stands, 24 December 2026.** Built, reviewed twice by Codex, frozen and measured. 6 of the 10 free targets are met: [results](../evaluation.md#phase-31-on-fresh-material). The five targets that need the paid model wait for an approval. Everything below this line is as it was written before the work, except for this note.
+
 ## What is built
 
 | # | Part | Why |

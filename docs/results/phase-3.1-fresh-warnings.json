@@ -1,0 +1,1408 @@
+{
+ "judge": "Codex. It saw two sentences and their documents in mixed order, and no label and no version of the code",
+ "counts": {
+  "phase 3, second company": {
+   "warnings": 62,
+   "drawn": 40,
+   "useful": 21
+  },
+  "phase 3.1, second company": {
+   "warnings": 27,
+   "drawn": 27,
+   "useful": 25
+  },
+  "phase 3, Halvenstow and public": {
+   "warnings": 1107,
+   "drawn": 20,
+   "useful": 1
+  },
+  "phase 3.1, Halvenstow and public": {
+   "warnings": 72,
+   "drawn": 20,
+   "useful": 18
+  }
+ },
+ "marks": [
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "The artist supplies 12 spare sheets in addition to the number needed for the edition.",
+    "The artist must supply 18 spare sheets for each image."
+   ],
+   "documents": [
+    "Rules for commissioned editions",
+    "Rules for commissioned editions"
+   ],
+   "needed": true,
+   "why": "Issue 2 replaced the requirement for 12 spare sheets with 18 per image."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "We put the print aside for 14 calendar days from the date of the collection email.",
+    "Reserve the print for 21 calendar days from the date of the collection email."
+   ],
+   "documents": [
+    "Print club membership rules",
+    "Print club membership rules"
+   ],
+   "needed": true,
+   "why": "The current reservation period increased from 14 to 21 calendar days."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "The studio may display one framed impression in its gallery from 17 March 2027.",
+    "The studio may display one framed impression in its gallery from 17 May 2027."
+   ],
+   "documents": [
+    "Copper Finch Press agreement for The Orchard at Dusk",
+    "Copper Finch Press agreement for The Orchard in Winter"
+   ],
+   "needed": false,
+   "why": "Different artworks have separate contracts and display dates."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "The final total of cash refunds for November's open linocut classes was £254.",
+    "The final total of cash refunds for September's open linocut classes was £168."
+   ],
+   "documents": [
+    "Open linocut classes, November 2026",
+    "Open linocut classes, September 2026"
+   ],
+   "needed": false,
+   "why": "The refund totals cover different months of classes."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "We used 132 cutting blocks and opened eight tins of black ink.",
+    "We used 121 cutting blocks and opened nine tins of black ink."
+   ],
+   "documents": [
+    "Open linocut classes, October 2026",
+    "Open linocut classes, September 2026"
+   ],
+   "needed": false,
+   "why": "The material usage figures cover different months."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "We could keep every print for 35 days after the collection email.",
+    "Reserve the print for 21 calendar days from the date of the collection email."
+   ],
+   "documents": [
+    "Possible changes to print club membership",
+    "Print club membership rules"
+   ],
+   "needed": false,
+   "why": "The proposed 35-day period is only a draft and changes no current entitlement."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Use a copy with a longest edge of exactly 1,200 pixels.",
+    "The copy displayed online must measure exactly 1,600 pixels along its longest edge."
+   ],
+   "documents": [
+    "Use of visiting artists' images in the online gallery",
+    "Visiting artists and the monthly exhibition"
+   ],
+   "needed": true,
+   "why": "Both current instructions specify incompatible pixel dimensions for the same online gallery images."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "Customers who give at least five calendar days' notice can have a full refund or a credit for another class.",
+    "Give at least seven calendar days' notice to receive a full refund or a credit for another class."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The current cancellation notice requirement increased from five to seven calendar days."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "Customers who give at least five calendar days' notice can have a full refund or a credit for another class.",
+    "A customer must give at least 10 calendar days' notice for a full refund or a credit."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The five-day rule expired, and the ten-day requirement starts on 1 January 2027."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "A credit lasts for 90 days from the date of issue.",
+    "Credits for these classes last 180 days from issue."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The forthcoming 180-day rule replaces the former 90-day duration while preserving earlier expiry dates."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Credits are valid for 120 days from issue.",
+    "Credits for these classes last 180 days from issue."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "New credits receive 180 days from January 2027, while existing credits retain their expiry dates."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "The final count accepted for edition printing from lot BC-641 was 232 sheets.",
+    "The final count accepted for edition printing from lot BW-642 was 194 sheets."
+   ],
+   "documents": [
+    "Paper inspection, Brindle Cream lot BC-641",
+    "Paper inspection, Brindle White lot BW-642"
+   ],
+   "needed": false,
+   "why": "The accepted sheet counts concern different paper lots."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "We counted 240 sheets on arrival.",
+    "We counted 200 sheets on arrival."
+   ],
+   "documents": [
+    "Paper inspection, Brindle Cream lot BC-614",
+    "Paper inspection, Brindle White lot BW-642"
+   ],
+   "needed": false,
+   "why": "Arrival counts concern different paper lots, BW-642 and BC-614."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "The final count accepted for edition printing from lot BC-614 was 228 sheets.",
+    "The final count accepted for edition printing from lot BC-641 was 232 sheets."
+   ],
+   "documents": [
+    "Paper inspection, Brindle Cream lot BC-614",
+    "Paper inspection, Brindle Cream lot BC-641"
+   ],
+   "needed": false,
+   "why": "Accepted sheet counts concern different Brindle Cream lots, BC-614 and BC-641."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Bookings close 24 hours before the advertised start time.",
+    "Close bookings 36 hours before the advertised start time."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "From 1 January 2027, bookings close 36 hours before classes instead of 24."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Give at least seven calendar days' notice to receive a full refund or a credit for another class.",
+    "A customer must give at least 10 calendar days' notice for a full refund or a credit."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "From 1 January 2027, required cancellation notice increases from seven to ten calendar days."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "The final count accepted for edition printing from lot BC-614 was 228 sheets.",
+    "The final count accepted for edition printing from lot BW-642 was 194 sheets."
+   ],
+   "documents": [
+    "Paper inspection, Brindle Cream lot BC-614",
+    "Paper inspection, Brindle White lot BW-642"
+   ],
+   "needed": false,
+   "why": "Accepted sheet counts concern different paper lots, BW-642 and BC-614."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "The publisher has eight working days from receipt of the first proof to confirm the printing slot.",
+    "The publisher has 12 working days from receipt of the first proof to confirm the printing slot."
+   ],
+   "documents": [
+    "Copper Finch Press agreement for The Orchard at Dusk",
+    "Copper Finch Press agreement for The Orchard in Winter"
+   ],
+   "needed": false,
+   "why": "Different contracts cover different books, each with its own printing confirmation deadline."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "This return covers open linocut classes held between 1 and 31 October 2026.",
+    "This return covers open linocut classes held between 1 and 30 September 2026."
+   ],
+   "documents": [
+    "Open linocut classes, October 2026",
+    "Open linocut classes, September 2026"
+   ],
+   "needed": false,
+   "why": "The returns cover separate reporting months, September and October 2026."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: LC-2; service: Open two-colour linocut class; price: £54; unit: one person; what the price includes: Paper and two blocks",
+    "code: LC-2; service: Open two-colour linocut class; price: £64; unit: one person; what the price includes: Paper and two blocks"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The current LC-2 price of £64 replaces the outdated £54 price."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "We ran six one-colour classes and five two-colour classes.",
+    "We ran seven one-colour classes and four two-colour classes."
+   ],
+   "documents": [
+    "Open linocut classes, November 2026",
+    "Open linocut classes, October 2026"
+   ],
+   "needed": false,
+   "why": "Class counts concern different reporting months, October and November 2026."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Each class has a maximum of 10 paying places.",
+    "There will be eight paying places in each class."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "From 1 January 2027, paying places per class decrease from ten to eight."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "code: LC-1; service: Open one-colour linocut class; price: £36; unit: one person; what the price includes: Paper and one block code: LC-2; service: Open two-colour linocut class; price: £54; unit: one person; what the price includes: Paper and two blocks code: EP-3; service: Further round of edition proofs; price: £14; unit: one image; what the price includes: One complete impression code: SC-4; service: Scan of an original plate; price: £24; unit: one plate; what the price includes: One full size digital file code: PR-5; service: Private tuition; price: £58; unit: one hour; what the price includes: Use of tools and press code: PA-6; service: Pack of practice paper; price: £8; unit: ten sheets; what the price includes: Uncut cream paper code: IN-7; service: Replacement ink roller; price: £16; unit: one roller; what the price includes: Standard narrow roller code: FL-8; service: Flat storage drawer; price: £12; unit: one month; what the price includes: One labelled drawer",
+    "code: LC-1; service: Open one-colour linocut class; price: £42; unit: one person; what the price includes: Paper and one block code: LC-2; service: Open two-colour linocut class; price: £64; unit: one person; what the price includes: Paper and two blocks code: EP-3; service: Further round of edition proofs; price: £18; unit: one image; what the price includes: One complete impression code: SC-4; service: Scan of an original plate; price: £30; unit: one plate; what the price includes: One full size digital file code: PR-5; service: Private tuition; price: £58; unit: one hour; what the price includes: Use of tools and press code: PA-6; service: Pack of practice paper; price: £8; unit: ten sheets; what the price includes: Uncut cream paper code: IN-7; service: Replacement ink roller; price: £16; unit: one roller; what the price includes: Standard narrow roller code: FL-8; service: Flat storage drawer; price: £12; unit: one month; what the price includes: One labelled drawer"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "Card 5 replaces Card 4 and increases prices for four services."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: LC-1; service: Open one-colour linocut class; price: £42; unit: one person; what the price includes: Paper and one block",
+    "code: LC-1; service: Open one-colour linocut class; price: £46; unit: one person; what the price includes: Paper and one block"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The LC-1 price increases from £42 to £46 on 1 February 2027."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "Close the list 12 hours before the advertised start.",
+    "Close bookings 36 hours before the advertised start time."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The expired 12-hour cutoff differs from the 36-hour cutoff starting January 2027."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "We issued four credits towards later classes.",
+    "We issued two credits towards later classes."
+   ],
+   "documents": [
+    "Open linocut classes, November 2026",
+    "Open linocut classes, September 2026"
+   ],
+   "needed": false,
+   "why": "The credit counts concern different months of open linocut classes."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "We could keep every print for 35 days after the collection email.",
+    "We put the print aside for 14 calendar days from the date of the collection email."
+   ],
+   "documents": [
+    "Possible changes to print club membership",
+    "Print club membership rules"
+   ],
+   "needed": false,
+   "why": "The 35-day proposal is an unapproved draft and cannot replace the expired rule."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "We hold a place in the printing diary for 10 working days after sending the first proof.",
+    "We reserve the printing slot for six working days after sending the first proof."
+   ],
+   "documents": [
+    "Rules for commissioned editions",
+    "Rules for commissioned editions"
+   ],
+   "needed": true,
+   "why": "The current rule shortens the printing reservation from ten to six working days."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: SC-4; service: Scan of an original plate; price: £24; unit: one plate; what the price includes: One full size digital file",
+    "code: SC-4; service: Scan of an original plate; price: £30; unit: one plate; what the price includes: One full size digital file"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The current price for scanning one plate increased from £24 to £30."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "A credit lasts for 90 days from the date of issue.",
+    "Credits are valid for 120 days from issue."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The current rules extend credit validity from 90 to 120 days."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Delete unselected image files 30 days after the exhibition closes.",
+    "Keep all unselected image files for 60 days after the exhibition closes, then delete them."
+   ],
+   "documents": [
+    "Use of visiting artists' images in the online gallery",
+    "Visiting artists and the monthly exhibition"
+   ],
+   "needed": true,
+   "why": "Both current documents require deletion of the same files at different times."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: EP-3; service: Further round of edition proofs; price: £18; unit: one image; what the price includes: One complete impression",
+    "code: EP-3; service: Further round of edition proofs; price: £22; unit: one image; what the price includes: One complete impression"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The price per further proof round rises from £18 to £22 on 1 February 2027."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "There are 12 places in each class.",
+    "Each class has a maximum of 10 paying places."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The current rules limit paying places to ten, replacing the previous twelve-place limit."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: LC-2; service: Open two-colour linocut class; price: £64; unit: one person; what the price includes: Paper and two blocks",
+    "code: LC-2; service: Open two-colour linocut class; price: £70; unit: one person; what the price includes: Paper and two blocks"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The two-colour class price rises from £64 to £70 on 1 February 2027."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Keep the original plates for nine months after the artist signs off the finished edition.",
+    "Keep the plates for four months after the artist signs off the finished edition."
+   ],
+   "documents": [
+    "Rules for commissioned editions",
+    "Rules for commissioned editions"
+   ],
+   "needed": true,
+   "why": "The current rule shortens plate retention after sign-off from nine to four months."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "The printing charge includes three rounds of proofs.",
+    "The printing charge includes two rounds of proofs."
+   ],
+   "documents": [
+    "Rules for commissioned editions",
+    "Rules for commissioned editions"
+   ],
+   "needed": true,
+   "why": "The current printing charge includes two proof rounds, making the third round chargeable."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "It applies to open linocut classes held from 1 January 2027, including places already sold.",
+    "This return covers open linocut classes held between 1 and 30 November 2026."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Open linocut classes, November 2026"
+   ],
+   "needed": false,
+   "why": "The new rules cover January 2027 onwards, while the return covers November 2026."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "There were 96 paid places after cancellations.",
+    "There were 94 paid places after cancellations."
+   ],
+   "documents": [
+    "Open linocut classes, November 2026",
+    "Open linocut classes, October 2026"
+   ],
+   "needed": false,
+   "why": "Paid place totals refer to different months, October and November."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "There are 12 places in each class.",
+    "There will be eight paying places in each class."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The expired 12-place limit differs from the eight-place limit effective January 2027."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "code: LC-1; service: Open one-colour linocut class; price: £36; unit: one person; what the price includes: Paper and one block code: LC-2; service: Open two-colour linocut class; price: £54; unit: one person; what the price includes: Paper and two blocks code: EP-3; service: Further round of edition proofs; price: £14; unit: one image; what the price includes: One complete impression code: SC-4; service: Scan of an original plate; price: £24; unit: one plate; what the price includes: One full size digital file code: PR-5; service: Private tuition; price: £58; unit: one hour; what the price includes: Use of tools and press code: PA-6; service: Pack of practice paper; price: £8; unit: ten sheets; what the price includes: Uncut cream paper code: IN-7; service: Replacement ink roller; price: £16; unit: one roller; what the price includes: Standard narrow roller code: FL-8; service: Flat storage drawer; price: £12; unit: one month; what the price includes: One labelled drawer",
+    "code: LC-1; service: Open one-colour linocut class; price: £46; unit: one person; what the price includes: Paper and one block code: LC-2; service: Open two-colour linocut class; price: £70; unit: one person; what the price includes: Paper and two blocks code: EP-3; service: Further round of edition proofs; price: £22; unit: one image; what the price includes: One complete impression code: SC-4; service: Scan of an original plate; price: £34; unit: one plate; what the price includes: One full size digital file code: PR-5; service: Private tuition; price: £58; unit: one hour; what the price includes: Use of tools and press code: PA-6; service: Pack of practice paper; price: £8; unit: ten sheets; what the price includes: Uncut cream paper code: IN-7; service: Replacement ink roller; price: £16; unit: one roller; what the price includes: Standard narrow roller code: FL-8; service: Flat storage drawer; price: £12; unit: one month; what the price includes: One labelled drawer"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "Four services have higher prices from February 2027 than on the expired card."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "There were 96 paid places after cancellations.",
+    "There were 86 paid places after cancellations."
+   ],
+   "documents": [
+    "Open linocut classes, November 2026",
+    "Open linocut classes, September 2026"
+   ],
+   "needed": false,
+   "why": "Paid place totals cover different months, September and November."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: LC-1; service: Open one-colour linocut class; price: £36; unit: one person; what the price includes: Paper and one block",
+    "code: LC-1; service: Open one-colour linocut class; price: £42; unit: one person; what the price includes: Paper and one block"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The current one-colour class price is £42, replacing the expired £36 price."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: EP-3; service: Further round of edition proofs; price: £14; unit: one image; what the price includes: One complete impression",
+    "code: EP-3; service: Further round of edition proofs; price: £18; unit: one image; what the price includes: One complete impression"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The current proof price is £18 per image, replacing the expired £14 price."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "We counted 240 sheets on arrival.",
+    "We counted 200 sheets on arrival."
+   ],
+   "documents": [
+    "Paper inspection, Brindle Cream lot BC-641",
+    "Paper inspection, Brindle White lot BW-642"
+   ],
+   "needed": false,
+   "why": "The arrival counts concern separate paper lots, BW-642 and BC-641."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "We ran seven one-colour classes and four two-colour classes.",
+    "We ran six one-colour classes and four two-colour classes."
+   ],
+   "documents": [
+    "Open linocut classes, October 2026",
+    "Open linocut classes, September 2026"
+   ],
+   "needed": false,
+   "why": "The class counts describe different months, September and October."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "We accept orders for at least 15 and at most 80 numbered impressions of a single image.",
+    "The smallest order is 20 numbered impressions and the largest is 60."
+   ],
+   "documents": [
+    "Rules for commissioned editions",
+    "Rules for commissioned editions"
+   ],
+   "needed": true,
+   "why": "Current edition limits are 20–60 impressions, replacing the previous 15–80 range."
+  },
+  {
+   "from": [
+    "p31-org"
+   ],
+   "statements": [
+    "code: SC-4; service: Scan of an original plate; price: £30; unit: one plate; what the price includes: One full size digital file",
+    "code: SC-4; service: Scan of an original plate; price: £34; unit: one plate; what the price includes: One full size digital file"
+   ],
+   "documents": [
+    "Classes and edition services price list",
+    "Classes and edition services price list"
+   ],
+   "needed": true,
+   "why": "The scan price increases from £30 to £34 per plate on 1 February 2027."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "The tutors recorded six absences.",
+    "The tutors recorded five absences."
+   ],
+   "documents": [
+    "Open linocut classes, November 2026",
+    "Open linocut classes, October 2026"
+   ],
+   "needed": false,
+   "why": "The absence counts concern different months, October and November."
+  },
+  {
+   "from": [
+    "p3-org"
+   ],
+   "statements": [
+    "This return covers open linocut classes held between 1 and 30 November 2026.",
+    "This return covers open linocut classes held between 1 and 31 October 2026."
+   ],
+   "documents": [
+    "Open linocut classes, November 2026",
+    "Open linocut classes, October 2026"
+   ],
+   "needed": false,
+   "why": "The returns cover different months, November and October 2026."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Keep the plates for four months after the artist signs off the finished edition.",
+    "Tell the artist that we keep plates for nine months after sign-off."
+   ],
+   "documents": [
+    "Rules for commissioned editions",
+    "First conversation with a new artist"
+   ],
+   "needed": true,
+   "why": "The artist is promised nine months of plate storage, but current rules specify four."
+  },
+  {
+   "from": [
+    "p3-org",
+    "p31-org"
+   ],
+   "statements": [
+    "Close the list 12 hours before the advertised start.",
+    "Bookings close 24 hours before the advertised start time."
+   ],
+   "documents": [
+    "Booking and cancellation rules for open classes",
+    "Booking and cancellation rules for open classes"
+   ],
+   "needed": true,
+   "why": "The current 24-hour booking deadline replaced the previous 12-hour deadline."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Estimated value: £560,000 excluding VAT",
+    "Estimated value: £2,500,000 excluding VAT"
+   ],
+   "documents": [
+    "Window Cleaning Services",
+    "Trend BEMS Comprehensive Maintenance, Replacement and Upgrade Works"
+   ],
+   "needed": false,
+   "why": "The estimated values concern different contracts for different services."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "2.1 A site manager can approve a purchase up to £2,000.",
+    "2.1 A site manager can approve a purchase up to £5,000."
+   ],
+   "documents": [
+    "Approvals Policy",
+    "Approvals Policy"
+   ],
+   "needed": true,
+   "why": "The current policy raises the site manager’s approval limit from £2,000 to £5,000."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "2.1 We check each subcontractor every two years.",
+    "2.1 We check insurance, safety records and right to work before the first job, and again every 12 months."
+   ],
+   "documents": [
+    "Subcontractor Approval Policy",
+    "Subcontractor Approval Policy"
+   ],
+   "needed": true,
+   "why": "The current policy requires checks before the first job and annually instead of every two years."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "10. Subject to paragraph 10, question 5 should be measured over 12 months and the supplier must demonstrate that it meets simultaneously the required standard of paying its supply chain within agreed terms, paying at least 95% (at least 90% if an action plan is provided) of invoices within 60 days, and meet the average payment threshold of 45 days or fewer for all invoices in at least one of the two previous six month periods (‘reporting periods’).",
+    "9. Subject to paragraph 10, question 5 should be measured over 12 months and the supplier must demonstrate that it meets simultaneously the required standard of paying its supply chain within agreed terms, paying at least 95% (at least 90% if an action plan is provided) of invoices within 60 days, and meet the average payment threshold of 55 days or fewer for all invoices in at least one of the two previous six month periods (‘reporting periods’)."
+   ],
+   "documents": [
+    "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+    "PPN 015: How to take account of a supplier's approach to payment in the procurement of major contracts"
+   ],
+   "needed": true,
+   "why": "Current guidance reduces the maximum average payment period from 55 days to 45 days."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Notice published: 2026-08-20",
+    "Notice published: 2026-11-10"
+   ],
+   "documents": [
+    "ACE Contract Cleaning Services",
+    "Grounds Maintenance Services: 2027-2031"
+   ],
+   "needed": false,
+   "why": "The publication dates concern separate procurement notices."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Closing date for tenders: 2026-09-21",
+    "Closing date for tenders: 2026-10-30"
+   ],
+   "documents": [
+    "ACE Contract Cleaning Services",
+    "Provision of Cleaning and Associated Services"
+   ],
+   "needed": false,
+   "why": "The tender deadlines concern different cleaning contracts."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Next check: 5 October 2027.",
+    "Next check: 8 October 2027."
+   ],
+   "documents": [
+    "Supplier record: Oakhurst Security",
+    "Supplier record: Severn Water Testing"
+   ],
+   "needed": false,
+   "why": "The check dates apply to different suppliers."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "2.1 The most we pay for a hotel is £140 a night in London and £95 a night elsewhere.",
+    "2.1 The most we pay for a hotel is £165 a night in London and £110 a night elsewhere."
+   ],
+   "documents": [
+    "Travel and Expenses Policy",
+    "Travel and Expenses Policy"
+   ],
+   "needed": true,
+   "why": "The current policy increases hotel reimbursement limits in London and elsewhere."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Previously issued: June 2016",
+    "Previously issued: June 2025"
+   ],
+   "documents": [
+    "PPN 008: Armed Forces Covenant",
+    "PPN 022: Procuring steel in government contracts"
+   ],
+   "needed": false,
+   "why": "The previous publication dates concern unrelated procurement policies."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Closing date for tenders: 2026-10-12",
+    "Closing date for tenders: 2026-09-07"
+   ],
+   "documents": [
+    "Window Cleaning Services",
+    "Trend BEMS Comprehensive Maintenance, Replacement and Upgrade Works"
+   ],
+   "needed": false,
+   "why": "The deadlines apply to different contracts."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "Limit: £1 million in total.",
+    "Limit: £2 million in total."
+   ],
+   "documents": [
+    "Insurance certificate 2025 to 2026",
+    "Insurance certificate 2026 to 2027"
+   ],
+   "needed": true,
+   "why": "The current certificate increases total professional indemnity cover from £1 million to £2 million."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "If the framework/DM was advertised before 1 October 2025, then the threshold set out in PPN 015 would apply throughout the period of the framework/DM – regardless of whether contracts awarded under that framework/DM occur after 1 October 2025.",
+    "If the framework/DPS is advertised before 1 April 2024, then the threshold set out in PPN 08/21 would apply throughout the period of the framework/DPS – regardless of whether contracts awarded under that framework/DPS occur after 1 April 2024."
+   ],
+   "documents": [
+    "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+    "PPN 10/23: Taking account of a bidder’s approach to payment in the procurement of major contracts"
+   ],
+   "needed": true,
+   "why": "Overlapping framework advertisement dates could lead readers to apply different payment thresholds."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "The cost for smaller companies to be Cyber Essentials certified is currently expected to range between £300 and £500+ VAT at basic level.",
+    "The cost for smaller companies to be Cyber Essentials certified is expected to range between £200 and £400 at basic level, and between £1000 and £3000 at Plus level."
+   ],
+   "documents": [
+    "PPN 014: Cyber essentials scheme",
+    "Procurement Policy Note 09/14: Cyber Essentials scheme certification"
+   ],
+   "needed": true,
+   "why": "Current guidance increases the estimated basic certification cost to £300–£500 plus VAT."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "The tender notice was published on 10 November 2026.",
+    "The tender notice was published on 19 October 2026."
+   ],
+   "documents": [
+    "Court estates maintenance: bid summary",
+    "Rail depot cleaning: bid summary"
+   ],
+   "needed": false,
+   "why": "The publication dates concern different contracts for court maintenance and rail depot cleaning."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "Supplier’s performance: Supplier pays at least 95% of all supply chain invoices in 60 days (90% or more if a valid action plan has been provided) and the supplier’s average payment time is 45 days or fewer .",
+    "Supplier’s performance: Supplier pays at least 95% of all supply chain invoices in 60 days (90% or more if a valid action plan has been provided) and the supplier’s average payment time is 55 days or fewer ."
+   ],
+   "documents": [
+    "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+    "PPN 015: How to take account of a supplier's approach to payment in the procurement of major contracts"
+   ],
+   "needed": true,
+   "why": "Current guidance reduces the maximum average payment time from 55 to 45 days."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "Any other offence within the meaning of Article 57(1) of the Directive created after 26th February 2015 in England, Wales or Northern Ireland.",
+    "February 2015 in England, Wales or Northern Ireland."
+   ],
+   "documents": [
+    "PPN 03/24: Standard Selection Questionnaire (SQ)",
+    "PPN 03/23: Standard Selection Questionnaire (SQ)"
+   ],
+   "needed": false,
+   "why": "Both passages specify identical offences, jurisdictions and the same February 2015 cutoff."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "The questions require a supplier to demonstrate it is paying at least 95% of invoices within 60 days (90% with an action plan), and also paying all its invoices within an average of 45 days.",
+    "The questions require suppliers to demonstrate they are paying 95% of invoices within 60 days (90% with an action plan), and also paying all their invoices within an average of 55 days."
+   ],
+   "documents": [
+    "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+    "PPN 015: How to take account of a supplier's approach to payment in the procurement of major contracts"
+   ],
+   "needed": true,
+   "why": "Suppliers must now demonstrate average payment within 45 days instead of 55."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Closing date for tenders: 2026-08-06",
+    "Closing date for tenders: 2026-12-28"
+   ],
+   "documents": [
+    "Statutory Maintenance and Reactive Repairs of Powered Pedestrian Access Doors (including Reactive Repairs to Door Entry and Access Control Systems)",
+    "Visitor and Events Catering Services"
+   ],
+   "needed": false,
+   "why": "The closing dates concern separate door maintenance and catering tenders."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Estimated value: £560,000 excluding VAT",
+    "Estimated value: £3,840,000 excluding VAT"
+   ],
+   "documents": [
+    "Window Cleaning Services",
+    "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens"
+   ],
+   "needed": false,
+   "why": "The estimates concern different contracts for window cleaning and broader property cleaning."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "1.1 A password must have at least 10 characters and must be changed every 90 days.",
+    "1.1 A password must have at least 14 characters."
+   ],
+   "documents": [
+    "Information Security Policy",
+    "Information Security Policy"
+   ],
+   "needed": true,
+   "why": "Current policy requires 14 characters and removes mandatory password changes every 90 days."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "For the avoidance of doubt, suppliers must meet both of the below criteria simultaneously in one of the last two reporting periods (after removing intercompany payments): a. supplier pays 95% or more of its invoices in 60 days (90% plus if a valid action plan has been provided) b. supplier has paid all of its invoices in an average of 45 days or fewer",
+    "For the avoidance of doubt, suppliers must meet both of the below criteria simultaneously in one of the last two reporting periods (after removing intercompany payments): a. supplier pays 95% or more of its invoices in 60 days (90% plus if a valid action plan has been provided) b. supplier has paid all of its invoices in an average of 55 days or fewer"
+   ],
+   "documents": [
+    "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+    "PPN 015: How to take account of a supplier's approach to payment in the procurement of major contracts"
+   ],
+   "needed": true,
+   "why": "The current simultaneous assessment criteria reduce the average payment limit from 55 to 45 days."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "2.1 Our standard terms are 45 days from receipt of a valid invoice.",
+    "2.1 Our standard terms are 60 days from receipt of a valid invoice."
+   ],
+   "documents": [
+    "Supplier Payment Policy",
+    "Supplier Payment Policy"
+   ],
+   "needed": true,
+   "why": "Current standard payment terms increased from 45 to 60 days after valid invoice receipt."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "If the framework/DM was advertised before 1 October 2025, then the threshold set out in PPN 015 would apply throughout the period of the framework/DM – regardless of whether contracts awarded under that framework/DM occur after 1 October 2025.",
+    "If the framework / DPS is advertised before 1 April 2022, then the threshold set out in PPN 07/20 would apply throughout the period of the framework/DPS – regardless of whether contracts awarded under that framework/DPS occur after 1 April 2022."
+   ],
+   "documents": [
+    "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+    "Procurement Policy Note 08/21 - Taking account of a bidder's approach to payment in the procurement of major government contracts"
+   ],
+   "needed": true,
+   "why": "Frameworks advertised before April 2022 satisfy both cutoffs, but the guidance specifies different thresholds."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "10. Subject to paragraph 10, question 5 should be measured over 12 months and the supplier must demonstrate that it meets simultaneously the required standard of paying its supply chain within agreed terms, paying at least 95% (at least 90% if an action plan is provided) of invoices within 60 days, and meet the average payment threshold of 45 days or fewer for all invoices in at least one of the two previous six month periods (‘reporting periods’).",
+    "9. Subject to paragraph 10, question 5 should be measured over a twelve month period and the bidder must demonstrate that they meet the required standard of paying their supply chain within agreed terms, paying at least 95% (at least 90% if an action plan is provided) of invoices within 60 days, and meeting the average payment days threshold of 55 or fewer for all invoices simultaneously in at least one of the two previous six month periods (“reporting periods”."
+   ],
+   "documents": [
+    "PPN 018: How to take account of a supplier's approach to payment in the procurement of major contracts",
+    "PPN 10/23: Taking account of a bidder’s approach to payment in the procurement of major contracts"
+   ],
+   "needed": true,
+   "why": "Current guidance lowers the average payment threshold from 55 to 45 days."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Closing date for tenders: 2026-10-29",
+    "Closing date for tenders: 2026-12-28"
+   ],
+   "documents": [
+    "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens",
+    "Visitor and Events Catering Services"
+   ],
+   "needed": false,
+   "why": "The closing dates concern different catering and cleaning contracts."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "1.1 Report every accident to the safety team within 48 hours.",
+    "1.1 Report every accident and near miss to the safety team within 24 hours."
+   ],
+   "documents": [
+    "Health and Safety Policy",
+    "Health and Safety Policy"
+   ],
+   "needed": true,
+   "why": "The current policy halves the reporting deadline and includes near misses."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "1.2 Bids with a total value over £100,000 must be signed off by the Commercial Director.",
+    "Anything over £250,000 goes to the Commercial Director."
+   ],
+   "documents": [
+    "Approvals Policy",
+    "Bid Playbook: sign-off"
+   ],
+   "needed": true,
+   "why": "The playbook and expired policy give different thresholds for Commercial Director approval."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "11 working days were lost to sickness.",
+    "13 working days were lost to sickness."
+   ],
+   "documents": [
+    "Site report: Northfield Airport, September 2026",
+    "Site report: Northfield Airport, November 2026"
+   ],
+   "needed": false,
+   "why": "The sickness figures cover different months."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "Period of cover: 1 April 2025 to 31 March 2026.",
+    "Period of cover: 1 April 2026 to 31 March 2027."
+   ],
+   "documents": [
+    "Insurance certificate 2025 to 2026",
+    "Insurance certificate 2026 to 2027"
+   ],
+   "needed": true,
+   "why": "The current certificate replaces expired cover and doubles the indemnity limit."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Next check: 15 May 2027.",
+    "Next check: 27 May 2027."
+   ],
+   "documents": [
+    "Supplier record: Blythe Uniforms",
+    "Supplier record: Ridley Painters"
+   ],
+   "needed": false,
+   "why": "The check dates concern different suppliers."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "Halvenstow is committed to reaching net zero by 2045.",
+    "Halvenstow is committed to reaching net zero by 2040."
+   ],
+   "documents": [
+    "Carbon Reduction Plan 2025",
+    "Carbon Reduction Plan 2026"
+   ],
+   "needed": true,
+   "why": "The current plan brings the net zero target forward from 2045 to 2040."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Lot value: £336,000 excluding VAT",
+    "Lot value: £4,700,000 excluding VAT"
+   ],
+   "documents": [
+    "Four Year Contract for Gutter Cleaning, Roof Inspections and Roof Safety System Testing Services",
+    "Visitor and Events Catering Services"
+   ],
+   "needed": false,
+   "why": "The lot values concern different contracts for roof services and catering."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Estimated value: £2,180,085 excluding VAT",
+    "Estimated value: £560,000 excluding VAT"
+   ],
+   "documents": [
+    "ACE Contract Cleaning Services",
+    "Window Cleaning Services"
+   ],
+   "needed": false,
+   "why": "The estimated values concern separate cleaning contracts."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "1.1 We send a full reply to a complaint within 20 working days.",
+    "1.2 We send a full reply to a complaint within 10 working days."
+   ],
+   "documents": [
+    "Complaints Policy",
+    "Complaints Policy"
+   ],
+   "needed": true,
+   "why": "The current policy reduces the full reply deadline from 20 to 10 working days."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Notice published: 2026-07-17",
+    "Notice published: 2026-08-07"
+   ],
+   "documents": [
+    "George Hotel, Stranraer – Operator Opportunity",
+    "GCC006633CPU - Provision of Courier Services for the Delivery of Prepared Meals and Related Sundry Products"
+   ],
+   "needed": false,
+   "why": "The publication dates concern unrelated procurement notices."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "This cost about £3,500 to put right.",
+    "This cost about £3,300 to put right."
+   ],
+   "documents": [
+    "Site report: Northfield Airport, April 2026",
+    "Site report: Northfield Airport, May 2026"
+   ],
+   "needed": false,
+   "why": "The costs concern badge checks in different months."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Lot value: £850,000 excluding VAT",
+    "Lot value: £2,200,000 excluding VAT"
+   ],
+   "documents": [
+    "ITT Provision of Security Services for Orkney Harbour Authority",
+    "Framework Agreement for Provision of Cleaning Services for Properties, Communal Areas and Kitchens"
+   ],
+   "needed": false,
+   "why": "The values concern separate contracts for Orkney harbour security and Falkirk property cleaning."
+  },
+  {
+   "from": [
+    "p31-main"
+   ],
+   "statements": [
+    "We pay valid invoices 60 days after we receive them.",
+    "Confirm that we pay invoices within an average of 55 days."
+   ],
+   "documents": [
+    "Letter to new suppliers",
+    "Bid Playbook: supplier payment questions"
+   ],
+   "needed": false,
+   "why": "Average payment performance for government bids and individual supplier payment terms are different measures."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Previously issued: June 2016",
+    "Previously issued: June 2023"
+   ],
+   "documents": [
+    "PPN 008: Armed Forces Covenant",
+    "PPN 012: Security Classifications Policy"
+   ],
+   "needed": false,
+   "why": "The previous issue dates refer to different procurement policy notes."
+  },
+  {
+   "from": [
+    "p3-main"
+   ],
+   "statements": [
+    "Notice published: 2026-09-10",
+    "Notice published: 2026-09-25"
+   ],
+   "documents": [
+    "Window Cleaning Services",
+    "Abertay Housing Association - Landscape Maintenance 2027 - 2030"
+   ],
+   "needed": false,
+   "why": "The publication dates belong to separate landscape maintenance and window cleaning notices."
+  }
+ ]
+}

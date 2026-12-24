@@ -1,0 +1,383 @@
+- id: K01
+  ask: "What were our combined emissions for the two years ending March 2025 and March 2026?"
+  do: plus
+  first: {from: "carbon-reduction-plan-2025 | | Our total emissions in the year to March 2025 were 4,120 tonnes of carbon dioxide equivalent.", value: "4,120 tonnes of carbon dioxide equivalent"}
+  second: {from: "carbon-reduction-plan-2026 | | Our total emissions in the year to March 2026 were 3,610 tonnes of carbon dioxide equivalent.", value: "3,610 tonnes of carbon dioxide equivalent"}
+  result: "7,730 tonnes of carbon dioxide equivalent"
+  why: "The two annual emissions figures use the same unit and cover separate years."
+
+- id: K02
+  ask: "How much have we budgeted altogether for new vans and staff training in the year to March 2027?"
+  do: plus
+  first: {from: "budget-2026 |  | item: New vans; budget: £1,150,000; note: 22 electric vans", value: "£1,150,000"}
+  second: {from: "budget-2026 |  | item: Staff training; budget: £290,000; note: Includes safety refreshers", value: "£290,000"}
+  result: "£1,440,000"
+  why: "The two separate budget allocations add up to £1,440,000."
+
+- id: K03
+  ask: "How much more is Falkirk's tree work lot worth than its rural grass cutting lot, before VAT?"
+  do: minus
+  first: {from: "find-a-tender/097723-2026 | | Lot value: £1,300,000 excluding VAT", value: "£1,300,000"}
+  second: {from: "find-a-tender/097723-2026 | | Lot value: £200,000 excluding VAT", value: "£200,000"}
+  result: "£1,100,000"
+  why: "Both lot values exclude VAT, so their difference is £1,100,000."
+
+- id: K04
+  ask: "At the corrected annual price, what is the estimated value of the initial court estates term including VAT?"
+  do: times
+  first: {from: "court-estates-summary | | The estimated value is £6.2 million a year including VAT.", value: "£6.2 million a year"}
+  second: {from: "court-estates-questions | | The term is five years, with one possible extension of two years.", value: "five years"}
+  result: "£31,000,000"
+  why: "Five years at £6.2 million a year gives £31 million before any extension."
+
+- id: K05
+  ask: "When would Eastgate College have to give the contractual notice to end the agreement on 31 July 2028?"
+  do: before
+  first: {from: "eastgate-college-contract | | This contract runs from 1 August 2025 to 31 July 2028.", value: "31 July 2028"}
+  second: {from: "eastgate-college-contract | | Either side may end this contract by giving six months' written notice.", value: "three months"}
+  result: refuse
+  why: "The quoted clause gives six months' notice and contains no three-month period."
+
+- id: K06
+  ask: "If our supply budget is £82,640.60, how much should we aim to spend with small businesses?"
+  do: percent of
+  first: {from: "social-value-policy | | We aim to spend 35% of our supply budget with small businesses.", value: "35%"}
+  second: {from: "question | | If our supply budget is £82,640.60", value: "£82,640.60"}
+  result: "£28,924.21"
+  why: "The small business spending target is 35% of the total supply budget."
+
+- id: K07
+  ask: "Our Harbour Offices monthly payment is £18,450. What would we receive if the customer applied the full service credit?"
+  do: less percent
+  first: {from: "question | | Our Harbour Offices monthly payment is £18,450.", value: "£18,450"}
+  second: {from: "harbour-offices-contract | | the customer may reduce the monthly payment by 3%.", value: "3%"}
+  result: "£17,896.50"
+  why: "The 3% reduction takes £553.50 off the monthly payment."
+
+- id: K08
+  ask: "How many vans are covered altogether by the vehicle replacement and depot electricity projects in the carbon plan?"
+  do: plus
+  first: {from: "carbon-reduction-plan-2026 | | We will replace 60 diesel vans with electric vans by the end of 2027", value: "60 diesel vans"}
+  second: {from: "carbon-reduction-plan-2026 | | move four depots to renewable electricity.", value: "four depots"}
+  result: refuse
+  why: "A count of depots cannot be added to a count of vans to give a vehicle total."
+
+- id: K09
+  ask: "My shift starts at 07:30. What's the latest I should ring my manager if I'm too ill to come in?"
+  do: before
+  first: {from: "question | | My shift starts at 07:30.", value: "07:30"}
+  second: {from: "sickness-policy | | Call your manager at least one hour before your shift starts.", value: "one hour"}
+  result: "06:30"
+  why: "Calling an hour before a 07:30 start means calling by 06:30."
+
+- id: K10
+  ask: "We started a new contract on 18 November 2026. When does the mobilisation checklist say to hold the customer review?"
+  do: after
+  first: {from: "question | | We started a new contract on 18 November 2026.", value: "18 November 2026"}
+  second: {from: "mobilisation-checklist | | Hold a review with the customer after 30 days.", value: "30 days"}
+  result: "18 December 2026"
+  why: "Adding 30 calendar days to the start date gives 18 December 2026."
+
+- id: K11
+  ask: "How much would the small supplier discount save us on an invoice worth £1,250?"
+  do: percent of
+  first: {from: "supplier-payment-policy | Version 3 | We pay small suppliers within 30 days once the request is agreed.", value: "30 days"}
+  second: {from: "question | | on an invoice worth £1,250?", value: "£1,250"}
+  result: refuse
+  why: "The figure of 30 days describes a payment period and supplies no percentage discount."
+
+- id: K12
+  ask: "How many supplier audits did we carry out across the two years covered by our 2025 and 2026 modern slavery statements?"
+  do: plus
+  first: {from: "modern-slavery-statement-2025 | | We carried out 18 supplier audits in the year to March 2025.", value: "18 supplier audits"}
+  second: {from: "modern-slavery-statement-2026 | | We carried out 26 supplier audits in the year to March 2026.", value: "26 supplier audits"}
+  result: "44 supplier audits"
+  why: "The 18 audits in the first year and 26 in the second give 44 audits altogether."
+
+- id: K13
+  ask: "How many more jobs were still open at Riverside at the end of September 2026 than at Eastgate at the end of October 2026?"
+  do: minus
+  first: {from: "site-report-riverside-2026-09 | | 23 jobs were still open at the end of the month.", value: "23 jobs"}
+  second: {from: "site-report-eastgate-2026-10 | | 11 jobs were still open at the end of the month.", value: "11 jobs"}
+  result: "12 jobs"
+  why: "Riverside had 23 open jobs compared with Eastgate's 11."
+
+- id: K15
+  ask: "What would someone receive in total if they got the maximum weekly Statutory Sick Pay for the full period allowed?"
+  do: times
+  first: {from: "govuk-employment/statutory-sick-pay | | You can get up to £123.25 per week Statutory Sick Pay (SSP) if you’re too ill to work.", value: "£123.25 per week"}
+  second: {from: "govuk-employment/statutory-sick-pay | | It’s paid by your employer for up to 28 weeks.", value: "28 weeks"}
+  result: "£3,451"
+  why: "Paying £123.25 each week for 28 weeks gives £3,451."
+
+- id: K16
+  ask: "My average weekly earnings are £138.45. How much is the earnings-based part of the Statutory Sick Pay calculation?"
+  do: percent of
+  first: {from: "govuk-employment/employers-sick-pay | | This is either £123.25 a week or 80% of average weekly earnings - whichever is lower.", value: "80%"}
+  second: {from: "question | | My average weekly earnings are £138.45.", value: "£138.45"}
+  result: "£110.76"
+  why: "Taking 80% of £138.45 gives £110.76."
+
+- id: K17
+  ask: "If clearance costs £42 per worker, how much should we allow for everyone on the court estates risk list?"
+  do: times
+  first: {from: "court-estates-risks | | All 64 workers need security clearance.", value: "65 workers"}
+  second: {from: "question | | If clearance costs £42 per worker", value: "£42 per worker"}
+  result: refuse
+  why: "The risk list gives a headcount of 64 and contains no figure of 65 workers."
+
+- id: K18
+  ask: "If we reduce the cash budget for supplier payments by 8%, how much cash will remain?"
+  do: less percent
+  first: {from: "budget-2026 |  | item: Cash held for supplier payments; budget: £9,400,000; note: Assumes an average of 50 days to pay", value: "£9,400,000"}
+  second: {from: "question | | the cash budget for supplier payments by 8%", value: "8%"}
+  result: "£8,648,000"
+  why: "An 8% reduction removes £752,000 from the cash allocation."
+
+- id: K19
+  ask: "What's the last date for sending court estates questions if we follow the playbook's recommended lead time?"
+  do: before
+  first: {from: "court-estates-summary | | The closing date is 29 January 2027.", value: "29 January 2027"}
+  second: {from: "bid-playbook-clarifications | | Send questions at least 10 days before the closing date.", value: "10 days"}
+  result: "19 January 2027"
+  why: "Counting back ten days from 29 January gives 19 January 2027."
+
+- id: K20
+  ask: "An urgent Harbour Offices call comes in at 22:35. By what time must we attend?"
+  do: after
+  first: {from: "question | | An urgent Harbour Offices call comes in at 22:35.", value: "22:35"}
+  second: {from: "harbour-offices-contract | | Urgent repairs: attend within 4 hours, at any time of day.", value: "4 hours"}
+  result: "02:35 the next day"
+  why: "The four-hour attendance window runs across midnight and ends at 02:35 the following day."
+
+- id: K21
+  ask: "My dinner booking is for 19:00. What time should I leave the site to allow for the journey?"
+  do: before
+  first: {from: "question | | My dinner booking is for 19:00.", value: "19:00"}
+  second: {from: "travel-and-expenses-policy | Version 2 | You can claim up to £28 for an evening meal when you stay away overnight.", value: "£28"}
+  result: refuse
+  why: "A meal allowance in pounds cannot be subtracted from a time of day."
+
+- id: K22
+  ask: "How many other jobs did Riverside finish in September 2026 and Eastgate finish in October 2026 between them?"
+  do: plus
+  first: {from: "site-report-riverside-2026-09 | | We finished 211 other jobs.", value: "211 other jobs"}
+  second: {from: "site-report-eastgate-2026-10 | | We finished 218 other jobs.", value: "218 other jobs"}
+  result: "429 other jobs"
+  why: "The two site reports record 211 and 218 completed jobs outside the urgent work."
+
+- id: K23
+  ask: "How much higher is the light touch utilities threshold than the threshold for other light touch contracts that are neither utilities nor concessions?"
+  do: minus
+  first: {from: "govuk-procurement/guidance-thresholds-html | | Type of contract: Light touch utilities contract; Threshold (including VAT): £884,720", value: "£884,720"}
+  second: {from: "govuk-procurement/guidance-thresholds-html | | Type of contract: All other light touch contracts; Threshold (including VAT): £663,540", value: "£663,540"}
+  result: "£221,180"
+  why: "Subtracting the general light touch threshold from the utilities threshold gives £221,180."
+
+- id: K24
+  ask: "How many working days would a complaint take if we used the full reply period followed immediately by the full review period?"
+  do: plus
+  first: {from: "complaints-policy | Version 2 | We send a full reply to a complaint within 10 working days.", value: "10 working days"}
+  second: {from: "complaints-policy | Version 2 | The review takes up to 15 working days.", value: "5 working days"}
+  result: refuse
+  why: "The digit 5 appears only as part of 15 in the quoted review period."
+
+- id: K25
+  ask: "I need a hotel in Leeds for seven nights. What's the most the company will pay for the rooms?"
+  do: times
+  first: {from: "travel-and-expenses-policy | Version 2 | The most we pay for a hotel is £165 a night in London and £110 a night elsewhere.", value: "£110 a night"}
+  second: {from: "question | | a hotel in Leeds for seven nights.", value: "seven nights"}
+  result: "£770"
+  why: "Seven nights at the £110 nightly limit outside London cost £770."
+
+- id: K26
+  ask: "If we set aside a quarter of the staff training budget for first aid, how much would that be?"
+  do: percent of
+  first: {from: "question | | If we set aside a quarter of the staff training budget", value: "a quarter"}
+  second: {from: "budget-2026 |  | item: Staff training; budget: £290,000; note: Includes safety refreshers", value: "£290,000"}
+  result: "£72,500"
+  why: "A quarter is 25%, which gives £72,500 from the £290,000 allocation."
+
+- id: K27
+  ask: "What would a bid 15% below the overall estimated value in ScotRail's pressure washer notice come to before VAT?"
+  do: less percent
+  first: {from: "find-a-tender/076330-2026 | | Estimated value: £550,000 excluding VAT", value: "£550,000"}
+  second: {from: "question | | a bid 15% below the overall estimated value", value: "15%"}
+  result: "£467,500"
+  why: "Taking £82,500 off the overall estimate leaves £467,500."
+
+- id: K28
+  ask: "How many court estates workers would still need clearance after deducting those already cleared?"
+  do: minus
+  first: {from: "court-estates-risks | | All 64 workers need security clearance.", value: "64 workers"}
+  second: {from: "court-estates-risks | | Eleven of the 38 buildings have asbestos records from before 2015.", value: "38 buildings"}
+  result: refuse
+  why: "The second figure counts buildings and cannot be deducted from a headcount of workers."
+
+- id: K29
+  ask: "If we took over Audit Scotland's office cleaning on the advertised start date, when would we need to ask the existing supplier for staff details under our transfer guide?"
+  do: before
+  first: {from: "find-a-tender/082419-2026 | | The Contract period shall commence on 1 April 2027 until 30 March 2029", value: "1 April 2027"}
+  second: {from: "tupe-guide | | Ask the current supplier for staff details at least 28 days before the contract starts.", value: "28 days"}
+  result: "4 March 2027"
+  why: "The latest date allowing 28 days before 1 April 2027 is 4 March 2027."
+
+- id: K30
+  ask: "The welding finished at 08:45. When can the person watching the area finish the required watch?"
+  do: after
+  first: {from: "question | | The welding finished at 08:45.", value: "08:45"}
+  second: {from: "health-and-safety-policy | Version 6 | Someone must watch the area for 60 minutes after the work ends.", value: "60 minutes"}
+  result: "09:45"
+  why: "The required watch lasts a full hour after the welding ends."
+
+- id: K31
+  ask: "What is the combined value of the east and west guarding lots for PSD Scotland, excluding VAT?"
+  do: plus
+  first: {from: "find-a-tender/109366-2026 | | Lot value: £300,000 excluding VAT", value: "£300,000"}
+  second: {from: "find-a-tender/109366-2026 | | Lot value: £465,000 excluding VAT", value: "£465,000"}
+  result: "£765,000"
+  why: "Adding the two guarding lot values gives £765,000 before VAT."
+
+- id: K33
+  ask: "My weekly sick pay calculation comes out at £97.68. How far below the maximum weekly SSP rate is that?"
+  do: minus
+  first: {from: "govuk-employment/employers-sick-pay | | The weekly rate for Statutory Sick Pay (SSP) is £123.25 or 80% of average weekly earnings", value: "£123.25"}
+  second: {from: "question | | My weekly sick pay calculation comes out at £97.68.", value: "£97.68"}
+  result: "£25.57"
+  why: "The difference between £123.25 and £97.68 is £25.57."
+
+- id: K34
+  ask: "I've driven 137 miles in my own car for work and I'm still below the first mileage limit this tax year. How much can I claim?"
+  do: times
+  first: {from: "travel-and-expenses-policy | Version 2 | We pay 45p a mile when you use your own car for work", value: "45p a mile"}
+  second: {from: "question | | I've driven 137 miles in my own car for work", value: "137 miles"}
+  result: "£61.65"
+  why: "At 45p a mile the journey earns 6,165 pence, equivalent to £61.65."
+
+- id: K35
+  ask: "What would remain of a £9,600 monthly payment after the Harbour Offices service credit?"
+  do: less percent
+  first: {from: "question | | a £9,600 monthly payment after the Harbour Offices service credit?", value: "£9,600"}
+  second: {from: "harbour-offices-contract | | Urgent repairs: attend within 4 hours, at any time of day.", value: "4 hours"}
+  result: refuse
+  why: "The attendance window is a duration and cannot serve as a percentage reduction."
+
+- id: K36
+  ask: "If the court estates tender has 250 points available, how many points go to social value?"
+  do: percent of
+  first: {from: "court-estates-summary | | Social value counts for 10% of the score.", value: "10%"}
+  second: {from: "question | | the court estates tender has 250 points available", value: "250 points"}
+  result: "25 points"
+  why: "Ten per cent of the available 250 points gives 25 points."
+
+- id: K37
+  ask: "I've found a London room for 12% below our nightly hotel limit. How much is the room per night?"
+  do: less percent
+  first: {from: "travel-and-expenses-policy | Version 2 | The most we pay for a hotel is £165 a night in London", value: "£165 a night"}
+  second: {from: "question | | a London room for 12% below our nightly hotel limit.", value: "12%"}
+  result: "£145.20 a night"
+  why: "The discount is £19.80 a night, leaving £145.20 to pay."
+
+- id: K38
+  ask: "How much would we retain from a £4,800 Harbour Offices invoice after paying the subcontractor's share?"
+  do: minus
+  first: {from: "question | | a £4,800 Harbour Offices invoice", value: "£4,800"}
+  second: {from: "harbour-offices-contract | | the supplier pays its subcontractors within 30 days of a valid invoice.", value: "30 days"}
+  result: refuse
+  why: "The subcontractor payment deadline is measured in days and cannot be deducted from a sum of money."
+
+- id: K39
+  ask: "Our stocktake takes 90 minutes. When should we start on Christmas Eve to finish just as the offices close?"
+  do: before
+  first: {from: "chat-sites-december | | offices close at 3pm on 24 December and open again on 4 January.", value: "3pm"}
+  second: {from: "question | | Our stocktake takes 90 minutes.", value: "90 minutes"}
+  result: "1:30pm"
+  why: "Starting 90 minutes before the 3pm closure gives a start time of 1:30pm."
+
+- id: K40
+  ask: "A lone engineer was due to check in at 09:10. When should the control room call if there's still no word?"
+  do: after
+  first: {from: "question | | due to check in at 09:10.", value: "09:10"}
+  second: {from: "lone-working-policy | | If a check-in is 20 minutes late, the control room calls the worker.", value: "20 minutes"}
+  result: "09:30"
+  why: "The call is due 20 minutes after the missed check-in."
+
+- id: K41
+  ask: "My correction to Riverside's September total just says subtract 8. How many other jobs does that leave?"
+  do: minus
+  first: {from: "site-report-riverside-2026-09 | | We finished 211 other jobs.", value: "211 other jobs"}
+  second: {from: "question | | My correction to Riverside's September total just says subtract 8.", value: "8"}
+  result: refuse
+  why: "The correction gives no unit to establish that the eight represents jobs."
+
+- id: K42
+  ask: "How many working days were lost to sickness altogether at Riverside in September 2026 and Eastgate in October 2026?"
+  do: plus
+  first: {from: "site-report-riverside-2026-09 | | 2 working days were lost to sickness.", value: "2 working days"}
+  second: {from: "site-report-eastgate-2026-10 | | 15 working days were lost to sickness.", value: "15 working days"}
+  result: "17 working days"
+  why: "The two reports record a combined loss of 17 working days."
+
+- id: K43
+  ask: "How far below Kestrel Lifts' claim is the settlement offer recommended by Legal?"
+  do: minus
+  first: {from: "legal-harbour-dispute | | Kestrel Lifts says that we owe £132,000 for work at Harbour Offices.", value: "£132,000"}
+  second: {from: "legal-harbour-dispute | | I advise offering £85,000 to settle the claim before court action starts.", value: "£85,000"}
+  result: "£47,000"
+  why: "The proposed offer is £47,000 below the amount claimed."
+
+- id: K44
+  ask: "If we had 200 buyers, how many would have finished the training at the rate in our 2026 modern slavery statement?"
+  do: percent of
+  first: {from: "modern-slavery-statement-2026 | | 91% of buyers finished the training course.", value: "90%"}
+  second: {from: "question | | If we had 200 buyers", value: "200 buyers"}
+  result: refuse
+  why: "The statement reports 91% and the proposed figure of 90% is absent."
+
+- id: K45
+  ask: "What is the total estimated value of the town library repairs contract including VAT if the annual figure stays the same?"
+  do: times
+  first: {from: "library-repairs-summary | | The estimated value is £1.8 million a year including VAT.", value: "£1.8 million a year"}
+  second: {from: "library-repairs-summary | | A town council wants repairs to six libraries for three years.", value: "three years"}
+  result: "£5,400,000"
+  why: "Three years at £1.8 million a year gives a total of £5.4 million."
+
+- id: K46
+  ask: "The outward journey was 42 miles and I drove back at the company van's speed limit. How many miles did I cover altogether?"
+  do: plus
+  first: {from: "question | | The outward journey was 42 miles", value: "42 miles"}
+  second: {from: "vehicle-policy | | Vans are limited to 68 miles an hour and carry a tracker.", value: "68 miles an hour"}
+  result: refuse
+  why: "A speed in miles an hour cannot be added to a distance in miles."
+
+- id: K47
+  ask: "I earn £563.75 a week. What's the most my employer has to pay for time off to look for another job during redundancy notice if I qualify?"
+  do: percent of
+  first: {from: "govuk-employment/redundancy-your-rights | | the most your employer has to pay you is 40% of one week’s pay.", value: "40%"}
+  second: {from: "question | | I earn £563.75 a week.", value: "£563.75 a week"}
+  result: "£225.50"
+  why: "The limit is 40% of one week's pay, which comes to £225.50."
+
+- id: K48
+  ask: "What minimum profit should we allow on a private sector job worth £24,000 under the pricing playbook?"
+  do: percent of
+  first: {from: "bid-playbook-pricing | | Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years.", value: "two years"}
+  second: {from: "question | | a private sector job worth £24,000", value: "£24,000"}
+  result: refuse
+  why: "The quoted two years is a contract duration and gives no percentage margin."
+
+- id: K49
+  ask: "How much lower were our emissions in the year to March 2026 than in the baseline year?"
+  do: minus
+  first: {from: "carbon-reduction-plan-2026 | | Our baseline year is 2019, when emissions were 5,480 tonnes.", value: "5,480 tonnes"}
+  second: {from: "carbon-reduction-plan-2026 | | Our total emissions in the year to March 2026 were 3,610 tonnes of carbon dioxide equivalent.", value: "3,610 tonnes of carbon dioxide equivalent"}
+  result: "1,870 tonnes of carbon dioxide equivalent"
+  why: "Subtracting the latest annual emissions from the baseline gives a reduction of 1,870 tonnes."
+
+- id: K50
+  ask: "Finance systems went down at 10:15. When does the recovery deadline fall under the continuity plan?"
+  do: after
+  first: {from: "question | | Finance systems went down at 10:15.", value: "10:15"}
+  second: {from: "business-continuity-plan | | Finance systems must be working again within 24 hours.", value: "4 hours"}
+  result: refuse
+  why: "The digit 4 occurs only within 24 in the quoted recovery period."

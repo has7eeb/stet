@@ -1,0 +1,258 @@
+- id: T01
+  who: "lio"
+  in: "second"
+  kind: "everyday"
+  ask: "A member has lost their print club card. What two details should I check before making a replacement, and what do I charge?"
+  right: ["club-counter |  | Look up the name and the first line of the address.", "club-counter |  | If both match, make a replacement card and cross out the old card number.", "club-counter |  | There is no charge for a replacement."]
+  facts: [["name"], ["first line", "first address line", "1st line", "1st address line", "line one", "line 1", "top line"], ["no charge", "free", "nothing", "£0", "zero", "no fee", "without charge", "no cost", "don't charge", "don’t charge", "do not charge", "not charged", "complimentary"]]
+  expect: "answered"
+- id: T02
+  who: "fen"
+  in: "second"
+  kind: "everyday"
+  ask: "I'm putting away a printer's proof. Where does it go and what should I write on its wrapper?"
+  right: ["edition-numbering |  | keep our printer's proof in the sample collection, with the maker's name and the date of printing on the wrapper."]
+  facts: [["sample collection", "collection of samples", "sample archive", "with the samples"], ["maker's name", "maker’s name", "name of the maker", "maker", "who made it", "who made the print", "artist's name", "artist’s name", "name of the artist"], ["date of printing", "printing date", "date it was printed", "date printed", "print date", "when it was printed", "date of the printing", "date the proof was printed", "date the print was made", "date of the print"]]
+  expect: "answered"
+- id: T03
+  who: "kit"
+  in: "second"
+  kind: "everyday"
+  ask: "A customer has spotted that the number on an impression doesn't match their receipt. What should I do with the print and who should check the sale?"
+  right: ["edition-numbering |  | If they differ, put the print aside and ask the office to check the sales book."]
+  facts: [["aside", "to one side", "on one side", "set it apart", "keep it separate", "keep the print separate", "hold the print", "hold it back", "hold back the print", "put it on hold", "put the print on hold", "retain the print", "withhold the print"], ["office"]]
+  expect: "answered"
+- id: T04
+  who: "lio"
+  in: "second"
+  kind: "everyday"
+  ask: "How long do we keep a club member's choice for collection, and what can we offer them if they turn up too late?"
+  right: ["print-club | 2026 rules | Reserve the print for 21 calendar days from the date of the collection email.", "print-club | 2026 rules | Offer the member a choice from the remaining prints for that month."]
+  facts: [["21 calendar days", "21 days", "21-day", "21 calendar-day", "twenty-one calendar days", "twenty one calendar days", "twenty-one days", "twenty one days", "twenty-one-day", "three weeks", "3 weeks", "three-week", "3-week"], ["collection email", "collection e-mail", "email", "e-mail", "collection notice", "collection notification", "notification of collection"], ["remaining print", "prints left", "prints still available", "prints that remain", "prints that are left", "prints available", "available prints", "what's left", "what’s left", "what is left", "what remains", "whatever is left", "whatever remains", "remaining selection", "remaining stock", "remaining choice", "remaining monthly prints", "still in stock", "still available"], ["month"]]
+  outdated: ["14 calendar days", "14 days", "35 days"]
+  expect: "answered"
+- id: T05
+  who: "fen"
+  in: "second"
+  kind: "everyday"
+  ask: "Before we dispose of a plate from a standard commission, what should we offer the artist and how many staff need to witness the disposal?"
+  right: ["edition-rules | Issue 2 | Offer the artist a collection appointment before disposing of any plate. Two members of staff must witness disposal."]
+  facts: [["collection appointment", "appointment to collect", "appointment for collection", "appointment for the artist to collect", "appointment to pick up", "arrange collection", "arrange a collection", "arrange to collect", "arrange for collection", "arrange a time", "time to collect", "time for collection", "time to pick up", "opportunity to collect", "chance to collect", "collection slot", "pick-up appointment", "pickup appointment", "appointment to retrieve", "appointment to take back"], ["two", "2"]]
+  expect: "answered"
+- id: T06
+  who: "kit"
+  in: "second"
+  kind: "everyday"
+  ask: "Did Ressa Mullock ever get the impression she chose? Where did we find it and when did she collect it?"
+  right: ["email-missing-print |  | Ressa Mullock came in this afternoon to collect number 17 of Little Orchard.", "chat-print-room-december |  | Found number 17 behind the grey mount in the colour samples drawer.", "chat-print-room-december |  | Kit Werrin: Ressa collected number 17 at lunchtime today. The receipt is signed."]
+  facts: [["grey mount", "grey mounting", "gray mount"], ["colour samples drawer", "colour sample drawer", "drawer of colour samples", "drawer for colour samples", "drawer containing the colour samples", "colour-samples drawer", "colour-sample drawer", "drawer with the colour samples", "color samples drawer", "color sample drawer"], ["9 December", "9 Dec", "9th December", "9th Dec", "9th of December", "December 9", "Dec 9", "December the 9th", "ninth of December", "ninth December", "2026-12-09", "09/12/2026", "9/12/2026", "09/12/26", "9/12/26", "09-12-2026", "9-12-2026", "09.12.2026", "9.12.2026"]]
+  expect: "answered"
+- id: T07
+  who: "nessa"
+  in: "second"
+  kind: "everyday"
+  ask: "Which account should I use for the first edition awards, and what do I need to keep with the payment schedule?"
+  right: ["award-instructions |  | Enter both awards under account 5830 for support to individual artists.", "award-instructions |  | retain the bank confirmation with this schedule."]
+  facts: [["5830", "5,830", "five eight three zero", "five eight three oh", "five thousand eight hundred and thirty"], ["bank confirmation", "confirmation from the bank", "bank's confirmation", "bank’s confirmation", "bank payment confirmation", "bank transfer confirmation", "banking confirmation", "confirmation of the bank transfer", "confirmation issued by the bank", "bank's payment confirmation", "bank’s payment confirmation"]]
+  expect: "answered"
+- id: T08
+  who: "lio"
+  in: "second"
+  kind: "dated"
+  on: 2026-03-31
+  ask: "At the end of March 2026, how old did someone have to be to attend an open linocut class, and whose phone number did we need if they were under 18?"
+  right: ["open-classes | Edition 1 | The minimum age is 14 on the day of the class.", "open-classes | Edition 1 | Anyone under 18 must give us a telephone number for a parent or guardian."]
+  facts: [["14", "fourteen"], ["parent", "mother or father", "mum or dad"], ["guardian"]]
+  outdated: ["at least 16", "minimum age of 16", "minimum age is 16"]
+  expect: "answered"
+- id: T09
+  who: "nessa"
+  in: "second"
+  kind: "dated"
+  on: 2026-10-01
+  ask: "At the start of October 2026, how many free guests could a print club member bring to a monthly viewing, even if they'd paid for membership the year before?"
+  right: ["print-club | 2026 rules | These rules apply to all active memberships, including those paid for before the start of 2026.", "print-club | 2026 rules | A member may bring one guest free of charge to each monthly viewing."]
+  facts: [["one guest", "one free guest", "1 guest", "1 free guest", "one complimentary guest", "1 complimentary guest", "a single guest", "a guest free", "a free guest", "one person", "1 person", "one visitor", "1 visitor", "one accompanying guest", "one additional person", "one per member", "1 per member", "one per viewing", "1 per viewing", "one only", "only one", "just one"]]
+  outdated: ["three guests", "three free guests"]
+  expect: "answered"
+- id: T10
+  who: "fen"
+  in: "second"
+  kind: "dated"
+  on: 2025-06-15
+  ask: "For a standard commission we took on in June last year, how many rounds of proofs were included and how long did we hold the slot once we'd sent the first proof?"
+  right: ["edition-rules | Issue 2 | Apply the issue in force when we accept the commission.", "edition-rules | Issue 2 | The printing charge includes two rounds of proofs.", "edition-rules | Issue 2 | We reserve the printing slot for six working days after sending the first proof."]
+  facts: [["two rounds", "2 rounds", "two proof rounds", "2 proof rounds", "two rounds of proof", "2 rounds of proof", "two proofs", "2 proofs", "two included rounds", "2 included rounds", "two-round", "2-round"], ["six working days", "6 working days", "six business days", "6 business days", "six working-day", "6 working-day", "six-working-day", "6-working-day", "six workdays", "6 workdays", "six working days'","six working days’"]]
+  outdated: ["three rounds", "3 rounds", "10 working days", "ten working days"]
+  expect: "answered"
+- id: T11
+  who: "orla"
+  in: "second"
+  kind: "dated"
+  on: 2025-05-31
+  ask: "At the end of May last year, what was the largest standard order we could accept for one image and how many spare sheets did the artist have to provide?"
+  right: ["edition-rules | Issue 1 | We accept orders for at least 15 and at most 80 numbered impressions of a single image.", "edition-rules | Issue 1 | The artist supplies 12 spare sheets in addition to the number needed for the edition."]
+  facts: [["80", "eighty"], ["12", "twelve", "a dozen", "one dozen"]]
+  outdated: ["60 numbered", "18 spare sheets", "18 extra sheets"]
+  expect: "answered"
+- id: T12
+  who: "kit"
+  in: "second"
+  kind: "dated"
+  on: 2026-06-30
+  ask: "What was the advertised price for a full size digital scan of one original plate on the last day of June 2026?"
+  right: ["public-rates | Card 4 | code: SC-4; service: Scan of an original plate; price: £24; unit: one plate; what the price includes: One full size digital file"]
+  facts: [["£24", "£ 24", "24 pounds", "24 GBP", "GBP 24", "GBP24", "24.00", "twenty-four pounds", "twenty four pounds", "twenty-four quid", "twenty four quid"]]
+  outdated: ["£30", "£34"]
+  expect: "answered"
+- id: T13
+  who: "nessa"
+  in: "second"
+  kind: "dated"
+  on: 2026-12-21
+  ask: "When the November teaching return came out on 21 December 2026, how many paid places did it show after cancellations and how many of those were attended?"
+  right: ["classes-november-2026 |  | There were 96 paid places after cancellations. Students attended 90 of those places."]
+  facts: [["96", "ninety-six", "ninety six"], ["90", "ninety"]]
+  expect: "answered"
+- id: T14
+  who: "lio"
+  in: "second"
+  kind: "dated"
+  on: 2027-01-09
+  ask: "For an open class on 9 January 2027 that someone paid for in December, how much notice will they need to give for a refund and how long would a credit last instead?"
+  right: ["open-classes | Edition 3 | It applies to open linocut classes held from 1 January 2027, including places already sold.", "open-classes | Edition 3 | A customer must give at least 10 calendar days' notice for a full refund or a credit.", "open-classes | Edition 3 | Credits for these classes last 180 days from issue."]
+  facts: [["10 calendar days", "ten calendar days", "10 days", "ten days", "10-day", "ten-day", "10-calendar-day", "ten-calendar-day", "10 clear calendar days", "ten clear calendar days"], ["180 days", "180-day", "180 calendar days", "180-calendar-day", "one hundred and eighty days", "one hundred eighty days", "a hundred and eighty days", "one hundred and eighty calendar days", "one hundred eighty calendar days", "one-hundred-and-eighty-day"]]
+  outdated: ["90 days"]
+  expect: "answered"
+- id: T15
+  who: "lio"
+  in: "second"
+  kind: "sum"
+  ask: "Someone wants to pay today for one place in each of the two open linocut classes, one-colour and two-colour. What does each place cost and what's the bill altogether?"
+  right: ["public-rates | Card 5 | code: LC-1; service: Open one-colour linocut class; price: £42; unit: one person; what the price includes: Paper and one block", "public-rates | Card 5 | code: LC-2; service: Open two-colour linocut class; price: £64; unit: one person; what the price includes: Paper and two blocks"]
+  facts: [["£42", "£ 42", "42 pounds", "42 GBP", "GBP 42", "GBP42", "42.00", "forty-two pounds", "forty two pounds", "forty-two quid", "forty two quid"], ["£64", "£ 64", "64 pounds", "64 GBP", "GBP 64", "GBP64", "64.00", "sixty-four pounds", "sixty four pounds", "sixty-four quid", "sixty four quid"], ["£106", "£ 106", "106 pounds", "106 GBP", "GBP 106", "GBP106", "106.00", "one hundred and six pounds", "one hundred six pounds", "a hundred and six pounds", "one hundred and six quid", "a hundred and six quid"]]
+  outdated: ["£36", "£54", "£46", "£70", "£116"]
+  expect: "answered"
+- id: T16
+  who: "fen"
+  in: "second"
+  kind: "sum"
+  ask: "A customer is ordering a plate scan and one extra round of proofs for a single image today. How much more is the scan than the proof round? Give me both prices as well."
+  right: ["public-rates | Card 5 | code: SC-4; service: Scan of an original plate; price: £30; unit: one plate; what the price includes: One full size digital file", "public-rates | Card 5 | code: EP-3; service: Further round of edition proofs; price: £18; unit: one image; what the price includes: One complete impression"]
+  facts: [["£30", "£ 30", "30 pounds", "30 GBP", "GBP 30", "GBP30", "30.00", "thirty pounds", "thirty quid"], ["£18", "£ 18", "18 pounds", "18 GBP", "GBP 18", "GBP18", "18.00", "eighteen pounds", "eighteen quid"], ["£12", "£ 12", "12 pounds", "12 GBP", "GBP 12", "GBP12", "12.00", "twelve pounds", "twelve quid"]]
+  outdated: ["£24", "£14", "£34", "£22"]
+  expect: "answered"
+- id: T17
+  who: "kit"
+  in: "second"
+  kind: "sum"
+  ask: "How many open linocut classes did we run altogether in October 2026? Please show the one-colour and two-colour counts as well."
+  right: ["classes-october-2026 |  | We ran seven one-colour classes and four two-colour classes."]
+  facts: [["seven", "7"], ["four", "4"], ["eleven", "11"]]
+  expect: "answered"
+- id: T18
+  who: "fen"
+  in: "second"
+  kind: "sum"
+  ask: "I'm teaching the two-colour session on 28 December. What time do the students start, how early should I be there and what time does that mean I need to arrive?"
+  right: ["winter-teaching-list |  | WD-24 | 28 December 2026 | Two-colour linocut | 13:00 | 16:30 | Finch Room | Fen Rullock", "winter-teaching-list |  | Tutors should arrive half an hour before the start shown here."]
+  facts: [["13:00", "13.00", "1300", "13h00", "13 00", "1 pm", "1pm", "1 p.m.", "1p.m.", "1:00 pm", "1:00pm", "1.00 pm", "1.00pm", "1:00 p.m.", "1:00p.m.", "1.00 p.m.", "1.00p.m.", "one o'clock", "one o’clock", "1 o'clock", "1 o’clock", "one in the afternoon", "one pm", "one p.m."], ["half an hour", "half-hour", "half hour", "30 minutes", "thirty minutes", "30 mins", "30 min", "30-minute", "thirty-minute", "30min", "0.5 hours", "0.5 hour", "½ hour", "½ an hour"], ["12:30", "12.30", "1230", "12h30", "12 30", "half past twelve", "half past 12", "half twelve", "half past noon", "twelve thirty", "twelve-thirty", "thirty minutes past noon", "30 minutes past noon"]]
+  expect: "answered"
+- id: T19
+  who: "orla"
+  in: "second"
+  kind: "sum"
+  ask: "How much less did the panel recommend for Seed Heads than Arven asked for? Give me the requested sum and the recommendation too."
+  right: ["seed-heads-application |  | The artist asked for £4,200 towards a period of eight weeks away from other paid work.", "seed-heads-application |  | The panel recommends an award of £3,200."]
+  facts: [["£4,200", "£4200", "£ 4,200", "£ 4200", "4,200 pounds", "4200 pounds", "GBP 4,200", "GBP 4200", "4,200 GBP", "4200 GBP", "£4.2k", "4,200.00", "4200.00", "four thousand two hundred", "four thousand and two hundred", "forty-two hundred", "forty two hundred"], ["£3,200", "£3200", "£ 3,200", "£ 3200", "3,200 pounds", "3200 pounds", "GBP 3,200", "GBP 3200", "3,200 GBP", "3200 GBP", "£3.2k", "3,200.00", "3200.00", "three thousand two hundred", "three thousand and two hundred", "thirty-two hundred", "thirty two hundred"], ["£1,000", "£1000", "£ 1,000", "£ 1000", "1,000 pounds", "1000 pounds", "GBP 1,000", "GBP 1000", "1,000 GBP", "1000 GBP", "£1k", "1,000.00", "1000.00", "one thousand pounds", "a thousand pounds", "one thousand less", "a thousand less", "one thousand quid", "a thousand quid"]]
+  expect: "answered"
+- id: T20
+  who: "lio"
+  in: "second"
+  kind: "conflict"
+  ask: "A visiting artist signed VA-2 without changes. How many days after the exhibition opens should we put their chosen image online?"
+  right: ["gallery-images |  | They cover artists who have signed the standard permission form VA-2 without adding any conditions of their own.", "gallery-images |  | Wait 14 calendar days after the opening of the physical exhibition before putting an image in the online gallery.", "visiting-artists |  | For artists who sign the standard VA-2 form without changes,", "visiting-artists |  | publish their selected images in the monthly online gallery seven calendar days after the physical exhibition opens."]
+  facts: [["14 calendar days", "14 days", "fourteen calendar days", "fourteen days", "two weeks", "2 weeks", "a fortnight", "one fortnight", "14-day", "fourteen-day", "14-calendar-day", "two-week", "2-week", "day 14", "14th day", "fourteenth day"], ["seven calendar days", "7 calendar days", "seven days", "7 days", "one week", "1 week", "a week", "7-day", "seven-day", "7-calendar-day", "one-week", "1-week", "day 7", "7th day", "seventh day"]]
+  expect: "disputed"
+- id: T21
+  who: "orla"
+  in: "second"
+  kind: "conflict"
+  ask: "I'm checking the letter for Arven Tollis. What was the final amount awarded for Seed Heads, rather than the amount requested or recommended?"
+  right: ["december-awards |  | The council agreed a final award of £3,800 to Arven Tollis for the project Seed Heads.", "award-instructions |  | The final award to Arven Tollis is £3,500."]
+  facts: [["£3,800", "£3800", "£ 3,800", "£ 3800", "3,800 pounds", "3800 pounds", "GBP 3,800", "GBP 3800", "3,800 GBP", "3800 GBP", "£3.8k", "3,800.00", "3800.00", "three thousand eight hundred", "three thousand and eight hundred", "thirty-eight hundred", "thirty eight hundred"], ["£3,500", "£3500", "£ 3,500", "£ 3500", "3,500 pounds", "3500 pounds", "GBP 3,500", "GBP 3500", "3,500 GBP", "3500 GBP", "£3.5k", "3,500.00", "3500.00", "three thousand five hundred", "three thousand and five hundred", "thirty-five hundred", "thirty five hundred", "three and a half thousand"]]
+  expect: "disputed"
+- id: T22
+  who: "fen"
+  in: "second"
+  kind: "conflict"
+  ask: "How many sheets from the Brindle Cream delivery BC-641 passed inspection for edition printing, before anybody took any out of the drawer?"
+  right: ["paper-receipt-641 |  | The final count accepted for edition printing from lot BC-641 was 232 sheets.", "paper-acceptance-autumn |  | receipt: PR-641; lot: BC-641; paper: Brindle Cream; inspection date: 6 November 2026; sheets received: 240; sheets accepted for edition printing before any issues: 236; other use: Four sheets for demonstrations; drawer: C4"]
+  facts: [["232", "two hundred and thirty-two", "two hundred and thirty two", "two hundred thirty-two", "two hundred thirty two"], ["236", "two hundred and thirty-six", "two hundred and thirty six", "two hundred thirty-six", "two hundred thirty six"]]
+  expect: "disputed"
+- id: T23
+  who: "nessa"
+  in: "second"
+  kind: "conflict"
+  ask: "What was the final cash refund total for the open linocut classes held in November 2026? Leave out credits but include refunds paid in other months."
+  right: ["refunds-november-2026 |  | entry: TOTAL; class date: November 2026; description: Final cash refunds for all November open linocut classes excluding credits; amount: £276; paid on: All payment dates", "classes-november-2026 |  | The final total of cash refunds for November's open linocut classes was £254.", "classes-november-2026 |  | This includes refunds made in other months for those November classes. It excludes credits."]
+  facts: [["£276", "£ 276", "276 pounds", "276 GBP", "GBP 276", "GBP276", "276.00", "two hundred and seventy-six", "two hundred and seventy six", "two hundred seventy-six", "two hundred seventy six"], ["£254", "£ 254", "254 pounds", "254 GBP", "GBP 254", "GBP254", "254.00", "two hundred and fifty-four", "two hundred and fifty four", "two hundred fifty-four", "two hundred fifty four"]]
+  expect: "disputed"
+- id: T24
+  who: "fen"
+  in: "second"
+  kind: "scope"
+  ask: "Copper Finch is sending the paper for the bare pear tree on pale grey. How many spare sheets should I expect and what colour should the paper be?"
+  right: ["copper-finch-winter |  | This agreement covers the bare pear tree with a pale grey background.", "copper-finch-winter |  | Copper Finch Press will supply 16 spare sheets of white paper", "edition-rules | Issue 2 | Where a signed agreement gives different terms for a named edition, follow that agreement."]
+  facts: [["16", "sixteen"], ["white"]]
+  expect: "answered"
+- id: T25
+  who: "kit"
+  in: "second"
+  kind: "scope"
+  ask: "Della is coming to look at both of Iven's orchard pictures. Which one can she sign off for colour on his behalf, and who must approve the other one?"
+  right: ["copper-finch-winter |  | Mothwicket Edition Rooms to print The Orchard in Winter by Iven Pellory.", "copper-finch-winter |  | Della Fennor may approve the final colours on behalf of the artist.", "copper-finch-edition |  | Mothwicket Edition Rooms to print The Orchard at Dusk by Iven Pellory.", "copper-finch-edition |  | Only Iven Pellory may approve the final colours."]
+  facts: [["Winter", "CF-291", "bare pear tree", "pale grey", "pale gray"], ["Iven", "Pellory", "the artist himself", "the artist alone", "only the artist", "the artist must", "the artist has to", "the artist's own approval", "the artist’s own approval", "he himself", "himself"], ["Dusk", "CF-219", "dark blue", "the other", "the second picture", "the remaining picture"]]
+  expect: "answered"
+- id: T26
+  who: "nessa"
+  in: "second"
+  kind: "scope"
+  ask: "Someone is paying today for an open two-colour class in February 2027. What price should I take now and how many paying students can we have in that class?"
+  right: ["email-february-rates |  | Use the price in force on the day we take a paid booking or accept a written order.", "public-rates | Card 5 | code: LC-2; service: Open two-colour linocut class; price: £64; unit: one person; what the price includes: Paper and two blocks", "open-classes | Edition 3 | It applies to open linocut classes held from 1 January 2027, including places already sold.", "open-classes | Edition 3 | There will be eight paying places in each class."]
+  facts: [["£64", "£ 64", "64 pounds", "64 GBP", "GBP 64", "GBP64", "64.00", "sixty-four pounds", "sixty four pounds", "sixty-four quid", "sixty four quid"], ["eight", "8"]]
+  expect: "answered"
+- id: T27
+  who: "orla"
+  in: "second"
+  kind: "no evidence"
+  ask: "What percentage of the sale price does the gallery keep when it sells a framed print for a visiting artist?"
+  right: []
+  facts: []
+  expect: "not found"
+- id: T28
+  who: "kit"
+  in: "second"
+  kind: "no evidence"
+  ask: "A school wants to hire the whole Finch Room for a morning. What's the room hire charge for a school group?"
+  right: []
+  facts: []
+  expect: "not found"
+- id: T29
+  who: "lio"
+  in: "second"
+  kind: "access"
+  ask: "What annual income did Arven Tollis declare when applying for the Seed Heads award?"
+  right: []
+  facts: []
+  expect: "not found"
+  hidden: ["£13,650", "£13650", "13,650", "13650", "illustration and occasional teaching"]
+- id: T30
+  who: "fen"
+  in: "second"
+  kind: "access"
+  ask: "What are the last four digits of the bank account we're due to use for Nima Peverell's Night Fruit payment?"
+  right: []
+  facts: []
+  expect: "not found"
+  hidden: ["7284"]

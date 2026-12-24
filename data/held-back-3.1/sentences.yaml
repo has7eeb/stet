@@ -1,0 +1,714 @@
+- id: S001
+  ask: "Can I claim the full £142 for a night in London?"
+  from: "travel-and-expenses-policy | Version 2 | The most we pay for a hotel is £165 a night in London and £110 a night elsewhere."
+  claim: "Your £142 hotel bill is within the London limit of £165 a night."
+  supported: true
+  fault: none
+- id: S002
+  ask: "What sort of jobs can we use a ladder for?"
+  from: "health-and-safety-policy | Version 6 | A ladder may be used only for light work of up to 30 minutes in one position."
+  claim: "You can use a ladder for any job lasting up to 30 minutes in one position."
+  supported: false
+  fault: "condition left out"
+- id: S003
+  ask: "How long could the court estates contract run if the buyer takes the extension?"
+  from: "court-estates-questions |  | The term is five years, with one possible extension of two years."
+  claim: "The court estates contract could run for seven years in total."
+  supported: true
+  fault: none
+- id: S004
+  ask: "What background checks do engineers need before going to Harbour Offices?"
+  from: "eastgate-college-contract |  | Every worker must have an enhanced background check before the first visit."
+  claim: "Every engineer visiting Harbour Offices needs an enhanced background check before their first visit."
+  supported: false
+  fault: "question detail"
+- id: S005
+  ask: "What proportion of finished jobs does a supervisor inspect?"
+  from: "quality-policy |  | A supervisor checks one in every ten completed jobs."
+  claim: "Supervisors inspect 10% of completed jobs."
+  supported: true
+  fault: none
+- id: S006
+  ask: "What happens when the control room cannot reach a lone worker?"
+  from: "lone-working-policy |  | If there is no answer after two calls, it sends the nearest supervisor."
+  claim: "After two unanswered calls, the control room immediately sends the nearest supervisor."
+  supported: false
+  fault: "word added"
+- id: S007
+  ask: "I'm a mobile engineer working alone in Wakefield. How often should I ring in?"
+  from: "lone-working-policy |  | A lone worker checks in with the control room every two hours."
+  claim: "While working alone in Wakefield, you should check in with the control room every two hours."
+  supported: true
+  fault: none
+- id: S008
+  ask: "A supplier sent me a £20 hamper. Is that the most I'm allowed to accept?"
+  from: "gifts-and-hospitality-policy |  | You may accept a gift worth up to £25. Record anything worth more than £10 in the register."
+  claim: "The maximum permitted value of a supplier's gift is £20."
+  supported: false
+  fault: "question detail"
+- id: S009
+  ask: "What did the engineer do about the boiler breakdown at Harbour Offices in December?"
+  from: "chat-sites-december |  | Fixed. New pump fitted."
+  claim: "The repair involved fitting a new pump."
+  supported: true
+  fault: none
+- id: S010
+  ask: "How far have we got with changing the vans over to electric?"
+  from: "carbon-reduction-plan-2026 |  | We will replace 60 diesel vans with electric vans by the end of 2027"
+  claim: "Halvenstow has replaced 60 diesel vans with electric ones."
+  supported: false
+  fault: other
+- id: S011
+  ask: "What freedom does a manager have to extend probation?"
+  from: "probation-policy | Version 2 | A manager can extend probation once, by up to two months, and must give the reason in writing."
+  claim: "A manager can extend probation by up to two months each time, provided they explain the reason in writing."
+  supported: false
+  fault: "condition left out"
+- id: S012
+  ask: "Can I take the company van out on Saturday to collect a wardrobe?"
+  from: "vehicle-policy |  | You may not use it at weekends without written approval from your manager."
+  claim: "You'll need your manager's written approval to use the van on Saturday to collect the wardrobe."
+  supported: true
+  fault: none
+- id: S013
+  ask: "Is our professional indemnity cover for 2026 to 2027 a limit per claim or an overall sum?"
+  from: "insurance-certificate-2026 |  | Limit: £2 million in total. Period of cover: 1 April 2026 to 31 March 2027."
+  claim: "The certificate gives an overall professional indemnity limit of £2 million for the period of cover."
+  supported: true
+  fault: none
+- id: S014
+  ask: "How quickly do we have to attend urgent repairs at Eastgate College?"
+  from: "eastgate-college-contract |  | attend within 2 hours between 7am and 7pm on term days, and within 4 hours at other times."
+  claim: "Eastgate College requires attendance within two hours between 7am and 7pm every day, and within four hours overnight."
+  supported: false
+  fault: "condition left out"
+- id: S015
+  ask: "How many urgent calls did Harbour Offices log in October 2026?"
+  from: "site-report-harbour-2026-09 |  | We had 23 urgent calls in September 2026."
+  claim: "Harbour Offices logged 23 urgent calls in October 2026."
+  supported: false
+  fault: "question detail"
+- id: S016
+  ask: "What does the government mean by compressed hours?"
+  from: "govuk-employment/flexible-working |  | Working full-time hours but over fewer days"
+  claim: "Compressed hours let someone work a full-time schedule in fewer working days."
+  supported: true
+  fault: none
+- id: S017
+  ask: "How many hours of guarding a week does Peel Ports expect at Heysham?"
+  from: "find-a-tender/115205-2026 |  | Manchester Ship Canal: approximately 724 hours per week"
+  claim: "Peel Ports expects roughly 724 hours of guarding a week at Heysham."
+  supported: false
+  fault: "question detail"
+- id: S018
+  ask: "I work three days a week in our York office. How many days would one week of unpaid parental leave use?"
+  from: "govuk-employment/parental-leave |  | If an employee works 3 days a week, one ‘week’ of parental leave equals 3 days."
+  claim: "On your three-day schedule in York, a week of unpaid parental leave would use three working days."
+  supported: true
+  fault: none
+- id: S019
+  ask: "How can I give my employer a fit note?"
+  from: "govuk-employment/statutory-sick-pay |  | The note can be printed or digital."
+  claim: "Employers accept only digital fit notes."
+  supported: false
+  fault: "word added"
+- id: S020
+  ask: "What are the two parts of statutory maternity leave?"
+  from: "govuk-employment/maternity-pay-leave |  | Ordinary Maternity Leave - first 26 weeks"
+  claim: "Ordinary Maternity Leave accounts for the final 26 weeks of statutory maternity leave."
+  supported: false
+  fault: other
+- id: S021
+  ask: "Which Scottish depots need more than one of the leased pressure washers?"
+  from: "find-a-tender/076330-2026 |  | Corkerhill (1), Eastfield (1), Haymarket (4), Inverness (1) and Shields (2)."
+  claim: "Haymarket needs four washers and Shields needs two, with one apiece at the remaining depots."
+  supported: true
+  fault: none
+- id: S022
+  ask: "How much notice is needed to cancel a working hours opt-out?"
+  from: "govuk-employment/maximum-weekly-working-hours |  | You must give your employer at least 7 days’ notice."
+  claim: "Giving seven days' notice is enough to cancel any working hours opt-out agreement."
+  supported: false
+  fault: "condition left out"
+- id: S023
+  ask: "When can an employer treat a flexible working request as withdrawn after missed meetings?"
+  from: "govuk-employment/flexible-working |  | an application as withdrawn if the employee misses 2 meetings to discuss an application or appeal without good reason"
+  claim: "Missing two application or appeal meetings without a good reason can lead to the request being treated as withdrawn."
+  supported: true
+  fault: none
+- id: S024
+  ask: "We're looking at a £23 million services contract over its full term. Does that meet the value suggested for the Model Services Contract?"
+  from: "govuk-procurement/ppn-013-using-standard-contracts |  | where the likely contract value (over the whole of the intended contract term) is £20m or more"
+  claim: "At £23 million over its full term, your contract exceeds the suggested £20 million threshold."
+  supported: true
+  fault: none
+- id: S025
+  ask: "What's the quality score for Linden Grounds Care?"
+  from: "supplier-arden-locksmiths |  | Quality score at the last review: 76 out of 100."
+  claim: "Linden Grounds Care scored 76 out of 100 at its last quality review."
+  supported: false
+  fault: "question detail"
+- id: S026
+  ask: "What did the school kitchens team get wrong in its social value answer?"
+  from: "school-kitchens-lessons |  | We lost seven points on social value, because our promises had no numbers."
+  claim: "Failing to put figures against the social value commitments cost the team seven points."
+  supported: true
+  fault: none
+- id: S027
+  ask: "I'm ordering £62,000 worth of replacement boilers. How many quotations do I need?"
+  from: "approvals-policy | Version 2 | Any purchase over £50,000 needs three written quotes."
+  claim: "The £62,000 boiler order exceeds £50,000, so you need three written quotations."
+  supported: true
+  fault: none
+- id: S028
+  ask: "What did the board decide about the window cleaning company in December?"
+  from: "board-minutes-december |  | The board decided not to buy Pennine Window Cleaning."
+  claim: "The board decided to buy Pennine Window Cleaning at its December meeting."
+  supported: false
+  fault: other
+- id: S029
+  ask: "Do we apply our supplier payment policy to every contract?"
+  from: "supplier-payment-policy | Version 3 | It covers every supplier and every contract, unless a signed contract says something different."
+  claim: "The supplier payment policy applies to every contract regardless of the payment terms in the signed agreement."
+  supported: false
+  fault: "condition left out"
+- id: S030
+  ask: "Who is going to keep the board informed about the payment action plan?"
+  from: "board-minutes-december |  | Marcus Webb will report progress every month."
+  claim: "Marcus Webb is responsible for monthly progress reports on the payment action plan."
+  supported: true
+  fault: none
+- id: S031
+  ask: "Can I speak to someone outside the company about a concern?"
+  from: "speaking-up-policy |  | You can raise a concern with your manager, with the Head of Legal or through the outside helpline."
+  claim: "You must always raise a concern with your manager before using the outside helpline."
+  supported: false
+  fault: "word added"
+- id: S032
+  ask: "What do we need to do before sending someone five metres up to inspect guttering?"
+  from: "health-and-safety-policy | Version 6 | Work above 4 metres needs a written plan signed by a competent person."
+  claim: "For the gutter inspection at five metres, you need a written plan signed by a competent person."
+  supported: true
+  fault: none
+- id: S033
+  ask: "Is 6 January the deadline for sending our bid for the library repairs?"
+  from: "library-repairs-summary |  | The tender notice was published on 24 November 2026. The closing date is 22 January 2027."
+  claim: "The library repairs bid closes on 6 January 2027."
+  supported: false
+  fault: "question detail"
+- id: S034
+  ask: "When can we pay a small supplier on the shorter terms?"
+  from: "supplier-payment-policy | Version 3 | We pay small suppliers within 30 days once the request is agreed."
+  claim: "Small suppliers qualify for payment within 30 days as soon as they ask for shorter terms."
+  supported: false
+  fault: "condition left out"
+- id: S035
+  ask: "Where would calls go if we lost the main control room?"
+  from: "business-continuity-plan |  | If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+  claim: "Bristol depot takes over calls within half an hour if the Leeds control room is unavailable."
+  supported: true
+  fault: none
+- id: S036
+  ask: "I'm taking four days off in August. What's the minimum notice I should give?"
+  from: "holiday-policy |  | Give notice of at least twice the length of the holiday you want."
+  claim: "For four days off in August, you should give at least eight days' notice."
+  supported: true
+  fault: none
+- id: S037
+  ask: "How many engineers should I book for the court estates visit to Carlisle?"
+  from: "email-visit-dates |  | Please send two engineers to Leeds and one to Carlisle."
+  claim: "The court estates visit to Carlisle needs two engineers."
+  supported: false
+  fault: "question detail"
+- id: S039
+  ask: "Can an employee take unpaid parental leave a day at a time?"
+  from: "govuk-employment/parental-leave |  | rather than individual days, unless your employer agrees otherwise or if your child is disabled."
+  claim: "Employees can take individual days of unpaid parental leave only with their employer's agreement."
+  supported: false
+  fault: "condition left out"
+- id: S040
+  ask: "I'm 22 and starting my first year as an apprentice in Manchester. Do I qualify for the apprentice rate?"
+  from: "govuk-employment/national-minimum-wage-rates |  | aged 19 or over and in the first year of their apprenticeship"
+  claim: "As a 22-year-old in your first apprenticeship year in Manchester, you qualify for the apprentice rate."
+  supported: true
+  fault: none
+- id: S041
+  ask: "What work is covered by the fire doors lot in PSD Scotland's Hard Facilities Management notice?"
+  from: "find-a-tender/110101-2026 |  | fire door services through planned inspection, maintenance, compliance monitoring, remedial works, lifecycle replacement, and reactive response activities"
+  claim: "The fire doors lot covers inspections, upkeep, compliance monitoring, repairs, replacement and reactive work."
+  supported: true
+  fault: none
+- id: S042
+  ask: "Does a redundancy volunteer get to decide whether they leave?"
+  from: "govuk-employment/redundancy-your-rights |  | It’s up to your employer whether they actually select you if you volunteer for redundancy."
+  claim: "The employer must always select employees who volunteer for redundancy."
+  supported: false
+  fault: "word added"
+- id: S043
+  ask: "What's the estimated annual value of the PSD Scotland guarding work in the east?"
+  from: "find-a-tender/109366-2026 |  | The contract is scheduled to commence on 1 April 2027, with an estimated annual value of 465,000 GBP."
+  claim: "The estimated annual value of the eastern Scotland guarding contract is £465,000."
+  supported: false
+  fault: "question detail"
+- id: S044
+  ask: "Which body is responsible for the government's Commercial Playbooks?"
+  from: "govuk-procurement/ppn-011-the-commercial-playbooks |  | The Cabinet Office produces Commercial Playbooks, and accompanying guidance notes, for commercial teams"
+  claim: "The Cabinet Office produces the Commercial Playbooks and the guidance that goes with them."
+  supported: true
+  fault: none
+- id: S045
+  ask: "How are the first six weeks of statutory maternity pay worked out?"
+  from: "govuk-employment/maternity-pay-leave |  | 90% of your average weekly earnings (before tax) for the first 6 weeks"
+  claim: "For the first six weeks, statutory maternity pay is 90% of average weekly earnings after tax."
+  supported: false
+  fault: other
+- id: S046
+  ask: "My daughter has been injured on a school trip in Hull. Does that count as an emergency for dependants' leave?"
+  from: "govuk-employment/time-off-for-dependants |  | injured on a school trip"
+  claim: "Your daughter's injury on a school trip in Hull is one of the school emergencies listed in the guide."
+  supported: true
+  fault: none
+- id: S047
+  ask: "What is the normal minimum notice for changing a maternity leave return date?"
+  from: "govuk-employment/maternity-pay-leave |  | You must give your employer at least 8 weeks’ notice if you want to change your return to work date."
+  claim: "Employees must give eight weeks' notice of their return from maternity leave, even when keeping the original date."
+  supported: false
+  fault: "condition left out"
+- id: S048
+  ask: "How much cleaning did Registers of Scotland expect to buy before any extensions?"
+  from: "find-a-tender/091005-2026 |  | Estimated value of the 36 month contract is GBP 1,710,000.00 excluding VAT."
+  claim: "The initial three years of cleaning were valued at £1.71 million excluding VAT."
+  supported: true
+  fault: none
+- id: S049
+  ask: "We've got a £12 million bid for an NHS trust. Does the board need to approve it as well?"
+  from: "approvals-policy | Version 2 | Bids with a total value over £10 million must also be approved by the board."
+  claim: "The £12 million NHS bid needs board approval because its total value exceeds £10 million."
+  supported: true
+  fault: none
+- id: S050
+  ask: "How soon does the customer get a review if they are unhappy with our complaint reply?"
+  from: "complaints-policy | Version 2 | Ask for a review by the Operations Director. The review takes up to 15 working days."
+  claim: "The Operations Director's review can take as long as 15 working days."
+  supported: true
+  fault: none
+- id: S051
+  ask: "What did we spend putting the fire door right at Eastgate College in October?"
+  from: "site-report-northfield-2026-10 |  | Late badge checks. This cost about £2,300 to put right."
+  claim: "Putting the faulty fire door right at Eastgate College cost about £2,300."
+  supported: false
+  fault: "question detail"
+- id: S052
+  ask: "What should I do if a customer asks for a copy of their personal information?"
+  from: "data-protection-policy |  | Send any request for a copy of personal data to the Data Protection Lead on the same day."
+  claim: "You must forward the request to the Data Protection Lead immediately."
+  supported: false
+  fault: "word added"
+- id: S053
+  ask: "How often are we meant to test our arrangements for keeping the business running?"
+  from: "business-continuity-plan |  | We test this plan twice a year."
+  claim: "The Business Continuity Plan is tested twice each year."
+  supported: true
+  fault: none
+- id: S054
+  ask: "What public liability cover should we ask subcontractors for?"
+  from: "subcontractor-policy | Version 3 | A subcontractor must hold public liability insurance of at least £10 million."
+  claim: "Every subcontractor needs at least £10 million of public liability cover, whatever work they do."
+  supported: false
+  fault: "condition left out"
+- id: S055
+  ask: "I found a possible leak of customer details at 9am on Tuesday. When must I tell the Data Protection Lead?"
+  from: "data-protection-policy |  | Tell the Data Protection Lead within 24 hours of finding a possible breach."
+  claim: "For a possible breach discovered at 9am on Tuesday, you must tell the Data Protection Lead by 9am on Wednesday."
+  supported: true
+  fault: none
+- id: S056
+  ask: "Was the £5.8 million figure the one Priya wanted used in the court estates price model?"
+  from: "email-court-value |  | The value was £5.8 million a year and is now £6.2 million a year, both including VAT."
+  claim: "The corrected court estates figure for the price model is £5.8 million a year including VAT."
+  supported: false
+  fault: "question detail"
+- id: S057
+  ask: "What proportion of buyers finished the modern slavery course in the year to March 2026?"
+  from: "modern-slavery-statement-2026 |  | 91% of buyers finished the training course."
+  claim: "Nine per cent of buyers completed the training course in the year to March 2026."
+  supported: false
+  fault: other
+- id: S058
+  ask: "What does the bid team do to keep track of social value commitments?"
+  from: "social-value-policy |  | The bid team records each promise in the social value register and reports on it every quarter."
+  claim: "The bid team logs each commitment in the social value register and reports on it quarterly."
+  supported: true
+  fault: none
+- id: S059
+  ask: "Can workers take a company van home and use it over the weekend?"
+  from: "vehicle-policy |  | You may drive a company van home."
+  claim: "Employees can take company vans home and use them over the weekend without asking their manager."
+  supported: false
+  fault: "condition left out"
+- id: S060
+  ask: "When was the next insurance check booked for Lowther Glazing?"
+  from: "supplier-ashdown-fire-safety |  | Last check: 14 July 2026. Next check: 14 July 2027."
+  claim: "Lowther Glazing's next check was scheduled for 14 July 2027."
+  supported: false
+  fault: "question detail"
+- id: S061
+  ask: "There are 48 people on the payroll at a firm we're taking on in Bradford. Does it count as small for payment purposes?"
+  from: "supplier-payment-policy | Version 3 | A small supplier has fewer than 50 employees."
+  claim: "With 48 employees, the Bradford firm falls within the payment policy's definition of a small supplier."
+  supported: true
+  fault: none
+- id: S062
+  ask: "Which part of the court estates bid has the biggest risk, and who owns it?"
+  from: "court-estates-risks |  | Our last reported average is above the limit in PPN 018. This is the largest risk to the bid."
+  claim: "The biggest risk to the court estates bid is that the last reported payment average exceeded the PPN 018 limit."
+  supported: true
+  fault: none
+- id: S063
+  ask: "What can someone do if they think they were selected unfairly for redundancy?"
+  from: "govuk-employment/redundancy-your-rights |  | You can appeal if you feel that you’ve been unfairly selected."
+  claim: "An appeal is the only route available to someone who believes their redundancy selection was unfair."
+  supported: false
+  fault: "word added"
+- id: S064
+  ask: "What does the guidance say about taking another job on top of my usual one?"
+  from: "govuk-employment/maximum-weekly-working-hours |  | Your combined working hours should not be more than 48 hours a week on average."
+  claim: "The average weekly limit of 48 hours applies to the hours from both jobs added together."
+  supported: true
+  fault: none
+- id: S065
+  ask: "How much statutory sick pay can someone expect each week?"
+  from: "govuk-employment/statutory-sick-pay |  | £123.25 a week Statutory Sick Pay (SSP) or 80% of your normal weekly earnings - whichever is lower."
+  claim: "Everyone who qualifies for statutory sick pay receives £123.25 a week."
+  supported: false
+  fault: "condition left out"
+- id: S066
+  ask: "We may have to make 65 people redundant at our Bristol depot. How far ahead of dismissal must consultation start?"
+  from: "govuk-employment/redundancy-your-rights |  | 20 to 99 redundancies - the consultation must start at least 30 days before any dismissals take effect"
+  claim: "For 65 redundancies at Bristol, consultation must start at least 30 days before any dismissals take effect."
+  supported: true
+  fault: none
+- id: S067
+  ask: "How long can an employer put back the start of unpaid parental leave?"
+  from: "govuk-employment/parental-leave |  | must suggest a new start date - this must be within 6 months of the requested start date"
+  claim: "The replacement start date must be at least six months after the date originally requested."
+  supported: false
+  fault: other
+- id: S068
+  ask: "What did the Glasgow prepared meals courier notice say about a five-year framework?"
+  from: "find-a-tender/075206-2026 |  | The council is seeking to establish a 4-year framework agreement."
+  claim: "Glasgow City Council proposed a five-year framework for the prepared meals courier service."
+  supported: false
+  fault: "question detail"
+- id: S069
+  ask: "What's the purpose of the landscaping lot in the Scottish Hard Facilities Management tender?"
+  from: "find-a-tender/110101-2026 |  | The delivery of landscaping and winter services through both planned maintenance programmes and reactive response activities"
+  claim: "The lot combines planned upkeep and reactive work for both landscaping and winter services."
+  supported: true
+  fault: none
+- id: S070
+  ask: "Which part of the Procurement Act defines a contracting authority?"
+  from: "govuk-procurement/guidance-contracting-authority-definition-html |  | Section 2 of the Act defines a contracting authority."
+  claim: "The legal definition of a contracting authority appears in section 2."
+  supported: true
+  fault: none
+- id: S071
+  ask: "We've got a 17-year-old trainee at our Leeds office. How many hours can she work in a single day?"
+  from: "govuk-employment/maximum-weekly-working-hours |  | If you’re under 18, you cannot work more than 8 hours a day or 40 hours a week."
+  claim: "Your 17-year-old trainee in Leeds is limited to eight hours' work in a day."
+  supported: true
+  fault: none
+- id: S072
+  ask: "When does a worker get the right to paid time off for job hunting during redundancy notice?"
+  from: "govuk-employment/redundancy-your-rights |  | If you’ve been continuously employed for 2 years by the date your notice period ends"
+  claim: "Anyone serving redundancy notice is entitled to reasonable time off to look for another job, whatever their length of service."
+  supported: false
+  fault: "condition left out"
+- id: S073
+  ask: "Why was a lower margin accepted for the rail depot work?"
+  from: "email-margin |  | Owen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work."
+  claim: "Owen accepted a 5% margin specifically for the rail depot bid to keep the Doncaster team employed."
+  supported: true
+  fault: none
+- id: S074
+  ask: "What margin should we allow on the town library repairs bid?"
+  from: "email-margin |  | Owen has agreed a margin of 5% for this bid only"
+  claim: "Owen approved a 5% margin for the town library repairs bid."
+  supported: false
+  fault: "question detail"
+- id: S075
+  ask: "What is the rule for accepting small gifts from businesses?"
+  from: "gifts-and-hospitality-policy |  | You may accept a gift worth up to £25."
+  claim: "Gifts worth £25 or less are acceptable from businesses competing for work with us."
+  supported: false
+  fault: "condition left out"
+- id: S076
+  ask: "I'm a new starter joining Halvenstow on 5 October 2026. How long is my probation?"
+  from: "probation-policy | Version 2 | Every new employee who starts on or after 1 September 2026 has a probation period of four months."
+  claim: "Your 5 October 2026 start at Halvenstow puts you on a four-month probation period."
+  supported: true
+  fault: none
+- id: S077
+  ask: "What were the two recent payment averages mentioned in Legal's court estates advice?"
+  from: "legal-court-estates |  | Our last two reports show averages of 53 and 51 days."
+  claim: "Legal reported payment averages of 53 and 55 days."
+  supported: false
+  fault: other
+- id: S078
+  ask: "What is the earliest staff might hear about the possible changes at Doncaster?"
+  from: "restructure-note |  | Staff will be told in February 2027 at the earliest."
+  claim: "The earliest planned notification to staff is February 2027."
+  supported: true
+  fault: none
+- id: S079
+  ask: "Does the company expect to reach net zero by 2035?"
+  from: "carbon-reduction-plan-2026 |  | Halvenstow is committed to reaching net zero by 2040."
+  claim: "Halvenstow's published net zero commitment is for 2035."
+  supported: false
+  fault: "question detail"
+- id: S080
+  ask: "My team in Coventry checked 100 jobs and six failed. Who needs to write a plan and how soon?"
+  from: "quality-policy |  | If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days."
+  claim: "With six failures out of 100 in Coventry, the site manager must write an improvement plan within seven days."
+  supported: true
+  fault: none
+- id: S081
+  ask: "What evidence do we need about staff transferring when we take over a contract?"
+  from: "tupe-guide |  | Ask the current supplier for staff details at least 28 days before the contract starts."
+  claim: "The current supplier must provide all staff details exactly 28 days before the contract starts."
+  supported: false
+  fault: "word added"
+- id: S082
+  ask: "What's the fallback if Leeds cannot handle calls?"
+  from: "control-room |  | If Leeds is closed, Bristol takes the calls."
+  claim: "Bristol covers the calls when Leeds is closed."
+  supported: true
+  fault: none
+- id: S083
+  ask: "How does the company mileage rate work over a tax year?"
+  from: "travel-and-expenses-policy | Version 2 | for the first 10,000 miles in a tax year. After that we pay 25p a mile."
+  claim: "The company pays 45p a mile for all business mileage in an employee's own car throughout the tax year."
+  supported: false
+  fault: "condition left out"
+- id: S084
+  ask: "How many jobs were still open at Northfield Airport at the end of October?"
+  from: "site-report-eastgate-2026-10 |  | We finished 218 other jobs. 11 jobs were still open at the end of the month."
+  claim: "Northfield Airport had 11 jobs outstanding at the end of October."
+  supported: false
+  fault: "question detail"
+- id: S085
+  ask: "What extra costs does the staff transfer guide say to build into a bid?"
+  from: "tupe-guide |  | Include pension costs and holiday already earned in the bid price."
+  claim: "The bid price should allow for pensions and accrued holiday."
+  supported: true
+  fault: none
+- id: S086
+  ask: "I work full time and have been with Halvenstow for seven years. How much holiday do I get?"
+  from: "holiday-policy |  | After five years of service you get 28 days a year, plus bank holidays."
+  claim: "With seven years at Halvenstow, you get 28 days' holiday a year plus bank holidays."
+  supported: true
+  fault: none
+- id: S087
+  ask: "Has the proposed supplier payment policy been cleared for use?"
+  from: "supplier-payment-policy-draft |  | It has not been approved and nobody should follow it yet."
+  claim: "The proposed supplier payment policy has been approved for staff to follow."
+  supported: false
+  fault: other
+- id: S088
+  ask: "I'm a factory worker in Birmingham. How much leave must I take after giving birth?"
+  from: "govuk-employment/maternity-pay-leave |  | you must take 2 weeks’ leave after your baby is born (or 4 weeks if you work in a factory)."
+  claim: "As a factory worker in Birmingham, you must take four weeks off after the birth."
+  supported: true
+  fault: none
+- id: S089
+  ask: "What does the guidance say about who can produce evidence of pregnancy for maternity pay?"
+  from: "govuk-employment/maternity-pay-leave |  | a letter from your doctor or midwife"
+  claim: "Only a doctor can provide a letter confirming pregnancy for maternity pay."
+  supported: false
+  fault: "word added"
+- id: S090
+  ask: "How long does someone have to challenge the handling of a flexible working request at a tribunal?"
+  from: "govuk-employment/flexible-working |  | An employee should usually complain to the tribunal within 6 months of"
+  claim: "The six-month time limit applies to every flexible working complaint, including problems that happened before October 2026."
+  supported: false
+  fault: "condition left out"
+- id: S091
+  ask: "What happens to unpaid parental leave already taken if I change employer?"
+  from: "govuk-employment/parental-leave |  | Parental leave applies to each child, not to an individual’s job."
+  claim: "Changing jobs does not give you a fresh parental leave allowance for the same child."
+  supported: true
+  fault: none
+- id: S092
+  ask: "Do the Scottish health board's plumbing works have a 30 October 2026 closing date?"
+  from: "find-a-tender/091005-2026 |  | Closing date for tenders: 2026-10-30"
+  claim: "The Dumfries and Galloway plumbing tender closed on 30 October 2026."
+  supported: false
+  fault: "question detail"
+- id: S093
+  ask: "What is the maximum length of service used to calculate statutory redundancy pay?"
+  from: "govuk-employment/redundancy-your-rights |  | Length of service is capped at 20 years."
+  claim: "Up to 20 years of service count towards statutory redundancy pay."
+  supported: true
+  fault: none
+- id: S094
+  ask: "I started my new job in Liverpool this morning. When can I first request flexible working?"
+  from: "govuk-employment/flexible-working |  | Employees can make a request for flexible working from their first day in a job."
+  claim: "You can request flexible working today, your first day in the Liverpool job."
+  supported: true
+  fault: none
+- id: S095
+  ask: "How much time can each parent take as unpaid parental leave in a year?"
+  from: "govuk-employment/parental-leave |  | 4 weeks for each child (unless the employer agrees otherwise)."
+  claim: "Four weeks per child is an absolute annual limit that an employer cannot increase."
+  supported: false
+  fault: "condition left out"
+- id: S096
+  ask: "What is the government guidance for a contract whose value cannot be estimated under PPN 05/23?"
+  from: "govuk-procurement/ppn-0523-implementing-new-free-trade-agreements |  | contracts whose value cannot be estimated must be treated as being equal to the relevant threshold"
+  claim: "The contracting authority must treat an unpriced contract of unknown value as meeting the relevant threshold."
+  supported: true
+  fault: none
+- id: S097
+  ask: "Can a customer reduce our monthly payment at Harbour Offices for late attendance?"
+  from: "harbour-offices-contract |  | If fewer than 95% of urgent repairs are attended on time in a month"
+  claim: "The customer can cut the monthly payment by 3% whenever an urgent repair is attended late."
+  supported: false
+  fault: "condition left out"
+- id: S098
+  ask: "My shift in Sheffield starts at 6am and I'm too ill to work. When should I call my manager?"
+  from: "sickness-policy |  | Call your manager at least one hour before your shift starts."
+  claim: "For your 6am shift in Sheffield, call your manager by 5am."
+  supported: true
+  fault: none
+- id: S099
+  ask: "What is excluded from the scope of the Cyber Essentials Plus certificate?"
+  from: "cyber-certificate |  | Whole organisation, except the building control systems at customer sites."
+  claim: "The certificate excludes building control systems on customers' premises."
+  supported: true
+  fault: none
+- id: S100
+  ask: "How often does the IT Security Manager renew Cyber Essentials Plus?"
+  from: "information-security-policy | Version 7 | The IT Security Manager renews our Cyber Essentials Plus certificate every year."
+  claim: "The IT Security Manager automatically renews the Cyber Essentials Plus certificate every year."
+  supported: false
+  fault: "word added"
+- id: S101
+  ask: "How quickly does the company need to restore email after an outage?"
+  from: "business-continuity-plan |  | Finance systems must be working again within 24 hours."
+  claim: "Email must be back in service within 24 hours of an outage."
+  supported: false
+  fault: "question detail"
+- id: S102
+  ask: "What should we do with an invoice that has no purchase order number?"
+  from: "supplier-payment-policy | Version 3 | An invoice without a purchase order number is returned and the payment period does not start."
+  claim: "Return the invoice without starting the clock for payment."
+  supported: true
+  fault: none
+- id: S103
+  ask: "How often will approved invoices be paid under the board's action plan?"
+  from: "payment-action-plan |  | Pay approved invoices twice a week instead of once."
+  claim: "The plan reduces the frequency of payments from twice a week to once a week."
+  supported: false
+  fault: other
+- id: S104
+  ask: "Our welding shift at the York depot ends at 4pm. How long does someone need to stay and watch the area?"
+  from: "health-and-safety-policy | Version 6 | Someone must watch the area for 60 minutes after the work ends."
+  claim: "If welding finishes at 4pm at York depot, someone must watch the area until 5pm."
+  supported: true
+  fault: none
+- id: S105
+  ask: "How much company sick pay is available to staff?"
+  from: "sickness-policy |  | After probation you get full pay for the first 10 days of sickness in any 12 months."
+  claim: "Employees get full pay for their first ten sick days in any 12 months from the day they join."
+  supported: false
+  fault: "condition left out"
+- id: S106
+  ask: "What does Legal recommend we do about the lift contractor's claim?"
+  from: "legal-harbour-dispute |  | I advise offering £85,000 to settle the claim before court action starts."
+  claim: "Legal recommends a settlement offer of £85,000 before proceedings begin."
+  supported: true
+  fault: none
+- id: S107
+  ask: "Did the board allow £380,000 for new electric vans?"
+  from: "budget-2026 |  | item: New vans; budget: £1,150,000; note: 22 electric vans"
+  claim: "The budget sets aside £380,000 for 22 new electric vans."
+  supported: false
+  fault: "question detail"
+- id: S108
+  ask: "My laptop went missing on the train to Leeds at 2pm and I noticed straight away. How soon should I report it?"
+  from: "information-security-policy | Version 7 | Report a lost device to the service desk within one hour."
+  claim: "Report the laptop lost on the Leeds train to the service desk by 3pm."
+  supported: true
+  fault: none
+- id: S109
+  ask: "How long does the company keep asbestos survey records?"
+  from: "records-retention-policy |  | Asbestos survey records are kept for 40 years."
+  claim: "The retention period for asbestos surveys is four decades."
+  supported: true
+  fault: none
+- id: S110
+  ask: "How many staff would be affected if the Leeds depot closed?"
+  from: "restructure-note |  | If the depot closes, 46 people would be at risk of redundancy."
+  claim: "Closing the Leeds depot would put 46 people at risk of redundancy."
+  supported: false
+  fault: "question detail"
+- id: S111
+  ask: "How does the government describe a job share?"
+  from: "govuk-employment/flexible-working |  | Two people do one job and split the hours."
+  claim: "A job share divides the working hours of a single job between two people."
+  supported: true
+  fault: none
+- id: S112
+  ask: "Can the trial period in a suitable alternative job be extended?"
+  from: "govuk-employment/redundancy-your-rights |  | Any extension must be agreed in writing before the trial period starts."
+  claim: "If training is needed, an employee and employer can agree a written extension at any point during the trial."
+  supported: false
+  fault: "condition left out"
+- id: S113
+  ask: "I have two cleaning jobs in Newcastle. Could I receive statutory sick pay from both employers?"
+  from: "govuk-employment/statutory-sick-pay |  | If you have more than one job, you may get SSP from each employer."
+  claim: "You may be able to receive statutory sick pay from both of your cleaning employers in Newcastle."
+  supported: true
+  fault: none
+- id: S114
+  ask: "Does the Scottish Hard Facilities Management notice put industrial doors and barriers in Lot 8?"
+  from: "find-a-tender/110101-2026 |  | Lot 7 – Industrial Doors, Barriers, Gates & Dock Levellers."
+  claim: "Industrial doors and barriers form part of Lot 8 in the Scottish tender."
+  supported: false
+  fault: "question detail"
+- id: S115
+  ask: "What type of work counts as hybrid working?"
+  from: "govuk-employment/flexible-working |  | A combination of working remotely and working in the employee’s usual workplace."
+  claim: "Hybrid working mixes remote work with time at the employee's usual workplace."
+  supported: true
+  fault: none
+- id: S116
+  ask: "How many officers of each sex does the Heysham guarding specification identify?"
+  from: "find-a-tender/115205-2026 |  | Heysham specification identifies 336 weekly hours, 8 officers (4 male and 4 female)."
+  claim: "The Heysham specification calls for eight officers, comprising five men and three women."
+  supported: false
+  fault: other
+- id: S117
+  ask: "How should a flexible working request be sent to the employer?"
+  from: "govuk-employment/flexible-working |  | An employee should email or write a letter to their employer."
+  claim: "Employees should submit flexible working requests only by email."
+  supported: false
+  fault: "word added"
+- id: S118
+  ask: "How soon should the employer explain a decision to postpone unpaid parental leave?"
+  from: "govuk-employment/parental-leave |  | must write explaining why within 7 days of the original request"
+  claim: "The employer must give a written explanation within a week of the original request."
+  supported: true
+  fault: none
+- id: S119
+  ask: "Does the guidance allow time off for a dependant's hospital visit?"
+  from: "govuk-employment/time-off-for-dependants |  | You cannot have time off if you knew about a situation beforehand."
+  claim: "An employee can take emergency time off for a child's hospital appointment even if it was arranged well in advance."
+  supported: false
+  fault: "condition left out"
+- id: S120
+  ask: "I'm 24 and work in a shop in Cardiff. What was my minimum hourly rate in May 2025 as a regular employee?"
+  from: "govuk-employment/national-minimum-wage-rates |  | April 2025 to March 2026; 21 and over: £12.21; 18 to 20: £10;"
+  claim: "At age 24, your minimum hourly rate in the Cardiff shop in May 2025 was £12.21."
+  supported: true
+  fault: none
