@@ -1,0 +1,24 @@
+{
+ "measured_at": "2026-12-24T08:51+00:00",
+ "commit": "c477755",
+ "cases": "disagreements-2-tuning.yaml",
+ "right_label": "11 of 18 (61%)",
+ "pairs_that_differ_and_are_shown": "11 of 12 (92%)",
+ "warnings_with_the_right_label": "9 of 12 (75%)",
+ "right_label_by_label": {
+  "same meaning": "0 of 3 (0%)",
+  "replaced": "3 of 3 (100%)",
+  "different scope": "2 of 3 (67%)",
+  "not in force yet": "2 of 3 (67%)",
+  "real conflict": "3 of 3 (100%)",
+  "unclear": "1 of 3 (33%)"
+ },
+ "reported": {
+  "unclear": 4,
+  "replaced": 3,
+  "different scope": 2,
+  "real conflict": 6,
+  "not in force yet": 2,
+  "nothing": 1
+ }
+}

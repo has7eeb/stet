@@ -1,11 +1,51 @@
 # Search in Phase 3: what was tried and what stayed
 
-The search was compared in two rounds, on questions that were open while Stet was built. The sealed set of Phase 3 was not used.
+**Phase 3.1 changed the search once more:** the search by words now runs only for a question that holds a code. See [the next section](#phase-31-is-a-simpler-search-good-enough). The sections after it tell what Phase 3 did, and "now" in them means the end of Phase 3.
+
+In Phase 3 the search was compared in two rounds, on questions that were open while Stet was built. The sealed set of Phase 3 was not used.
 
 1. **First round:** 101 ways on 117 questions. One thing changed: the second model reads the best 40 passages and not the best 50.
 2. **Second round:** 129 ways on 137 questions, among them 20 new ones in everyday words. Two things changed: a larger model for the search by meaning (arctic-m), and closeness in meaning now counts in the final order.
 
-The search works by words (BM25) and by meaning (arctic-m). The two lists are merged, and a second model (MiniLM) puts the best 40 in order, together with closeness. [bm25.md](bm25.md) explains the first part.
+After Phase 3 the search worked by words (BM25) and by meaning (arctic-m). The two lists were merged, and a second model (MiniLM) put the best 40 in order, together with closeness. [bm25.md](bm25.md) explains the first part.
+
+## Phase 3.1: is a simpler search good enough?
+
+The rule stood in the plan before the comparison. The simplest way becomes the standard one if it loses at most two more questions than it wins in the first eight, and loses no document that is asked for by its code. [Decision 15](decisions/0015-search-by-meaning-first-and-by-words-only-for-a-code.md) tells what was chosen and why.
+
+A right passage in the first eight. "W" is the search by words. The last two rows of questions were sealed in Phase 3 and are used by now, so they count as seen.
+
+| Questions | Before | Meaning | Meaning, 2nd model | Meaning, W for a code | **Meaning, 2nd model, W for a code** |
+|---|---|---|---|---|---|
+| Practice, 36 | 34 | 30 | 34 | 30 | **34** |
+| Practice 2, 35 | 31 | 28 | 30 | 28 | **30** |
+| Final of Phase 2, 36 | 31 | 32 | 31 | 31 | **31** |
+| Questions for the graph, 22 | 20 | 19 | 20 | 19 | **20** |
+| Everyday words, 50 | 32 | 35 | 34 | 35 | **34** |
+| Seen: the example company, 36 | 34 | 35 | 35 | 35 | **35** |
+| Seen: the ferry company, 36 | 36 | 36 | 36 | 36 | **36** |
+| **All, 251** | 218 | 215 | 220 | 214 | **220** |
+| In first place, 251 | 162 | 154 | 163 | 154 | **163** |
+| Code as in the title, 135 | 132 | 118 | 123 | 135 | **132** |
+| Code in another form, 132 | 87 | 85 | 82 | 76 | **87** |
+| A rare name, 39 | 39 | 39 | 39 | 39 | **39** |
+| **An exact phrase of five words, 96** | 72 | 32 | 40 | 32 | **40** |
+
+**Question by question.** The chosen way loses Q05 of practice 2, "Where should I send them a query and how far ahead". It wins G10 and H13 in everyday words and H01 of the seen set. Only 4 of the 251 questions hold a code, so the questions alone say little about codes. That is why the documents are asked for by their code as well.
+
+**Exact phrases got worse**, from 72 to 40 of 96. The questions were made by a script: *Where does it say "..."?* with five words in a row that stand in one document. The rule did not cover them.
+
+**The time.** Middle and slowest twentieth for 382 questions without a code, on two threads while other programs ran:
+
+| Part | Middle | 95 of 100 are faster than |
+|---|---|---|
+| Vector of the question | 15 ms | 34 ms |
+| Search by meaning | 24 ms | 71 ms |
+| Search by words, saved now | 45 ms | 242 ms |
+| Reading the passages | 26 ms | 83 ms |
+| Second model | 1,340 ms | 3,078 ms |
+
+The two seen sets, the names and the phrases were asked by a script that is not kept. The open questions and the codes can be asked again with `scripts/compare_search.py`.
 
 ## The rule for keeping a part
 
