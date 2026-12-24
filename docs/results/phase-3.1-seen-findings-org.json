@@ -1,44 +1,44 @@
 {
- "measured_at": "2026-12-24T08:51+00:00",
- "commit": "c477755",
+ "measured_at": "2026-12-24T09:16+00:00",
+ "commit": "cf5abe1",
  "listed": 178,
  "listed_about_words_only": 28,
- "found": "73 of 178 (41%)",
- "found_and_shown": "20 of 131 (15%)",
- "pairs_that_matter_shown_with_the_right_label": "19 of 37 (51%)",
- "found_with_the_right_label": "51 of 178 (29%)",
+ "found": "79 of 178 (44%)",
+ "found_and_shown": "23 of 131 (18%)",
+ "pairs_that_matter_shown_with_the_right_label": "22 of 37 (59%)",
+ "found_with_the_right_label": "54 of 178 (30%)",
  "found_by_label": {
   "different scope": "37 of 94 (39%)",
-  "not in force yet": "4 of 6 (67%)",
-  "real conflict": "7 of 11 (64%)",
-  "replaced": "13 of 20 (65%)",
-  "same meaning": "10 of 31 (32%)",
+  "not in force yet": "6 of 6 (100%)",
+  "real conflict": "8 of 11 (73%)",
+  "replaced": "14 of 20 (70%)",
+  "same meaning": "12 of 31 (39%)",
   "unclear": "2 of 16 (12%)"
  },
  "right_label_by_label": {
   "different scope": "28 of 94 (30%)",
-  "not in force yet": "3 of 6 (50%)",
-  "real conflict": "6 of 11 (55%)",
-  "replaced": "10 of 20 (50%)",
+  "not in force yet": "4 of 6 (67%)",
+  "real conflict": "7 of 11 (64%)",
+  "replaced": "11 of 20 (55%)",
   "same meaning": "2 of 31 (6%)",
   "unclear": "2 of 16 (12%)"
  },
- "warnings_between_listed_sentences_and_right": "20 of 22 (91%)",
+ "warnings_between_listed_sentences_and_right": "23 of 25 (92%)",
  "reported_in_all_documents": {
   "ferries": {
-   "unclear": 78,
+   "unclear": 82,
    "different scope": 35,
-   "replaced": 10,
-   "not in force yet": 8,
-   "real conflict": 6,
+   "replaced": 11,
+   "not in force yet": 9,
+   "real conflict": 7,
    "same meaning": 2
   }
  },
  "shown_in_all_documents": {
   "ferries": {
-   "replaced": 10,
-   "real conflict": 6,
-   "not in force yet": 5,
+   "replaced": 11,
+   "real conflict": 7,
+   "not in force yet": 6,
    "different scope": 1
   }
  }

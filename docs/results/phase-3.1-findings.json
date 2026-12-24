@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-24T08:51+00:00",
- "commit": "c477755",
+ "measured_at": "2026-12-24T09:16+00:00",
+ "commit": "cf5abe1",
  "listed": 28,
  "listed_about_words_only": 0,
  "found": "24 of 28 (86%)",
@@ -22,8 +22,8 @@
  "warnings_between_listed_sentences_and_right": "15 of 16 (94%)",
  "reported_in_all_documents": {
   "bids": {
-   "unclear": 1941,
-   "same meaning": 1171,
+   "unclear": 1955,
+   "same meaning": 1206,
    "different scope": 1088,
    "replaced": 110,
    "not in force yet": 3,

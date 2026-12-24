@@ -95,16 +95,18 @@ A warning is useful when it changes what a reader does. In a sample of 40 warnin
 | | Before | Now |
 |---|---|---|
 | Warnings in the example company, on 24 December 2026 | 1,211 | 57 |
-| Warnings at the ferry company (seen material) | 59 | 22 |
+| Warnings at the ferry company (seen material) | 59 | 25 |
 | Useful, random 40 of all | 9 of 40, by a reader | 35 of 40, by the builder. Not independent |
 | Planted pairs with the label real conflict, replaced or not in force yet, shown with the right label | 17 of 23 | 16 of 23 |
-| The same at the ferry company (seen material) | 19 of 37 | 19 of 37 |
+| The same at the ferry company (seen material) | 19 of 37 | 22 of 37 |
 | All planted pairs that are shown | 20 of 28 (71%) | 16 of 28 (57%) |
 | Invented pairs that differ and are shown, open and put aside | 12 of 12, 10 of 12 | 11 of 12, 8 of 12 |
 
 **What it costs.** Three planted pairs of "different scope" are hidden, because both papers stand in one collection. One "replaced" pair compares version 1 with version 2 while version 3 applies. The reader is shown version 1 against version 3 there. Among the invented pairs, "the committee set the price at £18" and "raised it from £18 to £21" are hidden, because the rules wrongly call two minutes two cases. So the target of 70% of the planted pairs shown is **no longer met**, and that is on purpose.
 
-A sample of 40 that the builder labelled halfway, before exception (2) and with too many old notes, had 22 useful ones.
+**Two new kinds of figure.** A weight ("15 kg") and a price of nothing ("free of charge", "no extra fare") are facts now. They bring the 3 pairs more at the ferry company, and no other warning anywhere. Both were chosen after the missed pairs had been read, so this is no proof.
+
+The sample of 40 was drawn before these two. A sample that the builder labelled halfway, before exception (2) and with too many old notes, had 22 useful ones.
 
 The files are [phase-3.1-findings.json](results/phase-3.1-findings.json), [phase-3.1-seen-findings-org.json](results/phase-3.1-seen-findings-org.json), [phase-3.1-cases-tuning.json](results/phase-3.1-cases-tuning.json) and [phase-3.1-cases-aside.json](results/phase-3.1-cases-aside.json).
 
