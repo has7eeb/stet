@@ -47,6 +47,35 @@ A right passage in the first eight. "W" is the search by words. The last two row
 
 The two seen sets, the names and the phrases were asked by a script that is not kept. The open questions and the codes can be asked again with `scripts/compare_search.py`.
 
+## Phase 3.1: the day of a question
+
+A question can name a time in words. The version that applied then has to come first, so Stet turns the words into one day. These were wrong and are repaired in [`applies.py`](../src/stet/answer/applies.py):
+
+| The question says | Before | Now |
+|---|---|---|
+| "at the end of September 2026" | 15 September | 30 September |
+| "at the start of March 2026", "late in March 2026" | 15 March | 1 March, 31 March |
+| "last month", "last year" | no day | the 15th of the month before, 1 July of last year |
+| "from July to December 2025", "since March 2025" | a day in the period | no day, because the question asks about a time and not about one day |
+
+Of 330 questions that were open or used, 9 got another day. With no day the answer is about today, and the page does not say that the question named a period.
+
+**A report is no rule.** "Site record, October 2026", published on 3 November, was called "not in force yet" for a question about October. A paper whose title names a time that was over when it was published is now a record of that time. That changes 50 of 358 dated versions in the example company and 8 of 46 at the ferry company. A paper that starts on a day, or that replaced an older one, is still a rule.
+
+**The order of the versions did not change**, because these errors were in the day and in the label. The right version stands first in:
+
+| Questions about a version or a day | Phase 3 | Phase 3.1 |
+|---|---|---|
+| Open, 23 | 21 | 21. The other two (F02, Q26) are not found at all |
+| Seen: the example company, 10 | 10 | 10 |
+| Seen: the ferry company, 9 | 9 | 9 |
+
+All other questions with an answer were checked too, 251 in all. In one of them another version stands before the right one: P28 asks what "the 2018 note" said, and the newer note comes first because the old one no longer applies.
+
+**Left as it is:** a month counts as its 15th day, and a year as 1 July. When a rule changed inside that time, the answer gives one of the two versions, and only the dates of the sources show the change.
+
+The open questions are in [phase-3.1-dates.json](results/phase-3.1-dates.json).
+
 ## The rule for keeping a part
 
 It was written before the comparisons: a part stays only if, over all practice questions, it puts a right passage in the first eight for at least three more questions than it loses, or if it makes the search clearly cheaper without losing any.
