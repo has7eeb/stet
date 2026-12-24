@@ -24,7 +24,7 @@ class Fake:
     WORDS = ("invoice", "ppn", "ladder", "plan")
 
     def passages(self, texts):
-        out = np.full((len(texts), 384), 0.001, dtype=np.float32)
+        out = np.full((len(texts), 768), 0.001, dtype=np.float32)
         for row, text in zip(out, texts, strict=True):
             for n, word in enumerate(self.WORDS):
                 row[n] = float(word in text.lower())
@@ -174,6 +174,13 @@ def test_vectors_from_another_model_stop_the_server(pool, searchable):
             check_model(conn, "another")
 
 
+def test_passages_that_lost_their_vectors_stop_the_server_too(pool, searchable):
+    """A change of model empties the vectors. Until the next load a search by meaning would return anything."""
+    searchable.execute("UPDATE stet.passages SET embedding = NULL")
+    with user_session(pool, user_id=1, workspace_id=1) as conn, pytest.raises(WrongModel):
+        check_model(conn, "another-model")
+
+
 def test_an_empty_database_is_not_an_error(pool, world):
     with pool.connection() as conn:
         check_model(conn, "fake")
@@ -210,6 +217,20 @@ def test_the_best_passage_comes_back_with_its_source(pool, searchable, search):
 def test_a_hidden_passage_never_reaches_a_person_without_access(pool, searchable, search):
     assert "secret" in keys(pool, search, "plan to pay invoices", user_id=2)
     assert "secret" not in keys(pool, search, "plan to pay invoices", user_id=1)
+
+
+def test_closeness_decides_between_passages_that_the_slow_model_scores_alike(pool, searchable):
+    """Everyday words share nothing with the document, so the slow model gives everything the same low score."""
+
+    class Unsure(Fake):
+        def question(self, text):
+            return self.passages(["ladder"])[0]
+
+        def score(self, question, passages):
+            return np.full(len(passages), -11, dtype=np.float32)
+
+    # The search by words has another passage first, and it stands in both lists
+    assert keys(pool, Search(Unsure(), Unsure()), "invoice receipt")[0] == "height"
 
 
 def test_the_number_kept_is_limited(pool, searchable, search):

@@ -18,7 +18,7 @@ import psycopg
 from psycopg import Connection, sql
 
 from stet.db.migrate import check_owner
-from stet.graph.compare import MEASURES, Finding, Judge, Statement, compare, without_numbers
+from stet.graph.compare import MEASURES, MODEL, Finding, Judge, Statement, compare, without_numbers
 from stet.graph.facts import facts
 from stet.graph.links import Text, links
 from stet.ingest.__main__ import CachedEmbedder
@@ -135,8 +135,7 @@ def _repeats(statements: list[Statement], pairs: list[Finding], linked: set[froz
 def main(*workspaces: str) -> None:
     if not (secret := settings().owner_url):
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
-    # One text at a time, because a vector changes a little with the other texts in its batch
-    embed = CachedEmbedder(folder=Path("cache/statements"), batch=1)
+    embed = CachedEmbedder(MODEL, Path("cache/statements"))
     with psycopg.connect(secret.get_secret_value(), autocommit=True) as conn:
         for workspace in workspaces:
             started = time.monotonic()

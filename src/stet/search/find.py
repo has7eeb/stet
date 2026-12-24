@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Protocol
 
+import numpy as np
 from psycopg import Connection
 from psycopg.rows import class_row
 
@@ -91,6 +92,11 @@ LIMIT %(limit)s
 # Compares the question with every readable passage. At this size that takes a few milliseconds and misses nothing.
 # shortcut: no vector index, add one above about 50,000 passages (docs/decisions/0004-exact-vector-search.md)
 MEANING_SQL = "SELECT id FROM stet.passages ORDER BY embedding <=> %s::vector, id LIMIT %s"
+CLOSE_SQL = "SELECT id, 1 - (embedding <=> %s::vector) FROM stet.passages WHERE id = ANY(%s) AND embedding IS NOT NULL"
+# How much closeness in meaning adds to the score of the second sort. For a question in everyday words the second model
+# gives nearly every passage the same low score, and closeness then decides. Any weight from 5 to 12 does about as well
+# (docs/search-phase-3.md).
+CLOSENESS = 10
 DETAILS_SQL = """
 SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.ordinal, p.body, p.context,
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
@@ -129,9 +135,17 @@ def by_words(conn: Connection, question: str, limit: int) -> list[int]:
     return [row[0] for row in conn.execute(WORDS_SQL, {"question": question, "limit": limit})]
 
 
+def as_text(vector: Floats) -> str:
+    """The form that pgvector reads."""
+    return "[" + ",".join(f"{x:.6f}" for x in vector) + "]"
+
+
 def by_meaning(conn: Connection, vector: Floats, limit: int) -> list[int]:
-    text = "[" + ",".join(f"{x:.6f}" for x in vector) + "]"
-    return [row[0] for row in conn.execute(MEANING_SQL, (text, limit))]
+    return [row[0] for row in conn.execute(MEANING_SQL, (as_text(vector), limit))]
+
+
+def closeness(conn: Connection, vector: Floats, passages: list[int]) -> dict[int, float]:
+    return dict(conn.execute(CLOSE_SQL, (as_text(vector), passages)).fetchall())
 
 
 def details(conn: Connection, passages: list[int]) -> list[Hit]:
@@ -171,9 +185,11 @@ class Search:
             times["words"], start = round((clock() - start) * 1000), clock()
             meaning = by_meaning(conn, vector, self._pool)
             hits = details(conn, merge([words, meaning])[: self._pool])
+            close = closeness(conn, vector, [h.passage_id for h in hits])
         times["meaning"], start = round((clock() - start + embedding) * 1000), clock()
         if hits:
             scores = self._reranker.score(question, [f"{h.context}\n{h.body}" for h in hits])
+            scores = scores + CLOSENESS * np.array([close.get(h.passage_id, 0) for h in hits])
             hits = [hits[i] for i in (-scores).argsort(kind="stable")]
         times["reranking"] = round((clock() - start) * 1000)
         return Found(hits[:keep], times)

@@ -27,7 +27,9 @@ from stet.graph.links import codes
 from stet.models.local import Floats
 
 Label = Literal["same meaning", "replaced", "different scope", "not in force yet", "real conflict", "unclear"]
-# Set on the planted pairs of the example company, before the held-back pairs were used
+# Set on the planted pairs of the example company, before the held-back pairs were used. They fit this model only, so
+# it stays when the search gets another one. It works once after a load and never on the live server.
+MODEL = "bge-small"
 CLOSE, NEAREST = 0.73, 3
 # Two sentences answer the same question when they are this close and share this part of their words. A sentence of at
 # least three words that all stand in the other one may be less close: the rest of the longer one pulls it away.

@@ -1,9 +1,9 @@
 """Compares ways to search: which models, which lists, with and without the slower second sort.
 
     uv run python scripts/download_models.py --compare
-    uv run python -u scripts/compare_search.py [--save docs/results/phase-3-search-comparison.json]
+    uv run python -u scripts/compare_search.py [--save docs/results/phase-3-search-comparison-2.json]
 
-Every way is tried on all passages and on all four open sets of questions, and each asker finds only what they may
+Every way is tried on all passages and on all five open sets of questions, and each asker finds only what they may
 read. It needs a loaded database. Vectors and the scores of the second sort are kept in cache/, so only the first run
 is slow. A question counts for a place when one of its right passages stands at that place or before it.
 
@@ -28,12 +28,12 @@ from stet.evaluate.run import answer_key, readable
 from stet.evaluate.scores import changes, first_right, spread
 from stet.graph.links import codes
 from stet.ingest.__main__ import CachedEmbedder
-from stet.models.local import Embedder, Floats, Reranker
-from stet.search.find import by_words
+from stet.models.local import EMBEDDING_MODEL, Embedder, Floats, Reranker
+from stet.search.find import CLOSENESS, by_words
 from stet.search.merge import merge
 from stet.settings import settings
 
-SETS = ("practice", "final", "everyday", "practice-2")
+SETS = ("practice", "final", "everyday", "practice-2", "everyday-2-tuning")
 PLACES = (1, 3, 8, 10, 50)
 POOLS = (20, 30, 40, 50)
 ASKED = "Represent this sentence for searching relevant passages: "
@@ -47,6 +47,9 @@ MODELS = {
 }
 NOW = "words + bge-small, best 50 sorted again"
 CHOSEN = "words + bge-small, best 40 sorted again"
+# The score of the second sort plus the closeness in meaning, times a weight
+WEIGHTS = (2, 5, 8, 10, 12, 15, 20)
+NEW = f"words + arctic-m, best 40 sorted again + {CLOSENESS} x closeness"
 # Each part of the search, or change to it, with it and without it. The rule: at least three more fixed than broken,
 # or clearly cheaper and none broken (docs/plans/phase-3.md).
 PARTS = {
@@ -69,6 +72,13 @@ PARTS = {
         "words + arctic-m, best 40 sorted again",
         "arctic-m, best 40 sorted again",
     ),
+    "arctic-m and closeness, not bge-small": (NEW, CHOSEN),
+    "closeness, with arctic-m": (NEW, "words + arctic-m, best 40 sorted again"),
+    "closeness, with bge-small": (f"{CHOSEN} + {CLOSENESS} x closeness", CHOSEN),
+    "search by words, with arctic-m and closeness": (
+        NEW,
+        f"arctic-m, best 40 sorted again + {CLOSENESS} x closeness",
+    ),
 }
 # The lists that the questions about a code are asked of. More would take hours.
 FOR_CODES = ("words", "bge-small", "arctic-m")
@@ -79,7 +89,6 @@ class Candidate(Embedder):
     def __init__(self, name: str) -> None:
         super().__init__(name)
         self._asked, _, self._average = MODELS[name]
-        self.size = self._session.get_outputs()[0].shape[-1]
 
     def _run_batches(self, texts, width: int) -> Floats:
         if not self._average:
@@ -101,6 +110,14 @@ class Candidate(Embedder):
 
     def question(self, text: str) -> Floats:
         return self.passages([self._asked + text])[0]
+
+
+def candidate(name: str) -> CachedEmbedder:
+    # The vectors of the search come from the same place as in a load. Those of the others stay apart.
+    folder = "cache/passages" if name == EMBEDDING_MODEL else "cache/embeddings"
+    embed = CachedEmbedder(name, Path(folder))
+    embed.model = Candidate(name)
+    return embed
 
 
 def shorter(vectors: Floats, size: int = 256) -> Floats:
@@ -148,22 +165,22 @@ def main(*args: str) -> None:
                 words[key] = by_words(conn, q.ask, 50)
     ids = np.array([r[0] for r in rows])
     text_of = {r[0]: f"{r[1]}\n{r[2]}" for r in rows}
-    lists = {"words": words}
+    lists, near = {"words": words}, {}
     for name in MODELS:
-        embed = CachedEmbedder(name)
-        embed.model = Candidate(name)
+        embed = candidate(name)
         passages = embed([MODELS[name][1] + text_of[i] for i in ids.tolist()])
         asked = {key: embed.model.question(q.ask) for key, q in questions.items()}
         sizes = {name: (passages, asked)}
         if name == "arctic-m":
             sizes["arctic-m, 256 numbers"] = shorter(passages), {k: shorter(v) for k, v in asked.items()}
         for label, (of_passages, of_questions) in sizes.items():
-            lists[label] = {}
+            lists[label], near[label] = {}, {}
             for key in questions:
                 close = np.where(allowed[key], of_passages @ of_questions[key], -2)
                 lists[label][key] = ids[(-close).argsort(kind="stable")[:50]].tolist()
+                near[label][key] = dict(zip(ids.tolist(), close.tolist(), strict=True))
         print(name, flush=True)
-    found = ways(lists, second_sort(questions, lists, text_of))
+    found = ways(lists, second_sort(questions, lists, text_of), near)
     write(result(questions, right, found), to)
 
 
@@ -210,12 +227,17 @@ def second_sort(
     return {key: {int(p): s for p, s in have.items()} for key, have in known.items()}
 
 
-def ways(lists: dict, score: dict[str, dict[int, float]]) -> dict[str, dict[str, list[int]]]:
+def ways(lists: dict, score: dict[str, dict[int, float]], near: dict) -> dict[str, dict[str, list[int]]]:
     """Each way to search, with the first fifty passages for each question that it was asked."""
 
-    def sort_again(found: dict[str, list[int]], pool: int = 50) -> dict[str, list[int]]:
+    def sort_again(
+        found: dict[str, list[int]], pool: int = 50, by: str = "", weight: int = 0
+    ) -> dict[str, list[int]]:
+        def points(k: str, p: int) -> float:
+            return score[k][p] + (weight * near[by][k][p] if weight else 0)
+
         known = {k: v for k, v in found.items() if set(v[:pool]) <= score[k].keys()}
-        return {k: sorted(v[:pool], key=lambda p: -score[k][p]) for k, v in known.items()}
+        return {k: sorted(v[:pool], key=lambda p: -points(k, p)) for k, v in known.items()}
 
     def together(*several: dict[str, list[int]], pool: int = 50) -> dict[str, list[int]]:
         # The real search asks for lists as long as the pool. Longer ones, cut after the merge, give another order.
@@ -230,6 +252,11 @@ def ways(lists: dict, score: dict[str, dict[int, float]]) -> dict[str, dict[str,
         for pool in POOLS:
             out[f"{name}, best {pool} sorted again"] = sort_again(one, pool)
             out[f"words + {name}, best {pool} sorted again"] = sort_again(together(words, one, pool=pool))
+        for weight in WEIGHTS if name in ("bge-small", "arctic-m") else ():
+            for label, pool in ((name, one), (f"words + {name}", together(words, one, pool=40))):
+                out[f"{label}, best 40 sorted again + {weight} x closeness"] = sort_again(
+                    pool, 40, name, weight
+                )
         # Five places are kept for the words, and the rest are the best by meaning
         kept = {k: list(dict.fromkeys(one[k][:40] + words[k][:5])) for k in one}
         out[f"{name} with 5 places for the words, sorted again"] = sort_again(kept)

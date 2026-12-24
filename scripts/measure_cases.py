@@ -22,6 +22,7 @@ from stet.answer.applies import NO_WARNING
 from stet.db.migrate import migrate
 from stet.evaluate.results import destination, write
 from stet.graph.build import build
+from stet.graph.compare import MODEL
 from stet.ingest.load import load, setup_workspaces
 from stet.ingest.model import Document
 from stet.models.local import Embedder
@@ -73,7 +74,8 @@ def main() -> None:
     parser.add_argument("--save")
     args = parser.parse_args()
     path = destination(("--save", args.save) if args.save else ())
-    secret, today, embedder = settings().owner_url, datetime.now(UTC).date(), Embedder(batch=1)
+    secret, today = settings().owner_url, datetime.now(UTC).date()
+    embedder, statements = Embedder(), Embedder(MODEL)
     assert secret
     server, name = secret.get_secret_value(), f"stet_cases_{os.getpid()}"
     cases = yaml.safe_load(args.cases.read_text("utf-8"))
@@ -88,7 +90,7 @@ def main() -> None:
                 for case in cases:
                     # A load replaces everything in the workspace
                     load(conn, "cases", documents(case), embedder.passages, embedder.name)
-                    build(conn, "cases", embedder.passages)
+                    build(conn, "cases", statements.passages)
                     got[case["id"]] = label(conn, case, today)
         finally:
             admin.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))

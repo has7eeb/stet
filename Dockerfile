@@ -15,7 +15,7 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-default-groups --no-install-project
 # Only used here, to fetch the two search models. It is not copied into the final image.
 COPY scripts/download_models.py scripts/models.sha256 scripts/
-RUN uv run --no-project --with huggingface-hub==2.8.0 python scripts/download_models.py
+RUN uv run --no-project --with huggingface-hub==2.8.0 python scripts/download_models.py --server
 # The model that checks sentences adds 700 MB, and it has work only when the server writes answers
 ARG LOCAL_CHECK=no
 COPY scripts/shrink_model.py scripts/

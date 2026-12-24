@@ -25,10 +25,14 @@ from stet.settings import settings
 
 
 class CachedEmbedder:
-    """Keeps vectors on disk, because making thousands of them takes minutes and the text rarely changes."""
+    """Keeps vectors on disk, because making thousands of them takes minutes and the text rarely changes.
+
+    One text at a time. The vector of a compressed model changes with the other texts in its batch, so a load would not
+    give the same result twice, and a hidden passage could move a visible one.
+    """
 
     def __init__(
-        self, name: str = EMBEDDING_MODEL, folder: Path = Path("cache/embeddings"), batch: int = 16
+        self, name: str = EMBEDDING_MODEL, folder: Path = Path("cache/passages"), batch: int = 1
     ) -> None:
         self.model, self._path = Embedder(name, batch=batch), folder / f"{name}.npz"
         self._known: dict[str, Floats] = {}

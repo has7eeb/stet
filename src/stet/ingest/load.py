@@ -13,6 +13,7 @@ from psycopg import Connection
 from stet.ingest.model import Document, Passage
 from stet.ingest.passages import make_passages
 from stet.models.local import Floats
+from stet.search.find import as_text
 
 
 class LoadError(Exception):
@@ -157,11 +158,6 @@ def load(
         conn.execute("UPDATE stet.sources SET last_checked_at = now() WHERE workspace_id = %s", here)
         report.passages = len(waiting)
     return report
-
-
-def as_text(vector: Floats) -> str:
-    """The form that pgvector reads."""
-    return "[" + ",".join(f"{x:.6f}" for x in vector) + "]"
 
 
 def setup_workspaces(conn: Connection, config: dict) -> None:
