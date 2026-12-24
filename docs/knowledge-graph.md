@@ -89,7 +89,7 @@ Measured on 23 December 2026. "By hand" means that the builder read the sentence
 | Links that are right | Random 60, by hand | 57 of 60. The causes of the 3 were then fixed |
 | Facts that are right | Random 120, 20 of each kind, by hand | 115 of 120 |
 | Planted pairs found | 28 pairs made from the answer key of the example company | 24 of 28 (86%), and 20 of 28 (71%) as a warning. Before the last round 19 (68%) |
-| Warnings between planted sentences that have the right label | The same key | 21 of 23 (91%) |
+| Warnings between planted sentences that have the right label | The same key | 20 of 23 (87%). A warning about another amount in the same two sentences does not count since the last review. Before, it was 21 |
 | Invented pairs with the right label | 18 pairs that somebody else wrote, open while the rules were changed | 12 of 18 (67%), before 9 (50%) |
 | Warnings between these pairs that are right | The same 18 | 11 of 13 (85%), before 9 of 14 (64%). All 12 pairs that differ are shown |
 | All warnings that are right | Random 40 of all, by hand, another 40 after the change | 39 of 40, before 36 of 40 |
@@ -102,8 +102,8 @@ The samples for "replaced" and "different scope" alone were read before the last
 
 The targets were 80% of the warnings right and 70% of the planted ones found.
 
-- **Planted ones:** 86% are found and 71% are shown as a warning, so the target is met, by one pair. The rule that won this pair is general, but it was made after looking at the pair. The list that is put aside must confirm it.
-- **Warnings that are right:** 91% between planted sentences. In all documents the target is met only when the easy label "different scope" is counted too. "Replaced" (76%) and "real conflict" (2 of 4) alone **miss it**.
+- **Planted ones:** 86% are found and 71% are shown as a warning, so the target is met, by one pair. Another 21 pairs of quotes in the answer key hold no amount that the rules read, and in about 4 of those both sides do give a figure, such as "average days to pay: 53". Counted with these, 24 of 32 are found (75%) and 20 of 32 are shown (62%). The rule that won this pair is general, but it was made after looking at the pair. The list that is put aside must confirm it.
+- **Warnings that are right:** 87% between planted sentences. In all documents the target is met only when the easy label "different scope" is counted too. "Replaced" (76%) and "real conflict" (2 of 4) alone **miss it**.
 
 The files are [phase-3-links.json](results/phase-3-links.json), [phase-3-findings.json](results/phase-3-findings.json) and [phase-3-cases-tuning.json](results/phase-3-cases-tuning.json). The invented pairs are loaded one by one into an empty database of their own by `scripts/measure_cases.py`.
 

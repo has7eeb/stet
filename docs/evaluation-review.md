@@ -11,7 +11,7 @@ By the agent that worked on the answer checks, on 23 December 2026. It has not s
 | Planted mistakes removed, pairs put aside | 162 of 172 | 90% to 97% | 85% |
 | A right passage in the first ten | 103 of 117 | 81% to 93% | 85% |
 | The same, everyday words | 6 of 10 | 31% to 83% | 75% |
-| Warnings that are right | 20 of 22 | 72% to 97% | 80% |
+| Warnings that are right | 20 of 23 | 68% to 95% | 80% |
 | Planted disagreements found | 24 of 28 | 69% to 94% | 70% |
 
 Only the first and the third are decided. The others can lie on either side of their target.
@@ -24,7 +24,7 @@ Only the first and the third are decided. The others can lie on either side of t
 4. **The labels depend on the reader.** Two readers agree on 95% of the sentences, but only on 7 of the 13 that one of them calls incomplete. *Fix: publish the figure for each reader, as [the checks](answer-checks.md) do now.*
 5. **Some answer keys are too narrow.** Of the 14 misses in 117 questions, at least two have a right passage in the first ten that the key does not list: Q16 (the same rule on two pages) and E05 (the pricing page of the playbook). *Fix: publish the sealed figure with the key as it is. List such cases after it, under another name.*
 6. **Codex has three roles.** It wrote the sealed set and the sentences on which the checks were tuned, and it does the last review. *Fix: say so beside the result.*
-7. **Three measures do not match their words.** The writer reads the first eight passages, not ten (102 of 117, not 103). Of 28 planted disagreements 24 are found, but 19 are shown. "Holds the facts" looks for listed words, so other words count as missing. *Fix: the figure of the code comes first, and any other reading gets its own name.*
+7. **Three measures do not match their words.** The writer reads the first eight passages, not ten (102 of 117, not 103). Of 28 planted disagreements 24 are found, but 20 are shown. "Holds the facts" looks for listed words, so other words count as missing. *Fix: the figure of the code comes first, and any other reading gets its own name.*
 8. **Most open figures are too kind,** because models, limits and rules were chosen on them. Untouched are the first run on the written sentences (96 of 114), the `-aside` files until they are run, and the sealed set.
 9. **Eight old questions without an answer get no mark** (P37 to P40, F37 to F40), because their files do not say "not found". So any answer to them counts as good when two ways are compared. *Fix: leave them out of that comparison.*
 
