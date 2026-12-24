@@ -36,7 +36,21 @@ Measured in the real container with one processor and 2 GB, and a pretend writin
 - **The target of 6 seconds for one answer** leaves 2.2 seconds for the writing model. That is not measured yet.
 - The first measurement gave 1,835 MB and 5.2 seconds. Reading the texts one at a time, and not in groups, brought both down. The scores stayed the same.
 
-The raw results are in [phase-2-server.json](results/phase-2-server.json) and [phase-3-server.json](results/phase-3-server.json).
+**With the larger search model** ([decision 13](decisions/0013-a-larger-model-for-the-search-by-meaning.md)) the server with the checking model was measured again on 24 December 2026, and with the old search model in the same way. Other programs used the computer, so the times go up and down.
+
+| | Larger model, three runs | Old model, one run |
+|---|---|---|
+| Highest memory | 1,330, 1,639 and 2,148 MB | 1,499 MB |
+| Of that at the end, without files that can be read again | 1,314, 1,540 and 1,312 MB | 1,346 MB |
+| One answer at a time, median | 3.5, 2.9 and 3.9 s | 3.4 s |
+| One answer at a time, 95 of 100 are faster than | 6.1, 5.2 and 10.1 s | 5.2 s |
+| Four people at once, median | 11.2, 9.0 and 9.2 s | 11.2 s |
+
+- **The model makes no difference that can be seen** in time or memory.
+- **One run reached the limit of 2 GB.** It was the first start of a new image. We think that the system kept the model files in memory after it read them, and that it can drop them when it needs the space. No run was stopped for lack of memory. This must be watched on the real server.
+- For these runs the new code and model were put into the image of the last measurement. The image was not built from the start, so its size in the raw result is too high.
+
+The raw results are in [phase-2-server.json](results/phase-2-server.json), [phase-3-server.json](results/phase-3-server.json) and [phase-3-server-2.json](results/phase-3-server-2.json), which holds the first of the three runs in the table.
 
 Prices checked on 23 December 2026: [Cloud Run](https://cloud.google.com/run/pricing), [Artifact Registry](https://cloud.google.com/artifact-registry/pricing), [Secret Manager](https://cloud.google.com/secret-manager/pricing), [Neon](https://neon.com/pricing). Check them again on the day.
 

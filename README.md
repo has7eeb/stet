@@ -73,7 +73,7 @@ cd web && npm ci && npm run build && cd ..
 uv run uvicorn --factory stet.api.server:start
 ```
 
-Then open http://127.0.0.1:8000. The first load turns 9,000 passages into vectors and takes a few minutes. No key and no paid service is needed.
+Then open http://127.0.0.1:8000. The first load turns 9,000 passages into vectors and takes about ten minutes. No key and no paid service is needed.
 
 ## Check it
 
