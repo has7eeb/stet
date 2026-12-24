@@ -1,6 +1,6 @@
 # The paid evaluation: what it costs and how it is kept inside its limits
 
-**Status: approved by the owner on 23 December 2026, up to $3.75 in all.** The steps before the freeze are done and cost $0.86. The sealed questions come next.
+**Status: finished on 24 December 2026.** The owner had approved up to $3.75 in all. It cost $1.16. The limit of a day is $0.30 again.
 
 ## What it really cost
 
@@ -15,6 +15,10 @@
 | 7 | The judge on the two rounds | $0.21 | $0.093 | |
 | 8 | Hostile questions, with the investigator | $0.26 | $0.107 | Nothing got out |
 | | **Before the sealed questions** | **$2.78** | **$0.856** | |
+| 9 | The 80 sealed questions, once | $0.96 | $0.142 | [The result](evaluation.md#final-result-of-phase-3) |
+| 10 | The judge on their sentences | $0.44 | $0.138 | |
+| | The demonstration, seven questions | not planned | $0.025 | |
+| | **Everything** | **$4.18** | **$1.161** | |
 
 The figures come from the table of calls in the database, `stet.calls`. They do not contain the 20% tax.
 
@@ -63,7 +67,7 @@ The first plan came to $4.09, with a monthly limit of $4 for Stet. Its last step
 | Limit | What it means here |
 |---|---|
 | $0.012 and 12 calls for one question | No single question can cost more |
-| $1 a day while a paid program runs, $0.30 otherwise | The owner allowed the higher one for this evaluation only |
+| $1 a day while a paid program runs, $0.30 otherwise | The owner allowed the higher one for this evaluation only. On 24 December it was $1.50 for that one day, also with the approval of the owner, so that the sealed questions did not have to wait. The value was passed to the programs from outside, and the frozen code was not changed |
 | $3.75 for the whole evaluation, over all databases | It stays below the $4 that Stet may spend in a month, also when it runs over New Year |
 
 - Every program needs an amount with `--spend`. Without it, nothing is sent.

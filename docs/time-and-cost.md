@@ -18,3 +18,5 @@ Times are when work happened, from the clock on the machine. Costs are what was 
 | 2026-12-23 | 17:40 | 18:03 | Last fixes, all tests and attacks again | £0.00 |
 | 2026-12-23 | 22:08 | 00:27 | Everyday words, warnings, limits in other sections, a second reader, two more reviews and their fixes | £0.00 |
 | 2026-12-24 | 03:41 | 05:36 | Put-aside tests, all attacks again, the paid evaluation on open questions, freeze of the code | $0.86 before tax |
+| 2026-12-24 | 07:06 | 07:22 | How the examples are chosen, and the two reviews, written down before the run | £0.00 |
+| 2026-12-24 | 07:22 | 07:50 | The sealed questions, their marks and the demonstration | $0.30 before tax |

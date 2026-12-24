@@ -4,14 +4,14 @@ An Enterprise Knowledge Intelligence System. It answers a question for a given p
 
 "Stet" is a proofreader's mark. It means "let it stand".
 
-**Status:** Phase 3 of 5, in progress. Everything is built and measured on open questions, also with the real writing model. The sealed questions of Phase 3 come next. There is no public demo.
+**Status:** Phase 3 of 5 is built and measured, and waits for the approval of its owner. The sealed questions were asked once, on 24 December 2026. 6 of 11 quality targets are met. There is no public demo.
 
 ## The problem
 
 Companies keep the same rule in many places: a policy, last year's copy of it, a wiki page, an email. Most AI chatbots pick one and sound sure. Stet does five things differently:
 
 1. **It never shows a document that the person may not open.** The database enforces this, not the code around it.
-2. **It says when a version stopped applying**, and shows it apart from the current one. A question about last May gets the rule of last May.
+2. **It says when a version stopped applying**, and shows it apart from the current one. A question about last May is answered from the version of last May.
 3. **It warns when two documents disagree**, and says how: replaced, only for another case, not in force yet, or a real conflict.
 4. **It checks every sentence twice.** Ordinary code looks for the quote in the document, word for word, and compares numbers, names and verdicts. Then a small open model on the same server reads the source and the sentence, and removes the sentence when the source does not prove it. Some mistakes still get through ([what the checks miss](docs/answer-checks.md)). So the whole source sentence always stands beside it.
 5. **It gives no verdict that no document gives.** It will not say "you comply".
@@ -20,17 +20,31 @@ Companies keep the same rule in many places: a policy, last year's copy of it, a
 
 A question goes through two searches: by words (BM25) and by meaning (vectors). The results are merged, a second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code and by a local model. When the writing model is off, over budget or cannot be checked, the page shows the closest sentences instead.
 
-When one search is not enough, an investigator can look further with six tools that only read. It has the rights of the person who asked, at most eight steps and at most about one penny. It collects evidence and never writes the answer. On 38 open questions it gave 25 right answers, and the simple way 22.
+When one search is not enough, an investigator can look further with six tools that only read. It has the rights of the person who asked, at most eight steps and at most about one penny. It collects evidence and never writes the answer. On 38 open questions it gave 25 right answers, and the simple way 22. Three questions can be chance, and the two ways were not compared on the sealed questions.
 
 Facts, links between documents and disagreements are found by plain rules after each load. Everything is in one PostgreSQL database with row-level security. The search models and the checking model are small, open and run on the server's processor.
 
 ## How well it works
 
-This is the final result of Phase 2. Phase 3 has a new sealed set of questions, which is used once at the end. Until then its figures come from open questions: [Phase 3 so far](docs/evaluation.md#phase-3-so-far).
+80 questions that another AI model had written stayed sealed until the code was frozen. They were asked once. 40 are about the invented company and public guidance, 40 about a company that the builder had never looked at.
 
-On 36 questions that were kept apart until the end, Stet put a right passage in the first ten for 31: **86.1%**. With so few questions the true figure could be anywhere from 71% to 94%. No hidden passage was shown in the leak tests, and every quote on the page was found word for word.
+| Measure | Sealed result | Target | |
+|---|---|---|---|
+| A right passage in the first ten results | 70 of 72 (97%) | 85% | met |
+| The same for questions in everyday words | 19 of 21 (90%) | 75% | met |
+| Says so when there is no answer | 7 of 8 (88%) | 80% | met |
+| The checks remove a wrong sentence, prepared pairs | 77 of 79 (97%) | 85% | met |
+| The checks keep a right sentence, prepared pairs | 73 of 80 (91%) | 90% | met |
+| Warnings that are right, between listed sentences | 47 of 52 (90%) | 80% | met |
+| The right version for a question about a date | 17 of 19 (89.5%) | 90% | **missed** |
+| An old rule given as the rule of today | 1 of 17 (5.9%) | at most 5% | **missed** |
+| The answer holds the facts that it needs | 51 of 72 (71%) | 80% | **missed** |
+| Shown sentences that their source fully supports | 102 of 118 (86%) | 95% | **missed** |
+| Disagreements between documents found | 63 of 147 (43%) | 70% | **missed** |
 
-It is weaker when people use everyday words that are not in the documents: 6 of 10. The practice questions gave 100%, but they were used to choose the models, so that is not the result to trust. [All results, with what each part adds](docs/evaluation.md).
+No hidden passage was shown. One answer cost at most 0.6 pence.
+
+**The search is good now, and the answers are not good enough yet.** Two readers who had not built Stet looked at every result. The most common reason for a failed answer is that the checks removed a sentence that was probably right. The next one is that Stet does not calculate. Most warnings compare things that nobody would confuse. [All results, with what is too kind in them](docs/evaluation.md#final-result-of-phase-3).
 
 ## Read more
 

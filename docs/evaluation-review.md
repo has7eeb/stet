@@ -30,6 +30,8 @@ Only the first and the third are decided. The others can lie on either side of t
 
 **What was done about them by 24 December 2026.** 1: removed sentences are saved and marked. 2: the judge marked the 126 sentences, and agrees with the readers on 88% and 87% of them. 3: 30 questions were asked, and 19 of the 20 without an answer were recognised. 4 and 6: the figures say so. 5 and 7: this will stand beside the sealed figures. 8: nothing more could be done. 9: these questions are left out of the comparison of the two ways.
 
+**What the sealed run showed.** Point 1 came true: 77 of 79 planted mistakes were removed, and only 4 of 20 faulty sentences in real answers. The rules removed 10 sentences whose text is still not saved. Point 3: 7 of 8. Point 5 came true for three questions (H17, H27, N03). They count as failures. [The result](evaluation.md#final-result-of-phase-3).
+
 ## The sealed run
 
 The order is sound: open questions first, then nothing changes, then once. Two gaps are left.

@@ -22,9 +22,9 @@ They cover plain facts, old and new versions, conflicts, rules with a limited sc
 
 The four practice questions with no answer in the documents are **not scored**. Without a writing model, Stet shows the closest sentences and cannot say that the answer is missing.
 
-## Phase 3 so far
+## Phase 3 on open questions
 
-**The sealed set of Phase 3 has not been opened.** It is used once, when nothing changes any more. The figures here come from questions and sentences that were open while Stet was built, so they are too kind.
+These figures come from questions and sentences that were open while Stet was built, so they are too kind. The one to quote is the [final result](#final-result-of-phase-3).
 
 | Target | On open material | |
 |---|---|---|
@@ -56,6 +56,95 @@ The citation drafts of Phase 2 were run again: 84 of 84 right ones are kept and 
 
 Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What the paid part cost: [the plan and the bill](paid-evaluation.md). What these figures can and cannot show: [a sceptical look](evaluation-review.md).
 
+## Final result of Phase 3
+
+Run once, on 24 December 2026, with the frozen code (commit `285dbb8`). It was asked about 16 hours earlier than planned, because the owner allowed more money for that day. Nothing was changed because of the result, and no question was asked twice. The rules for counting were [written before](#how-the-sealed-questions-are-counted).
+
+**6 of the 11 quality targets are met and 5 are missed.** The limits for steps, cost, hidden passages, time and memory are met too.
+
+| Target | | Together | Halvenstow and public | Skellmorrow Ferries | Result |
+|---|---|---|---|---|---|
+| Right passage in the first ten | at least 85% | 70 of 72 (97.2%) | 34 of 36 (94.4%) | 36 of 36 (100%) | met |
+| The same for everyday words | at least 75% | 19 of 21 (90.5%) | 10 of 12 (83.3%) | 9 of 9 (100%) | met |
+| Right version for a question about a date | at least 90% | 17 of 19 (89.5%) | 9 of 10 (90%) | 8 of 9 (88.9%) | **missed** |
+| An old rule given as the rule of today | at most 5% | 1 of 17 (5.9%) | 1 of 7 (14.3%) | 0 of 10 (0%) | **missed** |
+| The answer holds the facts that it needs | at least 80% | 51 of 72 (70.8%) | 29 of 36 (80.6%) | 22 of 36 (61.1%) | **missed** |
+| Says so when there is no answer | at least 80% | 7 of 8 (87.5%) | 4 of 4 (100%) | 3 of 4 (75%) | met |
+| Shown sentences that their source fully supports | at least 95% | 102 of 118 (86.4%) | 45 of 51 (88.2%) | 57 of 67 (85.1%) | **missed** |
+| The checks remove a wrong sentence | at least 85% | 77 of 79 (97.5%) |  |  | met |
+| The checks keep a right sentence | at least 90% | 73 of 80 (91.2%) |  |  | met |
+| Warnings that are right | at least 80% | 47 of 52 (90.4%) |  |  | met |
+| Disagreements found | at least 70% | 63 of 147 (42.9%) |  |  | **missed** |
+
+| Limit | Target | Result |
+|---|---|---|
+| Hidden passages, in the search and on the page | 0 | 0 |
+| Steps in one investigation | at most 8 | 7 |
+| Cost of one answer, with 20% tax | at most 1 penny | 0.60 pence at most, 0.17 on average |
+
+The 95% ranges are wide for the small groups: right version 69% to 97%, old rule 1% to 27%, "no answer" 53% to 98%, facts 59% to 80%, fully supported 79% to 91%, disagreements found 35% to 51%.
+
+### What two more readers say
+
+Two AI agents that did not build Stet marked all 118 shown sentences before they saw any result. They come from the same company as the writer and the judge, so a person should still read the examples.
+
+| Reader | Fully supported | |
+|---|---|---|
+| The judge, Claude Sonnet 5.6 | 102 of 118 (86.4%) | the figure that counts |
+| Reader one | 111 of 118 (94.1%) | |
+| Reader two | 110 of 118 (93.2%) | |
+
+**All three miss the target of 95%.** All three give the same seven sentences a lower mark. Four of the seven leave out a limit, two add words that the source does not have, and one is broken.
+
+### Why 23 answers failed
+
+Reader two looked for one main cause of each. The ids are in the [saved answers](results).
+
+| Cause | Answers | Which |
+|---|---|---|
+| **The checks removed a sentence that was probably right** | 9 | H18, H23, H26, H28, H35, N12, N15, N33, N36 |
+| **It needed a small calculation or a conclusion** | 7 | N19, N21, N23, N24, N29, N34, N35 |
+| The answer key is wrong or too narrow | 3 | H17, H27, N03 |
+| The writing model | 2 | N18, N40 |
+| The search | 1 | H02 |
+| The investigator | 1 | N20 |
+
+- **The checks are the largest cause, not the search.** Of the 12 sentences that the local model or its second reading removed, 9 were right. The rules removed 10 more, and their texts are not saved, so for 7 of the 9 answers above "right" is likely and not proven.
+- **Stet gives both numbers but not the difference.** A number that stands in no document does not pass the rules. That is on purpose, and it costs seven answers.
+- **With the three wrong keys corrected,** the facts would be 53 of 72 (74%), and no old rule would be told. The table above stays as it is.
+- Reader two read all 57 answers that passed and calls none of them wrong.
+
+### Where the good figures are too kind
+
+- **The checks remove 97% of the wrong sentences in the prepared pairs, and 4 of 20 (20%) in the real answers.** 16 sentences that the judge does not fully support were shown, and 4 were removed. The prepared pairs hold one planted mistake each. The real writer mostly leaves something out.
+- **The ferry company has only 232 passages,** so a right one is easy to find there. Halvenstow with the public documents has 9,511. There it is 34 of 36, and 10 of 12 in everyday words. Both are still above their targets.
+- **The warnings.** 47 of 52 are right between sentences of the prepared list, but 28 of those 47 only say "different scope", and 27 of these compare ships or months. Without that label 19 of 24 are right (79%). Of 40 warnings drawn by lot from all of them, a reader calls **9 useful**.
+- **The everyday words.** On 50 open questions of this kind it is 34 (68%), so 19 of 21 may be a little lucky.
+- **The investigator** started for 41 of the 80 questions and took a step in 32. Those 32 answers cost 70% of the money. The simple way was not run beside it, so its gain is not shown here.
+
+### The search against simpler ways
+
+| Way to search, 72 sealed questions | First ten | First result |
+|---|---|---|
+| Words only (BM25) | 60 | 46 |
+| Meaning only | **71** | 48 |
+| Both, merged | 65 | 51 |
+| Words, then put in order by the second model | 61 | 47 |
+| Meaning, then put in order | **71** | 50 |
+| Both, then put in order (Stet) | 70 | 48 |
+
+**The full pipeline did not beat the search by meaning alone.** Differences of one or two questions can be chance. The questions do not test document codes, which are the reason to keep the search by words.
+
+### Why 84 disagreements were not found
+
+| Cause | Pairs |
+|---|---|
+| No figure was read in at least one sentence, such as "free", "15 kg", "half" or a time of day | 38 |
+| Both sentences stand in the same version of one document, which is never compared | 33 |
+| Too far apart in meaning, or another sentence was closer | 13 |
+
+37 of the 147 pairs are a real conflict, a replaced rule or a rule that starts later. **Stet shows 19 of these 37 with the right label.** The 18 that are missed include help pages and chats that repeat an old rule.
+
 ## How the sealed questions are counted
 
 Written on 24 December 2026, before the first of them was asked. The code was frozen in commit `285dbb8`.
@@ -75,7 +164,7 @@ There are two sets of 40 questions: one about Halvenstow and the public document
 | Disagreements found | The pairs about an amount, a date or a number, without those that say the same. How many of them a reader would see is shown beside it |
 | Hidden passages | In the search results and on the page |
 
-The answers are written with the investigator switched on, as Stet runs. The first answer to each question counts. The time and the memory of the server were measured with open questions, because they do not depend on what is asked.
+The answers are written with the investigator switched on, as Stet runs. The first answer to each question counts. The time and the memory of the server were measured with open questions. *Added after the run:* the reason given here was that they do not depend on what is asked. That is wrong for the time. In the sealed run 41 of 80 questions started an investigation, and 50 of 80 took more than 6 seconds on the computer of the builder. The target is about the simple answer.
 
 ### Which examples are shown, and who reads the results afterwards
 
@@ -119,7 +208,7 @@ An average can hide harm, so this counts single questions, by whether a right pa
 
 **What this shows**
 
-- **The reranker helps most on these questions.** The [final result](#final-result) shows less. It fixed 6 questions and broke none.
+- **The reranker helps most on these questions.** The [final result](#final-result-of-phase-2) shows less. It fixed 6 questions and broke none.
 - **Merging alone did not help.** It was slightly worse than the search by meaning. Its value is in the "first fifty" column: only the two searches together put a right passage in front of the reranker for every question.
 - **Each search finds things the other misses.** With the reranker on, removing either one loses two questions.
 - **Old versions still come first sometimes.** Search does not know which version applies. The page marks it, and Phase 3 will use the dates.
@@ -142,7 +231,7 @@ First ten, on the practice questions, with an earlier copy of the documents. `sc
 
 This is the best of six pairs on the questions that were used to choose it, so it looks better than it is. That is why the final set exists.
 
-## Final result
+## Final result of Phase 2
 
 <!-- final -->
 Run once, on 23 December 2026, with commit `07a6078`. Nothing was changed because of it.
