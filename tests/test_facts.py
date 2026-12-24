@@ -77,6 +77,7 @@ def test_a_number_that_counts_nothing_is_not_a_fact(text):
 
 def test_not_free_of_charge_is_no_price_of_nothing():
     assert facts("Delivery is not free of charge.") == []
+    assert facts("Delivery is no longer free of charge.") == []
 
 
 def test_the_month_of_may_is_not_a_permission():

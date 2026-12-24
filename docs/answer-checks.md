@@ -44,7 +44,7 @@ The other operations are plus, times and after. The numbers are exact, and nothi
 - the figure does not stand in the words, or the words do not stand in the passage;
 - it is a part of another number, a date, a year, a code or the number of a rule;
 - "up to", "at least", "about", "over" or a range is with it, also when the model cut those words off, because code reads the whole sentence;
-- the units do not fit, such as pounds and euros, a price for one passenger and one for a booking, or a price per person and a number of vans;
+- the units do not fit, such as pounds and euros, a price for one passenger and one for a booking, or a price per adult and a number of children;
 - a price is for several things, such as "£10 per 100 copies";
 - both figures come from the question;
 - **no checked sentence tells what the figures are.** For each figure of a document, a sentence that names it and quotes its place has to pass every check. Without this rule the fare of an adult could answer a question about a child.

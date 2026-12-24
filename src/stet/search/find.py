@@ -175,7 +175,8 @@ def check_model(conn: Connection, name: str) -> None:
         )
 
 
-EXACT = re.compile(r'\d|["“][^"“”]*\w[^"“”]*["”]')
+# A number, or words in quotation marks. "The drivers' and passengers' rules" has none.
+EXACT = re.compile(r"""\d|["“‘][^"“”‘’]*\w[^"“”‘’]*["”’]|(?<!\w)'[^']*\w[^']*'(?!\w)""")
 
 
 class Search:

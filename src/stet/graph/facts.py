@@ -56,7 +56,7 @@ COUNTED = re.compile(
     r"(?P<what>people|staff|children|[a-z]{3,}[^su\W\d_]s)\b(?!:)"
 )
 FREE = re.compile(
-    r"(?<!not )(?<!never )\bfree of charge\b|\b(?:no|without)(?: (?:extra|additional|further))? (?:charge|fare|fee|cost)\b",
+    r"(?<!not )(?<!never )(?<!no longer )\bfree of charge\b|\b(?:no|without)(?: (?:extra|additional|further))? (?:charge|fare|fee|cost)\b",
     re.I,
 )
 WEIGHT = re.compile(r"(?<![\w.,-])(\d+(?:,\d{3})*(?:\.\d+)?) ?(?:kg|kilos?|kilograms?)\b ?", re.I)

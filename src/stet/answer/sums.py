@@ -74,13 +74,14 @@ HALF_HOUR = re.compile(r"(?:a )?half(?:[\s-]| an )hour", re.I)
 HALVES = re.compile(rf"(\d+|{'|'.join(UNITS)}) and a half (\w+)", re.I)
 HOURS_AND_MINUTES = re.compile(r"(\S+) hours?,?(?: and)? (\S+) minutes?", re.I)
 RATE = re.compile(
-    r"\s*(?:/\s?|(?:per|an?|for each|for every|each|every|(?:[a-z]+ ){1,3}per)\s+)([a-z]+(?: [a-z]+)?)", re.I
+    r"\s*(?:/\s?|(?:per|an?|for each|for every|for (?:one|1)|each|every|(?:[a-z]+ ){1,3}per)\s+)([a-z]+(?: [a-z]+)?)",
+    re.I,
 )
 RATES = {"hourly": "hour", "daily": "day", "weekly": "week", "monthly": "month", "yearly": "year", "annual": "year"}  # fmt: skip
 # "£12.50", and not "£3.2 million"
 PENCE = re.compile(rf"\.\d\d(?!\d| ?(?:{'|'.join(SIZES)})\b)", re.I)
 MANY = re.compile(
-    rf"\s*(?:/|(?:per|every|for(?: every| each)?)\b)\s*(?:\d|(?:{'|'.join(w for w in WORD_VALUES if w != 'one')}|hundred|thousand|dozen|couple)\b)",
+    rf"\s*(?:/|(?:per|every|for (?:every|each)|(?P<total>for))\b)\s*(?:(?!1 )\d|(?:{'|'.join(w for w in WORD_VALUES if w != 'one')}|hundred|thousand|dozen|couple)\b)",
     re.I,
 )
 LENGTHS = {"minute", "hour", "day", "working day", "week", "month", "year"}
@@ -93,8 +94,8 @@ ENDS = re.compile(
 )  # fmt: skip
 
 
-# "Balance: − £50" and "≤ £50"
-SIGNED = re.compile(r"(?:[<>≤≥~±−]|(?:^|[:;(,|]) ?[-–])\s*$")
+# "Balance: − £50", "it is - £50" and "≤ £50", but not "Adult ticket - £50"
+SIGNED = re.compile(r"(?:[<>≤≥~±−]|(?:^|[:;(,|=]|\b(?:is|was|are|were|of|at|to|by)) ?[-–])\s*$|\s[-–]$", re.I)
 BESIDE = "a word or a sign beside a figure makes it a limit, a guess or a part of another one"
 
 
@@ -111,8 +112,8 @@ class Amount(NamedTuple):
     unit: str = ""
     # What a rate is for, such as "hour" in "£12 per hour"
     per: str = ""
-    # "£10 per 100 copies" and "£28 for two nights"
-    many: bool = False
+    # "per" for "£10 per 100 copies", and "for" for "£28 for two nights"
+    many: str = ""
 
 
 class Result(NamedTuple):
@@ -160,13 +161,15 @@ def _amount(words: str, start: int, end: int, do: str) -> Amount:
     # A line can break anywhere in a sentence. Only a rule number and the name of a column need the start of a line.
     flat = words.replace("\n", " ")
     before, piece, behind = flat[:start], flat[start:end], flat[end:]
-    if re.search(r"\d$", piece) and (half := re.match(r"\s?[ap](?:m\b|\.m\.)", behind, re.I)):
+    if re.search(r"\d$", piece) and (half := re.match(r"\s?[ap](?:m\b|\.m\b\.?)", behind, re.I)):
         # "11:50" was given and "11:50 pm" stands there
         end += half.end()
         piece, behind = flat[start:end], flat[end:]
     lowest = piece[0] in "£$€" and re.search(r"\bfrom $", before, re.I)
     moved = MOVED.search(before)
-    changed = CHANGED_BEHIND.match(behind) and not (moved and re.match(r"(?: \w+)? to ", behind))
+    # "It rose from 5 hours to 6 hours" is no range
+    behind_it = re.compile(r"(?!(?: \w+)? to )" + CHANGED_BEHIND.pattern, re.I) if moved else CHANGED_BEHIND
+    changed = behind_it.match(behind)
     signed = SIGNED.search(before) or (re.search(r": ?\($", before) and behind.startswith(")"))
     if changed or signed or (not moved and (lowest or CHANGED.search(before))):
         raise Refused(BESIDE)
@@ -201,6 +204,8 @@ def _amount(words: str, start: int, end: int, do: str) -> Amount:
     if rest and rest["unit"] and rest.end() > end:
         end, found = rest.end(), rest
         told = piece = flat[start:end]
+        if behind_it.match(flat[end:]):
+            raise Refused(BESIDE)
     unit = (found["unit"] or "").lower().removesuffix("s")
     if (unit == "hour" and re.match(r",? (?:and )?\S+ minutes?\b", flat[end:], re.I)) or (
         unit == "minute" and re.search(r"\bhours?,?(?: and)? $", before, re.I)
@@ -216,7 +221,8 @@ def _with_unit(found: re.Match[str], behind: str, shown: str, before: str) -> Am
     unit = " ".join((found["unit"] or "").lower().split()).removeprefix("calendar ").removesuffix("s")
     unit = SAME_UNIT.get(unit, unit)
     money = (found["money"] or "").strip()
-    rate, many = RATE.match(behind), bool(MANY.match(behind))
+    rate, several = RATE.match(behind), MANY.match(behind)
+    many = "" if not several else "for" if several["total"] else "per"
     per = _phrase(rate[1]) if rate else ""
     if unit in LENGTHS:
         return Amount("length", value, shown, unit, per, many)
@@ -258,7 +264,7 @@ def _phrase(words: str) -> str:
 
 
 def _key(word: str) -> str:
-    return root(word.removesuffix("s"))
+    return "child" if word == "children" else root(word.removesuffix("s"))
 
 
 PEOPLE = {
@@ -267,6 +273,9 @@ PEOPLE = {
                  "customer", "worker", "colleague", "delegate", "attendee", "traveller", "staff", "user", "participant", "volunteer", "driver",
                  "resident", "player", "parent")
 }  # fmt: skip
+
+
+ANYONE = {_key("person"), _key("people"), _key("head")}
 
 
 def _label(before: str) -> str:
@@ -293,6 +302,8 @@ def _same(one: Amount, other: Amount) -> tuple[Decimal, Decimal, str]:
     different = one.per and other.per and not _fits(one.per, other.per)
     if different or (one.per != other.per and {one.per, other.per} & LENGTHS):
         raise Refused("the two figures are for different things")
+    if "per" in (one.many, other.many):
+        raise Refused("the rate is for several of them")
     if one.kind == "count":
         return one.value, other.value, _shared(one, other)
     if one.unit == other.unit:
@@ -322,7 +333,8 @@ def _shared(one: Amount, other: Amount) -> str:
 
 def _fits(per: str, counted: str) -> bool:
     each, things = {_key(w) for w in per.split()}, {_key(w) for w in counted.split()}
-    return bool(each & things or (each & PEOPLE and things & PEOPLE))
+    # "£10 per person" is for children too, and "£10 per adult" is not
+    return bool(each & things or (each & PEOPLE and things & PEOPLE and (each | things) & ANYONE))
 
 
 def _count(do: str, one: Amount, other: Amount) -> tuple[str, str]:
@@ -368,7 +380,7 @@ def _times(do: str, one: Amount, other: Amount) -> tuple[str, str]:
     unit = one.unit if one.kind != "count" or one.per or not other.unit else "" if one.unit else other.unit
     if one.kind == "count":
         unit = unit.split()[-1] if unit and other.value != 1 != one.value else ""
-    return _told(one.value * other.value, one.kind, unit, bool(PENCE.search(one.shown))), line
+    return _told(one.value * other.value, one.kind, unit, bool(PENCE.search(one.shown))) + _each(other), line
 
 
 def _part(do: str, one: Amount, other: Amount) -> tuple[str, str]:

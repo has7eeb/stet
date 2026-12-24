@@ -71,8 +71,15 @@ def test_only_a_question_with_a_number_or_a_quotation_is_searched_by_its_words_t
         "what does ppn 18 say",
         'Who says "within 30 days"?',
         "Who says “30 days”?",
+        "Who says ‘reasonable notice’?",
+        "Who says 'reasonable notice'?",
     ]
-    for question in ("invoice terms", "the client's and the buyer's terms", 'a wide" pipe', *exact):
+    for question in (
+        "invoice terms",
+        "the client's and the buyers' or sellers' terms",
+        'a wide" pipe',
+        *exact,
+    ):
         keys(pool, search, question)
     assert asked == exact
 
