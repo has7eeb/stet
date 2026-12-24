@@ -166,7 +166,7 @@ Phase 3.1 repaired some weak points of Phase 3. The targets were [written before
 
 The old measure "disagreements found" was 57 of 118 (48%) and is 59 of 118 (50%). Its target of 70% is missed in both.
 
-**The five targets of the written answers are not measured.** They need the paid model, and nobody has approved that yet.
+**The five targets of the written answers are not measured.** They need the paid model, and nobody has approved that yet. A free try with another writer was [started and not finished](#whole-answers-started-and-not-finished).
 
 ### What the figures say
 
@@ -175,6 +175,21 @@ The old measure "disagreements found" was 57 of 118 (48%) and is 59 of 118 (50%)
 - **Right sentences.** The new sentences are harder than the sealed ones, where 91% were kept. Many say what follows from the source and does not stand in it: "seven years in total" for "five years, with one possible extension of two years". In 21 of the 31 cases the rule about numbers removed the sentence. Since this phase the reader sees the document's own sentence there, but the target counts written ones.
 - **Sums.** Of the 12 that were refused, 4 stand with "at least", "up to", "within" or "whichever is lower" and are refused on purpose. 3 need a date plus a number of days, which was never built. 5 are plain faults: "£6.2 million a year" and a unit of more than four words are not read. The wrong one is "211 other jobs − 8 = 203". The 8 comes from the question and belongs to another total.
 - **Pairs that matter.** The rules find half of the listed pairs. They miss a figure in a sentence against the same figure in a row of a table, or call the pair unclear, and an unclear pair is not shown.
+
+### Whole answers: started and not finished
+
+Codex wrote answers in place of the paid model, with the same instructions, passages and checks. **This is not a result of Claude Haiku, and no target is judged by it.** Its usage limit came before the end, and the owner then ruled that Codex must not stand in for the real model. So the test was stopped. Missing for good are the answers of Phase 3.1 about the second company (0 of 30 written), and the blind marks of all sentences.
+
+Both versions are complete only for the 30 questions about Halvenstow and the public documents:
+
+| With a stand-in writer, 30 questions | Phase 3 | Phase 3.1 |
+|---|---|---|
+| The written answer holds every fact | 18 of 28 | 19 of 28 |
+| The same, with the document's own sentences on the page | not possible | 21 of 28 |
+| Questions that need a sum | 0 of 5 | 3 of 5 |
+| Says so when there is no answer | 2 of 2 | 2 of 2 |
+
+The new version won three answers with a sum. It lost two written answers, because a rule removed a sentence for a missing condition. In both, the document's own sentence still shows the fact. That is too few questions to call it better. About the second company, Phase 3 alone gave 15 of 26. The rows are in [one file, marked as incomplete](results/phase-3.1-fresh-answers-incomplete.json).
 
 ### How it was measured
 

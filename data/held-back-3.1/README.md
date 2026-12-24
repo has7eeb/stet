@@ -15,6 +15,6 @@ Written on 24 December 2026 by Codex, a model from another company that did not 
 - A quote that did not stand in its document letter for letter was replaced by the loaded line that matches it best.
 - 1 sentence (S038) and 2 sums (K14, K32) were taken out, because their words could not be found.
 
-**What it is not.** One other model wrote the questions, the answers and the labels. No person has checked them all. The same model also stood in for the paid writer, so it answered questions of its own kind. Its sum keys and labels are taken as they are, also where Stet looks right and the key looks wrong. Such cases are told in the results, and the figures are not changed.
+**What it is not.** One other model wrote the questions, the answers and the labels. No person has checked them all. The same model also stood in for the paid writer in a test that was not finished, so there it answered questions of its own kind. Its sum keys and labels are taken as they are, also where Stet looks right and the key looks wrong. Such cases are told in the results, and the figures are not changed.
 
 The results are in `docs/results/phase-3.1-fresh-*.json`. After this run the material is open, so a good result on it proves nothing any more.
