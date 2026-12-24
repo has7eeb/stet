@@ -11,7 +11,7 @@ After Phase 3 the search worked by words (BM25) and by meaning (arctic-m). The t
 
 ## Phase 3.1: is a simpler search good enough?
 
-The rule stood in the plan before the comparison. The simplest way becomes the standard one if it loses at most two more questions than it wins in the first eight, and loses no document that is asked for by its code. [Decision 15](decisions/0015-search-by-meaning-first-and-by-words-only-for-a-code.md) tells what was chosen and why.
+The rule stood in the plan before the comparison. The simplest way becomes the standard one if it loses at most two more questions than it wins in the first eight, and loses no document that is asked for by its code. [Decision 15](decisions/0015-search-by-meaning-first-and-by-words-for-exact-things.md) tells what was chosen and why.
 
 A right passage in the first eight. "W" is the search by words. The last two rows of questions were sealed in Phase 3 and are used by now, so they count as seen.
 
@@ -33,7 +33,7 @@ A right passage in the first eight. "W" is the search by words. The last two row
 
 **Question by question.** The chosen way loses Q05 of practice 2, "Where should I send them a query and how far ahead". It wins G10 and H13 in everyday words and H01 of the seen set. Only 4 of the 251 questions hold a code, so the questions alone say little about codes. That is why the documents are asked for by their code as well.
 
-**Exact phrases got worse**, from 72 to 40 of 96. The questions were made by a script: *Where does it say "..."?* with five words in a row that stand in one document. The rule did not cover them.
+**Exact phrases got worse in all four new ways**, from 72 to 40 of 96 in the chosen one. The questions were made by a script: *Where does it say "..."?* with five words in a row that stand in one document. The rule did not cover them. So one condition was added after the comparison: words in quotation marks start the search by words too, as before Phase 3.1. All 96 of these questions have quotation marks, and none of the 251 questions or the questions about codes has them. So the 72 come back and every other row stays as it is. A person who wants exact words and does not use quotation marks still gets the weaker result.
 
 **The time.** Middle and slowest twentieth for 382 questions without a code, on two threads while other programs ran:
 

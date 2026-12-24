@@ -52,8 +52,8 @@ sequenceDiagram
   A->>D: Count this question for the visitor
   D-->>A: Allowed, or stop with a clear message
   A->>D: Set the person for one transaction
-  A->>D: Search by words (BM25) and by meaning (vectors)
-  D-->>A: The best 40 of each, from readable passages only
+  A->>D: Search by meaning (vectors), and by words (BM25) for a code or a quotation
+  D-->>A: The best 40 of each search, from readable passages only
   A->>A: Merge the two lists by rank
   A->>M: Score the best 40 against the question
   M-->>A: Keep the best 8
