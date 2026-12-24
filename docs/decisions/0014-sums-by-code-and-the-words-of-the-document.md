@@ -15,6 +15,8 @@
 
 **What a sum cannot do.** One operation on two figures, without rounding and without a chain. No division. It refuses a figure with "up to", "at least" or "about" in front of it, because the result would look more exact than the document is. Code knows that both figures stand there. It does not know that they are the right two, so the line shows both with their sources.
 
+**A sum needs a checked sentence.** At first a sum could stay when its sentence was removed. The review by Codex showed why that is wrong: "a child ticket costs £40" was removed, and "£40 × 2 = £80" stayed. So a sum is only shown when a sentence that passed both checks names both figures and quotes both places. That costs some right sums, and a wrong price is worse than a missing one.
+
 **When this would change.** If a paid run shows that the model often names the wrong figures, or that readers take the words of the document for an answer.
 
 The details are in [answer-checks.md](../answer-checks.md).

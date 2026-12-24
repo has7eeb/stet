@@ -44,16 +44,18 @@ The other operations are plus, times and after. The numbers are exact, and nothi
 - the figure does not stand in the words, or the words do not stand in the passage;
 - it is a part of another number, a date, a year, a code or the number of a rule;
 - "up to", "at least", "about", "over" or a range is with it, also when the model cut those words off, because code reads the whole sentence;
-- the units do not fit, such as pounds and euros, or a price for one passenger and one for a booking;
-- both figures come from the question.
+- the units do not fit, such as pounds and euros, a price for one passenger and one for a booking, or a price per person and a number of vans;
+- a price is for several things, such as "£10 per 100 copies";
+- both figures come from the question;
+- **no checked sentence tells what the figures are.** The model has to write a sentence that names both figures and quotes both places, and that sentence has to pass every check. Without this rule the fare of an adult could answer a question about a child.
 
-A refused sum is counted and the page says so. **A sum can still be the wrong one.** Code knows that both figures stand in the documents, and it does not know that they answer the question. So the line shows both figures with their sources.
+A refused sum is counted and the page says so. The last rule costs right sums too: when a check removes the sentence, its sum goes as well. **A sum can still be the wrong one.** The checks know that the sentence is right about both figures, and not that these two figures answer the question. So the line shows both with their sources.
 
 ## The document's own words
 
 A good quote used to be thrown away with the sentence that was removed. Now the reader sees the full sentence of the document in that place, with the line "A written sentence did not pass the check. This is what its source says, word for word".
 
-- Nothing is shown for a quote that was not found, and nothing twice.
+- Nothing is shown for a quote that was not found, and nothing twice. When two versions have the same sentence, it is one line with both sources.
 - When no written sentence is left, the answer is still no answer. The page says that these sentences may not answer the question.
 - The figures count these sentences apart. They never count as a sentence that Stet kept, and never as a complete answer.
 

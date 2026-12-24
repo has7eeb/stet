@@ -87,7 +87,7 @@ A warning is useful when it changes what a reader does. In a sample of 40 warnin
 |---|---|
 | Real conflict on the day of the question | always |
 | Different scope | only between two collections, and when both sides can apply. An exception for one customer stands in a contract, and the general rule in a policy. Two papers of one collection are two months or two customers |
-| Replaced, or not in force yet | yes, with two exceptions. (1) Neither side applies and something newer has started, because the warning leaves out the rule that counts. (2) The two sentences of two documents only differ in days that are over: "for bids from 1 April 2024", "for bids from 1 October 2025" |
+| Replaced, or not in force yet | yes, with one exception: neither side applies and something newer has started, because the warning leaves out the rule that counts |
 | Two kinds of amount in the same two sentences | one warning and not two |
 
 **The filter stands where a warning is shown, and not where a finding is saved.** What is useful depends on the day of the question, and the findings are saved once after a load. The writing model gets the same short list as the reader.
@@ -106,7 +106,7 @@ A warning is useful when it changes what a reader does. In a sample of 40 warnin
 
 **Two new kinds of figure.** A weight ("15 kg") and a price of nothing ("free of charge", "no extra fare") are facts now. They bring the 3 pairs more at the ferry company, and no other warning anywhere. Both were chosen after the missed pairs had been read, so this is no proof.
 
-The sample of 40 was drawn before these two. A sample that the builder labelled halfway, before exception (2) and with too many old notes, had 22 useful ones.
+**One filter was taken out after the review.** It hid two sentences that only differ in days that are over: "for bids from 1 April 2024", "for bids from 1 October 2025". Such a day can still decide a case, so these pairs are shown again. The sample of 40 was drawn with that filter and before the two new kinds of figure.
 
 The files are [phase-3.1-findings.json](results/phase-3.1-findings.json), [phase-3.1-seen-findings-org.json](results/phase-3.1-seen-findings-org.json), [phase-3.1-cases-tuning.json](results/phase-3.1-cases-tuning.json) and [phase-3.1-cases-aside.json](results/phase-3.1-cases-aside.json).
 

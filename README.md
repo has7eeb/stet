@@ -18,7 +18,7 @@ Companies keep the same rule in many places: a policy, last year's copy of it, a
 
 ## How it works
 
-A question is searched by its meaning (vectors). When it holds a document code or words in quotation marks, it is searched by its words (BM25) too, and the two lists are merged. A second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code and by a local model. When the writing model is off, over budget or cannot be checked, the page shows the closest sentences instead.
+A question is searched by its meaning (vectors). When it holds a number, as every document code does, or words in quotation marks, it is searched by its words (BM25) too, and the two lists are merged. A second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code and by a local model. When the writing model is off, over budget or cannot be checked, the page shows the closest sentences instead.
 
 When one search is not enough, an investigator can look further with six tools that only read. It has the rights of the person who asked, at most eight steps and at most about one penny. It collects evidence and never writes the answer. On 38 open questions it gave 25 right answers, and the simple way 22. Three questions can be chance, and the two ways were not compared on the sealed questions.
 

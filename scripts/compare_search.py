@@ -30,7 +30,7 @@ from stet.evaluate.scores import changes, first_right, spread
 from stet.graph.links import codes
 from stet.ingest.__main__ import CachedEmbedder
 from stet.models.local import EMBEDDING_MODEL, Embedder, Floats, Reranker
-from stet.search.find import CLOSENESS, by_words
+from stet.search.find import CLOSENESS, EXACT, by_words
 from stet.search.merge import merge
 from stet.settings import settings
 
@@ -55,12 +55,15 @@ WEIGHTS = (2, 5, 8, 10, 12, 15, 20)
 NEW = f"words + arctic-m, best 40 sorted again + {CLOSENESS} x closeness"
 ALONE = f"arctic-m, best 40 sorted again + {CLOSENESS} x closeness"
 # The search of Phase 3.1. docs/decisions/0015 has the rule that chose it.
-TODAY = f"{ALONE}, words for a code"
+TODAY = f"{ALONE}, words for a number or a quotation"
 # Each part of the search, or change to it, with it and without it. The rule: at least three more fixed than broken,
 # or clearly cheaper and none broken (docs/plans/phase-3.md).
 PARTS = {
-    "Phase 3.1: words for a code only": (TODAY, NEW),
-    "Phase 3.1: words for a code only, no second sort": ("arctic-m, words for a code", NEW),
+    "Phase 3.1: words for a number or a quotation only": (TODAY, NEW),
+    "Phase 3.1: words for a number or a quotation only, no second sort": (
+        "arctic-m, words for a number or a quotation",
+        NEW,
+    ),
     "Phase 3.1: never the words": (ALONE, NEW),
     "Phase 3.1: never the words, no second sort": ("arctic-m", NEW),
     "second sort": (CHOSEN, "words + bge-small"),
@@ -193,10 +196,10 @@ def main(*args: str) -> None:
                 near[label][key] = dict(zip(ids.tolist(), close.tolist(), strict=True))
         print(name, flush=True)
     found = ways(lists, second_sort(questions, lists, text_of), near)
-    # The words are only asked when the question holds a code
+    # The words are only asked when the question holds a number or a quotation
     for alone, both in ((ALONE, NEW), ("arctic-m", "words + arctic-m")):
-        found[f"{alone}, words for a code"] = {
-            k: found[both if codes(q.ask) else alone][k] for k, q in questions.items()
+        found[f"{alone}, words for a number or a quotation"] = {
+            k: found[both if EXACT.search(q.ask) else alone][k] for k, q in questions.items()
         }
     if aside:
         found = {way: found[way] for way in (CHOSEN, NEW)}
