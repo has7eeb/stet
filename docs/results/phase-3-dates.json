@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-23T13:17+00:00",
- "commit": "d95c2a7",
+ "measured_at": "2026-12-24T04:05+00:00",
+ "commit": "667e6bb",
  "questions": 23,
  "right_version_first": 21,
  "one_that_did_not_apply_before_it": 0,
@@ -9,7 +9,7 @@
  "rows": [
   {
    "id": "practice/P01",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -17,7 +17,7 @@
   },
   {
    "id": "practice/P02",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -25,7 +25,7 @@
   },
   {
    "id": "practice/P06",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -33,7 +33,7 @@
   },
   {
    "id": "practice/P07",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -41,7 +41,7 @@
   },
   {
    "id": "practice/P08",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -49,7 +49,7 @@
   },
   {
    "id": "practice/P13",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -57,7 +57,7 @@
   },
   {
    "id": "practice/P14",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -65,7 +65,7 @@
   },
   {
    "id": "practice/P29",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -73,7 +73,7 @@
   },
   {
    "id": "practice/P31",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -81,7 +81,7 @@
   },
   {
    "id": "final/F01",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -89,7 +89,7 @@
   },
   {
    "id": "final/F02",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": false,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -97,7 +97,7 @@
   },
   {
    "id": "final/F07",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -105,7 +105,7 @@
   },
   {
    "id": "final/F08",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -113,7 +113,7 @@
   },
   {
    "id": "final/F09",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -121,7 +121,7 @@
   },
   {
    "id": "final/F14",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,
@@ -129,7 +129,7 @@
   },
   {
    "id": "final/F21",
-   "day": "2026-12-23",
+   "day": "2026-12-24",
    "right_version_first": true,
    "one_that_did_not_apply_before_it": false,
    "another_version_before_it": false,

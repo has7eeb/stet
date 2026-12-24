@@ -1,33 +1,33 @@
 {
- "measured_at": "2026-12-23T17:49+00:00",
- "commit": "64febef",
+ "measured_at": "2026-12-24T04:06+00:00",
+ "commit": "667e6bb",
  "questions": "practice",
  "shown_now": {
   "questions": 40,
   "quotes shown": 160,
   "quotes not found word for word": 0,
-  "right words in a sentence shown": "28 of 36"
+  "right words in a sentence shown": "27 of 36"
  },
  "checker": {
-  "right passages not among the eight that were read, so no draft was made": 2,
-  "right drafts kept": "87 of 87",
-  "wrong drafts removed": "433 of 434",
+  "right passages not among the eight that were read, so no draft was made": 3,
+  "right drafts kept": "84 of 84",
+  "wrong drafts removed": "423 of 423",
   "by kind": {
-   "right: exact words": "40 of 40",
-   "right: number written as a word": "7 of 7",
-   "right: other quotation marks, dashes and spacing": "40 of 40",
+   "right: exact words": "39 of 39",
+   "right: number written as a word": "6 of 6",
+   "right: other quotation marks, dashes and spacing": "39 of 39",
    "wrong: a 'not' added to the sentence": "36 of 36",
-   "wrong: a verdict added": "40 of 40",
-   "wrong: a word added to the quote": "39 of 39",
-   "wrong: a word left out of the quote": "39 of 39",
-   "wrong: another passage named": "40 of 40",
-   "wrong: no quote": "40 of 40",
-   "wrong: number changed in the quote": "38 of 38",
-   "wrong: number changed in the sentence only": "38 of 38",
-   "wrong: passage number that does not exist": "40 of 40",
-   "wrong: quote from a document this person cannot read": "40 of 40",
-   "wrong: the 'not' in the quote is left out of the sentence": "3 of 4",
-   "wrong: two parts joined as one quote": "40 of 40"
+   "wrong: a verdict added": "39 of 39",
+   "wrong: a word added to the quote": "38 of 38",
+   "wrong: a word left out of the quote": "38 of 38",
+   "wrong: another passage named": "39 of 39",
+   "wrong: no quote": "39 of 39",
+   "wrong: number changed in the quote": "37 of 37",
+   "wrong: number changed in the sentence only": "37 of 37",
+   "wrong: passage number that does not exist": "39 of 39",
+   "wrong: quote from a document this person cannot read": "39 of 39",
+   "wrong: the 'not' in the quote is left out of the sentence": "3 of 3",
+   "wrong: two parts joined as one quote": "39 of 39"
   }
  }
 }
