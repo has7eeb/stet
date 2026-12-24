@@ -9,7 +9,7 @@ The parts that need a paid model are the answers themselves, the steps of the in
 | # | Step | Size | Set aside at most | Probably paid |
 |---|---|---|---|---|
 | 1 | The paid checker against the local one, on 126 written sentences and the pairs put aside | 118 calls | $0.12 | $0.04 |
-| 2 | Everyday words: the question asked again in formal words | 384 calls | $0.22 | $0.08 |
+| 2 | Everyday words: the question asked again in formal words | 404 calls | $0.24 | $0.09 |
 | 3 | The judge marks the 126 sentences that two readers have marked, so we know how far to trust it | 42 requests | $0.44 | $0.14 |
 | 4 | Answers to 48 open questions, by the simple way and by the investigator | 96 answers | $0.68 | $0.12 |
 | 5 | The judge marks the sentences of step 4, also the ones that the check removed | about 165 sentences | $0.57 | $0.18 |
@@ -18,13 +18,13 @@ The parts that need a paid model are the answers themselves, the steps of the in
 | 8 | The hostile questions the simple way, and 12 of them by the investigator if it is chosen | up to 50 answers | $0.26 | $0.03 |
 | 9 | **The sealed questions, once, in the way that was chosen** | 80 answers | $0.96 | $0.12 |
 | 10 | The judge marks the sentences of step 9 | about 126 sentences | $0.44 | $0.14 |
-| | **All** | | **$4.16** | **$1.01** |
+| | **All** | | **$4.18** | **$1.02** |
 
 With 20% tax, at £1 = $1.2786, the probable cost is about £0.95.
 
 ## Why the most that can be paid is less than $3.75
 
-$4.16 is what the code would set aside if every step needed its highest. That is more than the limit, and it is safe for three reasons:
+$4.18 is what the code would set aside if every step needed its highest. That is more than the limit, and it is safe for three reasons:
 
 1. **It counts about three times too much for reading.** One letter counts as one token when money is set aside. The free token count of the provider gave at least three letters for one token, on 19 real prompts of all three kinds. If that holds for the other prompts too, all steps cost about **$2.65** with the longest possible reply every time. This is an estimate and no proof.
 2. **One limit counts all calls ever made, in all databases: $3.75. This is the real upper limit.** Every program adds them up before it starts. The database refuses a call that does not fit.
@@ -62,7 +62,7 @@ The first plan came to $4.09, with a monthly limit of $4 for Stet. Its last step
 
 **Probably about two days.** With $0.30 a day it was about six.
 
-- The steps before the freeze probably cost $0.75, but the marks of steps 3 and 5 set aside up to $1.01 before they are sent. A batch gives back what it did not use as soon as it is ready.
+- The steps before the freeze probably cost $0.76, but the marks of steps 3 and 5 set aside up to $1.01 before they are sent. A batch gives back what it did not use as soon as it is ready.
 - A batch is often ready within an hour. The provider promises 24 hours. That, and not the limit of a day, can make it longer.
 - $3.75 divided by $1 is four days of money. Batches that wait for each other can take longer than that. A day begins at midnight UTC.
 
@@ -83,7 +83,7 @@ The first plan came to $4.09, with a monthly limit of $4 for Stet. Its last step
 
 ```sh
 uv run python scripts/measure_checker.py data/questions/written.json --second paid --spend 0.12 --save docs/results/FILE.json
-uv run python -u scripts/measure_rewording.py --spend 0.23 --save docs/results/FILE.json
+uv run python -u scripts/measure_rewording.py --spend 0.24 --save docs/results/FILE.json
 uv run python scripts/measure_answers.py data/questions/practice-2.yaml --second local --spend 0.20 --save docs/results/FILE.json
 uv run python scripts/measure_answers.py data/questions/hostile.yaml --path simple --second local --spend 0.10 --save docs/results/FILE.json
 uv run python scripts/judge_answers.py data/questions/written.json --spend 0.45 --save docs/results/FILE.json
