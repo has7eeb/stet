@@ -77,6 +77,14 @@ There are two sets of 40 questions: one about Halvenstow and the public document
 
 The answers are written with the investigator switched on, as Stet runs. The first answer to each question counts. The time and the memory of the server were measured with open questions, because they do not depend on what is asked.
 
+### Which examples are shown, and who reads the results afterwards
+
+Also written before the run.
+
+- **Examples.** Every answer that fails a mark, every sentence that the judge does not call "full", and every warning between listed sentences with a wrong label is shown. Only the right ones are a sample: three answers of each set and three warnings, drawn with the fixed seed 2026.
+- **Two more readers.** Two agents that did not build Stet read the saved results, and neither sees what the other one writes. Each marks every shown sentence, in mixed order and with the instructions of the judge, before it may see the marks of the judge. One of them also labels 20 warnings of the ferry company that are drawn with the same seed.
+- **No figure changes.** The results in the table stay as the run gave them. Where a reader disagrees with the judge or with the answer key, that is listed beside them.
+
 Everything below is the evaluation of Phase 2, as it was measured then. The checker, for example, is another one today.
 
 ## What each part adds
