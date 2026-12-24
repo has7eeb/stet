@@ -74,6 +74,7 @@ article h1 { font-size: clamp(29px, 4.3vw, 52px); line-height: 1.06; letter-spac
 .page .doc { font-family: var(--serif); font-size: 20px; line-height: 1.62; }
 .page .note { color: var(--muted); font-size: 17px; line-height: 1.5; }
 .page .limit { white-space: pre-line; padding-left: 16px; border-left: 3px solid var(--sky); }
+.page .origin { margin-bottom: 4px; }
 .page .note.red { color: var(--red); }
 .page .differ { margin-top: 26px; padding-top: 20px; border-top: 2px solid var(--pale); }
 .differ h2 { font-size: 19px; font-weight: 650; }

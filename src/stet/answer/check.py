@@ -81,6 +81,8 @@ LINK = re.compile(r"\S*(?:@|://|www\.)\S*")
 
 @dataclass(frozen=True)
 class Kept:
+    # Which statement of the draft it is
+    place: int
     text: str
     # The number of the source, and where the quote starts and ends in its text
     quotes: tuple[tuple[int, int, int], ...]
@@ -92,7 +94,10 @@ class Kept:
 
 @dataclass(frozen=True)
 class Removed:
+    place: int
     reason: str
+    # The quotes that do stand in a document, as in `Kept`
+    quotes: tuple[tuple[int, int, int], ...] = ()
 
 
 @dataclass
@@ -216,12 +221,12 @@ def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | N
     that count when something better than the others looks at the meaning. The rules about the quote always count, and
     a condition that seems to be missing is then a doubt."""
     result = Checked()
-    for statement in draft.statements:
+    for place, statement in enumerate(draft.statements):
         quoted, source, titles, spans, near = [], [], [], [], []
         for q in statement.quotes:
             title, body = sources[q.passage - 1] if 1 <= q.passage <= len(sources) else ("", "")
             if not (found := locate(body, q.words)):
-                break
+                continue
             start, end = whole_sentence(body, *found)
             quoted.append(body[slice(*found)])
             source.append(f"{lead_in(body, start)} {NUMBERING.sub('', body[start:end])}".strip())
@@ -237,8 +242,8 @@ def check(draft: Draft, sources: list[tuple[str, str]], only: frozenset[str] | N
             reasons = problems(text, " | ".join(quoted), " | ".join(source), " | ".join(titles), near)
             reason = next((r for r in reasons if only is None or r in only), None)
         if reason:
-            result.removed.append(Removed(reason))
+            result.removed.append(Removed(place, reason, tuple(spans)))
         else:
             doubt = only is not None and leaves_condition_out(text, near)
-            result.kept.append(Kept(text, tuple(spans), " ".join(needed(text, near)), doubt))
+            result.kept.append(Kept(place, text, tuple(spans), " ".join(needed(text, near)), doubt))
     return result

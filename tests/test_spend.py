@@ -108,7 +108,8 @@ def test_a_new_month_brings_no_new_money_for_the_evaluation(owner_url, other):
 
 
 def test_it_refuses_more_than_what_is_left(monkeypatch, owner_url, other, pool):
-    # The other databases on this server can hold real calls of today
+    # The other databases on this server can hold real calls of today, also more than one normal day allows
+    monkeypatch.setattr(spend, "DAY", WHOLE)
     call(other, room(owner_url) - 19_000)
     login = SimpleNamespace(anthropic_key=SecretStr("pretend"), owner_url=SecretStr(owner_url))
     monkeypatch.setattr(spend, "settings", lambda: login)

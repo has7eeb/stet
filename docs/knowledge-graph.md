@@ -56,12 +56,12 @@ Two sentences are compared when four things are true:
 
 Then the rules give one of six labels:
 
-| Label | Meaning | Shown as a warning |
+| Label | Meaning | Can be shown as a warning |
 |---|---|---|
 | same meaning | Both give the same one figure, or the same words | no |
 | replaced | One no longer applies, or it repeats a figure that was replaced | yes |
 | not in force yet | One is a draft, has not started, or says that it counts from a later day | yes |
-| different scope | Each is about its own customer, period or case | yes |
+| different scope | Each is about its own customer, period or case | only when it is an exception to a general rule, see below |
 | real conflict | Both apply and they differ | yes, first |
 | unclear | The rules cannot tell | no |
 
@@ -79,7 +79,40 @@ Dates are not stored in the label. They are looked at when a finding is read, so
 
 A free local model was tried as the judge (`nli-large`, the one that checks answers). It got one sentence with the figure of the other, and was asked whether it follows. Of 1,962 open pairs, 1,698 are two texts of one outside publisher and stay open anyway. Of the rest, those with one clear figure on each side could be asked. It called 15 pairs with different figures the same question, and by hand 4 of them are. When it had to be sure in both directions it called 1, which was wrong. So it is not used.
 
+## What a reader sees
+
+A warning is useful when it changes what a reader does. In a sample of 40 warnings that somebody read in Phase 3, 9 were. The rest were true and of no use: two tender notices with their own closing dates, or two old notes that both ended years ago. So since Phase 3.1 a finding is shown only when it passes `needed` in [`applies.py`](../src/stet/answer/applies.py):
+
+| The finding | Shown |
+|---|---|
+| Real conflict on the day of the question | always |
+| Different scope | only between two collections, and when both sides can apply. An exception for one customer stands in a contract, and the general rule in a policy. Two papers of one collection are two months or two customers |
+| Replaced, or not in force yet | yes, with one exception: neither side applies and something newer has started, because the warning leaves out the rule that counts |
+| Two kinds of amount in the same two sentences | one warning and not two |
+
+**The filter stands where a warning is shown, and not where a finding is saved.** What is useful depends on the day of the question, and the findings are saved once after a load. The writing model gets the same short list as the reader.
+
+| | Before | Now |
+|---|---|---|
+| Warnings in the example company, on 24 December 2026 | 1,211 | 77 |
+| Warnings at the ferry company (seen material) | 59 | 25 |
+| Useful, random 40 of all | 9 of 40, by a reader | 35 of 40, by the builder. Not independent |
+| Planted pairs with the label real conflict, replaced or not in force yet, shown with the right label | 17 of 23 | 16 of 23 |
+| The same at the ferry company (seen material) | 19 of 37 | 22 of 37 |
+| All planted pairs that are shown | 20 of 28 (71%) | 16 of 28 (57%) |
+| Invented pairs that differ and are shown, open and put aside | 12 of 12, 10 of 12 | 11 of 12, 8 of 12 |
+
+**What it costs.** Three planted pairs of "different scope" are hidden, because both papers stand in one collection. One "replaced" pair compares version 1 with version 2 while version 3 applies. The reader is shown version 1 against version 3 there. Among the invented pairs, "the committee set the price at £18" and "raised it from £18 to £21" are hidden, because the rules wrongly call two minutes two cases. So the target of 70% of the planted pairs shown is **no longer met**, and that is on purpose.
+
+**Two new kinds of figure.** A weight ("15 kg") and a price of nothing ("free of charge", "no extra fare") are facts now. They bring the 3 pairs more at the ferry company, and no other warning anywhere. Both were chosen after the missed pairs had been read, so this is no proof.
+
+**One filter was taken out after the review.** It hid two sentences that only differ in days that are over: "for bids from 1 April 2024", "for bids from 1 October 2025". Such a day can still decide a case, so these pairs are shown again. The sample of 40 was drawn with that filter and before the two new kinds of figure.
+
+The files are [phase-3.1-findings.json](results/phase-3.1-findings.json), [phase-3.1-seen-findings-org.json](results/phase-3.1-seen-findings-org.json), [phase-3.1-cases-tuning.json](results/phase-3.1-cases-tuning.json) and [phase-3.1-cases-aside.json](results/phase-3.1-cases-aside.json).
+
 ## How good it is
+
+This section is about the findings that are saved, before the filter.
 
 Measured on 23 December 2026. "By hand" means that the builder read the sentences. Nobody else checked that, so treat these as estimates.
 
@@ -178,7 +211,7 @@ Three ways were compared on 100 documents and 36 questions that need 87 pieces o
 - **What the rules cannot see.** "The approval limit is £500,000 now" and "A Bid Manager can approve a bid up to £250,000" share one word. The rules say "unclear". This needs a judge that understands both sentences.
 - **Who has to do it.** "Managers must give 12 weeks' notice" and "Employees must give 21 days' notice" are called a conflict. The rules do not see that the two are about different people.
 - **What the wrong warnings have in common.** Most are pairs of old and new government notes where both sentences tell a piece of history, or where the figure is only part of the sentence. The label "replaced" is true for the notes and says nothing useful about the sentences.
-- **"Different scope" is frequent.** There are about 1,100 of them, mostly two tender notices with their own closing dates. They are right and rarely interesting, so a page should show them quietly.
+- **"Different scope" inside one collection is never shown.** About 1,080 of these are two tender notices with their own closing dates. A collection that holds both a rule and its exceptions would hide a useful one.
 - **Links by meaning only.** A message that describes a document without its title gives no link. 1 of 7 such links is found.
 - **Two titles in one.** "The Sourcing Playbook" is not found, because the title is "The Sourcing and Consultancy Playbooks".
 - **A figure without its unit** ("a threshold of 55 or fewer") is not a fact.

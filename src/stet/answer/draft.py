@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
+from stet.answer.sums import Do
+
 
 class Part(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -14,9 +16,25 @@ class Quote(Part):
     words: str
 
 
+class Figure(Part):
+    # As it stands in the words, such as "£43.00"
+    figure: str
+    # 0 is the question
+    passage: int
+    words: str
+
+
+class Sum(Part):
+    do: Do
+    first: Figure
+    second: Figure
+
+
 class Statement(Part):
     text: str
     quotes: list[Quote]
+    # Code works it out. The model has no place for a result.
+    sum: Sum | None = None
 
 
 class Draft(Part):
@@ -33,6 +51,13 @@ class Draft(Part):
         if not all(s.text.strip() for s in self.statements):
             raise ValueError("A statement is empty")
         words = [t for s in self.statements for t in (s.text, *(q.words for q in s.quotes))]
+        words += [
+            t
+            for s in self.statements
+            if s.sum
+            for f in (s.sum.first, s.sum.second)
+            for t in (f.figure, f.words)
+        ]
         if any("\x00" in t for t in (self.left_open, *words)):
             raise ValueError("The database cannot store a zero character")
         return self

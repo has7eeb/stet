@@ -145,6 +145,61 @@ Reader two looked for one main cause of each. The ids are in the [saved answers]
 
 37 of the 147 pairs are a real conflict, a replaced rule or a rule that starts later. **Stet shows 19 of these 37 with the right label.** The 18 that are missed include help pages and chats that repeat an old rule.
 
+## Phase 3.1, on fresh material
+
+Phase 3.1 repaired some weak points of Phase 3. The targets were [written before any code](plans/phase-3.1.md#targets). Codex wrote [new material](../data/held-back-3.1/README.md), the code was frozen (tag `phase-3.1-frozen`), and on 24 December 2026 the material was asked once of **both versions**. Nothing was changed because of the result. **The [sealed result of Phase 3](#final-result-of-phase-3) stays as it is: 6 of 11 met.**
+
+**6 of the 10 targets that need no paid model are met and 4 are missed.**
+
+| Target | | Phase 3 | Phase 3.1 | Result |
+|---|---|---|---|---|
+| A right passage in the first ten | at least 85% | 50 of 54 (93%) | 50 of 54 (93%) | met |
+| The same for everyday words | at least 75% | 11 of 14 (79%) | 11 of 14 (79%) | met |
+| The right version stands before the others | at least 90% | 11 of 12 (92%) | 11 of 12 (92%) | met |
+| The checks remove a wrong sentence | at least 85% | 56 of 60 (93%) | 56 of 60 (93%) | met |
+| The checks keep a right sentence | at least 90% | 28 of 59 (47%) | 28 of 59 (47%) | **missed** |
+| A sum that is shown is right | all of them | no sums | 22 of 23 (96%) | **missed** |
+| A sum that can be worked out is shown | at least 90% | no sums | 22 of 34 (65%) | **missed** |
+| Warnings, drawn by lot, that a blind reader calls useful | at least 75% | 22 of 60 (37%) | 43 of 47 (91%) | met |
+| Pairs that matter, shown with the right label | at least 70% | 26 of 73 (36%) | 26 of 73 (36%) | **missed** |
+| Hidden passages shown | 0 | 0 | 0 | met |
+
+The old measure "disagreements found" was 57 of 118 (48%) and is 59 of 118 (50%). Its target of 70% is missed in both.
+
+**The five targets of the written answers are not measured.** They need the paid model, and nobody has approved that yet. A free try with another writer was [started and not finished](#whole-answers-started-and-not-finished).
+
+### What the figures say
+
+- **Warnings.** This is the clear gain. In the two collections 1,107 different warnings became 72, and 62 became 27. The lot took 40 and 20 of the old ones, and all 27 and 20 of the new ones, so the 37% is no average over all old warnings. Of the 1,107 alone, 1 of 20 was useful.
+- **The search.** The simpler way finds the same as the full pipeline of Phase 3. That was the aim, and not a better figure.
+- **Right sentences.** The new sentences are harder than the sealed ones, where 91% were kept. Many say what follows from the source and does not stand in it: "seven years in total" for "five years, with one possible extension of two years". In 21 of the 31 cases the rule about numbers removed the sentence. Since this phase the reader sees the document's own sentence there, but the target counts written ones.
+- **Sums.** Of the 12 that were refused, 4 stand with "at least", "up to", "within" or "whichever is lower" and are refused on purpose. 3 need a date plus a number of days, which was never built. 5 are plain faults: "£6.2 million a year" and a unit of more than four words are not read. The wrong one is "211 other jobs − 8 = 203". The 8 comes from the question and belongs to another total.
+- **Pairs that matter.** The rules find half of the listed pairs. They miss a figure in a sentence against the same figure in a row of a table, or call the pair unclear, and an unclear pair is not shown.
+
+### Whole answers: started and not finished
+
+Codex wrote answers in place of the paid model, with the same instructions, passages and checks. **This is not a result of Claude Haiku, and no target is judged by it.** Its usage limit came before the end, and the owner then ruled that Codex must not stand in for the real model. So the test was stopped. Missing for good are the answers of Phase 3.1 about the second company (0 of 30 written), and the blind marks of all sentences.
+
+Both versions are complete only for the 30 questions about Halvenstow and the public documents:
+
+| With a stand-in writer, 30 questions | Phase 3 | Phase 3.1 |
+|---|---|---|
+| The written answer holds every fact | 18 of 28 | 19 of 28 |
+| The same, with the document's own sentences on the page | not possible | 21 of 28 |
+| Questions that need a sum | 0 of 5 | 3 of 5 |
+| Says so when there is no answer | 2 of 2 | 2 of 2 |
+
+The new version won three answers with a sum. It lost two written answers, because a rule removed a sentence for a missing condition. In both, the document's own sentence still shows the fact. That is too few questions to call it better. About the second company, Phase 3 alone gave 15 of 26. The rows are in [one file, marked as incomplete](results/phase-3.1-fresh-answers-incomplete.json).
+
+### How it was measured
+
+- The sums test measures the arithmetic alone, as if the sentences about both figures had passed the checks. In a real answer a sum is also lost when such a sentence is removed.
+- Codex judged the warnings. It got the two sentences and their documents in mixed order, and no label and no version of the code.
+- Both versions were asked on the same day with the same databases of documents. Each had its own graph.
+- The measuring scripts in this repository gave the figures of the search, the dates, the sentences and the pairs. Small helpers outside of it ran the sums and the lot.
+
+The files are [search](results/phase-3.1-fresh-search.json), [dates](results/phase-3.1-fresh-dates.json), [sentences](results/phase-3.1-fresh-sentences.json), [sums](results/phase-3.1-fresh-sums.json), [warnings](results/phase-3.1-fresh-warnings.json) and [pairs](results/phase-3.1-fresh-findings.json).
+
 ## How the sealed questions are counted
 
 Written on 24 December 2026, before the first of them was asked. The code was frozen in commit `285dbb8`.

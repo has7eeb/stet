@@ -20,3 +20,13 @@ Times are when work happened, from the clock on the machine. Costs are what was 
 | 2026-12-24 | 03:41 | 05:36 | Put-aside tests, all attacks again, the paid evaluation on open questions, freeze of the code | $0.86 before tax |
 | 2026-12-24 | 07:06 | 07:22 | How the examples are chosen, and the two reviews, written down before the run | £0.00 |
 | 2026-12-24 | 07:22 | 07:50 | The sealed questions, their marks and the demonstration | $0.30 before tax |
+
+## Phase 3.1
+
+| Date | From | To | Work | Cost |
+|---|---|---|---|---|
+| 2026-12-24 | 08:12 | 09:50 | Plan and targets, two parts built side by side, fresh material written by Codex, both parts joined | £0.00 |
+| 2026-12-24 | 13:27 | 13:48 | Two reviews by Codex and their repairs, all tests, freeze of the code | £0.00 |
+| 2026-12-24 | 13:49 | 14:04 | The fresh material, asked once of both versions | £0.00 |
+
+Between 09:50 and 13:27 the work waited for the usage limit of Codex. The free answer test with a stand-in writer was stopped [before its end](evaluation.md#whole-answers-started-and-not-finished) and is not run again.

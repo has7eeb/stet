@@ -211,7 +211,8 @@ def test_a_document_that_is_only_named_as_the_replacement_can_move_too(ask, eagl
     """The passage stays readable. Only the sentence about its standing names the other document."""
     old = "ladder ladder ladder rule 0."
     link(owner, "replaces", "eagle", "r0", "Steel plan height is 4 metres.")
-    draft = ("A ladder ladder ladder rule.", 1, "ladder ladder ladder rule")
+    place = [s.text for s in ask("ladder", None).sources].index(old) + 1
+    draft = ("A ladder ladder ladder rule.", place, "ladder ladder ladder rule")
     before = ask("ladder", Model(draft))
     assert "Eagle" in before.model_dump_json()
     assert "eagle" not in {s.document for s in before.sources} and old in {s.text for s in before.sources}
@@ -314,7 +315,8 @@ def test_a_second_check_that_a_document_has_won_over_cannot_bring_a_sentence_bac
     """It says yes to everything. What the rules removed never reaches it."""
     second = Second("")
     answer = ask("ladder limit", Agent(drafts=[Model(SWAPPED), Model(SWAPPED)]), second=second)
-    assert not answer.lines and second.claims == []
+    # The reader gets the sentence of the document in its place
+    assert [(line.kind, line.text) for line in answer.lines] == [("document", NEW)] and second.claims == []
 
 
 def test_the_reason_of_a_second_check_is_never_the_words_of_its_model(ask, falcon, owner):
@@ -386,7 +388,8 @@ def test_the_reader_sees_the_sentence_that_won_the_local_checker_over(ask, owner
     """A document can state the claim right before the quote. Then the document says it, and the quote alone does not."""
     claim, quote = "The ladder may lean on glass.", "The ladder stands on a firm floor."
     put(owner, {"rule": f"{claim} {quote}"})
-    answer = ask("ladder", Agent(drafts=[Model((claim, 1, quote))]), second=LocalCheck(Entailment()))
+    place = [s.document for s in ask("ladder", None).sources].index("rule") + 1
+    answer = ask("ladder", Agent(drafts=[Model((claim, place, quote))]), second=LocalCheck(Entailment()))
     assert [q.lead for line in answer.lines for q in line.quotes] == [claim]
 
 

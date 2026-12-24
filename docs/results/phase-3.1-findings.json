@@ -1,0 +1,55 @@
+{
+ "measured_at": "2026-12-24T13:39+00:00",
+ "commit": "4cf8f35",
+ "listed": 28,
+ "listed_about_words_only": 0,
+ "found": "24 of 28 (86%)",
+ "found_and_shown": "16 of 28 (57%)",
+ "pairs_that_matter_shown_with_the_right_label": "16 of 23 (70%)",
+ "found_with_the_right_label": "20 of 28 (71%)",
+ "found_by_label": {
+  "different scope": "3 of 5 (60%)",
+  "not in force yet": "1 of 2 (50%)",
+  "real conflict": "3 of 3 (100%)",
+  "replaced": "17 of 18 (94%)"
+ },
+ "right_label_by_label": {
+  "different scope": "3 of 5 (60%)",
+  "not in force yet": "1 of 2 (50%)",
+  "real conflict": "2 of 3 (67%)",
+  "replaced": "14 of 18 (78%)"
+ },
+ "warnings_between_listed_sentences_and_right": "16 of 17 (94%)",
+ "reported_in_all_documents": {
+  "bids": {
+   "unclear": 1969,
+   "same meaning": 1206,
+   "different scope": 1088,
+   "replaced": 110,
+   "not in force yet": 3,
+   "real conflict": 2
+  },
+  "hr": {
+   "unclear": 188,
+   "same meaning": 29,
+   "different scope": 4,
+   "real conflict": 2,
+   "not in force yet": 1,
+   "replaced": 1
+  }
+ },
+ "shown_in_all_documents": {
+  "bids": {
+   "replaced": 65,
+   "different scope": 5,
+   "real conflict": 2,
+   "not in force yet": 1
+  },
+  "hr": {
+   "real conflict": 2,
+   "not in force yet": 1,
+   "replaced": 1
+  }
+ },
+ "pairs_of_quotes_without_an_amount_that_the_rules_read": 21
+}

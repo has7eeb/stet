@@ -96,8 +96,10 @@ test("an answer about another day shows its reasons, a disagreement, what is not
   const quote = (source: number, start: number, end: number) => ({ source, start, end, lead: "" });
   const reply = {
     ...(REPLIES.ask as object), state: "answered", why: null, closest: [], on: "2025-03-01", second_check: "done",
-    lines: [{ text: "The Commercial Director signs.", quotes: [quote(0, 0, NOW.length), { ...quote(1, AT, AT + QUOTE.length), lead: "Once it was 1,100,000 pounds." }], standing: "replaced",
-      limits: [{ source: 0, heading: null, text: "Only for bids from the south." }, { source: 1, heading: "Approvals > Scope", text: "<b>Not</b> for renewals." }] }],
+    lines: [{ kind: "written", asked: [], text: "The Commercial Director signs.", quotes: [quote(0, 0, NOW.length), { ...quote(1, AT, AT + QUOTE.length), lead: "Once it was 1,100,000 pounds." }], standing: "replaced",
+      limits: [{ source: 0, heading: null, text: "Only for bids from the south." }, { source: 1, heading: "Approvals > Scope", text: "<b>Not</b> for renewals." }] },
+      { kind: "document", text: QUOTE, quotes: [quote(1, AT, AT + QUOTE.length)], standing: "replaced", limits: [], asked: [] },
+      { kind: "sum", text: "£12 × 3 = £36", quotes: [quote(0, 0, NOW.length)], standing: "current", limits: [], asked: ["3"] }],
     disagreements: [{ state: "conflicting", reason: "Both apply and the amounts differ.", one: quote(0, 0, NOW.length), other: quote(1, AT, AT + QUOTE.length) }],
     notes: ["The investigation ran out of time, so there may be more in the documents."],
     investigation: "finished", trail: [{ did: "Searched for", asked: "“sign bid”", found: "2 passages" }, { did: "Read", asked: "Approvals Policy, Version 1", found: "nothing" }],
@@ -113,6 +115,9 @@ test("an answer about another day shows its reasons, a disagreement, what is not
   await expect(page.getByLabel("Versions that do not apply on 1 March 2025")).toBeVisible();
   // What the second check read in front of a quote can be read here too
   await expect(answer.getByText("Once it was 1,100,000 pounds.")).toBeVisible();
+  await expect(answer.getByText("This is what its source says, word for word:")).toBeVisible();
+  await expect(answer.getByText("Worked out by code")).toBeVisible();
+  await expect(answer.getByText("3 comes from your question.")).toBeVisible();
   await expect(answer.getByText("The same passage also says: Only for bids from the south.")).toBeVisible();
   await expect(answer.getByText("under “Approvals > Scope”: <b>Not</b> for renewals.")).toBeVisible();
   await expect(answer.getByText("Partly from a version that does not apply on 1 March 2025")).toBeVisible();

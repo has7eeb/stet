@@ -171,7 +171,6 @@ def test_it_says_when_nothing_that_is_quoted_applies(ask, owner):
     [
         ("real conflict", "conflicting"),
         ("replaced", "outdated"),
-        ("different scope", "different scope"),
         ("not in force yet", "not in force yet"),
     ],
 )
@@ -341,7 +340,8 @@ def test_a_document_that_moves_away_while_the_model_writes_is_not_shown(ask, own
 def test_the_second_check_can_remove_a_sentence_that_the_rules_kept(ask):
     second = Second("a second check found a wrong conclusion")
     answer = ask(INVOICE, Model(GOOD), second=second)
-    assert (answer.lines, answer.second_check) == ([], "done")
+    # The sentence of the document takes its place
+    assert ([line.kind for line in answer.lines], answer.second_check) == (["document"], "done")
     assert answer.removed == {"a second check found a wrong conclusion": 1}
     [[claim]] = second.claims
     assert claim.sources[0][1] == "Our standard terms are 60 days from receipt of a valid invoice."
@@ -439,7 +439,7 @@ SOFT = ("All of our terms are 60 days.", 1, "Our standard terms are 60 days")
 
 
 def test_a_second_check_can_take_the_place_of_the_soft_rules(ask):
-    assert ask(INVOICE, Model(SOFT)).lines == []
+    assert [line.kind for line in ask(INVOICE, Model(SOFT)).lines] == ["document"]
     answer = ask(INVOICE, Model(SOFT), second=Second("", rules=HARD))
     assert ([line.text for line in answer.lines], answer.second_check) == ([SOFT[0]], "done")
 

@@ -55,6 +55,11 @@ COUNTED = re.compile(
     r"(?:(?!and |or |to |of |in |for |the |is |are |was |has |months? |weeks? |days? |years? )[a-z][a-z-]* ){0,2}?"
     r"(?P<what>people|staff|children|[a-z]{3,}[^su\W\d_]s)\b(?!:)"
 )
+FREE = re.compile(
+    r"(?<!not )(?<!never )(?<!no longer )\bfree of charge\b|\b(?:no|without)(?: (?:extra|additional|further))? (?:charge|fare|fee|cost)\b",
+    re.I,
+)
+WEIGHT = re.compile(r"(?<![\w.,-])(\d+(?:,\d{3})*(?:\.\d+)?) ?(?:kg|kilos?|kilograms?)\b ?", re.I)
 # The words in front of a number that is a name: "section 12 tells suppliers"
 NAMED = re.compile(
     r"\b(?:sections?|regulations?|articles?|annex(?:es)?|parts?|paragraphs?|schedules?|clauses?|pages?|notes?|versions?"
@@ -159,8 +164,8 @@ def _kind(units: frozenset[str]) -> Kind | None:
 
 
 def _counts(text: str) -> set[str]:
-    found = set()
-    for m in COUNTED.finditer(text):
+    found = {f"{plain((m[1].replace(',', ''), '', frozenset()))[0]} kg" for m in WEIGHT.finditer(text)}
+    for m in COUNTED.finditer(text := WEIGHT.sub("", text)):
         what, value = m["what"], m["number"].replace(",", "")
         if what in VERB or NAMED.search(text[: m.start()]) or re.fullmatch(r"(?:19|20)\d\d", value):
             continue
@@ -189,6 +194,8 @@ def facts(body: str) -> list[Fact]:
                 units = frozenset({"£"})  # "£5m p.a." is not in pence
             if kind := _kind(units):
                 by_kind.setdefault(kind, set()).add(" ".join([value, *sorted(units)]))
+        if "money" not in by_kind and FREE.search(rest):
+            by_kind["money"] = {"0 £"}
         if counts := _counts(rest):
             by_kind["number"] = counts
         orders = NO_DUTY.sub(" ", rest)

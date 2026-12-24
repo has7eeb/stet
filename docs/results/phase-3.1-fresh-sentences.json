@@ -1,0 +1,110 @@
+{
+ "phase 3": {
+  "measured_at": "2026-12-24T13:52+00:00",
+  "commit": "8279547",
+  "claims": "claims",
+  "second checker": "local",
+  "rules alone": {
+   "right sentences kept": "23 of 59",
+   "wrong sentences removed": "44 of 60",
+   "removed by kind of mistake": {
+    "condition left out": "14 of 20",
+    "other": "8 of 10",
+    "question detail": "17 of 20",
+    "word added": "5 of 10"
+   },
+   "why right sentences were removed": {
+    "number not in the quote": 21,
+    "a 'not' in the quote is missing": 6,
+    "a condition in the quote is missing": 4,
+    "name not in the quote": 2,
+    "a word in the quote is exchanged": 2,
+    "verdict not in the quote": 1
+   }
+  },
+  "second checker alone": {
+   "right sentences kept": "31 of 59",
+   "wrong sentences removed": "55 of 60",
+   "removed by kind of mistake": {
+    "condition left out": "16 of 20",
+    "other": "10 of 10",
+    "question detail": "20 of 20",
+    "word added": "9 of 10"
+   },
+   "why right sentences were removed": {
+    "a second check did not confirm it": 25,
+    "a condition in the quote is missing": 3
+   }
+  },
+  "both together": {
+   "right sentences kept": "28 of 59",
+   "wrong sentences removed": "56 of 60",
+   "removed by kind of mistake": {
+    "condition left out": "17 of 20",
+    "other": "10 of 10",
+    "question detail": "20 of 20",
+    "word added": "9 of 10"
+   },
+   "why right sentences were removed": {
+    "number not in the quote": 21,
+    "name not in the quote": 6,
+    "a condition in the quote is missing": 3,
+    "verdict not in the quote": 1
+   }
+  }
+ },
+ "phase 3.1": {
+  "measured_at": "2026-12-24T13:55+00:00",
+  "commit": "4af47e2",
+  "claims": "claims",
+  "second checker": "local",
+  "rules alone": {
+   "right sentences kept": "23 of 59",
+   "wrong sentences removed": "44 of 60",
+   "removed by kind of mistake": {
+    "condition left out": "14 of 20",
+    "other": "8 of 10",
+    "question detail": "17 of 20",
+    "word added": "5 of 10"
+   },
+   "why right sentences were removed": {
+    "number not in the quote": 21,
+    "a 'not' in the quote is missing": 6,
+    "a condition in the quote is missing": 4,
+    "name not in the quote": 2,
+    "a word in the quote is exchanged": 2,
+    "verdict not in the quote": 1
+   }
+  },
+  "second checker alone": {
+   "right sentences kept": "31 of 59",
+   "wrong sentences removed": "54 of 60",
+   "removed by kind of mistake": {
+    "condition left out": "16 of 20",
+    "other": "10 of 10",
+    "question detail": "19 of 20",
+    "word added": "9 of 10"
+   },
+   "why right sentences were removed": {
+    "a second check did not confirm it": 25,
+    "a condition in the quote is missing": 3
+   }
+  },
+  "both together": {
+   "right sentences kept": "28 of 59",
+   "wrong sentences removed": "56 of 60",
+   "removed by kind of mistake": {
+    "condition left out": "17 of 20",
+    "other": "10 of 10",
+    "question detail": "20 of 20",
+    "word added": "9 of 10"
+   },
+   "why right sentences were removed": {
+    "number not in the quote": 21,
+    "name not in the quote": 6,
+    "a condition in the quote is missing": 3,
+    "verdict not in the quote": 1
+   }
+  }
+ }
+}

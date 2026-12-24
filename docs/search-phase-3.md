@@ -1,11 +1,80 @@
 # Search in Phase 3: what was tried and what stayed
 
-The search was compared in two rounds, on questions that were open while Stet was built. The sealed set of Phase 3 was not used.
+**Phase 3.1 changed the search once more:** the search by words now runs only for a question that holds a code. See [the next section](#phase-31-is-a-simpler-search-good-enough). The sections after it tell what Phase 3 did, and "now" in them means the end of Phase 3.
+
+In Phase 3 the search was compared in two rounds, on questions that were open while Stet was built. The sealed set of Phase 3 was not used.
 
 1. **First round:** 101 ways on 117 questions. One thing changed: the second model reads the best 40 passages and not the best 50.
 2. **Second round:** 129 ways on 137 questions, among them 20 new ones in everyday words. Two things changed: a larger model for the search by meaning (arctic-m), and closeness in meaning now counts in the final order.
 
-The search works by words (BM25) and by meaning (arctic-m). The two lists are merged, and a second model (MiniLM) puts the best 40 in order, together with closeness. [bm25.md](bm25.md) explains the first part.
+After Phase 3 the search worked by words (BM25) and by meaning (arctic-m). The two lists were merged, and a second model (MiniLM) put the best 40 in order, together with closeness. [bm25.md](bm25.md) explains the first part.
+
+## Phase 3.1: is a simpler search good enough?
+
+The rule stood in the plan before the comparison. The simplest way becomes the standard one if it loses at most two more questions than it wins in the first eight, and loses no document that is asked for by its code. [Decision 15](decisions/0015-search-by-meaning-first-and-by-words-for-exact-things.md) tells what was chosen and why.
+
+A right passage in the first eight. "W" is the search by words. The last two rows of questions were sealed in Phase 3 and are used by now, so they count as seen.
+
+| Questions | Before | Meaning | Meaning, 2nd model | Meaning, W for a code | **Meaning, 2nd model, W for a code** |
+|---|---|---|---|---|---|
+| Practice, 36 | 34 | 30 | 34 | 30 | **34** |
+| Practice 2, 35 | 31 | 28 | 30 | 28 | **30** |
+| Final of Phase 2, 36 | 31 | 32 | 31 | 31 | **31** |
+| Questions for the graph, 22 | 20 | 19 | 20 | 19 | **20** |
+| Everyday words, 50 | 32 | 35 | 34 | 35 | **34** |
+| Seen: the example company, 36 | 34 | 35 | 35 | 35 | **35** |
+| Seen: the ferry company, 36 | 36 | 36 | 36 | 36 | **36** |
+| **All, 251** | 218 | 215 | 220 | 214 | **220** |
+| In first place, 251 | 162 | 154 | 163 | 154 | **163** |
+| Code as in the title, 135 | 132 | 118 | 123 | 135 | **132** |
+| Code in another form, 132 | 87 | 85 | 82 | 76 | **87** |
+| A rare name, 39 | 39 | 39 | 39 | 39 | **39** |
+| **An exact phrase of five words, 96** | 72 | 32 | 40 | 32 | **40** |
+
+**Question by question.** The chosen way loses Q05 of practice 2, "Where should I send them a query and how far ahead". It wins G10 and H13 in everyday words and H01 of the seen set. Only 4 of the 251 questions hold a code, so the questions alone say little about codes. That is why the documents are asked for by their code as well.
+
+**Exact phrases got worse in all four new ways**, from 72 to 40 of 96 in the chosen one. The questions were made by a script: *Where does it say "..."?* with five words in a row that stand in one document. The rule did not cover them. So the condition was changed after the comparison: a question with **any number or with words in quotation marks** is searched by words too, as before Phase 3.1. The places of the two ways give the result without a new run: the 72 phrases come back, the codes stay at 132 and 87, and the 251 questions stay at 220. 49 of them hold a number. "Any number" is also simpler than looking for a code, and it finds a code in small letters. A person who wants exact words and does not use quotation marks still gets the weaker result.
+
+**The time.** Middle and slowest twentieth for 382 questions without a code, on two threads while other programs ran:
+
+| Part | Middle | 95 of 100 are faster than |
+|---|---|---|
+| Vector of the question | 15 ms | 34 ms |
+| Search by meaning | 24 ms | 71 ms |
+| Search by words, saved now | 45 ms | 242 ms |
+| Reading the passages | 26 ms | 83 ms |
+| Second model | 1,340 ms | 3,078 ms |
+
+The place of each question in each way is in [phase-3.1-search.json](results/phase-3.1-search.json). The script that made it is not kept. The open questions of Phase 3 and the codes can be asked again with `scripts/compare_search.py`, which gives the same counts for the ways with a second model.
+
+## Phase 3.1: the day of a question
+
+A question can name a time in words. The version that applied then has to come first, so Stet turns the words into one day. These were wrong and are repaired in [`applies.py`](../src/stet/answer/applies.py):
+
+| The question says | Before | Now |
+|---|---|---|
+| "at the end of September 2026" | 15 September | 30 September |
+| "at the start of March 2026", "late in March 2026" | 15 March | 1 March, 31 March |
+| "last month", "last year" | no day | the 15th of the month before, 1 July of last year |
+| "from July to December 2025", "since March 2025" | a day in the period | no day, because the question asks about a time and not about one day |
+
+Of 330 questions that were open or used, 9 got another day. With no day the answer is about today, and the page does not say that the question named a period.
+
+**A report is no rule.** "Site record, October 2026", published on 3 November, was called "not in force yet" for a question about October. A paper whose title names a time that was over when it was published is now a record of that time. That changes 50 of 358 dated versions in the example company and 8 of 46 at the ferry company. A paper that starts on a day, or that replaced an older one, is still a rule.
+
+**The order of the versions did not change**, because these errors were in the day and in the label. The right version stands first in:
+
+| Questions about a version or a day | Phase 3 | Phase 3.1 |
+|---|---|---|
+| Open, 23 | 21 | 21. The other two (F02, Q26) are not found at all |
+| Seen: the example company, 10 | 10 | 10 |
+| Seen: the ferry company, 9 | 9 | 9 |
+
+All other questions with an answer were checked too, 251 in all. In one of them another version stands before the right one: P28 asks what "the 2018 note" said, and the newer note comes first because the old one no longer applies.
+
+**Left as it is:** a month counts as its 15th day, and a year as 1 July. When a rule changed inside that time, the answer gives one of the two versions, and only the dates of the sources show the change.
+
+The open questions are in [phase-3.1-dates.json](results/phase-3.1-dates.json).
 
 ## The rule for keeping a part
 

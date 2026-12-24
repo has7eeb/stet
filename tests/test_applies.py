@@ -26,10 +26,42 @@ TODAY = date(2026, 12, 22)
         ("In 2024, what was the limit?", date(2024, 7, 1)),
         ("How many audits were there in the year to March 2025?", None),
         ("What were the sales for the year ending 31 March 2025?", None),
+        # The edge of a month or a year is one day
+        ("How long did we take to pay at the end of September 2026?", date(2026, 9, 30)),
+        ("What must we publish by the end of February 2024?", date(2024, 2, 29)),
+        ("What was the limit at the start of March 2025?", date(2025, 3, 1)),
+        ("What was the limit at the beginning of 2025?", date(2025, 1, 1)),
+        ("What was the limit at the end of 2025?", date(2025, 12, 31)),
+        ("What was the limit early in March 2025?", date(2025, 3, 1)),
+        ("What was the limit late in March 2025?", date(2025, 3, 31)),
+        # The first months of a year are no day, and an end in a later year is often a goal
+        ("What was the limit early in 2025?", None),
+        ("How many vans will be electric by the end of 2030?", None),
+        ("What was the limit at the end of March?", None),
+        # Counted from today
+        ("What was the limit last month?", date(2026, 11, 15)),
+        ("What was the limit at the end of last month?", date(2026, 11, 30)),
+        ("What did last year's certificate leave out?", date(2025, 7, 1)),
+        ("What was the limit at the end of last year?", date(2025, 12, 31)),
+        ("What was the limit in June last year?", date(2025, 6, 15)),
+        ("What was the limit at the start of June last year?", date(2025, 6, 1)),
+        ("What will the limit be at the start of 2027?", date(2027, 1, 1)),
+        # A period or a comparison
+        ("How many audits were there in the last year?", None),
+        ("Is the limit higher than last year?", None),
+        ("What applied in March last year and June last year?", None),
+        ("How many audits were there in the year to the end of March 2025?", None),
+        ("How many invoices did we pay between July and December 2025?", None),
+        ("What was our average for July to December 2025?", None),
+        ("What has changed since March 2025?", None),
     ],
 )
 def test_the_day_that_a_question_names(question, day):
     assert question_date(question, TODAY) == day
+
+
+def test_last_month_in_january_is_in_the_year_before():
+    assert question_date("What was the limit last month?", date(2027, 1, 5)) == date(2026, 12, 15)
 
 
 @pytest.fixture
@@ -296,6 +328,93 @@ def test_a_version_published_after_the_day_did_not_apply_and_the_one_before_it_i
         assert shown(pool, [found], TODAY)[0] == ("Title 10", "v2", "current")
 
 
+def about(world, passage, title, label):
+    world.execute(
+        "UPDATE stet.documents d SET title = %s FROM stet.document_versions v, stet.passages p"
+        " WHERE p.id = %s AND v.id = p.version_id AND d.id = v.document_id",
+        (title, passage),
+    )
+    world.execute(
+        "UPDATE stet.document_versions v SET label = %s FROM stet.passages p WHERE p.id = %s AND v.id = p.version_id",
+        (label, passage),
+    )
+
+
+def test_a_report_about_a_time_that_is_still_to_come_has_not_started(pool, versions):
+    [report] = new_document(versions, 10, ("v", None, None, "2026-10-12", None))
+    about(versions, report, "Site report: Riverside Hospital, September 2026", "Record")
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [report])
+    assert standing(hit, date(2026, 6, 1), TODAY) == "not yet in force"
+
+
+def test_a_draft_that_came_first_is_nothing_that_applied_before(pool, versions):
+    _, report = new_document(
+        versions, 10, ("d", None, None, "2026-09-20", "draft"), ("v", None, None, "2026-10-12", None)
+    )
+    about(versions, report, "Site report: Riverside Hospital, September 2026", "Record")
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [report])
+    assert standing(hit, date(2026, 9, 30), TODAY) == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("title", "label"),
+    [
+        ("Suppliers we paid latest in 2026", "At 30 September 2026"),
+        ("Site report: Riverside Hospital, September 2026", "Record"),
+        ("Customer review: Eastgate College, July to September 2026", "Record"),
+    ],
+)
+@pytest.mark.parametrize(("publisher", "state"), [("current", "current"), (None, "unknown")])
+def test_a_report_about_an_earlier_time_is_no_rule_that_has_not_started(
+    pool, versions, title, label, publisher, state
+):
+    [report] = new_document(versions, 10, ("v", None, None, "2026-10-12", publisher))
+    about(versions, report, title, label)
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [report])
+    assert standing(hit, date(2026, 9, 30), TODAY) == state
+    assert why(hit, date(2026, 9, 30), TODAY) == "This is a record of an earlier time."
+    assert why(hit, TODAY, TODAY) != "This is a record of an earlier time."
+
+
+@pytest.mark.parametrize(
+    ("title", "label"),
+    [
+        ("Guidance on open book contracts", "Published version"),
+        ("Prices", "Reported 12 October 2026"),
+        ("Budget for October 2026", "Approved"),
+        ("New limits 2026", "Published version"),
+        ("Modern Slavery Statement 2026", "Year to March 2026"),
+    ],
+)
+def test_guidance_that_was_published_later_is_not_the_rule_of_an_earlier_day(pool, versions, title, label):
+    [later] = new_document(versions, 10, ("v", None, None, "2026-10-12", "current"))
+    about(versions, later, title, label)
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [later])
+    assert standing(hit, date(2026, 9, 30), TODAY) == "not yet in force"
+    assert "so it does not apply on 30 September 2026" in why(hit, date(2026, 9, 30), TODAY)
+
+
+def test_what_followed_something_else_started_when_it_was_published(pool, versions):
+    """Its label names an earlier month, but another version or another document applied until then."""
+    _, second = new_document(
+        versions,
+        10,
+        ("v1", None, None, "2026-01-01", None),
+        ("At 1 August 2026", None, None, "2026-10-12", None),
+    )
+    new_document(versions, 11, ("v", None, None, "2026-01-01", None))
+    [new] = new_document(versions, 12, ("At 1 August 2026", None, None, "2026-10-12", None))
+    replaces(versions, 12, 11, new)
+    for found in (second, new):
+        with user_session(pool, user_id=2, workspace_id=1) as conn:
+            [hit] = details(conn, [found])
+        assert standing(hit, date(2026, 9, 30), TODAY) == "not yet in force"
+
+
 def test_a_document_starts_on_the_day_from_which_it_replaces_another(pool, versions):
     """It was published on 1 September 2025 and says that it replaces document 3 from 1 October 2025."""
     assert shown(pool, [2], date(2025, 9, 15)) == [
@@ -341,7 +460,8 @@ def test_a_finding_is_only_seen_by_someone_who_may_read_both_sides(pool, version
     for user, count in ((1, 0), (2, 1)):
         with user_session(pool, user_id=user, workspace_id=1) as conn:
             assert conn.execute("SELECT count(*) FROM stet.findings").fetchone() == (count,)
-            assert len(disagreements(conn, details(conn, [1, 3]), TODAY, TODAY)) == count
+            # Both applied on this day
+            assert len(disagreements(conn, details(conn, [1, 3]), date(2024, 6, 1), TODAY)) == count
 
 
 @pytest.mark.parametrize(
@@ -349,17 +469,13 @@ def test_a_finding_is_only_seen_by_someone_who_may_read_both_sides(pool, version
     [(date(2023, 5, 1), "real conflict"), (TODAY, "replaced"), (date(2021, 5, 1), "not in force yet")],
 )
 def test_how_two_sources_differ_depends_on_the_day(pool, versions, on, label):
-    """Version 1 applied from 2022 to 2024. Document 2 was published in 2020 and has no end."""
+    """The first applied from 2022 to 2024. Document 2 was published in 2020 and has no end."""
     versions.execute(
         "UPDATE stet.document_versions SET published_on = '2020-01-01', valid_from = '2020-01-01' WHERE id = 2"
     )
-    versions.execute(
-        "INSERT INTO stet.findings (workspace_id, label, kind, reason, decided_by, one_passage, one_starts, one_ends,"
-        " other_passage, other_starts, other_ends) VALUES (1, 'real conflict', 'money', 'r', 'rules', 1, 0, 4, 2, 0, 4)"
-    )
-    with user_session(pool, user_id=2, workspace_id=1) as conn:
-        [pair] = disagreements(conn, details(conn, [1, 2]), on, TODAY)
-    assert pair.label == label
+    [ended] = new_document(versions, 10, ("v", "2022-01-01", "2024-12-31", None, None))
+    finding(versions, "real conflict", ended, 2)
+    assert warned(pool, [ended, 2], on) == [label]
 
 
 @pytest.mark.parametrize("other", [2, 3])
@@ -422,3 +538,95 @@ def test_a_document_that_ended_is_not_called_replaced_before_the_next_one_starts
     in_the_gap = why(ended, date(2026, 3, 1), date(2026, 12, 23))
     assert "ended on 31 January 2026" in in_the_gap and "replaced" not in in_the_gap
     assert "replaced by New travel policy" in why(ended, date(2026, 8, 1), date(2026, 12, 23))
+
+
+def finding(world, label, one, other, *, kind="money", reason="r", says=None):
+    """`says` gives both passages a sentence of their own, and the finding is then about the whole of it."""
+    for passage, text in zip((one, other), says or (), strict=False):
+        world.execute("UPDATE stet.passages SET body = %s WHERE id = %s", (text, passage))
+    world.execute(
+        "INSERT INTO stet.findings (workspace_id, label, kind, reason, decided_by, one_passage, one_starts, one_ends,"
+        " other_passage, other_starts, other_ends) VALUES (1, %s, %s, %s, 'rules', %s, 0, %s, %s, 0, %s)",
+        (label, kind, reason, one, len(says[0]) if says else 4, other, len(says[1]) if says else 4),
+    )
+
+
+def warned(pool, passages, on=TODAY):
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        return [p.label for p in disagreements(conn, details(conn, passages), on, TODAY)]
+
+
+def test_two_records_of_one_source_are_two_cases_and_no_warning(pool, versions):
+    """Two ships, two months, two tenders. A contract against the general rules is another matter."""
+    versions.execute(
+        "INSERT INTO stet.sources (workspace_id, key, name, kind, authority) VALUES (1, 'contracts', 'C', 'files', 3)"
+    )
+    [ship] = new_document(versions, 10, ("v", None, None, None, None))
+    [other_ship] = new_document(versions, 11, ("v", None, None, None, None))
+    [contract] = new_document(versions, 12, ("v", None, None, None, "current"))
+    versions.execute("UPDATE stet.documents SET source_id = 3 WHERE id = 12")
+    finding(versions, "different scope", ship, other_ship)
+    assert warned(pool, [ship, other_ship]) == []
+    finding(versions, "different scope", ship, contract)
+    assert warned(pool, [ship, contract]) == ["different scope"]
+    versions.execute(
+        "UPDATE stet.document_versions SET publisher_status = 'out of date' WHERE document_id = 12"
+    )
+    assert warned(pool, [ship, contract]) == []
+
+
+@pytest.fixture
+def three(versions):
+    """A version that ended, today's, the next one and a draft."""
+    return new_document(
+        versions,
+        10,
+        ("v0", "2020-01-01", None, None, None),
+        ("v1", "2022-01-01", None, None, None),
+        ("v2", "2025-01-01", None, None, None),
+        ("v3", "2027-02-01", None, None, None),
+        ("v4", None, None, None, "draft"),
+    )
+
+
+def test_what_has_ended_is_not_held_against_what_does_not_apply_either(pool, versions, three):
+    older, old, now, coming, draft = three
+    for other in (older, coming, draft):
+        finding(versions, "real conflict", old, other)
+        assert warned(pool, [old, other]) == []
+    for other, label in ((old, "replaced"), (coming, "not in force yet"), (draft, "not in force yet")):
+        finding(versions, "real conflict", now, other)
+        assert warned(pool, [now, other]) == [label]
+    # On a day when the older one applied it is another matter
+    assert warned(pool, [old, older], date(2023, 5, 1)) == ["replaced"]
+
+
+def test_what_has_ended_is_held_against_the_next_one_when_nothing_applies_in_between(pool, versions):
+    old, coming = new_document(
+        versions,
+        10,
+        ("v1", "2022-01-01", "2025-12-31", None, None),
+        ("v2", "2027-01-01", None, None, None),
+    )
+    finding(versions, "real conflict", old, coming)
+    assert warned(pool, [old, coming]) == ["not in force yet"]
+
+
+def test_two_sentences_that_differ_in_two_kinds_of_amount_are_one_warning(pool, versions, three):
+    _, old, now, *_ = three
+    finding(versions, "real conflict", old, now)
+    finding(versions, "real conflict", old, now, kind="duration")
+    assert warned(pool, [old, now]) == ["replaced"]
+
+
+def test_a_day_that_has_passed_can_still_decide_a_case(pool, versions):
+    says = "This note counts from 1 April 2024.", "This note counts from 1 October 2025."
+    finding(versions, "real conflict", 2, 3, kind="date", says=says)
+    assert warned(pool, [2, 3]) == ["replaced"]
+
+
+def test_a_date_that_changed_between_two_versions_is_a_warning(pool, versions, three):
+    _, old, now, *_ = three
+    says = "Send it by 31 March 2025.", "Send it by 30 April 2025."
+    finding(versions, "real conflict", old, now, kind="date", says=says)
+    assert warned(pool, [old, now]) == ["replaced"]

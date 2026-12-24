@@ -4,7 +4,7 @@ An Enterprise Knowledge Intelligence System. It answers a question for a given p
 
 "Stet" is a proofreader's mark. It means "let it stand".
 
-**Status:** Phase 3 of 5 is built and measured, and waits for the approval of its owner. The sealed questions were asked once, on 24 December 2026. 6 of 11 quality targets are met. There is no public demo.
+**Status:** Phase 3 of 5 is built and measured, and waits for the approval of its owner. The sealed questions were asked once, on 24 December 2026. 6 of 11 quality targets are met. Phase 3.1, a short repair, was then measured on fresh material without a paid model: 6 of 10 targets are met. There is no public demo.
 
 ## The problem
 
@@ -18,7 +18,7 @@ Companies keep the same rule in many places: a policy, last year's copy of it, a
 
 ## How it works
 
-A question goes through two searches: by words (BM25) and by meaning (vectors). The results are merged, a second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code and by a local model. When the writing model is off, over budget or cannot be checked, the page shows the closest sentences instead.
+A question is searched by its meaning (vectors). When it holds a number, as every document code does, or words in quotation marks, it is searched by its words (BM25) too, and the two lists are merged. A second model puts the best 40 in order, and the best 8 go to a writing model. Its draft is then checked by code and by a local model. When the writing model is off, over budget or cannot be checked, the page shows the closest sentences instead.
 
 When one search is not enough, an investigator can look further with six tools that only read. It has the rights of the person who asked, at most eight steps and at most about one penny. It collects evidence and never writes the answer. On 38 open questions it gave 25 right answers, and the simple way 22. Three questions can be chance, and the two ways were not compared on the sealed questions.
 
@@ -45,6 +45,17 @@ Facts, links between documents and disagreements are found by plain rules after 
 No hidden passage was shown. One answer cost at most 0.6 pence.
 
 **The search is good now, and the answers are not good enough yet.** Two readers who had not built Stet looked at every result. The most common reason for a failed answer is that the checks removed a sentence that was probably right. The next one is that Stet does not calculate. Most warnings compare things that nobody would confuse. [All results, with what is too kind in them](docs/evaluation.md#final-result-of-phase-3).
+
+**Phase 3.1 repaired some of that.** Code now works out small sums and shows both figures with their sources. When a check removes a sentence, the reader gets the document's own sentence. The search by meaning is the standard one, and the search by words helps when a question holds a number or a quotation. Another AI model wrote fresh material, and both versions were asked once:
+
+| Measure, without a paid model | Phase 3 | Phase 3.1 | Target | |
+|---|---|---|---|---|
+| Warnings that a blind reader calls useful | 22 of 60 (37%) | 43 of 47 (91%) | 75% | met |
+| Sums that can be worked out and are shown | none | 22 of 34 (65%) | 90% | **missed** |
+| Pairs that matter, shown with the right label | 26 of 73 (36%) | 26 of 73 (36%) | 70% | **missed** |
+| The checks keep a right sentence, harder than before | 28 of 59 (47%) | 28 of 59 (47%) | 90% | **missed** |
+
+The search stayed the same, at 50 of 54. The answers of the paid model were not measured again. [All ten figures and their causes](docs/evaluation.md#phase-31-on-fresh-material).
 
 ## Read more
 

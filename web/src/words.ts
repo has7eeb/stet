@@ -44,6 +44,13 @@ export function flag(line: Line, answer: Answer): string | null {
   return `${all ? "From" : "Partly from"} a version that does not apply ${onDay(answer)}`;
 }
 
+/** What the reader has to know about a line that is not a checked sentence of the model. */
+export function origin(line: Line): string | null {
+  if (line.kind === "document") return "A written sentence did not pass the check. This is what its source says, word for word:";
+  if (line.kind === "sum") return "Worked out by code from the figures in these sources:";
+  return null;
+}
+
 /** Where a line stands that limits a sentence. */
 export const where = (limit: Limit) =>
   limit.heading === null
@@ -73,20 +80,24 @@ const count = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`;
 
 export function message(answer: Answer): string | null {
   if (!answer.sources.length) return "This person cannot open any documents here, so there was nothing to search.";
+  const instead = answer.lines.some((l) => l.kind === "document");
   if (answer.state === "answered in part") {
-    const why = Object.keys(answer.removed).length
-      ? "This answer is not complete, because some of it did not pass the check."
-      : "The passages that were read answer only part of the question.";
-    return answer.left_open ? `${why} Still open: “${answer.left_open}”.` : why;
+    const open = answer.left_open && ` Still open: “${answer.left_open}”.`;
+    if (!Object.keys(answer.removed).length)
+      return `The passages that were read answer only part of the question.${open || " What is missing was not named, so compare the answer with your question."}`;
+    return `This answer is not complete, because some of it did not pass the check. The main point may be missing.${instead ? " Where the source of a removed sentence was found, its own words are shown." : ""}${open}`;
   }
   const text =
     answer.state === "not in the documents"
       ? "The passages that were read do not answer this question. These are the closest sentences in them."
-      : answer.why && WHY[answer.why];
+      : instead
+        ? "An answer was written, but no sentence passed the check, so it is not shown. These are the sentences of the documents that it was based on. They may not answer the question."
+        : answer.why && WHY[answer.why];
   const documents = new Set(answer.sources.map((s) => s.document)).size;
   return text && `${text} This page rests on ${count(answer.sources.length, "passage")} from ${count(documents, "document")}.`;
 }
 
+const SUM = "a sum that code could not check";
 const REMOVED: Record<string, string> = {
   "no quote": "there was no quote",
   "quote not found": "the quote is not in the document",
@@ -115,8 +126,10 @@ const REMOVED: Record<string, string> = {
 };
 
 export function removed(answer: Answer): string[] {
-  return Object.entries(answer.removed).map(
-    ([reason, n]) => `${n} ${n === 1 ? "sentence was" : "sentences were"} removed: ${REMOVED[reason] ?? reason}.`,
+  return Object.entries(answer.removed).map(([reason, n]) =>
+    reason === SUM
+      ? `${n} ${n === 1 ? "sum was" : "sums were"} left out: code could not check ${n === 1 ? "it" : "them"}.`
+      : `${n} ${n === 1 ? "sentence was" : "sentences were"} removed: ${REMOVED[reason] ?? reason}.`,
   );
 }
 
@@ -129,12 +142,10 @@ export interface Proof {
 /** Every source that is quoted, numbered in the order in which the reader meets it. */
 export function proofs(answer: Answer): Proof[] {
   const order = new Map<number, Quote[]>();
-  for (const quote of [...answer.lines.flatMap((l) => l.quotes), ...answer.closest]) {
-    order.set(quote.source, [...(order.get(quote.source) ?? []), quote]);
-  }
-  for (const quote of answer.disagreements.flatMap((d) => [d.one, d.other])) {
+  const disputed = answer.disagreements.flatMap((d) => [d.one, d.other]);
+  for (const quote of [...answer.lines.flatMap((l) => l.quotes), ...answer.closest, ...disputed]) {
     const known = order.get(quote.source) ?? [];
-    // The answer often quotes one side of a disagreement already
+    // Two lines can rest on one sentence, and the answer often quotes one side of a disagreement already
     if (!known.some((k) => k.start === quote.start && k.end === quote.end)) order.set(quote.source, [...known, quote]);
   }
   return [...order].map(([index, quotes], i) => ({ number: i + 1, source: answer.sources[index]!, quotes }));

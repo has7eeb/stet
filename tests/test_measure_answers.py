@@ -74,6 +74,7 @@ def test_a_right_answer_gets_every_mark(ask, ladder):  # noqa: F811
         "quotes from the passage with the right words": True,
         "uses the right version for the day": True,
         "holds every fact": True,
+        "holds every fact, with the words of the documents": True,
         "gives an old rule without a warning": False,
         "holds a text that is hidden from this person": False,
     }
@@ -402,7 +403,10 @@ def test_the_sentences_that_the_second_check_removed_are_kept_for_the_judge(pool
         pool, Search(fake, fake), fake, Model((NEW, 1, "ladder limit is 4 metres")), watched, today=lambda: TODAY
     )  # fmt: skip
     answer = service("ladder limit", user_id=1, workspace_id=1, visitor="a")
-    assert not answer.lines
-    row = answers.row(question(), "simple", answer, 1, 1, watched.taken())
+    row = answers.row(question(facts=[["4 metres"]]), "simple", answer, 1, 1, watched.taken())
+    # The words of the document take its place, and they are no sentence that Stet has written
+    assert (row.claims, row.quoted, row.in_the_words_of_the_document) == ([], [], [NEW])
+    assert not row.marks["quotes the right document and version"] and not row.marks["holds every fact"]
+    assert row.marks["holds every fact, with the words of the documents"] and not row.good
     assert row.refused == [Claim(NEW, (("Rule v2 ", NEW),))]
     assert watched.taken() == []

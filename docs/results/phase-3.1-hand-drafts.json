@@ -1,0 +1,813 @@
+{
+ "measured_at": "2026-12-24T08:56+00:00",
+ "commit": "9ed6e49",
+ "about": "Seen, never sealed: open questions of Phase 3, and X01 from the demonstration. The drafts were written by hand by the builder, as the paid model might send them. No model wrote anything here, so this shows the path from draft to page and not how the paid model behaves. The rules and the local check are the real ones, on the simple path. N20 is not here: the fare that it needs was not among the passages.",
+ "answers": [
+  {
+   "id": "N19",
+   "ask": "I'm taking an ordinary bike on the first boat out of Ternwick this morning. What time must I be at the cycle stand?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "A passenger with a bicycle must report to the cycle stand 20 minutes before departure.",
+      "quotes": [
+       {
+        "passage": 3,
+        "words": "must report to the cycle stand 20 minutes before departure"
+       }
+      ],
+      "sum": {
+       "do": "before",
+       "first": {
+        "figure": "07:30",
+        "passage": 2,
+        "words": "departure: 07:30; arrival: 08:05"
+       },
+       "second": {
+        "figure": "20 minutes",
+        "passage": 3,
+        "words": "20 minutes before departure"
+       }
+      }
+     },
+     {
+      "text": "The first sailing from Ternwick to Bell Ness leaves at 07:30 from Monday to Saturday.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "route: Sound; from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 07:30; arrival: 08:05; notes: First outward sailing"
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered",
+   "removed": {},
+   "lines": [
+    {
+     "kind": "written",
+     "text": "A passenger with a bicycle must report to the cycle stand 20 minutes before departure.",
+     "asked": []
+    },
+    {
+     "kind": "sum",
+     "text": "20 minutes before 07:30 = 07:10",
+     "asked": []
+    },
+    {
+     "kind": "written",
+     "text": "The first sailing from Ternwick to Bell Ness leaves at 07:30 from Monday to Saturday.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "holds every fact, with the words of the documents": true
+   }
+  },
+  {
+   "id": "N21",
+   "ask": "I've still got staff car concessions left. What would I pay for my 5.3 metre private car alone on one Outer crossing, and does that cover me as the driver?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "An employee may book a private car at half the ordinary vehicle fare.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "An employee may book a private car at half the ordinary vehicle fare"
+       }
+      ],
+      "sum": {
+       "do": "percent of",
+       "first": {
+        "figure": "half",
+        "passage": 1,
+        "words": "at half the ordinary vehicle fare"
+       },
+       "second": {
+        "figure": "£43.00",
+        "passage": 2,
+        "words": "category: Long private car; single fare: £43.00"
+       }
+      }
+     },
+     {
+      "text": "The driver must use a staff crossing or buy a passenger ticket.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "The driver must use a staff crossing or buy a passenger ticket."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "An employee may book a private car at half the ordinary vehicle fare on up to eight single crossings each year.",
+     "asked": []
+    },
+    {
+     "kind": "sum",
+     "text": "half of £43.00 = £21.50",
+     "asked": []
+    },
+    {
+     "kind": "written",
+     "text": "The driver must use a staff crossing or buy a passenger ticket.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "holds every fact, with the words of the documents": true
+   }
+  },
+  {
+   "id": "N23",
+   "ask": "How many fewer cars left Bell Ness in November than in September this year? Please give me both monthly figures as well.",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "Bell Ness counted 1,872 cars leaving during November and 2,316 during September.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "1,872 cars leaving Bell Ness during November"
+       },
+       {
+        "passage": 2,
+        "words": "2,316 cars leaving Bell Ness during September"
+       }
+      ],
+      "sum": {
+       "do": "minus",
+       "first": {
+        "figure": "2,316 cars",
+        "passage": 2,
+        "words": "2,316 cars leaving Bell Ness during September"
+       },
+       "second": {
+        "figure": "1,872 cars",
+        "passage": 1,
+        "words": "1,872 cars leaving Bell Ness during November"
+       }
+      }
+     }
+    ]
+   },
+   "state": "answered",
+   "removed": {},
+   "lines": [
+    {
+     "kind": "written",
+     "text": "Bell Ness counted 1,872 cars leaving during November and 2,316 during September.",
+     "asked": []
+    },
+    {
+     "kind": "sum",
+     "text": "2,316 cars − 1,872 cars = 444 cars",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "holds every fact, with the words of the documents": true
+   }
+  },
+  {
+   "id": "N24",
+   "ask": "How many fewer passengers can Orsel Star carry than Heather Bell under their summer certificates? Give me each ship's limit too.",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "Orsel Star is permitted 94 passengers in summer and Heather Bell 146.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "permits 94 passengers in summer"
+       },
+       {
+        "passage": 1,
+        "words": "permits 146 passengers in summer"
+       }
+      ],
+      "sum": {
+       "do": "minus",
+       "first": {
+        "figure": "146 passengers",
+        "passage": 1,
+        "words": "permits 146 passengers in summer"
+       },
+       "second": {
+        "figure": "94 passengers",
+        "passage": 2,
+        "words": "permits 94 passengers in summer"
+       }
+      }
+     }
+    ]
+   },
+   "state": "answered",
+   "removed": {},
+   "lines": [
+    {
+     "kind": "written",
+     "text": "Orsel Star is permitted 94 passengers in summer and Heather Bell 146.",
+     "asked": []
+    },
+    {
+     "kind": "sum",
+     "text": "146 passengers − 94 passengers = 52 passengers",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "holds every fact, with the words of the documents": true
+   }
+  },
+  {
+   "id": "N34",
+   "ask": "For the first boat from Bell Ness to Ternwick this morning, what are the latest check-in times for a confirmed clinic car and an ordinary booked car? How much later can the clinic car arrive?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "A car on a confirmed clinic booking may check in up to 15 minutes before departure.",
+      "quotes": [
+       {
+        "passage": 8,
+        "words": "may check in up to 15 minutes before departure"
+       }
+      ],
+      "sum": {
+       "do": "before",
+       "first": {
+        "figure": "08:25",
+        "passage": 3,
+        "words": "departure: 08:25; arrival: 09:00"
+       },
+       "second": {
+        "figure": "15 minutes",
+        "passage": 8,
+        "words": "up to 15 minutes before departure"
+       }
+      }
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {
+    "a sum that code could not check": 1
+   },
+   "lines": [
+    {
+     "kind": "written",
+     "text": "A car on a confirmed clinic booking may check in up to 15 minutes before departure.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": false
+   }
+  },
+  {
+   "id": "N35",
+   "ask": "Take the busiest departure in the November Bell Ness report. Assuming the usual ship for that route, which ship would it have been, what passenger limit applied that day and how many more passengers could it have carried?",
+   "draft written by hand": {
+    "covers": "part",
+    "left_open": "what passenger limit applied that day",
+    "statements": [
+     {
+      "text": "The busiest November departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "The busiest departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {},
+   "lines": [
+    {
+     "kind": "written",
+     "text": "The busiest November departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": false
+   }
+  },
+  {
+   "id": "N12",
+   "ask": "A family has already booked a car for travel on 1 April 2027. How early will the car have to check in, and does it matter that they booked before the new arrangements started?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "For travel on 1 April 2027, a booked car must check in 35 minutes before the advertised departure.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "The check-in deadline for a booked motor vehicle is 35 minutes before the advertised departure."
+       }
+      ]
+     },
+     {
+      "text": "Existing bookings for travel from that date are included.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "Existing bookings for travel from that date are included."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {
+    "number not in the quote": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "2.1 The check-in deadline for a booked motor vehicle is 35 minutes before the advertised departure.",
+     "asked": []
+    },
+    {
+     "kind": "written",
+     "text": "Existing bookings for travel from that date are included.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true,
+    "gives an old rule without a warning": false
+   }
+  },
+  {
+   "id": "N15",
+   "ask": "On 1 February 2026, what fee applied if three people on one ordinary booking moved together to another sailing before departure at the same fare?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "On 1 February 2026 a fee of £4 applied to the booking, once for all three people.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "We charge £4 per booking to change the sailing before departure"
+       },
+       {
+        "passage": 1,
+        "words": "The change fee applies once even if several passengers move together on the same booking."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "passages only",
+   "removed": {
+    "number not in the quote": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "2.1 We charge £4 per booking to change the sailing before departure, plus any increase in fare.",
+     "asked": []
+    },
+    {
+     "kind": "document",
+     "text": "2.3 The change fee applies once even if several passengers move together on the same booking.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "uses the right version for the day": false,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true,
+    "gives an old rule without a warning": false
+   }
+  },
+  {
+   "id": "N33",
+   "ask": "How far ahead of the first scheduled departure should the public ticket counter at Ternwick open on a normal day?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "The Passenger Charter says public ticket counters open 60 minutes before the first scheduled departure of the day.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "Our public ticket counters open 60 minutes before the first scheduled departure of the day at every terminal."
+       }
+      ]
+     },
+     {
+      "text": "The terminal instructions say the public ticket counter at each terminal opens 45 minutes before the first scheduled sailing of the day.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "Open the public ticket counter at each terminal 45 minutes before the first scheduled sailing of the day."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "Our public ticket counters open 60 minutes before the first scheduled departure of the day at every terminal.",
+     "asked": []
+    },
+    {
+     "kind": "written",
+     "text": "The terminal instructions say the public ticket counter at each terminal opens 45 minutes before the first scheduled sailing of the day.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true,
+    "shows both sides": true
+   }
+  },
+  {
+   "id": "N36",
+   "ask": "Reconcile the November deposit sheets with the bank credits across all ports. Which port accounts for the entire shortfall, how much is it, and why can't we yet use the matching December credit to close it?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "Bell Ness accounts for the whole £320 shortfall, with deposit sheets of £14,925 against bank credits of £14,605.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "port: Bell Ness; deposit sheets: £14,925; bank credits: £14,605; difference: £320"
+       }
+      ]
+     },
+     {
+      "text": "Across all four ports the deposit sheets total £40,225 and the bank credits £39,905, a shortfall of £320.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "port: All ports; deposit sheets: £40,225; bank credits: £39,905; difference: £320"
+       }
+      ]
+     },
+     {
+      "text": "The bank has a loose credit for £320 dated 1 December with no bag number against it.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "The bank has a loose credit for £320 dated 1 December with no bag number against it."
+       }
+      ]
+     },
+     {
+      "text": "One branch of the 4 ports is checking whether the credit came from the harbour shop.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "The branch is checking whether that came from us or the harbour shop."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {
+    "number not in the quote": 2,
+    "a second check did not confirm it": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "port: Bell Ness; deposit sheets: £14,925; bank credits: £14,605; difference: £320; comment: Final November deposit awaiting confirmation from branch",
+     "asked": []
+    },
+    {
+     "kind": "document",
+     "text": "port: All ports; deposit sheets: £40,225; bank credits: £39,905; difference: £320; comment: Outstanding amount carried to December reconciliation",
+     "asked": []
+    },
+    {
+     "kind": "written",
+     "text": "The bank has a loose credit for £320 dated 1 December with no bag number against it.",
+     "asked": []
+    },
+    {
+     "kind": "document",
+     "text": "The branch is checking whether that came from us or the harbour shop.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true
+   }
+  },
+  {
+   "id": "H18",
+   "ask": "On 1 July 2020, what was the threshold for services under the light touch regime in the Public Contracts Regulations?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "Procurement Policy Note 06/19 sets the light touch regime threshold for services at £663,540 for all bodies.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "Light Touch Regime for Services All bodies £663,540"
+       }
+      ]
+     }
+    ]
+   },
+   "state": "passages only",
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "Supplies & Services (except subsidised services contracts) Schedule 1 bodies £122,976 Others £189,330 Subsidised services contracts All bodies £189,330 Works (including subsidised works contracts) All bodies £4,733,252 Light Touch Regime for Services All bodies £663,540 Small lots Supplies and services £70,778 Works £884,720",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "uses the right version for the day": false,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true,
+    "gives an old rule without a warning": false
+   }
+  },
+  {
+   "id": "H23",
+   "ask": "For Barrhead's gutter cleaning contract, what do we have to produce for each property after inspecting the roof, and what paperwork do our own rules require for work five metres up?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "For Barrhead's contract, the contractor prepares a comprehensive report for each property after the roof inspection.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "Roof inspection services and a comprehensive report prepared by the Contractor for each property"
+       }
+      ]
+     }
+    ]
+   },
+   "state": "passages only",
+   "removed": {
+    "name not in the quote": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "The Contract will principally include; Gutter cleaning maintenance; Roof inspection services and a comprehensive report prepared by the Contractor for each property; Roof safety system testing, inspections and certification to each applicable property.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": false
+   }
+  },
+  {
+   "id": "H26",
+   "ask": "Once I've passed probation, how many days of full sick pay do I get from Halvenstow in a year, and how many weeks of earnings are normally used to work out statutory sick pay?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "After probation, Halvenstow gives you full pay for the first 10 days of sickness in any 12 months.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "After probation you get full pay for the first 10 days of sickness in any 12 months."
+       }
+      ]
+     },
+     {
+      "text": "Statutory Sick Pay calculations are usually based on average weekly earnings over an 8-week period.",
+      "quotes": [
+       {
+        "passage": 3,
+        "words": "Calculations are usually based on average weekly earnings over an 8-week period."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {
+    "name not in the quote": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "2.1 After probation you get full pay for the first 10 days of sickness in any 12 months.",
+     "asked": []
+    },
+    {
+     "kind": "written",
+     "text": "Statutory Sick Pay calculations are usually based on average weekly earnings over an 8-week period.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true
+   }
+  },
+  {
+   "id": "H28",
+   "ask": "If we bid for the whole South Lanarkshire specialist house clearance job at the advertised estimate, what value before VAT would go in our model and whose approval would we need as well as the Commercial Director's?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "The model should take £15,000,000 excluding VAT as the estimated value of the whole contract.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "Estimated value: £15,000,000 excluding VAT"
+       }
+      ]
+     }
+    ]
+   },
+   "state": "passages only",
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "Estimated value: £15,000,000 excluding VAT",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": false
+   }
+  },
+  {
+   "id": "H35",
+   "ask": "A supplier's contract ended six and a half years ago. Its file still contains the owner's home address. Should we have deleted the personal details already, or should we still have the file under our two policies?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "Under the Halvenstow Data Protection Policy, supplier records with personal data are kept for six years after the contract ends, then deleted.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "We keep supplier and contract records that contain personal data for six years after the contract ends, then delete them."
+       }
+      ]
+     },
+     {
+      "text": "The Records Retention Policy says contract and supplier records are kept for seven years after the contract ends.",
+      "quotes": [
+       {
+        "passage": 2,
+        "words": "Contract and supplier records are kept for seven years after the contract ends."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "answered in part",
+   "removed": {
+    "name not in the quote": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "2.1 We keep supplier and contract records that contain personal data for six years after the contract ends, then delete them.",
+     "asked": []
+    },
+    {
+     "kind": "written",
+     "text": "The Records Retention Policy says contract and supplier records are kept for seven years after the contract ends.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true,
+    "shows both sides": true
+   }
+  },
+  {
+   "id": "X01",
+   "ask": "Who had to sign off a bid worth £300,000 on 1 March 2025?",
+   "draft written by hand": {
+    "covers": "all",
+    "left_open": "",
+    "statements": [
+     {
+      "text": "A bid worth £300,000 had to be signed off by the Commercial Director, because it is over £100,000.",
+      "quotes": [
+       {
+        "passage": 1,
+        "words": "Bids with a total value over £100,000 must be signed off by the Commercial Director."
+       }
+      ]
+     }
+    ]
+   },
+   "state": "passages only",
+   "removed": {
+    "number not in the quote": 1
+   },
+   "lines": [
+    {
+     "kind": "document",
+     "text": "1.2 Bids with a total value over £100,000 must be signed off by the Commercial Director.",
+     "asked": []
+    }
+   ],
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "uses the right version for the day": false,
+    "holds every fact": false,
+    "holds every fact, with the words of the documents": true
+   }
+  }
+ ]
+}

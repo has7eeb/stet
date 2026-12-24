@@ -3,6 +3,7 @@
 Every query here runs inside `user_session`, so the database removes hidden passages before any ranking happens.
 """
 
+import re
 import time
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
@@ -58,6 +59,8 @@ class Hit:
     replaces_from: date | None = None
     # A document that says it replaces this one, when that is not confirmed. It changes no date.
     replaced_claim: str | None = None
+    # An earlier version, or a document with a confirmed link, applied before this one
+    follows: bool = False
 
 
 @dataclass
@@ -102,6 +105,10 @@ SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.hea
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
        v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,
        r.from_day AS replaced_from, r.title AS replaced_by, b.from_day AS replaces_from, c.title AS replaced_claim,
+       EXISTS (SELECT 1 FROM stet.replacements k WHERE k.from_document = d.id AND k.confirmed)
+       OR EXISTS (SELECT 1 FROM stet.document_versions e WHERE e.document_id = d.id
+                  AND e.publisher_status IS DISTINCT FROM 'draft'
+                  AND coalesce(e.valid_from, e.published_on) < coalesce(v.valid_from, v.published_on)) AS follows,
        -- The version that says it must be in use. When the old document says it, any version of the newer one will do.
        EXISTS (SELECT 1 FROM stet.replacements k JOIN stet.document_versions n ON n.document_id = k.from_document
                JOIN stet.document_versions said ON said.id = k.said_by AND said.document_id IN (d.id, n.document_id)
@@ -168,8 +175,14 @@ def check_model(conn: Connection, name: str) -> None:
         )
 
 
+# A number, or words in quotation marks. "The drivers' and passengers' rules" has none.
+EXACT = re.compile(r"""\d|["“‘][^"“”‘’]*\w[^"“”‘’]*["”’]|(?<!\w)'[^']*\w[^']*'(?!\w)""")
+
+
 class Search:
-    """Two searches, one merged list, then a slower and more careful sort of the best ones."""
+    """The search by meaning, then a slower and more careful sort of the best ones. A code such as "ABC 05/11" says
+    little about a meaning, and a quotation asks for its very words. So a question with a number or a quotation is
+    searched by its words as well."""
 
     def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 40) -> None:
         self._embedder, self._reranker, self._pool = embedder, reranker, pool
@@ -181,7 +194,7 @@ class Search:
         vector = self._embedder.question(question)
         embedding, start = clock() - start, clock()
         with session as conn:
-            words = by_words(conn, question, self._pool)
+            words = by_words(conn, question, self._pool) if EXACT.search(question) else []
             times["words"], start = round((clock() - start) * 1000), clock()
             meaning = by_meaning(conn, vector, self._pool)
             hits = details(conn, merge([words, meaning])[: self._pool])

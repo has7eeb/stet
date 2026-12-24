@@ -1,0 +1,78 @@
+{
+ "phase 3": {
+  "measured_at": "2026-12-24T13:51+00:00",
+  "commit": "8279547",
+  "listed": 118,
+  "listed_about_words_only": 12,
+  "found": "57 of 118 (48%)",
+  "found_and_shown": "36 of 105 (34%)",
+  "found_with_the_right_label": "34 of 118 (29%)",
+  "found_by_label": {
+   "different scope": "13 of 32 (41%)",
+   "not in force yet": "11 of 16 (69%)",
+   "real conflict": "7 of 16 (44%)",
+   "replaced": "21 of 41 (51%)",
+   "same meaning": "5 of 13 (38%)"
+  },
+  "right_label_by_label": {
+   "different scope": "7 of 32 (22%)",
+   "not in force yet": "8 of 16 (50%)",
+   "real conflict": "2 of 16 (12%)",
+   "replaced": "16 of 41 (39%)",
+   "same meaning": "1 of 13 (8%)"
+  },
+  "warnings_between_listed_sentences_and_right": "25 of 40 (62%)",
+  "reported_in_all_documents": {
+   "second": {
+    "unclear": 73,
+    "different scope": 35,
+    "replaced": 12,
+    "not in force yet": 12,
+    "same meaning": 10,
+    "real conflict": 3
+   }
+  }
+ },
+ "phase 3.1": {
+  "measured_at": "2026-12-24T13:54+00:00",
+  "commit": "4af47e2",
+  "listed": 118,
+  "listed_about_words_only": 12,
+  "found": "59 of 118 (50%)",
+  "found_and_shown": "27 of 105 (26%)",
+  "pairs_that_matter_shown_with_the_right_label": "26 of 73 (36%)",
+  "found_with_the_right_label": "34 of 118 (29%)",
+  "found_by_label": {
+   "different scope": "13 of 32 (41%)",
+   "not in force yet": "11 of 16 (69%)",
+   "real conflict": "9 of 16 (56%)",
+   "replaced": "21 of 41 (51%)",
+   "same meaning": "5 of 13 (38%)"
+  },
+  "right_label_by_label": {
+   "different scope": "7 of 32 (22%)",
+   "not in force yet": "8 of 16 (50%)",
+   "real conflict": "2 of 16 (12%)",
+   "replaced": "16 of 41 (39%)",
+   "same meaning": "1 of 13 (8%)"
+  },
+  "warnings_between_listed_sentences_and_right": "25 of 27 (93%)",
+  "reported_in_all_documents": {
+   "second": {
+    "unclear": 85,
+    "same meaning": 35,
+    "different scope": 35,
+    "not in force yet": 18,
+    "replaced": 15,
+    "real conflict": 3
+   }
+  },
+  "shown_in_all_documents": {
+   "second": {
+    "replaced": 15,
+    "not in force yet": 9,
+    "real conflict": 3
+   }
+  }
+ }
+}

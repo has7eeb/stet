@@ -16,6 +16,14 @@ from stet.graph.facts import dates, facts
         ("Give three weeks of notice.", "duration", ("21 day",)),
         ("Bring it back within a fortnight.", "duration", ("14 day",)),
         ("Use at least 14 characters.", "number", ("14 characters",)),
+        ("A passenger may bring one bicycle free of charge.", "money", ("0 £",)),
+        ("There is no extra fare for a bicycle.", "money", ("0 £",)),
+        ("A bicycle costs £3 and there is no extra charge for a helmet.", "money", ("3 £",)),
+        ("A parcel may weigh 15kg at most.", "number", ("15 kg",)),
+        ("A parcel may weigh 15.0 kg at most.", "number", ("15 kg",)),
+        ("A lorry may weigh 1,500 kg at most.", "number", ("1500 kg",)),
+        ("You may take 2 10 kg parcels.", "number", ("10 kg", "2 parcels")),
+        ("We take two bags of no more than 12.5 kilograms.", "number", ("12.5 kg",)),
         ("We would maintain 38 court buildings in the north.", "number", ("38 buildings",)),
         ("The bid covers fourteen rail depots and 1,200 staff.", "number", ("1200 staff", "14 depots")),
         # A number that starts a sentence is not the number of a paragraph
@@ -65,6 +73,11 @@ def test_a_fact_is_a_place_in_the_text_and_not_new_words():
 )
 def test_a_number_that_counts_nothing_is_not_a_fact(text):
     assert [f for f in facts(text) if f.kind == "number"] == []
+
+
+def test_not_free_of_charge_is_no_price_of_nothing():
+    assert facts("Delivery is not free of charge.") == []
+    assert facts("Delivery is no longer free of charge.") == []
 
 
 def test_the_month_of_may_is_not_a_permission():

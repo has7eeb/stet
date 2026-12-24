@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, Source } from "./types";
-import { cut, flag, lead, message, onDay, proofs, removed, standing, where } from "./words";
+import { cut, flag, lead, message, onDay, origin, proofs, removed, standing, where } from "./words";
 
 const none = { valid_from: null, valid_to: null, published_on: null, file_changed_on: null, publisher_note: null };
 const answer = (part: Partial<Answer>): Answer => ({
@@ -82,7 +82,7 @@ describe("the day of the answer", () => {
 describe("what the page says about a sentence whose source may not apply", () => {
   const states = ["current", "unknown", "replaced", "draft", "not yet in force"] as const;
   const sources = states.map((status) => ({ status })) as Source[];
-  const line = (...n: number[]) => ({ text: "", quotes: n.map(q), standing: states[Math.max(...n)]!, limits: [] });
+  const line = (...n: number[]) => ({ text: "", kind: "written" as const, quotes: n.map(q), standing: states[Math.max(...n)]!, limits: [], asked: [] });
   it("covers every standing but current", () => {
     expect(flag(line(0), answer({ sources }))).toBeNull();
     expect(flag(line(1), answer({ sources }))).toBe("The document does not say if this still applies");
@@ -94,18 +94,18 @@ describe("what the page says about a sentence whose source may not apply", () =>
 });
 
 describe("proofs", () => {
-  it("numbers the sources in reading order and lists each one once", () => {
+  it("numbers the sources in reading order and shows each sentence once", () => {
     const lines = [
-      { text: "1", quotes: [q(2), q(0)], standing: "current" as const, limits: [] },
-      { text: "2", quotes: [q(2)], standing: "current" as const, limits: [] },
+      { kind: "written" as const, text: "1", quotes: [q(2), q(0)], standing: "current" as const, limits: [], asked: [] },
+      { kind: "written" as const, text: "2", quotes: [q(2)], standing: "current" as const, limits: [], asked: [] },
     ];
     expect(proofs(answer({ lines })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
-      [1, "C", 2],
+      [1, "C", 1],
       [2, "A", 1],
     ]);
   });
   it("gives both sides of a disagreement a number, and no sentence twice", () => {
-    const lines = [{ text: "1", quotes: [q(1)], standing: "current" as const, limits: [] }];
+    const lines = [{ kind: "written" as const, text: "1", quotes: [q(1)], standing: "current" as const, limits: [], asked: [] }];
     const disagreements = [{ state: "conflicting" as const, reason: "", one: q(1), other: q(2) }];
     expect(proofs(answer({ lines, disagreements })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
       [1, "B", 1],
@@ -132,6 +132,21 @@ describe("messages", () => {
     expect(message(answer({ state: "answered in part" }))).toContain("passages that were read answer only part");
     expect(message(answer({ state: "answered in part", removed: { "no quote": 1 } }))).toContain("did not pass the check");
   });
+  it("always says that something is missing, and never that the words of a document are an answer", () => {
+    const written = { kind: "written" as const, text: "1", quotes: [q(0)], standing: "current" as const, limits: [], asked: [] };
+    const source = { ...written, kind: "document" as const };
+    const part = (more: Partial<Answer>) => message(answer({ state: "answered in part", ...more }));
+    expect(part({ lines: [written] })).toContain("What is missing was not named");
+    expect(part({ lines: [written], removed: { "no quote": 1 } })).toContain("The main point may be missing.");
+    expect(part({ lines: [source, written], removed: { "no quote": 1 } })).toMatch(/main point may be missing.*its own words are shown/);
+    const why = "nothing passed the check" as const;
+    const nothing = message(answer({ state: "passages only", why, lines: [source] }));
+    expect(nothing).toContain("no sentence passed the check");
+    expect(nothing).not.toContain("closest");
+    expect(origin(written)).toBeNull();
+    expect(origin(source)).toContain("word for word");
+    expect(origin({ ...written, kind: "sum" })).toContain("Worked out by code");
+  });
   it("says what was read and what stays open", () => {
     const sources = [{ document: "a" }, { document: "a" }, { document: "b" }] as Source[];
     expect(message(answer({ state: "not in the documents", sources }))).toContain("This page rests on 3 passages from 2 documents.");
@@ -146,6 +161,9 @@ describe("messages", () => {
     expect(removed(answer({ removed: { "quote not found": 1, "no quote": 2 } }))).toEqual([
       "1 sentence was removed: the quote is not in the document.",
       "2 sentences were removed: there was no quote.",
+    ]);
+    expect(removed(answer({ removed: { "a sum that code could not check": 1 } }))).toEqual([
+      "1 sum was left out: code could not check it.",
     ]);
   });
 });

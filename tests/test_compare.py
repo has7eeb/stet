@@ -269,7 +269,7 @@ ON = date(2026, 12, 23)
         # Two different cases stay two cases when one of them has ended
         ("different scope", ("draft", "current"), False, "different scope"),
         ("different scope", ("replaced", "current"), False, "different scope"),
-        ("different scope", ("replaced", "current"), True, "replaced"),
+        ("different scope", ("replaced", "current"), True, "different scope"),
         ("real conflict", ("not yet in force", "current"), False, "not in force yet"),
         ("same meaning", ("replaced", "current"), False, "same meaning"),
         ("unclear", ("replaced", "current"), False, "unclear"),
@@ -278,6 +278,14 @@ ON = date(2026, 12, 23)
 )
 def test_the_label_on_a_day(label, states, one_line, shown):
     assert on_the_day(label, "r", *states, one_line=one_line)[0] == shown
+
+
+def test_the_periods_of_two_editions_are_no_two_cases():
+    reason = "They are about different periods."
+    assert on_the_day("different scope", reason, "replaced", "current", one_line=True)[0] == "replaced"
+    assert (
+        on_the_day("different scope", reason, "replaced", "current", one_line=False)[0] == "different scope"
+    )
 
 
 def test_a_figure_is_not_an_old_copy_before_the_day_on_which_it_was_replaced():

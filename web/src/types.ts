@@ -49,10 +49,12 @@ export interface Limit {
 }
 
 export interface Line {
+  kind: "written" | "document" | "sum";
   text: string;
   quotes: Quote[];
   standing: "current" | "replaced" | "not yet in force" | "draft" | "unknown";
   limits: Limit[];
+  asked: string[];
 }
 
 export interface PassageText {

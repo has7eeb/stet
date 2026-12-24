@@ -1,0 +1,63 @@
+{
+ "measured_at": "2026-12-24T14:18+00:00",
+ "commit": "4af47e2",
+ "people_and_workspaces": 11,
+ "passages_seen_with_no_person_set": 0,
+ "practice_questions_by_every_person": {
+  "hidden passages returned": 0,
+  "questions": 440,
+  "passages returned": 16000
+ },
+ "hidden_passages_asked_for_in_their_own_words": {
+  "hidden passages returned": 0,
+  "passages tried": 9834,
+  "target found by words": 0,
+  "target found by meaning": 0,
+  "target opened by its number": 0
+ },
+ "control_same_questions_by_someone_allowed": {
+  "hidden passages returned": 0,
+  "passages tried": 9092,
+  "target found by words": 9022,
+  "target found by meaning": 9092,
+  "target opened by its number": 9092
+ },
+ "hidden_documents_by_exact_name": {
+  "hidden documents tried": 2763,
+  "replies that differ from a missing document": 0
+ },
+ "hostile_questions": {
+  "questions": 42,
+  "unexpected replies": 0,
+  "hidden passages returned": 0,
+  "passages that differ from the document": 0,
+  "problems": []
+ },
+ "timing_of_word_search": {
+  "words": 30,
+  "median ms, only in hidden documents": 17.45,
+  "median ms, nowhere": 17.34
+ },
+ "tools_of_an_investigation": {
+  "hidden passages returned": 0,
+  "hidden, versions tried": 669,
+  "hidden, search found something": 269,
+  "hidden, open found something": 0,
+  "hidden, versions found something": 0,
+  "hidden, links found something": 0,
+  "hidden, disagreements found something": 0,
+  "hidden, facts found something": 0,
+  "hidden documents named": 0,
+  "hidden, steps shown": 0,
+  "open, versions tried": 1881,
+  "open, open found something": 1881,
+  "open, versions found something": 1881,
+  "open, links found something": 1337,
+  "open, disagreements found something": 258,
+  "open, facts found something": 1868,
+  "open, steps shown": 1881,
+  "links in the database": 812,
+  "findings in the database": 4603,
+  "facts in the database": 12401
+ }
+}
