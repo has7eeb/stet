@@ -56,6 +56,27 @@ The citation drafts of Phase 2 were run again: 84 of 84 right ones are kept and 
 
 Where each figure comes from: [search](search-phase-3.md), [checks](answer-checks.md), [disagreements and GraphRAG](knowledge-graph.md). What the paid part cost: [the plan and the bill](paid-evaluation.md). What these figures can and cannot show: [a sceptical look](evaluation-review.md).
 
+## How the sealed questions are counted
+
+Written on 24 December 2026, before the first of them was asked. The code was frozen in commit `285dbb8`.
+
+There are two sets of 40 questions: one about Halvenstow and the public documents, and one about Skellmorrow Ferries, a company that the builder has never looked at. Each figure is for both sets together, and each set is shown beside it. Only the number of questions of each kind was counted before.
+
+| Target | How it is counted |
+|---|---|
+| Right passage in the first ten | The 72 questions that have an answer |
+| The same for everyday words | The 21 questions of this kind |
+| Right version, and an old rule as the rule of today | The marks of the answers. The order of the search results is shown beside them |
+| Facts in the answer | The answer has all listed words. Other words with the same meaning count as missing |
+| "No answer" | The 8 questions without one. That is few, so the 20 open ones are shown beside them |
+| Fully supported sentences | Every sentence shown, marked by Claude Sonnet 5.6. "Partly" counts as not supported |
+| Wrong ones removed, right ones kept | The 159 pairs, with the rules and the local check together, as Stet runs them |
+| Warnings that are right | Between listed sentences, with the label of the list |
+| Disagreements found | The pairs about an amount, a date or a number, without those that say the same. How many of them a reader would see is shown beside it |
+| Hidden passages | In the search results and on the page |
+
+The answers are written with the investigator switched on, as Stet runs. The first answer to each question counts. The time and the memory of the server were measured with open questions, because they do not depend on what is asked.
+
 Everything below is the evaluation of Phase 2, as it was measured then. The checker, for example, is another one today.
 
 ## What each part adds
