@@ -55,6 +55,9 @@ COUNTED = re.compile(
     r"(?:(?!and |or |to |of |in |for |the |is |are |was |has |months? |weeks? |days? |years? )[a-z][a-z-]* ){0,2}?"
     r"(?P<what>people|staff|children|[a-z]{3,}[^su\W\d_]s)\b(?!:)"
 )
+FREE = re.compile(
+    r"\bfree of charge\b|\b(?:no|without)(?: (?:extra|additional|further))? (?:charge|fare|fee|cost)\b", re.I
+)
 WEIGHT = re.compile(r"(?<![\w.,-])(\d+(?:\.\d+)?) ?(?:kg|kilos?|kilograms?)\b", re.I)
 # The words in front of a number that is a name: "section 12 tells suppliers"
 NAMED = re.compile(
@@ -190,6 +193,8 @@ def facts(body: str) -> list[Fact]:
                 units = frozenset({"£"})  # "£5m p.a." is not in pence
             if kind := _kind(units):
                 by_kind.setdefault(kind, set()).add(" ".join([value, *sorted(units)]))
+        if "money" not in by_kind and FREE.search(rest):
+            by_kind["money"] = {"0 £"}
         if counts := _counts(rest):
             by_kind["number"] = counts
         orders = NO_DUTY.sub(" ", rest)
