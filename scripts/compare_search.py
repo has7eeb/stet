@@ -35,6 +35,8 @@ from stet.search.merge import merge
 from stet.settings import settings
 
 SETS = ("practice", "final", "everyday", "practice-2", "everyday-2-tuning")
+# Put aside while the search was changed, and used once: for the way that was in use before and the one that replaced it
+ASIDE = ("everyday-2-aside",)
 PLACES = (1, 3, 8, 10, 50)
 POOLS = (20, 30, 40, 50)
 ASKED = "Represent this sentence for searching relevant passages: "
@@ -128,11 +130,11 @@ def shorter(vectors: Floats, size: int = 256) -> Floats:
 
 
 def material(
-    owner: Connection,
+    owner: Connection, sets: tuple[str, ...] = SETS
 ) -> tuple[dict[str, Question], dict[str, set[int]], list, dict[str, np.ndarray]]:
     """The questions, the right passages of each, all passages, and which of those the asker of each may read."""
     questions, right = {}, {}
-    for s in SETS:
+    for s in sets:
         asked = [q for q in read_questions(ROOT / f"data/questions/{s}.yaml") if q.right]
         questions |= {f"{s}/{q.id}": q for q in asked}
         right |= {f"{s}/{q}": set().union(*key) for q, key in answer_key(owner, asked).items()}
@@ -151,13 +153,15 @@ def material(
 
 
 def main(*args: str) -> None:
-    to, urls = destination(args), settings()
+    aside = args[:1] == ("--aside",)
+    sets = ASIDE if aside else SETS
+    to, urls = destination(args[1:] if aside else args), settings()
     assert urls.owner_url and urls.app_url
     with (
         psycopg.connect(urls.owner_url.get_secret_value()) as owner,
         ConnectionPool[Connection](urls.app_url.get_secret_value(), min_size=1, max_size=1) as pool,
     ):
-        questions, right, rows, allowed = material(owner)
+        questions, right, rows, allowed = material(owner, sets)
         users = dict(owner.execute("SELECT key, id FROM stet.users").fetchall())
         workspaces = dict(owner.execute("SELECT key, id FROM stet.workspaces").fetchall())
         words = {}
@@ -182,6 +186,10 @@ def main(*args: str) -> None:
                 near[label][key] = dict(zip(ids.tolist(), close.tolist(), strict=True))
         print(name, flush=True)
     found = ways(lists, second_sort(questions, lists, text_of), near)
+    if aside:
+        found = {way: found[way] for way in (CHOSEN, NEW)}
+        parts = {"arctic-m and closeness, not bge-small": (NEW, CHOSEN)}
+        return write(result(questions, right, found, parts, CHOSEN, sets), to)
     write(result(questions, right, found), to)
 
 
@@ -286,13 +294,18 @@ def ways(lists: dict, score: dict[str, dict[int, float]], near: dict) -> dict[st
 
 
 def result(
-    questions: dict, right: dict[str, set[int]], found: dict, parts: dict = PARTS, today: str = NOW
+    questions: dict,
+    right: dict[str, set[int]],
+    found: dict,
+    parts: dict = PARTS,
+    today: str = NOW,
+    sets: tuple[str, ...] = SETS,
 ) -> dict:
     written = [k for k in questions if k.startswith("code/")]
     other_form = [k for k in questions if k.startswith("other form/")]
     questions = {k: q for k, q in questions.items() if q.kind != "code"}
     places = {way: {k: first_right(v, right[k]) for k, v in of.items()} for way, of in found.items()}
-    of_set = {s: [k for k in questions if k.startswith(f"{s}/")] for s in SETS}
+    of_set = {s: [k for k in questions if k.startswith(f"{s}/")] for s in sets}
     count = lambda way, keys, n: sum((places[way][k] or 99) <= n for k in keys)  # noqa: E731
     now = [places[today][k] for k in questions]
     return {
