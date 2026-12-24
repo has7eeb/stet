@@ -326,6 +326,75 @@ def test_a_version_published_after_the_day_did_not_apply_and_the_one_before_it_i
         assert shown(pool, [found], TODAY)[0] == ("Title 10", "v2", "current")
 
 
+def about(world, passage, title, label):
+    world.execute(
+        "UPDATE stet.documents d SET title = %s FROM stet.document_versions v, stet.passages p"
+        " WHERE p.id = %s AND v.id = p.version_id AND d.id = v.document_id",
+        (title, passage),
+    )
+    world.execute(
+        "UPDATE stet.document_versions v SET label = %s FROM stet.passages p WHERE p.id = %s AND v.id = p.version_id",
+        (label, passage),
+    )
+
+
+@pytest.mark.parametrize(
+    ("title", "label"),
+    [
+        ("Suppliers we paid latest in 2026", "At 30 September 2026"),
+        ("Site report: Riverside Hospital, September 2026", "Record"),
+        ("Customer review: Eastgate College, July to September 2026", "Record"),
+    ],
+)
+@pytest.mark.parametrize(("publisher", "state"), [("current", "current"), (None, "unknown")])
+def test_a_report_about_an_earlier_time_is_no_rule_that_has_not_started(
+    pool, versions, title, label, publisher, state
+):
+    [report] = new_document(versions, 10, ("v", None, None, "2026-10-12", publisher))
+    about(versions, report, title, label)
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [report])
+    assert standing(hit, date(2026, 9, 30), TODAY) == state
+    assert why(hit, date(2026, 9, 30), TODAY) == "This is a record of an earlier time."
+    assert why(hit, TODAY, TODAY) != "This is a record of an earlier time."
+
+
+@pytest.mark.parametrize(
+    ("title", "label"),
+    [
+        ("Guidance on open book contracts", "Published version"),
+        ("Prices", "Reported 12 October 2026"),
+        ("Budget for October 2026", "Approved"),
+        ("New limits 2026", "Published version"),
+        ("Modern Slavery Statement 2026", "Year to March 2026"),
+    ],
+)
+def test_guidance_that_was_published_later_is_not_the_rule_of_an_earlier_day(pool, versions, title, label):
+    [later] = new_document(versions, 10, ("v", None, None, "2026-10-12", "current"))
+    about(versions, later, title, label)
+    with user_session(pool, user_id=2, workspace_id=1) as conn:
+        [hit] = details(conn, [later])
+    assert standing(hit, date(2026, 9, 30), TODAY) == "not yet in force"
+    assert "so it does not apply on 30 September 2026" in why(hit, date(2026, 9, 30), TODAY)
+
+
+def test_what_followed_something_else_started_when_it_was_published(pool, versions):
+    """Its label names an earlier month, but another version or another document applied until then."""
+    _, second = new_document(
+        versions,
+        10,
+        ("v1", None, None, "2026-01-01", None),
+        ("At 1 August 2026", None, None, "2026-10-12", None),
+    )
+    new_document(versions, 11, ("v", None, None, "2026-01-01", None))
+    [new] = new_document(versions, 12, ("At 1 August 2026", None, None, "2026-10-12", None))
+    replaces(versions, 12, 11, new)
+    for found in (second, new):
+        with user_session(pool, user_id=2, workspace_id=1) as conn:
+            [hit] = details(conn, [found])
+        assert standing(hit, date(2026, 9, 30), TODAY) == "not yet in force"
+
+
 def test_a_document_starts_on_the_day_from_which_it_replaces_another(pool, versions):
     """It was published on 1 September 2025 and says that it replaces document 3 from 1 October 2025."""
     assert shown(pool, [2], date(2025, 9, 15)) == [

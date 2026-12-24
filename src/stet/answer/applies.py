@@ -54,12 +54,14 @@ AND (one_passage = ANY(%(shown)s) AND other_passage <> ALL(%(known)s)
 NO_WARNING = ("same meaning", "unclear")
 DOES_NOT_APPLY = ("replaced", "not yet in force", "draft")
 MONTH = "|".join(MONTHS)
-# "In the year to March 2025", "between July and December 2025" and "since March 2025" name a period that a figure is
-# about, not a day on which a rule applied
-PERIOD = re.compile(
-    rf"\b(?:year|quarter|half|months?) (?:to|up to|end(?:ing|ed)(?: on| in)?) (?:the )?(?:end of )?(?:{DATE.pattern})"
-    rf"|\b(?:{MONTH})(?: to | and | ?[-–] ?)(?:{MONTH}) \d{{4}}\b|\bsince (?:{DATE.pattern})",
+# "In the year to March 2025" names a period that a figure is about, not a day on which a rule applied
+YEAR_TO = re.compile(
+    rf"\b(?:year|quarter|half|months?) (?:to|up to|end(?:ing|ed)(?: on| in)?) (?:the )?(?:end of )?(?:{DATE.pattern})",
     re.I | re.A,
+)
+# So do "between July and December 2025" and "since March 2025"
+PERIOD = re.compile(
+    rf"\b(?:{MONTH})(?: to | and | ?[-–] ?)(?:{MONTH}) \d{{4}}\b|\bsince (?:{DATE.pattern})", re.I | re.A
 )
 # "In June last year". "The last year" is a period, and "higher than last year" compares.
 LAST = re.compile(
@@ -109,7 +111,7 @@ def question_date(question: str, today: date) -> date | None:
         month = MONTHS[m[2].lower()]
         return f"{year}-{month:02}-{monthrange(year, month)[1] if last else 1:02}"
 
-    named = set(dates(EDGE.sub(edge, PERIOD.sub(" ", LAST.sub(counted_back, question)))))
+    named = set(dates(EDGE.sub(edge, PERIOD.sub(" ", YEAR_TO.sub(" ", LAST.sub(counted_back, question))))))
     if len(named) != 1:
         return None
     # shortcut: a month counts as its 15th day and a year as 1 July, so a change inside it is only seen in the dates of
@@ -126,8 +128,26 @@ def _start(hit: Hit) -> date | None:
     return hit.valid_from or hit.replaces_from
 
 
+def _looks_back(hit: Hit, on: date) -> bool:
+    """A record that was published after this day and is about a time that was over by then, such as "Site report,
+    October 2026". It is no rule, so it does not start on the day of its publication. When something else came before
+    it, that applied instead."""
+    published = hit.published_on
+    if not published or published <= on or _start(hit) or hit.follows:
+        return False
+    # "Statement 2026, year to March 2026" is the yearly edition of a paper, and the one before it applied until then
+    named = [d.split("-") for d in dates(YEAR_TO.sub(" ", f"{hit.title}, {hit.version}")) if len(d) > 4]
+    # The day itself can be the one on which it was published: "Reported 14 July 2026"
+    return any(
+        date(y, m, *day) < published if day else date(y, m, monthrange(y, m)[1]) <= published
+        for y, m, *day in ([int(part) for part in d] for d in named)
+    )
+
+
 def standing(hit: Hit, on: date, today: date) -> Status:
     published_later = hit.published_on if hit.published_on and hit.published_on > on else None
+    if _looks_back(hit, on):
+        published_later = None
     return status(
         on=on,
         today=today,
@@ -167,6 +187,8 @@ def _why(hit: Hit, on: date, today: date) -> str:
     start, end = _start(hit), _last_day(hit)
     if state == "draft":
         return "This is a draft. Nobody has approved it."
+    if _looks_back(hit, on):
+        return "This is a record of an earlier time."
     if state == "not yet in force":
         if start:
             return f"This starts on {_long(start)}, so it does not apply {day}."
