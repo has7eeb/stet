@@ -154,7 +154,7 @@ With 30 everyday questions, one more or less moves the figure by 3 points.
 | Document found by its code, as in the title, of 135 | 132 | 131 | |
 | The same with the code in another form, of 132 | 87 | 85 | |
 
-The rule at the top of this page asks for three more in the first eight than it loses, and this is two. The rule was written before, so the rewording is out. It is a close call. In the first ten it wins five, and there the everyday words would pass their target on open questions. It costs $0.00007 and about 2 seconds for each question, and a paid model would then read every question before the search. With new questions it is worth a second look, together with gte-small.
+The rule at the top of this page asks for three more in the first eight than it loses, and this is two. The rule was written before, so the rewording is out. It is a close call. In the first ten it wins five, and there the everyday words would pass their target on open questions. It costs $0.00007 and about a second for each question, and a paid model would then read every question before the search. With new questions it is worth a second look, together with gte-small.
 
 The test cost 3 cents for 404 calls. The figures are in [phase-3-rewording.json](results/phase-3-rewording.json).
 

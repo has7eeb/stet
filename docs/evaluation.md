@@ -45,7 +45,7 @@ The four practice questions with no answer in the documents are **not scored**. 
 | The answer holds the facts that it needs, at least 80% | 28 of 35 (80%). With other instructions 26 and 27 | met exactly, so it can go either way |
 | The right version is used for a question about a date, at least 90% | 7 of 7 | met |
 | An old rule given as the rule of today, at most 5% of dated questions | 0 of 4 | met |
-| Tool calls in one investigation, at most 8 | 7 at most, in 174 answers | met |
+| Tool calls in one investigation, at most 8 | 7 at most, in 192 answers | met |
 | Cost of one investigation, at most 1 penny | $0.0063 at most, half a penny, for the whole question | met |
 
 The search was changed after 20 more questions in everyday words were added. In the first eight, 6 questions were fixed and 3 broken. That only just meets the rule of three more, and one setting was chosen on the same questions, so the gain is not certain.
