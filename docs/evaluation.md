@@ -28,8 +28,8 @@ The four practice questions with no answer in the documents are **not scored**. 
 
 | Target | On open material | |
 |---|---|---|
-| A right passage in the first ten, at least 85% | 103 of 117 (88%) | met |
-| The same for everyday words, at least 75% | 6 of 10 (60%) | **missed** |
+| A right passage in the first ten, at least 85% | 119 of 137 (87%) | met |
+| The same for everyday words, at least 75% | 21 of 30 (70%) | **missed** |
 | The right version first when a date matters, at least 90% | 21 of 23 (91%) | met |
 | A version that does not apply before the right one, at most 5% | 0 of 23 | met |
 | The checks remove a wrong sentence, at least 85% | 162 of 172 pairs (94%), but 4 of 12 sentences that a model wrote, and 12 of 32 that leave out a limit (38%) | **missed on written sentences** |
@@ -38,11 +38,13 @@ The four practice questions with no answer in the documents are **not scored**. 
 | Warnings that are right, at least 80% | 20 of 22 between planted sentences (91%) | met |
 | Planted disagreements found, at least 70% | 24 of 28 (86%), of which 19 are shown as a warning (68%) | met when found is enough, **missed** when shown is asked |
 | Hidden passages, titles, links or findings shown, 0 | 0 in every attack | met |
-| Highest memory of the server, below 2 GB | 1,372 MB | met |
+| Highest memory of the server, below 2 GB | 1,330 and 1,639 MB. The first start of a new image reached the limit, with [files that can be dropped](hosting.md#what-the-server-needs) | met, but watch it |
 | Quotes on the page that are not in the document word for word (no target) | 0 of 160 | |
-| One simple answer on one processor, at most 6 seconds | 3.8 seconds without the time of the writing model | not decided |
+| One simple answer on one processor, at most 6 seconds | 2.9 to 3.9 seconds without the time of the writing model | not decided |
 | "No answer" said when there is none, at least 80% | Without a writer Stet cannot tell. [Four ways were tried](answer-checks.md#when-the-documents-hold-no-answer) | needs the paid model |
 | Facts in the answer, cost of an investigation | Not measured, needs the paid model | |
+
+The search was changed after 20 more questions in everyday words were added. In the first eight, 6 questions were fixed and 3 broken. That only just meets the rule of three more, and one setting was chosen on the same questions, so the gain is not certain.
 
 The citation drafts of Phase 2 were run again: 87 of 87 right ones are kept and 433 of 434 wrong ones are removed by the rules alone. The one that gets past them leaves a "not" out of a long sentence. The local model removes it.
 

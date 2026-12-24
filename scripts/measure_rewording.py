@@ -1,7 +1,7 @@
 """Tests whether the search finds more when a paid model first asks the question in other words.
 
     uv run python scripts/measure_rewording.py --dry-run      how many calls and what they could cost, without a key
-    uv run python -u scripts/measure_rewording.py --spend 0.23 [--save docs/results/phase-3-rewording.json]
+    uv run python -u scripts/measure_rewording.py --spend 0.24 [--save docs/results/phase-3-rewording.json]
 
 The model gets the question and nothing else, never a document. It gives up to two other ways to ask it, in the words
 of a formal document. Stet searches with all of them and merges the lists as today. The second sort still scores each

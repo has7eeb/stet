@@ -1,5 +1,7 @@
 # 9. The same search, with a shorter second sort
 
+*The model for the search by meaning was changed later: see [decision 13](0013-a-larger-model-for-the-search-by-meaning.md). The rest still holds.*
+
 **Decision.** The search stays as it was in Phase 2: by words, by meaning with bge-small, and a second sort with MiniLM. The second sort now reads the best 40 passages and not the best 50.
 
 **Why.** We compared 101 ways on 117 open questions, with a rule that was written before: a part must win at least three questions more than it loses in the first eight, or be cheaper and lose none. Only the shorter second sort passed. It won one question, lost none and has a fifth less to read. With 30 passages three questions were lost.
