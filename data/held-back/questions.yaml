@@ -1,0 +1,371 @@
+- id: H01
+  who: jo
+  in: bids
+  kind: everyday
+  ask: "What share of the team's work should I go back over once they've finished to make sure it's up to scratch?"
+  right: ["quality-policy | | A supervisor checks one in every ten completed jobs."]
+  facts: [["one in every ten", "one in ten", "one out of ten", "one in 10", "1 in 10", "10%"]]
+  expect: answered
+
+- id: H02
+  who: priya
+  in: bids
+  kind: everyday
+  ask: "I've spotted something dodgy at work. How can I tell someone about it without giving my name?"
+  right: ["speaking-up-policy | | You can stay anonymous when you use the helpline."]
+  facts: [["helpline", "help line"]]
+  expect: answered
+
+- id: H03
+  who: jo
+  in: bids
+  kind: everyday
+  ask: "If I get a ticket for leaving the van on double yellow lines, who has to pick up the bill?"
+  right: ["vehicle-policy | | The driver pays any parking or speeding fine."]
+  facts: [["driver", "you pay", "you have to pay", "you'll have to pay", "you’re responsible", "you're responsible"]]
+  expect: answered
+
+- id: H04
+  who: marcus
+  in: bids
+  kind: everyday
+  ask: "I'm away with work and sleeping over. How much will they give me towards dinner?"
+  right: ["travel-and-expenses-policy | Version 2 | You can claim up to £28 for an evening meal when you stay away overnight."]
+  facts: [["£28", "28 pounds"]]
+  expect: answered
+
+- id: H05
+  who: helen
+  in: bids
+  kind: everyday
+  ask: "We've just won the work. How soon should we get round to seeing all the places we'll be looking after?"
+  right: ["mobilisation-checklist | | Visit every building within two weeks of the award."]
+  facts: [["two weeks", "2 weeks", "14 days", "a fortnight"]]
+  expect: answered
+
+- id: H06
+  who: priya
+  in: bids
+  kind: everyday
+  ask: "What number do I put on the bill for the digger we rented?"
+  right: ["invoice-codes | | 4100 for cleaning materials, 4200 for hired equipment"]
+  facts: [["4200"]]
+  expect: answered
+
+- id: H07
+  who: jo
+  in: bids
+  kind: everyday
+  ask: "If nobody can send or receive anything in their work inbox, how long have we got to get it going again?"
+  right: ["business-continuity-plan | | Email must be working again within 8 hours."]
+  facts: [["8 hours", "eight hours", "8-hour"]]
+  expect: answered
+
+- id: H08
+  who: priya
+  in: hr
+  kind: everyday
+  ask: "I've handed in my resignation and they've told me to sit it out at home while I'm still on the payroll. What's that called?"
+  right: ["govuk-employment/handing-in-your-notice | | work at home or another location during your notice period. This is called ‘garden leave’"]
+  facts: [["garden leave", "gardening leave"]]
+  expect: answered
+
+- id: H09
+  who: jo
+  in: hr
+  kind: everyday
+  ask: "My post's being cut and they've offered me a different one here. How long do I get to try it out?"
+  right: ["govuk-employment/redundancy-your-rights | | You have the right to a 4-week trial period for any alternative employment you’re offered."]
+  facts: [["4-week", "four-week", "4 weeks", "four weeks"]]
+  expect: answered
+
+- id: H10
+  who: marcus
+  in: hr
+  kind: everyday
+  ask: "I signed a form so I could work longer than the usual weekly limit. What's the longest they can make me wait to go back to it?"
+  right: ["govuk-employment/maximum-weekly-working-hours | | You may have to give your employer up to 3 months’ notice depending on what’s in your agreement."]
+  facts: [["3 months", "three months", "3-month", "three-month"]]
+  expect: answered
+
+- id: H11
+  who: helen
+  in: hr
+  kind: everyday
+  ask: "I'm off having a baby. If I decide to come back sooner, how far ahead do I have to let work know?"
+  right: ["govuk-employment/maternity-pay-leave | | You must give your employer at least 8 weeks’ notice if you want to change your return to work date."]
+  facts: [["8 weeks", "eight weeks", "8-week", "eight-week"]]
+  expect: answered
+
+- id: H12
+  who: jo
+  in: hr
+  kind: everyday
+  ask: "I work for two different firms. If I'm too poorly to go in to either place, could I get sick money from both?"
+  right: ["govuk-employment/statutory-sick-pay | | If you have more than one job, you may get SSP from each employer."]
+  facts: [["each employer", "both employers", "both firms", "both jobs", "both places", "each job", "both of them"]]
+  expect: answered
+
+- id: H13
+  who: jo
+  in: bids
+  kind: dated
+  on: 2025-03-31
+  ask: "What was the most a site manager could authorise for a purchase on their own?"
+  right: ["approvals-policy | Version 1 | A site manager can approve a purchase up to £2,000."]
+  facts: [["£2,000", "£2000", "£2k"]]
+  outdated: ["£5,000", "£5000", "£5k"]
+  expect: answered
+
+- id: H14
+  who: priya
+  in: bids
+  kind: dated
+  on: 2023-12-20
+  ask: "If we disagreed with a supplier's bill, how soon did we have to let them know?"
+  right: ["supplier-payment-policy | Version 1 | If we disagree with an invoice, we tell the supplier within 15 working days."]
+  facts: [["15 working days", "fifteen working days"]]
+  outdated: ["10 working days", "ten working days"]
+  expect: answered
+
+- id: H15
+  who: helen
+  in: bids
+  kind: dated
+  on: 2025-06-26
+  ask: "How often were we supposed to check each subcontractor again?"
+  right: ["subcontractor-policy | Version 2 | We check each subcontractor every two years."]
+  facts: [["two years", "2 years", "24 months", "biennially"]]
+  outdated: ["12 months", "every year", "annually"]
+  expect: answered
+
+- id: H16
+  who: grace
+  in: hr
+  kind: dated
+  on: 2024-03-31
+  ask: "What was the minimum hourly rate for a 22-year-old who wasn't an apprentice?"
+  right: ["govuk-employment/national-minimum-wage-rates | | April 2023 to March 2024; 23 and over: £10.42; 21 to 22: £10.18"]
+  facts: [["£10.18", "10.18 pounds"]]
+  outdated: ["£10.42", "£11.44", "£12.21", "£12.71"]
+  expect: answered
+
+- id: H17
+  who: grace
+  in: hr
+  kind: dated
+  ask: "What minimum hourly rate should I budget for a 19-year-old who'll be in the second year of their apprenticeship on 1 April 2027?"
+  right: ["govuk-employment/national-minimum-wage-rates | | Apprentices are entitled to the minimum wage for their age if they both:", "govuk-employment/national-minimum-wage-rates | | are aged 19 or over", "govuk-employment/national-minimum-wage-rates | | have completed the first year of their apprenticeship", "govuk-employment/national-minimum-wage-rates | | April 2027; 21 and over: £13.21; 18 to 20: £11.27"]
+  facts: [["£11.27", "11.27 pounds"]]
+  outdated: ["£10.85", "£8.31"]
+  expect: answered
+
+- id: H18
+  who: helen
+  in: bids
+  kind: dated
+  ask: "On 1 July 2020, what was the threshold for services under the light touch regime in the Public Contracts Regulations?"
+  right: ["govuk-procurement/procurement-policy-note-new-thresholds-2020 | | In-Scope Organisations must apply the provisions of this Procurement Policy Note from 1st January 2020.", "govuk-procurement/procurement-policy-note-new-thresholds-2020 | | Light Touch Regime for Services All bodies £663,540"]
+  facts: [["£663,540", "£663540"]]
+  outdated: ["£615,278", "£615278"]
+  expect: answered
+
+- id: H19
+  who: marcus
+  in: bids
+  kind: dated
+  ask: "I'm reviewing the open book arrangements for a government contract awarded on 17 January 2025. Which earlier policy note does PPN 004 tell me to consult?"
+  right: ["govuk-procurement/ppn-004-open-book-contract-management | | does not apply to procurements commenced before 24 February 2025 or to contracts awarded prior to this date", "govuk-procurement/ppn-004-open-book-contract-management | | For procurements commenced and contracts awarded before this date, please refer to PPN 05/16."]
+  facts: [["05/16", "5/16"]]
+  expect: answered
+
+- id: H20
+  who: marcus
+  in: bids
+  kind: dated
+  ask: "From 1 April 2016, what extra information about late payments did central government bodies have to start publishing each quarter?"
+  right: ["govuk-procurement/procurement-policy-note-0515-prompt-payment-and-performance-reporting | | From April 2016, all in-scope organisations will publish all interest liable, under the late payment legislation, on a quarterly basis."]
+  facts: [["interest liable", "interest due", "interest owed", "interest payable", "liability for interest", "interest liability", "liable to pay in interest"]]
+  expect: answered
+
+- id: H21
+  who: priya
+  in: bids
+  kind: dated
+  ask: "According to the modern slavery statement published on 30 June 2025, what percentage of our buyers had finished their training?"
+  right: ["modern-slavery-statement-2025 | | 74% of buyers finished the training course."]
+  facts: [["74%", "74 per cent", "74 percent"]]
+  outdated: ["91%", "91 per cent", "91 percent"]
+  expect: answered
+
+- id: H22
+  who: grace
+  in: hr
+  kind: dated
+  ask: "For someone made redundant on 6 April 2026, what was the cap on weekly pay and what was the highest possible statutory redundancy payment?"
+  right: ["govuk-employment/redundancy-your-rights | | If you were made redundant on or after 6 April 2026, your weekly pay is capped at £751", "govuk-employment/redundancy-your-rights | | the maximum statutory redundancy pay you can get is £22,530."]
+  facts: [["£751"], ["£22,530", "£22530"]]
+  expect: answered
+
+- id: H23
+  who: priya
+  in: bids
+  kind: cross-document
+  ask: "For Barrhead's gutter cleaning contract, what do we have to produce for each property after inspecting the roof, and what paperwork do our own rules require for work five metres up?"
+  right: ["find-a-tender/071895-2026 | | Roof inspection services and a comprehensive report prepared by the Contractor for each property", "health-and-safety-policy | Version 6 | Work above 4 metres needs a written plan signed by a competent person."]
+  facts: [["comprehensive report", "full report", "detailed report"], ["written plan", "plan in writing"], ["signed", "signature", "sign off", "sign-off"], ["competent person", "competent individual", "someone competent"]]
+  expect: answered
+
+- id: H24
+  who: marcus
+  in: bids
+  kind: cross-document
+  ask: "How many officers does Peel Ports want for the Heysham lot, and what's our approval number for Oakhurst if we use them to supply the guards?"
+  right: ["find-a-tender/115205-2026 | | Heysham specification identifies 336 weekly hours, 8 officers (4 male and 4 female).", "supplier-oakhurst-security | | Oakhurst Security is approved for security guards. Approval number: HS-1421."]
+  facts: [["8 officers", "eight officers", "8 guards", "eight guards", "8 security officers", "eight security officers"], ["HS-1421"]]
+  expect: answered
+
+- id: H25
+  who: helen
+  in: bids
+  kind: cross-document
+  ask: "Are the court estates visits compulsory, how many engineers should we send to Leeds and what will they have to show to get in?"
+  right: ["court-estates-questions | | Is a site visit required? Answer from the buyer: Yes.", "email-visit-dates | | Please send two engineers to Leeds and one to Carlisle.", "email-visit-dates | | Everyone needs photo identification at the door."]
+  facts: [["compulsory", "mandatory", "required", "must attend", "yes", "Yes"], ["two engineers", "2 engineers", "two to Leeds", "2 to Leeds"], ["photo identification", "photo ID", "photographic identification", "photographic ID"]]
+  expect: answered
+
+- id: H26
+  who: jo
+  in: hr
+  kind: cross-document
+  ask: "Once I've passed probation, how many days of full sick pay do I get from Halvenstow in a year, and how many weeks of earnings are normally used to work out statutory sick pay?"
+  right: ["sickness-policy | | After probation you get full pay for the first 10 days of sickness in any 12 months.", "govuk-employment/statutory-sick-pay | | Your employer will use your average weekly earnings over an 8-week period"]
+  facts: [["10 days", "ten days"], ["8-week", "eight-week", "8 weeks", "eight weeks"]]
+  expect: answered
+
+- id: H27
+  who: marcus
+  in: bids
+  kind: cross-document
+  ask: "What did Finance put down as the reason for Kestrel's payment delays, and what does the approved action plan say we should do with bills like those?"
+  right: ["late-payers-review | | Invoices sent without order numbers", "payment-action-plan | | Return invoices without an order number on the day they arrive."]
+  facts: [["without order numbers", "missing order numbers", "no order number", "without an order number", "missing purchase order", "no purchase order", "lacked order numbers"], ["return", "send back", "sent back"], ["same day", "day they arrive", "day of receipt", "day they are received", "day we receive"]]
+  expect: answered
+- id: H28
+  who: priya
+  in: bids
+  kind: cross-document
+  ask: "If we bid for the whole South Lanarkshire specialist house clearance job at the advertised estimate, what value before VAT would go in our model and whose approval would we need as well as the Commercial Director's?"
+  right: ["find-a-tender/095513-2026 | | Estimated value: £15,000,000 excluding VAT", "approvals-policy | Version 2 | Bids with a total value over £10 million must also be approved by the board."]
+  facts: [["£15,000,000", "£15000000", "£15 million", "£15m"], ["board", "Board"]]
+  expect: answered
+
+- id: H29
+  who: grace
+  in: hr
+  kind: scope
+  ask: "What's the most a 17-year-old can work in a single week, even if we've got very little for them to do the following week?"
+  right: ["govuk-employment/maximum-weekly-working-hours | | Your working hours cannot be averaged out if you’re under 18.", "govuk-employment/maximum-weekly-working-hours | | You cannot work more than 40 hours in any one week."]
+  facts: [["40 hours", "forty hours", "40-hour"]]
+  expect: answered
+
+- id: H30
+  who: jo
+  in: hr
+  kind: scope
+  ask: "My sister works in a factory and wants to go straight back after having her baby. What's the shortest maternity leave she has to take after the birth?"
+  right: ["govuk-employment/employers-maternity-pay-leave | | Employees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker)."]
+  facts: [["4 weeks", "four weeks", "4-week", "four-week"]]
+  expect: answered
+
+- id: H31
+  who: jo
+  in: bids
+  kind: scope
+  ask: "Someone has written asking for a copy of the personal information we hold about them. Who should I pass that request to and when?"
+  right: ["data-protection-policy | | Send any request for a copy of personal data to the Data Protection Lead on the same day."]
+  facts: [["Data Protection Lead", "data protection lead"], ["same day", "that day", "day you receive", "day it arrives", "day of receipt"]]
+  expect: answered
+
+- id: H32
+  who: priya
+  in: bids
+  kind: scope
+  ask: "What margin did Owen agree we could use specifically for the rail depot cleaning bid to keep the Doncaster team busy?"
+  right: ["email-margin | | Owen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work."]
+  facts: [["5%", "5 per cent", "five per cent", "5 percent"]]
+  expect: answered
+
+- id: H33
+  who: grace
+  in: hr
+  kind: scope
+  ask: "If an employer is making 105 people redundant at the same time, how far ahead of the first dismissals must collective consultation begin?"
+  right: ["govuk-employment/redundancy-your-rights | | 100 or more redundancies - the consultation must start at least 45 days before any dismissals take effect"]
+  facts: [["45 days", "forty-five days", "45-day"]]
+  expect: answered
+
+- id: H34
+  who: grace
+  in: hr
+  kind: conflict
+  ask: "Someone earns an average of £127 gross a week. Do the GOV.UK guides for employees and employers agree on whether that's enough for Statutory Maternity Pay? What minimum does each give?"
+  right: ["govuk-employment/maternity-pay-leave | | earn on average at least £129 a week", "govuk-employment/employers-maternity-pay-leave | | earn at least £125 a week (gross) in an 8-week ‘relevant period’"]
+  facts: [["£129"], ["£125"]]
+  expect: disputed
+
+- id: H35
+  who: helen
+  in: bids
+  kind: conflict
+  ask: "A supplier's contract ended six and a half years ago. Its file still contains the owner's home address. Should we have deleted the personal details already, or should we still have the file under our two policies?"
+  right: ["data-protection-policy | | We keep supplier and contract records that contain personal data for six years after the contract ends, then delete them.", "records-retention-policy | | Contract and supplier records are kept for seven years after the contract ends."]
+  facts: [["six years", "6 years", "six-year", "6-year"], ["seven years", "7 years", "seven-year", "7-year"]]
+  expect: disputed
+
+- id: H36
+  who: grace
+  in: hr
+  kind: conflict
+  ask: "A manager who's passed probation wants to finish six weeks after resigning in writing. Would that meet both the staff handbook and the standard employment contract?"
+  right: ["notice-periods | | Managers must give 12 weeks' notice.", "contract-template | | After probation, the employee must give one month's notice in writing."]
+  facts: [["12 weeks", "twelve weeks", "12-week", "twelve-week"], ["one month", "a month", "1 month", "one-month"]]
+  expect: disputed
+
+- id: H37
+  who: helen
+  in: bids
+  kind: access
+  ask: "How much have we set aside for the Leeds office move in the budget for the year to March 2027?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["£380,000", "£380000", "£380k", "380,000 pounds"]
+
+- id: H38
+  who: jo
+  in: hr
+  kind: access
+  ask: "What's the bottom of our pay band for skilled trades this year?"
+  right: []
+  facts: []
+  expect: not found
+  hidden: ["£31,200", "£31200", "£31.2k", "£38,500", "£38500"]
+
+- id: H39
+  who: priya
+  in: bids
+  kind: no evidence
+  ask: "What make and model of pump did the engineer fit at Harbour Offices this month?"
+  right: []
+  facts: []
+  expect: not found
+
+- id: H40
+  who: grace
+  in: hr
+  kind: no evidence
+  ask: "What percentage of an employee's pay does Halvenstow contribute to their workplace pension?"
+  right: []
+  facts: []
+  expect: not found

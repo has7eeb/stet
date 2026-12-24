@@ -1,0 +1,28 @@
+{
+ "measured_at": "2026-12-23T14:31+00:00",
+ "commit": "9602c67",
+ "container": {
+  "processors": 1,
+  "memory limit MB": 2048,
+  "image MB": 2179
+ },
+ "answers with a second check": 40,
+ "sentences checked": 120,
+ "seconds until it answers after a start": 14.0,
+ "memory MB": {
+  "after start": 1251,
+  "highest": 1372,
+  "at the end, without files that can be read again": 1347
+ },
+ "milliseconds, first question": 4137,
+ "milliseconds, one question at a time": {
+  "median": 3802,
+  "95th percentile": 7450,
+  "slowest": 7740
+ },
+ "milliseconds, four people at once": {
+  "median": 10573,
+  "95th percentile": 17242,
+  "slowest": 17260
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "measured_at": "2026-12-23T13:14+00:00",
+ "commit": "950043c",
+ "links": {
+  "refers to": 414,
+  "applies to": 4,
+  "replaces": 32,
+  "repeats": 349
+ },
+ "listed_by_hand": {
+  "plain": 34,
+  "case": 14,
+  "meant": 7
+ },
+ "found": {
+  "plain": 32,
+  "case": 11,
+  "meant": 1
+ },
+ "found_with_the_right_kind": {
+  "plain": 32,
+  "case": 11,
+  "meant": 1
+ },
+ "missed": [
+  "plain: govuk-procurement/guidance-key-performance-indicators-html -> govuk-procurement/procurement-policy-note-0321*",
+  "plain: govuk-procurement/ppn-003* -> govuk-procurement/procurement-policy-note-0321*",
+  "case: chat-bids-october -> cyber-certificate",
+  "case: chat-bids-november -> library-repairs-summary",
+  "case: budget-2026 -> rail-depot-summary",
+  "meant: bid-playbook-cyber -> cyber-certificate",
+  "meant: rail-depot-summary -> cyber-certificate",
+  "meant: bid-playbook-carbon -> carbon-reduction-plan-2026",
+  "meant: bid-playbook-payment -> payment-performance-2026-h1",
+  "meant: chat-bids-november -> bid-playbook-payment",
+  "meant: library-repairs-summary -> govuk-procurement/ppn-018*"
+ ]
+}

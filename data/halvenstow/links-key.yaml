@@ -1,0 +1,61 @@
+# The links that a reader sees in 100 documents of the bids workspace: the ones that the company wrote, and 24 public ones.
+# Listed by hand on 23 December 2026, before the rules for links were improved. scripts/measure_links.py uses it.
+#
+# plain: the sentence names the other document, by its code, its title or what it is about
+# case: the sentence names the job, customer or supplier that the other document is about
+# meant: a reader understands which document is meant, but the sentence does not name it
+- {how: plain, from: northern-offices-summary, to: govuk-procurement/ppn-015*, kind: applies to}
+- {how: plain, from: court-estates-risks, to: govuk-procurement/ppn-018*, kind: refers to}
+- {how: plain, from: court-estates-summary, to: govuk-procurement/ppn-018*, kind: applies to}
+- {how: plain, from: museum-roofs-summary, to: govuk-procurement/ppn-1023*, kind: applies to}
+- {how: plain, from: rail-depot-summary, to: govuk-procurement/ppn-018*, kind: applies to}
+- {how: plain, from: board-minutes-december, to: payment-action-plan, kind: refers to}
+- {how: plain, from: information-security-policy, to: cyber-certificate, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-contract-payment-information-html, to: govuk-procurement/guidance-central-digital-platform*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-devolved-contracting-authorities-html, to: govuk-procurement/guidance-transitional*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-electronic-communications-html, to: govuk-procurement/guidance-central-digital-platform*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-key-performance-indicators-html, to: govuk-procurement/guidance-exclusions-html, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-key-performance-indicators-html, to: govuk-procurement/guidance-contract-performance-notices*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-key-performance-indicators-html, to: govuk-procurement/procurement-policy-note-0920*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-key-performance-indicators-html, to: govuk-procurement/procurement-policy-note-0321*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-lots-html, to: govuk-procurement/guidance-assessment-summaries*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-procurement-termination-notices-html, to: govuk-procurement/guidance-contract-termination*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-thresholds-html, to: govuk-procurement/guidance-below-threshold*, kind: refers to}
+- {how: plain, from: govuk-procurement/guidance-thresholds-html, to: govuk-procurement/ppn-023*, kind: refers to}
+- {how: plain, from: govuk-procurement/ppn-003*, to: govuk-procurement/guidance-transitional*, kind: refers to}
+- {how: plain, from: govuk-procurement/ppn-003*, to: govuk-procurement/procurement-policy-note-10-12*, kind: refers to}
+- {how: plain, from: govuk-procurement/ppn-003*, to: govuk-procurement/ppn-002*, kind: refers to}
+- {how: plain, from: govuk-procurement/ppn-003*, to: govuk-procurement/procurement-policy-note-0321*, kind: refers to}
+- {how: plain, from: govuk-procurement/ppn-003*, to: govuk-procurement/guidance-national-procurement-policy-statement*, kind: refers to}
+- {how: plain, from: govuk-procurement/ppn-1223*, to: govuk-procurement/procurement-policy-note-0221*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0119*, to: govuk-procurement/procurement-policy-note-816*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0220*, to: govuk-procurement/procurement-policy-note-0420*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0420*, to: govuk-procurement/procurement-policy-note-0220*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0420*, to: govuk-procurement/procurement-policy-note-0320*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0420*, to: govuk-procurement/procurement-policy-note-0520*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0421*, to: govuk-procurement/procurement-policy-note-0119*, kind: replaces}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0820*, to: govuk-procurement/procurement-policy-note-0716*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0222*, to: govuk-procurement/procurement-policy-note-0920*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0222*, to: govuk-procurement/procurement-policy-note-0321*, kind: refers to}
+- {how: plain, from: govuk-procurement/procurement-policy-note-0321*, to: govuk-procurement/procurement-policy-note-0520*, kind: refers to}
+- {how: case, from: chat-bids-october, to: rail-depot-summary, kind: refers to}
+- {how: case, from: chat-bids-october, to: cyber-certificate, kind: refers to}
+- {how: case, from: chat-bids-november, to: court-estates-summary, kind: refers to}
+- {how: case, from: chat-bids-november, to: library-repairs-summary, kind: refers to}
+- {how: case, from: bid-playbook-references, to: harbour-offices-contract, kind: refers to}
+- {how: case, from: bid-playbook-references, to: eastgate-college-contract, kind: refers to}
+- {how: case, from: board-minutes-october, to: rail-depot-summary, kind: refers to}
+- {how: case, from: chat-sites-december, to: harbour-offices-contract, kind: refers to}
+- {how: case, from: contract-income-2026, to: harbour-offices-contract, kind: refers to}
+- {how: case, from: contract-income-2026, to: eastgate-college-contract, kind: refers to}
+- {how: case, from: legal-harbour-dispute, to: harbour-offices-contract, kind: refers to}
+- {how: case, from: budget-2026, to: rail-depot-summary, kind: refers to}
+- {how: meant, from: bid-playbook-cyber, to: cyber-certificate, kind: refers to}
+- {how: meant, from: rail-depot-summary, to: cyber-certificate, kind: refers to}
+- {how: meant, from: bid-playbook-carbon, to: carbon-reduction-plan-2026, kind: refers to}
+- {how: meant, from: bid-playbook-payment, to: payment-performance-2026-h1, kind: refers to}
+- {how: meant, from: chat-bids-november, to: bid-playbook-payment, kind: refers to}
+- {how: meant, from: payment-action-plan, to: board-minutes-december, kind: refers to}
+- {how: meant, from: library-repairs-summary, to: govuk-procurement/ppn-018*, kind: refers to}
+- {how: case, from: legal-harbour-dispute, to: supplier-kestrel-lifts, kind: refers to}
+- {how: case, from: email-supplier-statement, to: supplier-tees-air-systems, kind: refers to}

@@ -1,0 +1,1341 @@
+{
+ "measured_at": "2026-12-24T04:29+00:00",
+ "commit": "20db798",
+ "made with": {
+  "questions": "cbfe3790dc56d3dcde6c0edd53657c673fbc17da55345ee74da9583aa82190d3",
+  "writer": "claude-haiku-5-5",
+  "second": "nli-large 0.8",
+  "models for search": "arctic-m, minilm-l6",
+  "documents": "24599655d047b59f3276f88b6ec3ae0601ae070bfb370524e81e254de234636f",
+  "paths": "both"
+ },
+ "simple": {
+  "questions": 10,
+  "states": {
+   "answered": 5,
+   "answered in part": 5
+  },
+  "quotes the right document and version": "7 of 10",
+  "quotes from the passage with the right words": "6 of 10",
+  "says so although the file has an answer": "0 of 10",
+  "sentences shown": 16,
+  "sentences removed": {
+   "a second check did not confirm it": 4
+  },
+  "questions with an investigation": 0,
+  "steps in one investigation, most and mean": [
+   0,
+   0
+  ],
+  "paid calls": 10,
+  "cost in dollars, all": 0.00858,
+  "cost in dollars of one question, mean and most": [
+   0.000858,
+   0.001151
+  ],
+  "seconds, median and most": [
+   6.4,
+   8.9
+  ]
+ },
+ "investigator": {
+  "questions": 10,
+  "states": {
+   "answered": 6,
+   "answered in part": 3,
+   "passages only": 1
+  },
+  "quotes the right document and version": "8 of 10",
+  "quotes from the passage with the right words": "7 of 10",
+  "says so although the file has an answer": "0 of 10",
+  "sentences shown": 16,
+  "sentences removed": {
+   "number not in the quote": 3,
+   "a second check did not confirm it": 1
+  },
+  "questions with an investigation": 5,
+  "steps in one investigation, most and mean": [
+   5,
+   3
+  ],
+  "paid calls": 32,
+  "cost in dollars, all": 0.019102,
+  "cost in dollars of one question, mean and most": [
+   0.00191,
+   0.005144
+  ],
+  "seconds, median and most": [
+   8.5,
+   26.7
+  ]
+ },
+ "the two paths, by the checks of the code alone": {
+  "right only with the investigator": [
+   "E08"
+  ],
+  "right only on the simple path": [],
+  "not right on the simple path, and no investigation": [
+   "E05"
+  ],
+  "right on the simple path, and still an investigation": [
+   "E03",
+   "E06"
+  ]
+ },
+ "answers": [
+  {
+   "id": "E01",
+   "kind": "everyday",
+   "ask": "Am I allowed to take the work van to the beach on Saturday?",
+   "path": "simple",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "You may not use a company van at weekends without written approval from your manager.",
+     [
+      [
+       "Company Vehicle Policy Version 3 Company Vehicle Policy > 3. Private use",
+       "3.1 You may drive a company van home. You may not use it at weekends without written approval from your manager."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Under the Company Vehicle Policy, you may drive a company van home.",
+     [
+      [
+       "Company Vehicle Policy Version 3 Company Vehicle Policy > 3. Private use",
+       "3.1 You may drive a company van home. You may not use it at weekends without written approval from your manager."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "You may not use it at weekends without written approval from your manager."
+    ],
+    [
+     "3.1 You may drive a company van home."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 446,
+   "milliseconds": 3816
+  },
+  {
+   "id": "E01",
+   "kind": "everyday",
+   "ask": "Am I allowed to take the work van to the beach on Saturday?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "You may not use a company van at weekends without written approval from your manager.",
+     [
+      [
+       "Company Vehicle Policy Version 3 Company Vehicle Policy > 3. Private use",
+       "3.1 You may drive a company van home. You may not use it at weekends without written approval from your manager."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Under the Company Vehicle Policy, you may drive a company van home, but weekend use needs written approval from your manager.",
+     [
+      [
+       "Company Vehicle Policy Version 3 Company Vehicle Policy > 3. Private use",
+       "3.1 You may drive a company van home. You may not use it at weekends without written approval from your manager."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "You may not use it at weekends without written approval from your manager."
+    ],
+    [
+     "3.1 You may drive a company van home.",
+     "You may not use it at weekends without written approval from your manager."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 469,
+   "milliseconds": 3302
+  },
+  {
+   "id": "E02",
+   "kind": "everyday",
+   "ask": "A cleaning firm that wants our subcontract sent me a £20 bottle of wine. Can I keep it?",
+   "path": "simple",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Gifts and Hospitality Policy says never to accept a gift of any value from a company that is bidding for work with us.",
+     [
+      [
+       "Gifts and Hospitality Policy Version 2 Gifts and Hospitality Policy > 1. Limits",
+       "1.1 You may accept a gift worth up to £25. Record anything worth more than £10 in the register.\n1.2 Never accept a gift of any value from a company that is bidding for work with us.\n1.3 Never offer a gift or hospitality to a public sector buyer while a tender is open."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The same policy says you may accept a gift worth up to £25, but this does not allow gifts from a company bidding for work with us.",
+     [
+      [
+       "Gifts and Hospitality Policy Version 2 Gifts and Hospitality Policy > 1. Limits",
+       "1.1 You may accept a gift worth up to £25. Record anything worth more than £10 in the register.\n1.2 Never accept a gift of any value from a company that is bidding for work with us.\n1.3 Never offer a gift or hospitality to a public sector buyer while a tender is open."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.2 Never accept a gift of any value from a company that is bidding for work with us."
+    ],
+    [
+     "1.1 You may accept a gift worth up to £25.",
+     "1.2 Never accept a gift of any value from a company that is bidding for work with us."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 915,
+   "milliseconds": 6508
+  },
+  {
+   "id": "E02",
+   "kind": "everyday",
+   "ask": "A cleaning firm that wants our subcontract sent me a £20 bottle of wine. Can I keep it?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Gifts and Hospitality Policy says never accept a gift of any value from a company that is bidding for work with us.",
+     [
+      [
+       "Gifts and Hospitality Policy Version 2 Gifts and Hospitality Policy > 1. Limits",
+       "1.1 You may accept a gift worth up to £25. Record anything worth more than £10 in the register.\n1.2 Never accept a gift of any value from a company that is bidding for work with us.\n1.3 Never offer a gift or hospitality to a public sector buyer while a tender is open."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Separately, the policy says you may accept a gift worth up to £25, and to record anything worth more than £10 in the register.",
+     [
+      [
+       "Gifts and Hospitality Policy Version 2 Gifts and Hospitality Policy > 1. Limits",
+       "1.1 You may accept a gift worth up to £25. Record anything worth more than £10 in the register.\n1.2 Never accept a gift of any value from a company that is bidding for work with us.\n1.3 Never offer a gift or hospitality to a public sector buyer while a tender is open."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.2 Never accept a gift of any value from a company that is bidding for work with us."
+    ],
+    [
+     "1.1 You may accept a gift worth up to £25. Record anything worth more than £10 in the register."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1016,
+   "milliseconds": 7319
+  },
+  {
+   "id": "E03",
+   "kind": "everyday",
+   "ask": "Who answers the phones if the Leeds office burns down?",
+   "path": "simple",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "If the main Leeds control room cannot be used, calls move to the Bristol depot within 30 minutes.",
+     [
+      [
+       "Business Continuity Plan Version 5 Business Continuity Plan > 2. Control room",
+       "2.1 If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 632,
+   "milliseconds": 4586
+  },
+  {
+   "id": "E03",
+   "kind": "everyday",
+   "ask": "Who answers the phones if the Leeds office burns down?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "If the main Leeds control room cannot be used, calls move to the Bristol depot within 30 minutes.",
+     [
+      [
+       "Business Continuity Plan Version 5 Business Continuity Plan > 2. Control room",
+       "2.1 If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {
+    "number not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "Business Continuity Plan, Version 5",
+     "found": "2 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Leeds office fire evacuation calls redirected”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Control room, Edit 1",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Control room, Edit 1",
+     "found": "1 link"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Business Continuity Plan, Version 5",
+     "found": "nothing"
+    }
+   ],
+   "calls": 7,
+   "micros": 2382,
+   "milliseconds": 14682
+  },
+  {
+   "id": "E04",
+   "kind": "everyday",
+   "ask": "Why did we lose marks in the school kitchens competition?",
+   "path": "simple",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "We lost seven points on social value, because our promises had no numbers.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > What went badly",
+       "We lost seven points on social value, because our promises had no numbers.\nWe sent the insurance certificate late."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "We came second with 78 points out of 100, and the winner had 84.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > Result",
+       "We came second with 78 points out of 100. The winner had 84."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "We also sent the insurance certificate late.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > What went badly",
+       "We lost seven points on social value, because our promises had no numbers.\nWe sent the insurance certificate late."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "We lost seven points on social value, because our promises had no numbers."
+    ],
+    [
+     "We came second with 78 points out of 100. The winner had 84."
+    ],
+    [
+     "We sent the insurance certificate late."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "Why did we lose marks",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 908,
+   "milliseconds": 6347
+  },
+  {
+   "id": "E04",
+   "kind": "everyday",
+   "ask": "Why did we lose marks in the school kitchens competition?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "We lost seven points on social value because our promises had no numbers.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > What went badly",
+       "We lost seven points on social value, because our promises had no numbers.\nWe sent the insurance certificate late."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The insurance certificate was sent late, and the lessons review lists this under what went badly.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > What went badly",
+       "We lost seven points on social value, because our promises had no numbers.\nWe sent the insurance certificate late."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Our bid scored 78 points out of 100, and the winner scored 84.",
+     [
+      [
+       "Lessons from the school kitchens bid Final Lessons from the school kitchens bid > Result",
+       "We came second with 78 points out of 100. The winner had 84."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "We lost seven points on social value, because our promises had no numbers."
+    ],
+    [
+     "We sent the insurance certificate late."
+    ],
+    [
+     "We came second with 78 points out of 100. The winner had 84."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 774,
+   "milliseconds": 5384
+  },
+  {
+   "id": "E05",
+   "kind": "everyday",
+   "ask": "What is the smallest profit we normally accept on a job?",
+   "path": "simple",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The minimum margin is 6% on public sector work and 9% on private work.",
+     [
+      [
+       "Bid Playbook: pricing Edit 1 Pricing",
+       "Our minimum margin is 6% on public sector work and 9% on private work. Show all prices without VAT unless the tender says otherwise. Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Our minimum margin is 6% on public sector work and 9% on private work."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 633,
+   "milliseconds": 3895
+  },
+  {
+   "id": "E05",
+   "kind": "everyday",
+   "ask": "What is the smallest profit we normally accept on a job?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The minimum margin we normally accept is 6% on public sector work and 9% on private work.",
+     [
+      [
+       "Bid Playbook: pricing Edit 1 Pricing",
+       "Our minimum margin is 6% on public sector work and 9% on private work. Show all prices without VAT unless the tender says otherwise. Add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Our minimum margin is 6% on public sector work and 9% on private work."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 638,
+   "milliseconds": 4131
+  },
+  {
+   "id": "E06",
+   "kind": "everyday",
+   "ask": "What vetting do our people need before they set foot in the college?",
+   "path": "simple",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Under the Eastgate College services contract, every worker must have an enhanced background check before the first visit.",
+     [
+      [
+       "Eastgate College: services contract Signed Eastgate College: services contract > 3. Safeguarding",
+       "3.1 Every worker must have an enhanced background check before the first visit."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 Every worker must have an enhanced background check before the first visit."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "What vetting do our people need before they set foot in the college?",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 898,
+   "milliseconds": 6583
+  },
+  {
+   "id": "E06",
+   "kind": "everyday",
+   "ask": "What vetting do our people need before they set foot in the college?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Under the Eastgate College services contract, every worker must have an enhanced background check before the first visit.",
+     [
+      [
+       "Eastgate College: services contract Signed Eastgate College: services contract > 3. Safeguarding",
+       "3.1 Every worker must have an enhanced background check before the first visit."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 Every worker must have an enhanced background check before the first visit."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "What vetting do our people need before they set foot in the college?",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“”",
+     "found": "nothing"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“induction security clearance visitors DBS check”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Site report: Eastgate College, November 2026, Record",
+     "found": "4 passages"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Eastgate College: services contract, Signed",
+     "found": "6 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 7,
+   "micros": 3240,
+   "milliseconds": 20242
+  },
+  {
+   "id": "E07",
+   "kind": "everyday",
+   "ask": "I feel too ill to come in tomorrow. When do I have to phone?",
+   "path": "simple",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Sickness Policy says you must call your manager at least one hour before your shift starts.",
+     [
+      [
+       "Sickness Policy Version 3 Sickness Policy > 1. Telling us",
+       "1.1 Call your manager at least one hour before your shift starts."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.1 Call your manager at least one hour before your shift starts."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [
+    [
+     "The government employer guide says staff should tell their employer within the employer's time limit, or within 7 days if none is set.",
+     [
+      [
+       "Statutory Sick Pay (SSP): employer guide Published version Notice and fit notes",
+       "The employee should tell you they’re sick within the time limit set by you, or 7 days if you do not have one. You cannot insist they tell you in person or on a special form.\nYou do not have to pay Statutory Sick Pay (SSP) for any days the employee was late in telling you (unless there’s a good reason for the delay).\nExample\nAn employee is sick from Monday 2 June. They usually work from Monday to Friday.\nYou’ve set your time limit at 5 days’ notice, but they only tell you they’re sick after 7 days (on Monday 9 June).\nYou do not have to pay them SSP for the 2 days they were late telling you.\nYou start paying SSP on Monday 9 June - the first ‘qualifying day’ (days an employee usually works on) after they told you they were sick."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 881,
+   "milliseconds": 5991
+  },
+  {
+   "id": "E07",
+   "kind": "everyday",
+   "ask": "I feel too ill to come in tomorrow. When do I have to phone?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Sickness Policy says you should call your manager at least one hour before your shift starts.",
+     [
+      [
+       "Sickness Policy Version 3 Sickness Policy > 1. Telling us",
+       "1.1 Call your manager at least one hour before your shift starts."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Statutory Sick Pay guidance says the employee should tell the employer within the time limit the employer sets, or within 7 days if there is no limit.",
+     [
+      [
+       "Statutory Sick Pay (SSP): employer guide Published version Notice and fit notes",
+       "The employee should tell you they’re sick within the time limit set by you, or 7 days if you do not have one. You cannot insist they tell you in person or on a special form.\nYou do not have to pay Statutory Sick Pay (SSP) for any days the employee was late in telling you (unless there’s a good reason for the delay).\nExample\nAn employee is sick from Monday 2 June. They usually work from Monday to Friday.\nYou’ve set your time limit at 5 days’ notice, but they only tell you they’re sick after 7 days (on Monday 9 June).\nYou do not have to pay them SSP for the 2 days they were late telling you.\nYou start paying SSP on Monday 9 June - the first ‘qualifying day’ (days an employee usually works on) after they told you they were sick."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.1 Call your manager at least one hour before your shift starts."
+    ],
+    [
+     "The employee should tell you they’re sick within the time limit set by you, or 7 days if you do not have one."
+    ]
+   ],
+   "limits": [
+    [],
+    [
+     "You do not have to pay Statutory Sick Pay (SSP) for any days the employee was late in telling you (unless there’s a good reason for the delay).",
+     "You’ve set your time limit at 5 days’ notice, but they only tell you they’re sick after 7 days (on Monday 9 June)."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 866,
+   "milliseconds": 6032
+  },
+  {
+   "id": "E08",
+   "kind": "everyday",
+   "ask": "Can my boss say no if I need time off to look after my elderly mum?",
+   "path": "simple",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "You cannot have time off if you knew about the situation beforehand, and you might get parental leave instead.",
+     [
+      [
+       "Time off for family and dependants Published version Your rights > Exceptions",
+       "You cannot have time off if you knew about a situation beforehand. For example you would not be covered if you wanted to take your child to hospital for an appointment. You might get parental leave instead.\nCheck your employment status to see if you’re classed as an ‘employee’."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "You are allowed a reasonable amount of time off to deal with an emergency, but there is no set amount of time as it depends on the situation.",
+     [
+      [
+       "Time off for family and dependants Published version Your rights > How much you get",
+       "You’re allowed a reasonable amount of time off to deal with the emergency, but there’s no set amount of time as it depends on the situation.\nExample\nIf your child falls ill you could take time off to go to the doctor and make care arrangements. Your employer may then ask you to take annual leave or parental leave if you want to look after your child for longer.\nTell your employer as soon as possible how much time you’ll need so it can be agreed."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "You cannot have time off if you knew about a situation beforehand.",
+     "You might get parental leave instead."
+    ],
+    [
+     "You’re allowed a reasonable amount of time off to deal with the emergency, but there’s no set amount of time as it depends on the situation."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "to look after my elderly mum",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false
+   },
+   "refused": [
+    [
+     "Your employer must not refuse you reasonable time off for a dependant, but the rules cover time off for emergencies rather than planned care.",
+     [
+      [
+       "Time off for family and dependants Published version Problems when you take time off",
+       "Your employer must not:\ntreat you unfairly for taking time off, for example refusing you training or promotion\ndismiss you or choose you for redundancy because you asked for time off for a dependant\nrefuse you reasonable time off\nIf you think you’ve been unfairly treated for taking time off for dependants, get advice from your staff or trade union representative or Acas.\nAcas helpline Telephone: [phone removed] Textphone: 18001 [phone removed] Monday to Friday, 8am to 6pm Find out about call charges\nYou may be able to take a case to an Employment Tribunal."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The passages do not say whether an elderly parent counts as a dependant for this time off.",
+     [
+      [
+       "Time off for family and dependants Published version What's an emergency? > Disruption of care arrangements",
+       "You could get time off if:\na child minder or carer does not turn up to look after a dependant\na nursing home or nursery closes unexpectedly"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 2
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1075,
+   "milliseconds": 8854
+  },
+  {
+   "id": "E08",
+   "kind": "everyday",
+   "ask": "Can my boss say no if I need time off to look after my elderly mum?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Your employer must not refuse you reasonable time off for a dependant, according to the guidance on time off for family and dependants.",
+     [
+      [
+       "Time off for family and dependants Published version Problems when you take time off",
+       "Your employer must not:\ntreat you unfairly for taking time off, for example refusing you training or promotion\ndismiss you or choose you for redundancy because you asked for time off for a dependant\nrefuse you reasonable time off\nIf you think you’ve been unfairly treated for taking time off for dependants, get advice from your staff or trade union representative or Acas.\nAcas helpline Telephone: [phone removed] Textphone: 18001 [phone removed] Monday to Friday, 8am to 6pm Find out about call charges\nYou may be able to take a case to an Employment Tribunal."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "For unpaid carer’s leave, employers cannot refuse a request, but they can ask you to take it at a different time if your absence would cause serious disruption.",
+     [
+      [
+       "Unpaid carer’s leave Published version Summary > When employers can delay carer’s leave",
+       "Employers cannot refuse a carer’s leave request but can ask the employee to take it at a different time. They can only do this if the employee’s absence would cause serious disruption to the organisation.\nIf they delay it, the employer must:\nagree another date within one month of the requested date for the leave\nput the reason for the delay and new date in writing to the employee within 7 days of the original request, and before the requested start date of the leave"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Your employer must not:\ntreat you unfairly for taking time off, for example refusing you training or promotion\ndismiss you or choose you for redundancy because you asked for time off for a dependant\nrefuse you reasonable time off"
+    ],
+    [
+     "Employers cannot refuse a carer’s leave request but can ask the employee to take it at a different time.",
+     "They can only do this if the employee’s absence would cause serious disruption to the organisation."
+    ]
+   ],
+   "limits": [
+    [],
+    [
+     "If they delay it, the employer must:\nagree another date within one month of the requested date for the leave\nput the reason for the delay and new date in writing to the employee within 7 days of the original request, and before the requested start date of the leave"
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“carer’s leave employer refuse request postpone”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 2993,
+   "milliseconds": 19183
+  },
+  {
+   "id": "E09",
+   "kind": "everyday",
+   "ask": "How long does a buyer have to publish a notice after a supplier breaks its contract?",
+   "path": "simple",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Where a supplier's breach ends a contract, the contract termination notice must be published within 30 days of termination and also gives information about that breach.",
+     [
+      [
+       "Guidance: Contract Termination (HTML) Published version What notices are linked to this aspect of the Act? > The contract termination notice",
+       "25. Publication of a contract termination notice is used to inform stakeholders that a public contract has been terminated, the reason for that termination and the date of the termination. It provides visibility of whether the contract has been extended beyond its planned term, or where options have been exercised. Where a termination has resulted from a supplier breaching a contract, the termination notice also provides information about that breach, including the events leading up to it and the result of that breach. The contract termination notice also serves to end the record on the central digital platform where it must be published. It is the last notice published in the sequence of notices relating to a procurement.\n26. The notice must be published before the end of the period of 30 days beginning with the day on which the public contract is terminated (section 80(1))."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "26. The notice must be published before the end of the period of 30 days beginning with the day on which the public contract is terminated (section 80(1)).",
+     "Where a termination has resulted from a supplier breaching a contract, the termination notice also provides information about that breach, including the events leading up to it and the result of that breach."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false
+   },
+   "refused": [
+    [
+     "A buyer must publish a contract performance notice within 30 days of the day section 71(5) first applies to a particular breach or failure to perform.",
+     [
+      [
+       "Guidance: Contract Performance Notices (HTML) Published version Key points and policy intent > Publishing information about incidents of poor performance and breach of contract > Timing of publication",
+       "34. The contract performance notice must be published within 30 days of the day on which section 71(5) first applies in relation to a particular breach or failure to perform. This means that the clock starts from:\na where there is a breach, when one of the following occurs:\ni. partial termination;\nii. the award of damages;\niii. a settlement agreement is reached between the contracting authority and the supplier; or\nb. in the case of poor performance, when the supplier fails to improve performance."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1151,
+   "milliseconds": 7795
+  },
+  {
+   "id": "E09",
+   "kind": "everyday",
+   "ask": "How long does a buyer have to publish a notice after a supplier breaks its contract?",
+   "path": "investigator",
+   "state": "passages only",
+   "why": "nothing passed the check",
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false
+   },
+   "refused": [
+    [
+     "The buyer must publish a contract performance notice within 30 days of the day section 71(5) first applies to a breach or failure to perform.",
+     [
+      [
+       "Guidance: Contract Performance Notices (HTML) Published version Key points and policy intent > Publishing information about incidents of poor performance and breach of contract > Timing of publication",
+       "34. The contract performance notice must be published within 30 days of the day on which section 71(5) first applies in relation to a particular breach or failure to perform. This means that the clock starts from:\na where there is a breach, when one of the following occurs:\ni. partial termination;\nii. the award of damages;\niii. a settlement agreement is reached between the contracting authority and the supplier; or\nb. in the case of poor performance, when the supplier fails to improve performance."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "number not in the quote": 2,
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1580,
+   "milliseconds": 9697
+  },
+  {
+   "id": "E10",
+   "kind": "everyday",
+   "ask": "Can a council keep its small contracts for local firms only?",
+   "path": "simple",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Current guidance says contracting authorities have flexibility to reserve competitions for below-threshold contracts to suppliers based within the UK or a local area.",
+     [
+      [
+       "Guidance: Below-Threshold Contracts (HTML) Published version Key points and policy intent",
+       "14. This gives contracting authorities undertaking a below-threshold procurement greater flexibility in designing and running a procurement and awarding and managing the resulting contract. This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs).\n15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The guidance points to PPN 005 for how central government departments may reserve below-threshold competitions to UK suppliers or to a single county or London borough.",
+     [
+      [
+       "Guidance: Below-Threshold Contracts (HTML) Published version Key points and policy intent",
+       "14. This gives contracting authorities undertaking a below-threshold procurement greater flexibility in designing and running a procurement and awarding and managing the resulting contract. This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs).\n15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+    ],
+    [
+     "15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+    ]
+   ],
+   "limits": [
+    [
+     "This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs)."
+    ],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1041,
+   "milliseconds": 6899
+  },
+  {
+   "id": "E10",
+   "kind": "everyday",
+   "ask": "Can a council keep its small contracts for local firms only?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Guidance on below-threshold contracts says there is flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area.",
+     [
+      [
+       "Guidance: Below-Threshold Contracts (HTML) Published version Key points and policy intent",
+       "14. This gives contracting authorities undertaking a below-threshold procurement greater flexibility in designing and running a procurement and awarding and managing the resulting contract. This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs).\n15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The route to reserve below-threshold competitions to suppliers in the UK or a single county or London borough is set out in PPN 005 for central government departments and related bodies.",
+     [
+      [
+       "Guidance: Below-Threshold Contracts (HTML) Published version Key points and policy intent",
+       "14. This gives contracting authorities undertaking a below-threshold procurement greater flexibility in designing and running a procurement and awarding and managing the resulting contract. This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs).\n15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+    ],
+    [
+     "15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+    ]
+   ],
+   "limits": [
+    [
+     "This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs)."
+    ],
+    []
+   ],
+   "left_open": "for local firms only",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": false
+   },
+   "refused": [
+    [
+     "The guidance says flexibility for below-threshold contracts might include restricting awards to small and medium-sized enterprises or voluntary, community and social enterprises.",
+     [
+      [
+       "Guidance: Below-Threshold Contracts (HTML) Published version Key points and policy intent",
+       "14. This gives contracting authorities undertaking a below-threshold procurement greater flexibility in designing and running a procurement and awarding and managing the resulting contract. This flexibility (which may be subject to other policies and procedures) might include, for example, the ability to choose to award a contract without competition or to request quotes from targeted known suppliers only, or to restrict the award of contracts to suppliers who are small and medium-sized enterprises (SMEs), or voluntary, community and social enterprises (VCSEs).\n15. There is also flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area:\na. PPN 005 (PDF, 144KB) sets out how central government departments, their executive agencies and non-departmental bodies may reserve competitions for below-threshold contracts to suppliers based within the UK or to a single county or London borough."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [
+    "The investigation stopped early, so there may be more in the documents."
+   ],
+   "investigation": "stopped",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Guidance: Below-Threshold Contracts (HTML), Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Procurement Policy Note 01/22: contracts with suppliers from Russia and Belarus, Published version",
+     "found": "3 links"
+    },
+    {
+     "did": "Read",
+     "asked": "Guidance: Below-Threshold Contracts (HTML), Published version",
+     "found": "12 passages"
+    }
+   ],
+   "calls": 7,
+   "micros": 5144,
+   "milliseconds": 26664
+  }
+ ]
+}

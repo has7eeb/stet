@@ -1,6 +1,6 @@
 import pytest
 
-from stet.evaluate.questions import QuestionError, parse_right, resolve
+from stet.evaluate.questions import QuestionError, parse_right, read_claims, read_pairs, resolve
 
 
 def test_a_right_passage_is_found_by_document_version_and_words(world):
@@ -34,3 +34,23 @@ def test_words_that_are_only_in_a_heading_are_not_proof(world):
 def test_an_empty_answer_is_refused():
     with pytest.raises(QuestionError, match="no words"):
         parse_right("doc-1 | v1 | ")
+
+
+@pytest.mark.parametrize(
+    ("read", "item"),
+    [
+        (read_claims, "- {id: A, from: d | | words, claim: Words., supported: true, fault: none}\n"),
+        (
+            read_pairs,
+            "- {id: A, label: replaced, measure: money, about: x, a: d | | w, b: e | | w, why: x}\n",
+        ),
+    ],
+)
+def test_an_id_that_is_used_twice_is_an_error(tmp_path, read, item):
+    """Found by review: the second one took the place of the first."""
+    file = tmp_path / "cases.yaml"
+    file.write_text(item, "utf-8")
+    assert len(read(file)) == 1
+    file.write_text(item * 2, "utf-8")
+    with pytest.raises(QuestionError, match="twice"):
+        read(file)

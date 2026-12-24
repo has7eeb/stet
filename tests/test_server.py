@@ -7,18 +7,28 @@ from pydantic import SecretStr
 from stet.answer.gateway import Claude
 from stet.api import server
 from stet.db.session import UnsafeLogin
+from stet.models.local import Entailment
 from stet.search.find import WrongModel
 from stet.settings import Settings
 from test_search import Fake, searchable  # noqa: F401
 
+KEY = SecretStr("not-a-key")
+
+
+class Loaded:
+    """Stands in for the model that checks answers. The real one needs 600 MB."""
+
+    name = "local model"
+
 
 @pytest.fixture
 def start(monkeypatch, app_url, searchable):  # noqa: F811
-    def run(url=app_url, name="fake", **values):
+    def run(url=app_url, name="fake", local=Loaded, **values):
         fake = Fake()
         fake.name = name
         monkeypatch.setattr(server, "Embedder", lambda: fake)
         monkeypatch.setattr(server, "Reranker", lambda: fake)
+        monkeypatch.setattr(server, "Entailment", local)
         made = Settings(_env_file=None, app_url=SecretStr(url) if url else None, **values)  # pyright: ignore[reportCallIssue]
         monkeypatch.setattr(server, "settings", lambda: made)
         seen = {}
@@ -52,3 +62,32 @@ def test_the_number_of_proxies_and_the_secret_reach_the_application(start):
     """Without the first, every visitor behind Cloud Run would share one limit of 20 questions."""
     _, seen = start(proxies=1, visitor_secret=SecretStr("long random text"))
     assert (seen["proxies"], seen["secret"]) == (1, b"long random text")
+
+
+def test_behind_another_server_a_key_needs_the_secret(start):
+    """Without it a visitor would get 20 new questions each time that the server starts again."""
+    with pytest.raises(SystemExit, match="STET_VISITOR_SECRET"):
+        start(anthropic_key=KEY, proxies=1)
+    start(proxies=1)
+    start(anthropic_key=KEY, proxies=1, visitor_secret=SecretStr("long random text"))
+
+
+def test_investigations_can_be_switched_off(start):
+    assert start(anthropic_key=KEY)[1]["ask"]._investigations
+    assert not start(anthropic_key=KEY, investigations=False)[1]["ask"]._investigations
+
+
+def test_the_second_check_can_be_switched_off_for_a_comparison(start):
+    assert start(anthropic_key=KEY, second_check="off")[1]["ask"]._second is None
+
+
+def test_the_local_model_checks_every_answer_unless_somebody_chooses_otherwise(start):
+    """It is loaded only when there are answers to check."""
+    assert start(anthropic_key=KEY)[1]["ask"]._second.name.startswith("local model")
+    assert start()[1]["ask"]._second is None
+
+
+def test_it_stops_when_the_files_of_the_local_model_are_missing(start, monkeypatch, tmp_path):
+    monkeypatch.setattr("stet.models.local.MODELS", tmp_path)
+    with pytest.raises(SystemExit, match=r"shrink_model\.py"):
+        start(anthropic_key=KEY, local=Entailment)

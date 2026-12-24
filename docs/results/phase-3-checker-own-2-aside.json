@@ -1,0 +1,25 @@
+{
+ "measured_at": "2026-12-23T13:54+00:00",
+ "commit": "e7209c2",
+ "claims": "claims-own-2 aside",
+ "right sentences kept": "47 of 52",
+ "wrong sentences removed": "38 of 51",
+ "removed by kind of mistake": {
+  "condition left out": "7 of 10",
+  "limit turned round": "5 of 6",
+  "negation": "2 of 2",
+  "number changed": "1 of 1",
+  "other subject": "4 of 5",
+  "swapped": "5 of 6",
+  "time": "1 of 1",
+  "too general": "5 of 6",
+  "unit changed": "3 of 4",
+  "wrong conclusion": "5 of 10"
+ },
+ "why right sentences were removed": {
+  "a 'not' that is not in the quote": 2,
+  "a possibility is told as certain": 1,
+  "number not in the quote": 1,
+  "a condition in the quote is missing": 1
+ }
+}

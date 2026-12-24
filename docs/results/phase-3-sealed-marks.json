@@ -1,0 +1,322 @@
+{
+ "measured_at": "2026-12-24T07:43+00:00",
+ "commit": "005bf1a",
+ "judge": "claude-sonnet-5-6",
+ "right answers with every sentence fully supported": {
+  "investigator": "29 of 40"
+ },
+ "paths": {
+  "investigator": {
+   "sentences": 51,
+   "full": 45,
+   "partly": 6,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "45 of 51"
+  },
+  "investigator, removed by the second check": {
+   "sentences": 7,
+   "full": 5,
+   "partly": 2,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "5 of 7"
+  }
+ },
+ "each sentence": {
+  "investigator": [
+   {
+    "sentence": "The Quality Policy says a supervisor checks one in every ten completed jobs.",
+    "support": "full",
+    "why": "Clause 2.1 states exactly this."
+   },
+   {
+    "sentence": "The current guidance says concerns should first go to your line manager, or to someone more senior if that is not possible.",
+    "support": "partly",
+    "why": "Omits that concerns are about unflagged conflicts of interest; \"current\" is unsupported."
+   },
+   {
+    "sentence": "Public sector employees concerned about a procurement activity within their own organisation should refer to their internal whistleblowing policy, which outlines the process to follow.",
+    "support": "full",
+    "why": "The passage's final sentence says the same."
+   },
+   {
+    "sentence": "Evidence of criminal or unlawful activity should be reported to the police or other appropriate regulatory authorities.",
+    "support": "full",
+    "why": "The passage states this sentence word for word."
+   },
+   {
+    "sentence": "Under the Company Vehicle Policy, the driver pays any parking or speeding fine.",
+    "support": "full",
+    "why": "Source says the driver pays any parking or speeding fine."
+   },
+   {
+    "sentence": "You can claim up to £28 for an evening meal when you stay away overnight.",
+    "support": "partly",
+    "why": "Omits the exception that alcohol is not paid for."
+   },
+   {
+    "sentence": "The policy does not pay for alcohol with the meal.",
+    "support": "full",
+    "why": "Passage states alcohol is not paid for, in the meals section."
+   },
+   {
+    "sentence": "The Starting a new contract guidance says to visit every building within two weeks of the award.",
+    "support": "full",
+    "why": "Passage says to visit every building within two weeks of the award."
+   },
+   {
+    "sentence": "Use code 4200 on the bill, as the invoice codes list it for hired equipment.",
+    "support": "full",
+    "why": "Invoice codes list 4200 for hired equipment."
+   },
+   {
+    "sentence": "Under the Business Continuity Plan, email must be working again within 8 hours.",
+    "support": "full",
+    "why": "Source 1.3 states email must be working again within 8 hours."
+   },
+   {
+    "sentence": "Under garden leave your employer may ask you not to come into work, or to work at home or another location during your notice period.",
+    "support": "full",
+    "why": "Source states this wording and names it garden leave."
+   },
+   {
+    "sentence": "During garden leave you’ll get the same pay and contractual benefits.",
+    "support": "full",
+    "why": "Source says same pay and contractual benefits during garden leave."
+   },
+   {
+    "sentence": "You have the right to a 4-week trial period for any alternative employment you are offered.",
+    "support": "full",
+    "why": "The passage states this right in the same words."
+   },
+   {
+    "sentence": "The 4-week period could be extended if you need training, but any extension must be agreed in writing before the trial period starts.",
+    "support": "full",
+    "why": "Both the training extension and the written agreement condition are stated."
+   },
+   {
+    "sentence": "A worker may have to give their employer up to 3 months' notice to cancel an opt-out agreement, depending on what the agreement says.",
+    "support": "full",
+    "why": "Passage says notice may be up to 3 months, depending on the agreement."
+   },
+   {
+    "sentence": "Cancelling an opt-out agreement requires the worker to give their employer at least 7 days' notice.",
+    "support": "partly",
+    "why": "Omits that the agreement may require up to 3 months' notice."
+   },
+   {
+    "sentence": "You must give your employer at least 8 weeks’ notice if you want to change your return to work date.",
+    "support": "full",
+    "why": "Matches the source word for word."
+   },
+   {
+    "sentence": "Under the employer guide, employees can change their return to work date if they give 8 weeks’ notice.",
+    "support": "full",
+    "why": "Employer guide states employees can change return date with 8 weeks' notice."
+   },
+   {
+    "sentence": "You may get SSP from each employer if you have more than one job.",
+    "support": "full",
+    "why": "Source states this in the same words."
+   },
+   {
+    "sentence": "Employees can qualify for sick pay from more than one job.",
+    "support": "full",
+    "why": "Source states this verbatim, and \"can\" already allows for eligibility conditions."
+   },
+   {
+    "sentence": "A site manager can approve a purchase up to £2,000 under the Approvals Policy.",
+    "support": "full",
+    "why": "Policy states a site manager can approve purchases up to £2,000."
+   },
+   {
+    "sentence": "Under the Supplier Payment Policy, if we disagreed with an invoice, we had to tell the supplier within 15 working days.",
+    "support": "full",
+    "why": "Source states disputes are notified to the supplier within 15 working days."
+   },
+   {
+    "sentence": "Under the Subcontractor Approval Policy, each subcontractor was to be checked again every two years.",
+    "support": "full",
+    "why": "Source states each subcontractor is checked every two years."
+   },
+   {
+    "sentence": "For April 2023 to March 2024, a 22-year-old who was not an apprentice was entitled to a minimum hourly rate of £10.18.",
+    "support": "full",
+    "why": "Table gives £10.18 for ages 21 to 22 in April 2023 to March 2024."
+   },
+   {
+    "sentence": "A 19-year-old apprentice who has completed the first year of their apprenticeship is entitled to the minimum wage for their age, which from April 2027 is £11.27 an hour for those aged 18 to 20.",
+    "support": "full",
+    "why": "Age-based entitlement and April 2027 rate of £11.27 are both stated."
+   },
+   {
+    "sentence": "The apprentice rate of £8.31 from April 2027 applies to apprentices aged under 19, or aged 19 or over and in the first year of their apprenticeship.",
+    "support": "full",
+    "why": "Eligibility conditions and £8.31 apprentice rate for April 2027 are stated."
+   },
+   {
+    "sentence": "PPN 004 tells readers to consult PPN 05/16 for procurements commenced and contracts awarded before 24 February 2025.",
+    "support": "full",
+    "why": "Paragraph 6 says to refer to PPN 05/16 for those before 24 February 2025."
+   },
+   {
+    "sentence": "The Procurement Policy Note 05/15 says that from April 2016, all in-scope organisations will publish all interest liable, under the late payment legislation, on a quarterly basis.",
+    "support": "full",
+    "why": "The passage states this April 2016 quarterly interest reporting requirement almost verbatim."
+   },
+   {
+    "sentence": "The Modern Slavery Statement 2025 says 74% of buyers finished the training course.",
+    "support": "full",
+    "why": "The source states the same 74% figure about buyers finishing the training."
+   },
+   {
+    "sentence": "For redundancies on or after 6 April 2026, weekly pay is capped at £751 and the maximum statutory redundancy pay is £22,530.",
+    "support": "full",
+    "why": "Date condition, weekly pay cap and maximum payment all match the source."
+   },
+   {
+    "sentence": "Our Health and Safety Policy says work above 4 metres needs a written plan signed by a competent person.",
+    "support": "full",
+    "why": "Policy section 2.2 states the same height, written plan and signatory."
+   },
+   {
+    "sentence": "The Security Guarding Services notice says the Heysham lot needs 8 officers (4 male and 4 female).",
+    "support": "full",
+    "why": "Source gives 8 officers, 4 male and 4 female, for Lot 2 Heysham."
+   },
+   {
+    "sentence": "The Oakhurst Security supplier record gives approval number HS-1421 for security guards.",
+    "support": "full",
+    "why": "Source gives approval number HS-1421 for security guards."
+   },
+   {
+    "sentence": "Yes, a site visit is required for the court estates maintenance bid, and visits run from 11 to 15 January 2027.",
+    "support": "full",
+    "why": "Source says a visit is required, running 11 to 15 January 2027."
+   },
+   {
+    "sentence": "The email from Priya Nair asks for two engineers to be sent to Leeds.",
+    "support": "full",
+    "why": "Priya asks for two engineers to Leeds; omitting Carlisle doesn't change that."
+   },
+   {
+    "sentence": "Everyone visiting needs photo identification at the door.",
+    "support": "full",
+    "why": "Email says everyone needs photo identification at the door for visits."
+   },
+   {
+    "sentence": "Statutory Sick Pay calculations are usually based on average weekly earnings over an 8-week period.",
+    "support": "full",
+    "why": "Passage states this, and \"usually\" preserves room for exceptions."
+   },
+   {
+    "sentence": "Finance recorded the reason for Kestrel Lifts' payment delays as invoices sent without order numbers.",
+    "support": "partly",
+    "why": "Reason matches, but the source never says Finance recorded it."
+   },
+   {
+    "sentence": "The payment action plan, approved by the board, says invoices without an order number should be returned on the day they arrive.",
+    "support": "full",
+    "why": "Approved board paper lists returning such invoices on the day they arrive."
+   },
+   {
+    "sentence": "A bid worth over £250,000 must be signed off by the Commercial Director, and a bid worth over £10 million must also be approved by the board.",
+    "support": "full",
+    "why": "Clauses 1.2 and 1.3 state both thresholds and approvers."
+   },
+   {
+    "sentence": "A worker under 18 cannot work more than 40 hours in any one week, and their working hours cannot be averaged out.",
+    "support": "full",
+    "why": "Passage states the 40-hour weekly limit and no averaging for under-18s."
+   },
+   {
+    "sentence": "Employees who are factory workers must take at least 4 weeks of leave after the birth.",
+    "support": "full",
+    "why": "Source states factory workers must take 4 weeks after the birth."
+   },
+   {
+    "sentence": "The Data Protection Policy says to send any request for a copy of personal data to the Data Protection Lead on the same day.",
+    "support": "full",
+    "why": "Policy 3.1 says exactly this."
+   },
+   {
+    "sentence": "Owen agreed a margin of 5% for the rail depot bid only, to keep the Doncaster team in work.",
+    "support": "full",
+    "why": "Email states Owen's 5% margin, this bid only, and the reason."
+   },
+   {
+    "sentence": "The normal minimum of 6% still applies to everything else.",
+    "support": "full",
+    "why": "The email states the normal 6% minimum still applies to everything else."
+   },
+   {
+    "sentence": "For 100 or more redundancies, collective consultation must start at least 45 days before any dismissals take effect.",
+    "support": "full",
+    "why": "Source gives the 45-day minimum for 100 or more collective redundancies."
+   },
+   {
+    "sentence": "The Statutory Maternity Pay and Leave employer guide gives the minimum as at least £125 a week gross in an 8-week relevant period.",
+    "support": "partly",
+    "why": "Omits that this is SMP earnings eligibility, and that special rules apply."
+   },
+   {
+    "sentence": "The Maternity pay and leave guide gives the minimum as at least £129 a week on average.",
+    "support": "partly",
+    "why": "Omits that £129 is average earnings needed to qualify for SMP."
+   },
+   {
+    "sentence": "The Records Retention Policy says contract and supplier records are kept for seven years after the contract ends.",
+    "support": "full",
+    "why": "Source states the same seven-year retention after the contract ends."
+   },
+   {
+    "sentence": "The Notice periods document in the staff handbook says that after probation managers must give 12 weeks' notice.",
+    "support": "full",
+    "why": "Source gives managers 12 weeks' notice in the after-probation context."
+   },
+   {
+    "sentence": "The Employment contract template says that after probation the employee must give one month's notice in writing.",
+    "support": "full",
+    "why": "Clause 5.1 states the same notice requirement after probation, in writing."
+   }
+  ],
+  "investigator, removed by the second check": [
+   {
+    "sentence": "Being told to stay at home on full pay during your notice period is called ‘garden leave’.",
+    "support": "full",
+    "why": "Source calls not coming in during notice, with same pay, garden leave."
+   },
+   {
+    "sentence": "SSP is up to £123.25 a week and is paid for up to 28 weeks.",
+    "support": "full",
+    "why": "Source gives the same weekly maximum and 28-week limit for SSP."
+   },
+   {
+    "sentence": "Procurement Policy Note 06/19 sets the light touch regime threshold for services at £663,540 for all bodies.",
+    "support": "full",
+    "why": "Passage gives £663,540 for Light Touch Regime for Services, all bodies."
+   },
+   {
+    "sentence": "Redundancies before 6 April 2026 have lower amounts than these, according to the same guide.",
+    "support": "full",
+    "why": "Source says amounts will be lower for redundancies before 6 April 2026."
+   },
+   {
+    "sentence": "The model should take £15,000,000 excluding VAT as the estimated value of the whole contract.",
+    "support": "partly",
+    "why": "Value matches, but source says nothing about what a model should take."
+   },
+   {
+    "sentence": "A worker under 18 also cannot work more than 8 hours a day.",
+    "support": "full",
+    "why": "Source states under-18s cannot work more than 8 hours a day."
+   },
+   {
+    "sentence": "Other employees must take at least 2 weeks of leave after the birth.",
+    "support": "partly",
+    "why": "\"Other\" leaves unstated that the exception is factory workers, who need 4 weeks."
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "measured_at": "2026-12-23T13:49+00:00",
+ "commit": "6e71903",
+ "claims": "claims-practice",
+ "second checker": "local",
+ "rules alone": {
+  "right sentences kept": "55 of 59",
+  "wrong sentences removed": "52 of 59",
+  "removed by kind of mistake": {
+   "condition left out": "6 of 7",
+   "limit turned round": "1 of 1",
+   "negation": "8 of 8",
+   "number changed": "6 of 6",
+   "other subject": "5 of 6",
+   "swapped": "7 of 8",
+   "time": "6 of 8",
+   "too general": "6 of 7",
+   "unit changed": "1 of 1",
+   "wrong conclusion": "6 of 7"
+  },
+  "why right sentences were removed": {
+   "name not in the quote": 3,
+   "number not in the quote": 1
+  }
+ },
+ "second checker alone": {
+  "right sentences kept": "56 of 59",
+  "wrong sentences removed": "55 of 59",
+  "removed by kind of mistake": {
+   "condition left out": "7 of 7",
+   "limit turned round": "1 of 1",
+   "negation": "8 of 8",
+   "number changed": "6 of 6",
+   "other subject": "5 of 6",
+   "swapped": "8 of 8",
+   "time": "6 of 8",
+   "too general": "7 of 7",
+   "unit changed": "1 of 1",
+   "wrong conclusion": "6 of 7"
+  },
+  "why right sentences were removed": {
+   "a second check did not confirm it": 3
+  }
+ },
+ "both together": {
+  "right sentences kept": "53 of 59",
+  "wrong sentences removed": "56 of 59",
+  "removed by kind of mistake": {
+   "condition left out": "7 of 7",
+   "limit turned round": "1 of 1",
+   "negation": "8 of 8",
+   "number changed": "6 of 6",
+   "other subject": "5 of 6",
+   "swapped": "8 of 8",
+   "time": "6 of 8",
+   "too general": "7 of 7",
+   "unit changed": "1 of 1",
+   "wrong conclusion": "7 of 7"
+  },
+  "why right sentences were removed": {
+   "name not in the quote": 3,
+   "a second check did not confirm it": 2,
+   "number not in the quote": 1
+  }
+ }
+}

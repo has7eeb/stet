@@ -1,0 +1,58 @@
+{
+ "measured_at": "2026-12-24T04:12+00:00",
+ "commit": "b71849b",
+ "claims": "written",
+ "second checker": "paid",
+ "paid calls": 32,
+ "calls without a verdict": 0,
+ "cost in dollars": 0.0102,
+ "rules alone": {
+  "right sentences kept": "82 of 114",
+  "wrong sentences removed": "5 of 12",
+  "removed by kind of mistake": {
+   "partly": "5 of 12"
+  },
+  "why right sentences were removed": {
+   "a word in the quote is exchanged": 14,
+   "a condition in the quote is missing": 11,
+   "numbers are exchanged": 3,
+   "wider than the quote": 1,
+   "a conclusion that is not in the quote": 1,
+   "verdict not in the quote": 1,
+   "a 'not' in the quote is missing": 1
+  }
+ },
+ "second checker alone": {
+  "right sentences kept": "93 of 114",
+  "wrong sentences removed": "6 of 12",
+  "removed by kind of mistake": {
+   "partly": "6 of 12"
+  },
+  "why right sentences were removed": {
+   "a second check found a missing condition": 13,
+   "a second check found another subject": 4,
+   "a second check found something that was added": 3,
+   "a second check found a wrong conclusion": 1
+  }
+ },
+ "both together": {
+  "right sentences kept": "66 of 114",
+  "wrong sentences removed": "8 of 12",
+  "removed by kind of mistake": {
+   "partly": "8 of 12"
+  },
+  "why right sentences were removed": {
+   "a word in the quote is exchanged": 14,
+   "a condition in the quote is missing": 11,
+   "a second check found a missing condition": 10,
+   "numbers are exchanged": 3,
+   "a second check found another subject": 3,
+   "a second check found something that was added": 2,
+   "wider than the quote": 1,
+   "a conclusion that is not in the quote": 1,
+   "verdict not in the quote": 1,
+   "a second check found a wrong conclusion": 1,
+   "a 'not' in the quote is missing": 1
+  }
+ }
+}

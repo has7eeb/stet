@@ -1,0 +1,36 @@
+{
+ "measured_at": "2026-12-24T07:28+00:00",
+ "commit": "005bf1a",
+ "listed": 178,
+ "listed_about_words_only": 28,
+ "found": "73 of 178 (41%)",
+ "found_and_shown": "47 of 131 (36%)",
+ "found_with_the_right_label": "51 of 178 (29%)",
+ "found_by_label": {
+  "different scope": "37 of 94 (39%)",
+  "not in force yet": "4 of 6 (67%)",
+  "real conflict": "7 of 11 (64%)",
+  "replaced": "13 of 20 (65%)",
+  "same meaning": "10 of 31 (32%)",
+  "unclear": "2 of 16 (12%)"
+ },
+ "right_label_by_label": {
+  "different scope": "28 of 94 (30%)",
+  "not in force yet": "3 of 6 (50%)",
+  "real conflict": "6 of 11 (55%)",
+  "replaced": "10 of 20 (50%)",
+  "same meaning": "2 of 31 (6%)",
+  "unclear": "2 of 16 (12%)"
+ },
+ "warnings_between_listed_sentences_and_right": "47 of 52 (90%)",
+ "reported_in_all_documents": {
+  "ferries": {
+   "unclear": 78,
+   "different scope": 35,
+   "replaced": 10,
+   "not in force yet": 8,
+   "real conflict": 6,
+   "same meaning": 2
+  }
+ }
+}

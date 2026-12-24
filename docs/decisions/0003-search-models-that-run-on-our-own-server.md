@@ -1,5 +1,7 @@
 # 3. The search models run on our own server
 
+*BGE Small now only builds the graph. The search uses another model: see [decision 13](0013-a-larger-model-for-the-search-by-meaning.md).*
+
 **Decision.** Two small open models run on the processor with ONNX Runtime. BGE Small (English, v1.5) finds passages by meaning. MiniLM (L6, trained on MS MARCO) then reads the question with each of the best 50 passages and puts them in order.
 
 **Why run them ourselves.** There is no charge for each question, no document text leaves the server during a search, and the results do not change when a company updates its service.

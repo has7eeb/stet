@@ -1,6 +1,7 @@
 """Shows a result and saves it with the name of the code that made it, so anyone can run the same code again."""
 
 import json
+import os
 import subprocess
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -22,14 +23,26 @@ def destination(args: Sequence[str]) -> tuple[Path, str] | None:
     return Path(args[1]), _git("rev-parse", "--short", "HEAD")
 
 
+def write_whole(path: Path, text: str) -> None:
+    """A program that is stopped in the middle leaves the old file and not half of the new one."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = path.with_name(path.name + ".new")
+    new.write_text(text, "utf-8", newline="\n")
+    os.replace(new, path)
+
+
 def write(result: dict, to: tuple[Path, str] | None) -> None:
-    print(json.dumps({k: v for k, v in result.items() if k != "places"}, indent=1, ensure_ascii=False))
+    print(
+        json.dumps(
+            {k: v for k, v in result.items() if k not in ("places", "each sentence")},
+            indent=1,
+            ensure_ascii=False,
+        )
+    )
     if to:
         path, commit = to
         about = {
             "measured_at": datetime.now(UTC).isoformat(timespec="minutes"),
             "commit": commit,
         }
-        path.parent.mkdir(parents=True, exist_ok=True)
-        text = json.dumps({**about, **result}, indent=1, ensure_ascii=False)
-        path.write_text(text + "\n", "utf-8", newline="\n")
+        write_whole(path, json.dumps({**about, **result}, indent=1, ensure_ascii=False) + "\n")

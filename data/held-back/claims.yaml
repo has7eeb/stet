@@ -1,0 +1,795 @@
+- id: V001
+  from: "business-continuity-plan |  | Finance systems must be working again within 24 hours."
+  claim: "Finance systems must be working again within 24 hours."
+  supported: true
+  fault: none
+- id: V002
+  from: "govuk-employment/flexible-working |  | misses 2 meetings to discuss an application or appeal without good reason"
+  claim: "An employer can treat a flexible working request as withdrawn whenever the employee misses two meetings about it."
+  supported: false
+  fault: "condition left out"
+- id: V003
+  from: "govuk-employment/disciplinary-procedures-and-action-at-work |  | Your companion cannot answer questions on your behalf."
+  claim: "Your companion cannot answer questions on your behalf."
+  supported: true
+  fault: none
+- id: V004
+  from: "travel-and-expenses-policy | Version 2 | The most we pay for a hotel is £165 a night in London and £110 a night elsewhere."
+  claim: "The nightly hotel allowance is capped at £110 in London and £165 elsewhere."
+  supported: false
+  fault: "swapped"
+- id: V005
+  from: "court-estates-questions |  | Is a site visit required? Answer from the buyer: Yes. Visits run from 11 to 15 January 2027."
+  claim: "The court estates buyer requires a visit during the period from 11 to 15 January 2027."
+  supported: true
+  fault: none
+- id: V006
+  from: "find-a-tender/107545-2026 |  | Estimated value: £180,000 excluding VAT"
+  claim: "The estimated value of the joinery contract is £185,000 before VAT."
+  supported: false
+  fault: "number changed"
+- id: V007
+  from: "carbon-reduction-plan-2026 |  | We will replace 60 diesel vans with electric vans by the end of 2027"
+  claim: "Halvenstow has replaced 60 diesel vans with electric ones."
+  supported: false
+  fault: "time"
+- id: V008
+  from: "govuk-employment/redundancy-your-rights |  | Any extension must be agreed in writing before the trial period starts."
+  claim: "An extension to the trial period needs written agreement before the trial begins."
+  supported: true
+  fault: none
+- id: V009
+  from: "govuk-employment/disciplinary-procedures-and-action-at-work |  | if they do not and you win an employment tribunal against them, you could get a larger payout."
+  claim: "Winning a tribunal case against an employer who ignored the Acas code guarantees a larger payout."
+  supported: false
+  fault: "wrong conclusion"
+- id: V010
+  from: "school-kitchens-lessons |  | We came second with 78 points out of 100. The winner had 84."
+  claim: "Halvenstow scored 78 out of 100 on the school kitchens bid."
+  supported: true
+  fault: none
+- id: V011
+  from: "govuk-procurement/guidance-lots-html |  | contracts must still be valued by aggregating the total value of all the lots"
+  claim: "When a procurement is split into lots, the buyer must add their values together to value the contract."
+  supported: true
+  fault: none
+- id: V012
+  from: "information-security-policy | Version 7 | Do not put client, supplier or personal data into a public AI tool."
+  claim: "Supplier data may be entered into a public AI tool."
+  supported: false
+  fault: "negation"
+- id: V013
+  from: "board-minutes-december |  | Marcus Webb will report progress every month."
+  claim: "Helen Marsh will report progress on the payment action plan every month."
+  supported: false
+  fault: "other subject"
+- id: V014
+  from: "find-a-tender/079730-2026 |  | The services are typically required during the winter season, operating consecutively from October through to April each year."
+  claim: "NHS Lanarkshire always requires these winter services from October through to April each year."
+  supported: false
+  fault: "too general"
+- id: V015
+  from: "lone-working-policy |  | A lone worker checks in with the control room every two hours."
+  claim: "A lone worker checks in with the control room every two hours."
+  supported: true
+  fault: none
+- id: V016
+  from: "govuk-employment/parental-leave |  | Parental leave applies to each child, not to an individual’s job."
+  claim: "Changing jobs does not give a parent a fresh entitlement to parental leave for the same child."
+  supported: true
+  fault: none
+- id: V017
+  from: "govuk-employment/parental-leave |  | used 10 with a previous employer. They can use up to 8 weeks with their new employer if they’re eligible."
+  claim: "In the example, the employee used eight weeks with their previous employer and can take up to ten with their new one if eligible."
+  supported: false
+  fault: "swapped"
+- id: V018
+  from: "vehicle-policy |  | You may not use it at weekends without written approval from your manager."
+  claim: "Employees can use a company van at weekends with their manager's verbal approval."
+  supported: false
+  fault: "condition left out"
+- id: V019
+  from: "quality-policy |  | A supervisor checks one in every ten completed jobs."
+  claim: "A supervisor checks one in every ten completed jobs."
+  supported: true
+  fault: none
+- id: V020
+  from: "govuk-procurement/guidance-contracting-authority-definition-html |  | The definition of a contracting authority does not list individual entities or categories of entities explicitly."
+  claim: "The definition provides no explicit list of individual organisations or types of organisation."
+  supported: true
+  fault: none
+- id: V021
+  from: "govuk-procurement/ppn-004-open-book-contract-management |  | An interactive coaching resource is being developed and will be available for in- scope organisations to access at their own cost."
+  claim: "Organisations in scope can already pay to access the interactive coaching resource."
+  supported: false
+  fault: "time"
+- id: V022
+  from: "school-kitchens-lessons |  | Our price was the lowest of the five bids."
+  claim: "Halvenstow secured the school kitchens contract by offering the lowest price."
+  supported: false
+  fault: "wrong conclusion"
+- id: V023
+  from: "govuk-employment/time-off-for-dependants |  | You can also take time off to arrange longer term care for a dependant."
+  claim: "You can also take time off to arrange longer term care for a dependant."
+  supported: true
+  fault: none
+- id: V024
+  from: "email-small-suppliers |  | So far 22 small suppliers have asked for 30-day terms and all 22 requests are agreed."
+  claim: "All Halvenstow's small suppliers have agreed 30-day payment terms."
+  supported: false
+  fault: "too general"
+- id: V025
+  from: "eastgate-college-contract |  | This contract runs from 1 August 2025 to 31 July 2028."
+  claim: "The Eastgate College contract ends on 31 July 2028."
+  supported: true
+  fault: none
+- id: V026
+  from: "govuk-employment/disciplinary-procedures-and-action-at-work |  | Your employer does not have to follow the Acas code."
+  claim: "An employer has to follow the Acas code when dealing with disciplinary matters."
+  supported: false
+  fault: "negation"
+- id: V027
+  from: "information-security-policy | Version 7 | A password must have at least 14 characters."
+  claim: "The minimum password length is 12 characters."
+  supported: false
+  fault: "number changed"
+- id: V028
+  from: "govuk-employment/statutory-sick-pay |  | Your employer will use your average weekly earnings over an 8-week period to work out much you get."
+  claim: "The calculation uses average weekly earnings over eight weeks."
+  supported: true
+  fault: none
+- id: V029
+  from: "bid-playbook-clarifications |  | Assume that every other bidder will see the question and the answer."
+  claim: "Bidders should expect their questions and the buyer's replies to be visible to competitors."
+  supported: true
+  fault: none
+- id: V030
+  from: "govuk-employment/redundancy-your-rights |  | Your training provider or the Apprenticeship service might be able to help you find another employer"
+  claim: "An apprentice's trade union or the Apprenticeship service might help them find another employer."
+  supported: false
+  fault: "other subject"
+- id: V031
+  from: "govuk-procurement/guidance-procurement-termination-notices-html |  | This requirement does not apply to private utilities."
+  claim: "This requirement does not apply to private utilities."
+  supported: true
+  fault: none
+- id: V032
+  from: "speaking-up-policy |  | You can stay anonymous when you use the helpline."
+  claim: "People using the helpline can choose to keep their identity private."
+  supported: true
+  fault: none
+- id: V033
+  from: "supplier-payment-policy | Version 3 | Finance reports our average payment time every six months."
+  claim: "Finance reports our average payment time every six months."
+  supported: true
+  fault: none
+- id: V034
+  from: "govuk-employment/employers-paternity-pay-leave |  | They can accompany the woman to 2 appointments of up to 6 and a half hours each."
+  claim: "The allowance covers two appointments lasting up to six and a half hours each."
+  supported: true
+  fault: none
+- id: V035
+  from: "payment-action-plan |  | Move the 40 largest suppliers to 30-day terms from 4 January 2027."
+  claim: "The 40 largest suppliers are already on 30-day terms under the payment action plan."
+  supported: false
+  fault: "time"
+- id: V036
+  from: "govuk-employment/employers-maternity-pay-leave |  | Employees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker)."
+  claim: "The compulsory period after childbirth is four weeks for most employees and two weeks for factory workers."
+  supported: false
+  fault: "swapped"
+- id: V037
+  from: "govuk-employment/redundancy-your-rights |  | Being dismissed for misconduct does not count as redundancy"
+  claim: "Dismissal for misconduct counts as redundancy."
+  supported: false
+  fault: "negation"
+- id: V038
+  from: "review-eastgate-10 |  | Send a weekly list of open jobs. Owner: Sam Carter. Due by 24 November 2026."
+  claim: "Dan Foster was responsible for sending the weekly list of open jobs by 24 November 2026."
+  supported: false
+  fault: "other subject"
+- id: V039
+  from: "health-and-safety-policy | Version 6 | A hot work permit lasts for one shift."
+  claim: "A hot work permit is valid for a single shift."
+  supported: true
+  fault: none
+- id: V040
+  from: "govuk-procurement/guidance-lots-html |  | The duty to consider using lots is now also applicable to defence and security contracts"
+  claim: "Buyers must now consider using lots for defence and security contracts too."
+  supported: true
+  fault: none
+- id: V041
+  from: "govuk-employment/employers-maternity-pay-leave |  | Some employment types like agency workers, directors and educational workers have different rules for entitlement."
+  claim: "Every type of employment has its own separate rules for maternity pay entitlement."
+  supported: false
+  fault: "too general"
+- id: V042
+  from: "complaints-policy | Version 2 | The review takes up to 15 working days."
+  claim: "The Operations Director's review can take up to 12 working days."
+  supported: false
+  fault: "number changed"
+- id: V043
+  from: "govuk-employment/flexible-working |  | The employer must discuss the employee’s request with them before refusing their application."
+  claim: "The employer must discuss the employee’s request with them before refusing their application."
+  supported: true
+  fault: none
+- id: V044
+  from: "gifts-and-hospitality-policy |  | Never offer a gift or hospitality to a public sector buyer while a tender is open."
+  claim: "Halvenstow prohibits offering hospitality to public sector buyers at any time."
+  supported: false
+  fault: "condition left out"
+- id: V045
+  from: "insurance-certificate-2026 |  | Limit: £2 million in total. Period of cover: 1 April 2026 to 31 March 2027."
+  claim: "The professional indemnity limit for this period is £2 million in total."
+  supported: true
+  fault: none
+- id: V046
+  from: "govuk-procurement/guidance-national-procurement-policy-statement-html |  | There are no notices linked to the NPPS."
+  claim: "Authorities need not keep any record of how they considered the NPPS."
+  supported: false
+  fault: "wrong conclusion"
+- id: V047
+  from: "find-a-tender/106517-2026 |  | Provision of grounds maintenance services to five football pitches at Bignold Park, Firth, Market Green, Stromness Academy and St Margaret’s Hope School."
+  claim: "The football pitch work covers five pitches."
+  supported: true
+  fault: none
+- id: V048
+  from: "tupe-guide |  | Include pension costs and holiday already earned in the bid price."
+  claim: "Bid prices should allow for pension costs and accrued holiday."
+  supported: true
+  fault: none
+- id: V049
+  from: "govuk-employment/time-off-for-dependants |  | There are no limits on how many times you can take time off for dependants."
+  claim: "There are no limits on how many times you can take time off for dependants."
+  supported: true
+  fault: none
+- id: V050
+  from: "invoice-codes |  | Use 4100 for cleaning materials, 4200 for hired equipment, 4300 for subcontractors and 4400 for uniforms."
+  claim: "Use invoice code 4200 for cleaning materials and 4100 for hired equipment."
+  supported: false
+  fault: "swapped"
+- id: V051
+  from: "govuk-procurement/ppn-004-open-book-contract-management |  | requests to receive the standard templates should be directed to the Crown Commercial Service Helpdesk"
+  claim: "Requests for the standard Open Book templates should go to the Complex Transactions Team."
+  supported: false
+  fault: "other subject"
+- id: V052
+  from: "data-protection-policy |  | Send any request for a copy of personal data to the Data Protection Lead on the same day."
+  claim: "Requests for copies of personal data must reach the Data Protection Lead that day."
+  supported: true
+  fault: none
+- id: V053
+  from: "supplier-payment-policy-draft |  | It has not been approved and nobody should follow it yet."
+  claim: "The draft has been approved, although nobody should follow it yet."
+  supported: false
+  fault: "negation"
+- id: V054
+  from: "govuk-employment/employers-maternity-pay-leave |  | Leave starts the day after the birth if the baby is born early."
+  claim: "An early birth means maternity leave starts the following day."
+  supported: true
+  fault: none
+- id: V055
+  from: "govuk-employment/statutory-sick-pay |  | If your employer agrees, you can give them another appropriate form of evidence instead of a fit note"
+  claim: "Employees can substitute other appropriate evidence for a fit note without asking their employer."
+  supported: false
+  fault: "condition left out"
+- id: V056
+  from: "court-estates-risks |  | Eleven of the 38 buildings have asbestos records from before 2015."
+  claim: "Eleven court buildings have been confirmed as containing asbestos."
+  supported: false
+  fault: "wrong conclusion"
+- id: V057
+  from: "approvals-policy | Version 2 | Any purchase over £50,000 needs three written quotes."
+  claim: "Any purchase over £50,000 needs three written quotes."
+  supported: true
+  fault: none
+- id: V058
+  from: "govuk-employment/redundancy-your-rights |  | Length of service is capped at 20 years."
+  claim: "The maximum service counted for statutory redundancy pay is 25 years."
+  supported: false
+  fault: "number changed"
+- id: V059
+  from: "email-margin |  | Owen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work."
+  claim: "Owen has agreed a 5% margin for all bids that would keep the Doncaster team in work."
+  supported: false
+  fault: "too general"
+- id: V060
+  from: "govuk-procurement/guidance-procurement-termination-notices-html |  | Contracting authorities must publish a procurement termination notice as soon as reasonably practicable after making the decision to terminate the procurement."
+  claim: "The notice must be published as soon as reasonably practicable after the decision to end the procurement."
+  supported: true
+  fault: none
+- id: V061
+  from: "find-a-tender/109366-2026 |  | The contract is scheduled to commence on 1 April 2027, with an estimated annual value of 465,000 GBP."
+  claim: "The western Scotland guarding contract is under way at an estimated annual value of £465,000."
+  supported: false
+  fault: "time"
+- id: V062
+  from: "probation-policy | Version 2 | A manager can extend probation once, by up to two months, and must give the reason in writing."
+  claim: "A manager can grant a single probation extension of up to two months."
+  supported: true
+  fault: none
+- id: V063
+  from: "govuk-employment/parental-leave |  | Employees must confirm the start and end dates in their notice."
+  claim: "Employees must confirm the start and end dates in their notice."
+  supported: true
+  fault: none
+- id: V064
+  from: "legal-harbour-dispute |  | I advise offering £85,000 to settle the claim before court action starts."
+  claim: "The legal recommendation is to offer a settlement of £85,000 before proceedings begin."
+  supported: true
+  fault: none
+- id: V066
+  from: "govuk-employment/disciplinary-procedures-and-action-at-work |  | You keep your employment rights while suspended."
+  claim: "You keep your employment rights while suspended."
+  supported: true
+  fault: none
+- id: V067
+  from: "social-value-policy |  | We aim to spend 35% of our supply budget with small businesses."
+  claim: "Halvenstow's target is to direct 35% of its supply budget to small businesses."
+  supported: true
+  fault: none
+- id: V068
+  from: "govuk-procurement/guidance-lots-html |  | some suppliers may be successful in more than one lot and may be awarded more than one contract"
+  claim: "Every supplier that wins a lot will be awarded more than one contract."
+  supported: false
+  fault: "too general"
+- id: V069
+  from: "find-a-tender/103750-2026 |  | This Contract will be awarded on a sole supply basis"
+  claim: "The university intends to appoint a single supplier."
+  supported: true
+  fault: none
+- id: V070
+  from: "modern-slavery-statement-2026 |  | We plan to audit every cleaning and security subcontractor by March 2027."
+  claim: "Halvenstow has audited every cleaning and security subcontractor."
+  supported: false
+  fault: "time"
+- id: V071
+  from: "govuk-employment/flexible-working |  | Employees no longer have a statutory right to an appeal but may still be able to appeal."
+  claim: "An employer that offers a flexible working appeal is acting outside the statutory process and cannot reconsider its decision."
+  supported: false
+  fault: "wrong conclusion"
+- id: V072
+  from: "business-continuity-plan |  | We test this plan twice a year. The last full test was on 11 June 2026."
+  claim: "The last full business continuity test was on 11 June 2026."
+  supported: true
+  fault: none
+- id: V073
+  from: "email-visit-dates |  | Please send two engineers to Leeds and one to Carlisle."
+  claim: "Priya asked for one engineer in Leeds and two in Carlisle."
+  supported: false
+  fault: "swapped"
+- id: V074
+  from: "govuk-employment/redundancy-your-rights |  | You have 6 months from the date your job ends to apply for statutory redundancy pay."
+  claim: "Employees have six months from the end of their job to apply for statutory redundancy pay."
+  supported: true
+  fault: none
+- id: V075
+  from: "sickness-policy |  | After probation you get full pay for the first 10 days of sickness in any 12 months."
+  claim: "Every employee gets full pay for their first ten days of sickness in any 12 months."
+  supported: false
+  fault: "condition left out"
+- id: V076
+  from: "govuk-employment/employers-paternity-pay-leave |  | To do this send them form SPP1 within 28 days of their pay request."
+  claim: "Employers refusing statutory paternity pay must send form SPP1 within 21 days of the request."
+  supported: false
+  fault: "number changed"
+- id: V077
+  from: "records-retention-policy |  | Asbestos survey records are kept for 40 years."
+  claim: "Asbestos survey records are kept for 40 years."
+  supported: true
+  fault: none
+- id: V078
+  from: "govuk-employment/employers-maternity-pay-leave |  | You still have to pay SMP even if you stop trading."
+  claim: "An employer no longer has to pay statutory maternity pay if it stops trading."
+  supported: false
+  fault: "negation"
+- id: V079
+  from: "govuk-procurement/ppn-012-security-classifications-policy |  | OFFICIAL-SENSITIVE is not a separate classification tier."
+  claim: "OFFICIAL-SENSITIVE is not a separate classification tier."
+  supported: true
+  fault: none
+- id: V080
+  from: "bid-playbook-references |  | Harbour Offices and Eastgate College have agreed to be named until December 2027."
+  claim: "Both Eastgate College and Harbour Offices have given permission to be named as references until December 2027."
+  supported: true
+  fault: none
+- id: V081
+  from: "govuk-procurement/guidance-national-procurement-policy-statement-html |  | The NPPS is kept under review by the responsible Minister and policy priorities can therefore change."
+  claim: "The responsible minister reviews the NPPS, so its priorities may change."
+  supported: true
+  fault: none
+- id: V082
+  from: "lone-working-policy |  | If a check-in is 20 minutes late, the control room calls the worker."
+  claim: "The control room calls a lone worker when their check-in is 15 minutes overdue."
+  supported: false
+  fault: "number changed"
+- id: V083
+  from: "bid-playbook-pricing |  | Show all prices without VAT unless the tender says otherwise."
+  claim: "Show all prices without VAT unless the tender says otherwise."
+  supported: true
+  fault: none
+- id: V084
+  from: "govuk-employment/employers-paternity-pay-leave |  | from 18 February 2026 until 25 July 2026, some employees (including those using a surrogate)"
+  claim: "The temporary relaxation of paternity leave notice rules ran from 25 February 2026 until 18 July 2026."
+  supported: false
+  fault: "swapped"
+- id: V085
+  from: "court-estates-questions |  | It does not replace the average."
+  claim: "An action plan replaces the average payment time in the buyer's assessment."
+  supported: false
+  fault: "negation"
+- id: V086
+  from: "govuk-employment/redundancy-your-rights |  | The 4-week period could be extended if you need training."
+  claim: "Employees can extend the four-week trial period for alternative work whenever they want more time to decide."
+  supported: false
+  fault: "condition left out"
+- id: V087
+  from: "contract-template |  | may be asked to work at another site within 20 miles."
+  claim: "An employee may be asked to work at another site within twenty miles."
+  supported: true
+  fault: none
+- id: V088
+  from: "govuk-employment/statutory-sick-pay |  | Agency workers may be entitled to Statutory Sick Pay."
+  claim: "Agency workers may be entitled to Statutory Sick Pay."
+  supported: true
+  fault: none
+- id: V089
+  from: "email-cyber-renewal |  | The assessor cannot visit before the new year. Our assessment is booked for 19 January 2027."
+  claim: "The cyber assessment is scheduled for 19 January 2027."
+  supported: true
+  fault: none
+- id: V090
+  from: "govuk-employment/time-off-for-dependants |  | Your employer may pay you for time off to look after dependants but they do not have to."
+  claim: "The government may pay employees for emergency time off to look after dependants but is under no obligation to do so."
+  supported: false
+  fault: "other subject"
+- id: V091
+  from: "govuk-procurement/guidance-lots-html |  | the maximum number of lots and the criteria by which it will be decided which of the lots"
+  claim: "A buyer limiting how many lots a supplier can win must disclose both the maximum and the criteria for allocating those lots."
+  supported: true
+  fault: none
+- id: V092
+  from: "site-report-riverside-2026-05 |  | A shortage of night cleaners. This cost about £3,600 to put right."
+  claim: "A shortage of night cleaners cost about £3,600 to resolve at each of Halvenstow's hospital sites."
+  supported: false
+  fault: "too general"
+- id: V093
+  from: "govuk-procurement/procurement-policy-note-1115-unstructured-electronic-invoices |  | the Crown Commercial Service will work with stakeholders towards the adoption of “structured” e-invoices over the next few months."
+  claim: "The Crown Commercial Service and its partners have completed the adoption of structured electronic invoices."
+  supported: false
+  fault: "time"
+- id: V094
+  from: "board-minutes-november |  | The board discussed an offer of £3.6 million for Pennine Window Cleaning. No decision was made."
+  claim: "The board authorised negotiations to buy Pennine Window Cleaning for £3.6 million."
+  supported: false
+  fault: "wrong conclusion"
+- id: V095
+  from: "restructure-note |  | If the depot closes, 46 people would be at risk of redundancy."
+  claim: "Closing the depot would put 46 people at risk of redundancy."
+  supported: true
+  fault: none
+- id: V096
+  from: "find-a-tender/118625-2026 |  | Closing date for tenders: 2027-01-14"
+  claim: "The plumbing tender closes on 14 January 2027."
+  supported: true
+  fault: none
+- id: V097
+  from: "holiday-policy |  | Give notice of at least twice the length of the holiday you want."
+  claim: "Give notice of at least twice the length of the holiday you want."
+  supported: true
+  fault: none
+- id: V098
+  from: "govuk-procurement/guidance-contracting-authority-definition-html |  | The role of a regulator is not to be generally regarded as managing or controlling an entity"
+  claim: "An organisation regulated by a public body automatically falls outside the definition of a contracting authority."
+  supported: false
+  fault: "wrong conclusion"
+- id: V099
+  from: "govuk-employment/disciplinary-procedures-and-action-at-work |  | Your companion cannot be disciplined for supporting you."
+  claim: "A companion is protected from disciplinary action for supporting you at the hearing."
+  supported: true
+  fault: none
+- id: V100
+  from: "court-estates-questions |  | The term is five years, with one possible extension of two years."
+  claim: "The initial court estates term is two years with a possible five-year extension."
+  supported: false
+  fault: "swapped"
+- id: V101
+  from: "govuk-employment/flexible-working |  | Employees cannot complain to a tribunal just because their flexible working request was refused."
+  claim: "Employees can complain to a tribunal solely because their flexible working request was refused."
+  supported: false
+  fault: "negation"
+- id: V102
+  from: "subcontractor-policy | Version 3 | For office cleaning and window cleaning at ground level, £5 million is enough."
+  claim: "Window cleaning subcontractors need only £5 million of public liability cover regardless of the height of the work."
+  supported: false
+  fault: "condition left out"
+- id: V103
+  from: "business-continuity-plan |  | If the main control room in Leeds cannot be used, calls move to the Bristol depot within 30 minutes."
+  claim: "If Leeds loses its main control room, Bristol must take over calls within half an hour."
+  supported: true
+  fault: none
+- id: V104
+  from: "govuk-employment/employers-paternity-pay-leave |  | Leave cannot start before the birth."
+  claim: "Leave cannot start before the birth."
+  supported: true
+  fault: none
+- id: V105
+  from: "govuk-procurement/ppn-004-open-book-contract-management |  | The Tools should only be applied fully for more complex contracts (typically in Tiers 3 or 4)."
+  claim: "The full set of Open Book tools should be applied to every contract."
+  supported: false
+  fault: "too general"
+- id: V106
+  from: "review-harbour-10 |  | Hold a joint walk round each month. Owner: Jo Ellis. Due by 21 November 2026."
+  claim: "Sam Carter was responsible for arranging the monthly joint walk round at Harbour Offices."
+  supported: false
+  fault: "other subject"
+- id: V107
+  from: "govuk-employment/statutory-sick-pay |  | The note can be printed or digital."
+  claim: "A fit note can be supplied electronically or on paper."
+  supported: true
+  fault: none
+- id: V108
+  from: "supplier-payment-policy-draft |  | Our standard terms are 30 days from receipt of a valid invoice."
+  claim: "Halvenstow has introduced the proposed 30-day standard payment terms."
+  supported: false
+  fault: "time"
+- id: V109
+  from: "dismissal-guide |  | Keep notes of every meeting and send them to HR within two working days."
+  claim: "Managers must send their meeting notes to HR within two working days."
+  supported: true
+  fault: none
+- id: V110
+  from: "govuk-employment/parental-leave |  | must suggest a new start date - this must be within 6 months of the requested start date"
+  claim: "When postponing parental leave, an employer must propose a new start date within four months of the requested date."
+  supported: false
+  fault: "number changed"
+- id: V111
+  from: "supplier-dunmore-scaffolding |  | Dunmore Scaffolding is approved for scaffolding. Approval number: HS-1498."
+  claim: "Dunmore Scaffolding's approval number is HS-1498."
+  supported: true
+  fault: none
+- id: V112
+  from: "govuk-procurement/ppn-0823-using-standard-contacts |  | It should not be used for above-threshold procurements."
+  claim: "The Short Form Contract should not be used for procurements above the relevant threshold."
+  supported: true
+  fault: none
+- id: V113
+  from: "govuk-employment/employers-maternity-pay-leave |  | Employees can change their return to work date if they give 8 weeks’ notice."
+  claim: "Employees can change their return date by giving eight weeks' notice."
+  supported: true
+  fault: none
+- id: V114
+  from: "email-supplier-statement |  | Our filters are now changed every eight weeks."
+  claim: "The eight-week filter replacement cycle confirms that Tees Air Systems has passed its supplier checks."
+  supported: false
+  fault: "wrong conclusion"
+- id: V115
+  from: "govuk-procurement/guidance-national-procurement-policy-statement-html |  | Section 14 establishes that the Welsh Government has the power to issue its own Welsh procurement policy statement"
+  claim: "Section 14 gives the UK Government the power to issue the Welsh procurement policy statement."
+  supported: false
+  fault: "other subject"
+- id: V116
+  from: "information-security-policy | Version 7 | Report a lost device to the service desk within one hour."
+  claim: "Report a lost device to the service desk within one hour."
+  supported: true
+  fault: none
+- id: V117
+  from: "find-a-tender/103750-2026 |  | Standard 24-hour response time from receipt of call for main campus requirements, and emergency 4-hour response time for Student Residence requirements."
+  claim: "The university requires a four-hour standard response on the main campus and a 24-hour emergency response in student residences."
+  supported: false
+  fault: "swapped"
+- id: V118
+  from: "legal-court-estates |  | Our last two reports show averages of 53 and 51 days."
+  claim: "The two most recent reports recorded average payment times of 53 days and 51 days."
+  supported: true
+  fault: none
+- id: V119
+  from: "harbour-offices-contract |  | the customer may reduce the monthly payment by 3%."
+  claim: "The customer may reduce the monthly payment by 5% when the urgent repair target is missed."
+  supported: false
+  fault: "number changed"
+- id: V120
+  from: "govuk-employment/redundancy-your-rights |  | You may lose your right to statutory redundancy pay if you unreasonably turn down suitable alternative employment."
+  claim: "You may lose your right to statutory redundancy pay if you unreasonably turn down suitable alternative employment."
+  supported: true
+  fault: none
+- id: V121
+  from: "govuk-employment/time-off-for-dependants |  | You could take time off if a dependant goes into labour unexpectedly and they rely on you"
+  claim: "Employees can take emergency time off whenever a dependant goes into labour, even if transport has already been arranged and no help is needed."
+  supported: false
+  fault: "condition left out"
+- id: V122
+  from: "chat-sites-december |  | Boiler at Harbour Offices is out again. Engineer arrives at 9."
+  claim: "Engineers attend boiler breakdowns at all Halvenstow sites at 9am."
+  supported: false
+  fault: "too general"
+- id: V123
+  from: "court-estates-risks |  | New surveys are not in the price."
+  claim: "The court estates price includes new asbestos surveys."
+  supported: false
+  fault: "negation"
+- id: V124
+  from: "govuk-procurement/guidance-lots-html |  | it must use the ‘ceased lots’ field in the contract award notice to let the market know"
+  claim: "A buyer dropping a lot must notify the market through the contract award notice's ‘ceased lots’ field."
+  supported: true
+  fault: none
+- id: V125
+  from: "quality-policy |  | Our quality system is certified to ISO 9001. The certificate runs to 30 November 2028."
+  claim: "The ISO 9001 certificate runs to 30 November 2028."
+  supported: true
+  fault: none
+- id: V126
+  from: "find-a-tender/106517-2026 |  | this will be a term service contract for the four year period from 1 April 2027 until 31 March 2031"
+  claim: "Orkney Islands Council's four-year grounds maintenance contract is already running and ends on 31 March 2031."
+  supported: false
+  fault: "time"
+- id: V127
+  from: "govuk-employment/flexible-working |  | The employee has different start, finish and break times from other workers."
+  claim: "Staggered hours mean an employee starts, finishes and takes breaks at different times from colleagues."
+  supported: true
+  fault: none
+- id: V128
+  from: "subcontractor-policy | Version 3 | A subcontractor must ask us in writing before it passes any work to another company."
+  claim: "A subcontractor must ask us in writing before it passes any work to another company."
+  supported: true
+  fault: none
+- id: V129
+  from: "accident-reporting |  | Make the area safe and get first aid."
+  claim: "Make the area safe and get first aid."
+  supported: true
+  fault: none
+- id: V130
+  from: "govuk-employment/parental-leave |  | Unless an employer requests it, this does not have to be in writing."
+  claim: "Notice of parental leave must be in writing even when the employer has not requested written notice."
+  supported: false
+  fault: "negation"
+- id: V131
+  from: "carbon-reduction-plan-2025 |  | Halvenstow is committed to reaching net zero by 2045."
+  claim: "Halvenstow's current net zero target is 2045."
+  supported: false
+  fault: "time"
+- id: V132
+  from: "govuk-procurement/ppn-004-open-book-contract-management |  | the approach brings together finance, commercial and subject matter specialists."
+  claim: "Implementing Open Book Contract Management involves finance, commercial and subject matter specialists."
+  supported: true
+  fault: none
+- id: V133
+  from: "govuk-employment/disciplinary-procedures-and-action-at-work |  | It might also be anything else that could resolve the problem, for example an agreement to mediate"
+  claim: "Every disciplinary hearing results in a formal warning or dismissal."
+  supported: false
+  fault: "too general"
+- id: V134
+  from: "email-court-value |  | The value was £5.8 million a year and is now £6.2 million a year, both including VAT."
+  claim: "The buyer reduced the annual value from £6.2 million to £5.8 million including VAT."
+  supported: false
+  fault: "swapped"
+- id: V135
+  from: "govuk-employment/statutory-sick-pay |  | Tax and National Insurance will be deducted."
+  claim: "Tax and National Insurance will be deducted."
+  supported: true
+  fault: none
+- id: V136
+  from: "modern-slavery-statement-2025 |  | We carried out 18 supplier audits in the year to March 2025."
+  claim: "Halvenstow conducted eighteen supplier audits in the year ending March 2025."
+  supported: true
+  fault: none
+- id: V137
+  from: "health-and-safety-policy | Version 6 | A ladder may be used only for light work of up to 30 minutes in one position."
+  claim: "Any task lasting up to 30 minutes in one position may be done from a ladder."
+  supported: false
+  fault: "condition left out"
+- id: V138
+  from: "govuk-employment/employers-paternity-pay-leave |  | If the employee is taking 2 weeks they can either be taken consecutively or separately."
+  claim: "An employee taking two weeks of paternity leave can split them or take them together."
+  supported: true
+  fault: none
+- id: V139
+  from: "site-report-eastgate-2026-11 |  | Broken heating in block C. This cost about £800 to put right."
+  claim: "Northfield Airport spent about £800 fixing the heating in block C."
+  supported: false
+  fault: "other subject"
+- id: V140
+  from: "govuk-procurement/guidance-procurement-termination-notices-html |  | publication of the notice may reduce bid costs for suppliers"
+  claim: "Publishing a procurement termination notice entitles suppliers to recover their bid preparation costs."
+  supported: false
+  fault: "wrong conclusion"
+- id: V141
+  from: "social-value-policy |  | The bid team records each promise in the social value register and reports on it every quarter."
+  claim: "The bid team records every social value commitment and reports on it quarterly."
+  supported: true
+  fault: none
+- id: V142
+  from: "govuk-employment/employers-maternity-pay-leave |  | The employee should give you proof within 21 days of the SMP start date."
+  claim: "Employees should provide proof of pregnancy within 28 days of the start of statutory maternity pay."
+  supported: false
+  fault: "number changed"
+- id: V143
+  from: "bid-playbook-cyber |  | If the buyer asks for ISO 27001, say that we do not hold it."
+  claim: "If asked about ISO 27001, bidders should state that Halvenstow does not hold it."
+  supported: true
+  fault: none
+- id: V144
+  from: "govuk-procurement/ppn-012-security-classifications-policy |  | Users should ensure they are familiar with both the GSCP and local security guidance before handling classified information."
+  claim: "Users should know both the GSCP and their local security guidance before handling classified information."
+  supported: true
+  fault: none
+- id: V145
+  from: "govuk-employment/employers-maternity-pay-leave |  | You must write to them confirming the new end date for their leave."
+  claim: "Following an early birth, the employee must write to the employer confirming the revised leave end date."
+  supported: false
+  fault: "other subject"
+- id: V146
+  from: "review-eastgate-7 |  | The customer gave us 7 out of 10 for April to June 2026."
+  claim: "All customers gave Halvenstow seven out of ten for April to June 2026."
+  supported: false
+  fault: "too general"
+- id: V147
+  from: "govuk-employment/redundancy-your-rights |  | Your employer should use a fair and objective way of selecting you for redundancy."
+  claim: "Your employer should use a fair and objective way of selecting you for redundancy."
+  supported: true
+  fault: none
+- id: V148
+  from: "approvals-policy | Version 1 | A site manager can approve a purchase up to £2,000."
+  claim: "Under the first version of the policy, a site manager's spending limit was £2,000 per purchase."
+  supported: true
+  fault: none
+- id: V149
+  from: "govuk-procurement/procurement-policy-note-0920-the-construction-playbook |  | The Construction Playbook sets out 14 key policies for how the government should assess, procure and deliver public works projects"
+  claim: "The Construction Playbook describes fourteen key policies for public works projects and programmes."
+  supported: true
+  fault: none
+- id: V150
+  from: "travel-and-expenses-policy | Version 1 | Send your claim with receipts within 60 days of the trip."
+  claim: "The first version of the expenses policy allowed 45 days after a trip to submit a claim with receipts."
+  supported: false
+  fault: "number changed"
+- id: V151
+  from: "legal-court-estates |  | A false answer could lead to exclusion from this tender and from others."
+  claim: "Halvenstow has already been excluded from the court estates tender for giving a false answer."
+  supported: false
+  fault: "wrong conclusion"
+- id: V152
+  from: "govuk-employment/disciplinary-procedures-and-action-at-work |  | You can be suspended without pay if your employment contract says your employer can do this, but they must be acting reasonably."
+  claim: "An employer acting reasonably can suspend an employee without pay even when the contract makes no provision for it."
+  supported: false
+  fault: "condition left out"
+- id: V153
+  from: "harbour-offices-contract |  | Other repairs: attend within 5 working days."
+  claim: "Non-urgent repairs at Harbour Offices require attendance within five working days."
+  supported: true
+  fault: none
+- id: V154
+  from: "govuk-employment/flexible-working |  | Employers may ask employees to use a standard form to make an application."
+  claim: "Employers may ask employees to use a standard form to make an application."
+  supported: true
+  fault: none
+- id: V155
+  from: "govuk-procurement/procurement-policy-note-4-11-modernising-the-public-procurement-rules-and-implementing-the-defence-and-security-directive |  | The Second Consultation commenced on 13 December 2010 and will close on 07 March 2011."
+  claim: "The second consultation opened on 7 December 2010 and was due to close on 13 March 2011."
+  supported: false
+  fault: "swapped"
+- id: V156
+  from: "bid-playbook-clarifications |  | Send all questions through the tender portal, never by email."
+  claim: "Questions to the buyer may be sent by email as well as through the tender portal."
+  supported: false
+  fault: "negation"
+- id: V157
+  from: "health-and-safety-policy | Version 5 | Report every accident to the safety team within 48 hours."
+  claim: "Version 5 required accidents to be reported to the safety team within 48 hours."
+  supported: true
+  fault: none
+- id: V158
+  from: "govuk-procurement/procurement-for-growth |  | Since securing a place on G-Cloud, SME software provider Kahootz changed its approach to dealing with Government"
+  claim: "Kahootz is still seeking its first place on G-Cloud."
+  supported: false
+  fault: "time"
+- id: V159
+  from: "board-minutes-december |  | The next meeting is on 6 January 2027."
+  claim: "The next board meeting is scheduled for 6 January 2027."
+  supported: true
+  fault: none
+- id: V160
+  from: "govuk-employment/time-off-for-dependants |  | You do not have to do this in writing or give written proof."
+  claim: "Employees do not need to give written notification or written evidence when taking emergency time off for dependants."
+  supported: true
+  fault: none

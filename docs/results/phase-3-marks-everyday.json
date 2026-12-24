@@ -1,0 +1,245 @@
+{
+ "measured_at": "2026-12-24T04:42+00:00",
+ "commit": "b895a81",
+ "judge": "claude-sonnet-5-6",
+ "right answers with every sentence fully supported": {
+  "simple": "0 of 0",
+  "investigator": "0 of 0",
+  "only simple": [],
+  "only investigator": []
+ },
+ "paths": {
+  "simple": {
+   "sentences": 16,
+   "full": 13,
+   "partly": 3,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "13 of 16"
+  },
+  "investigator": {
+   "sentences": 16,
+   "full": 13,
+   "partly": 3,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "13 of 16"
+  },
+  "simple, removed by the second check": {
+   "sentences": 4,
+   "full": 3,
+   "partly": 1,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "3 of 4"
+  },
+  "investigator, removed by the second check": {
+   "sentences": 2,
+   "full": 1,
+   "partly": 1,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "1 of 2"
+  }
+ },
+ "each sentence": {
+  "simple": [
+   {
+    "sentence": "You may not use a company van at weekends without written approval from your manager.",
+    "support": "full",
+    "why": "The passage states this restriction in the same words."
+   },
+   {
+    "sentence": "Under the Company Vehicle Policy, you may drive a company van home.",
+    "support": "partly",
+    "why": "Omits that weekend use needs written approval from your manager."
+   },
+   {
+    "sentence": "The Gifts and Hospitality Policy says never to accept a gift of any value from a company that is bidding for work with us.",
+    "support": "full",
+    "why": "Line 1.2 says exactly this, with no exception elsewhere in the passage."
+   },
+   {
+    "sentence": "The same policy says you may accept a gift worth up to £25, but this does not allow gifts from a company bidding for work with us.",
+    "support": "full",
+    "why": "£25 limit and bidder gift ban are both stated in the passage."
+   },
+   {
+    "sentence": "If the main Leeds control room cannot be used, calls move to the Bristol depot within 30 minutes.",
+    "support": "full",
+    "why": "Passage states the same condition, destination and timeframe."
+   },
+   {
+    "sentence": "We lost seven points on social value, because our promises had no numbers.",
+    "support": "full",
+    "why": "Sentence matches the passage word for word."
+   },
+   {
+    "sentence": "We came second with 78 points out of 100, and the winner had 84.",
+    "support": "full",
+    "why": "Source states second place, 78 out of 100, and winner's 84."
+   },
+   {
+    "sentence": "We also sent the insurance certificate late.",
+    "support": "full",
+    "why": "Source says the insurance certificate was sent late."
+   },
+   {
+    "sentence": "The minimum margin is 6% on public sector work and 9% on private work.",
+    "support": "full",
+    "why": "Source gives both minimum margins, with no conditions or exceptions on them."
+   },
+   {
+    "sentence": "Under the Eastgate College services contract, every worker must have an enhanced background check before the first visit.",
+    "support": "full",
+    "why": "Source states the same requirement in the same words."
+   },
+   {
+    "sentence": "The Sickness Policy says you must call your manager at least one hour before your shift starts.",
+    "support": "full",
+    "why": "Sickness Policy passage says to call manager at least one hour before shift."
+   },
+   {
+    "sentence": "You cannot have time off if you knew about the situation beforehand, and you might get parental leave instead.",
+    "support": "full",
+    "why": "Passage states both the exclusion for foreknown situations and possible parental leave."
+   },
+   {
+    "sentence": "You are allowed a reasonable amount of time off to deal with an emergency, but there is no set amount of time as it depends on the situation.",
+    "support": "partly",
+    "why": "Omits that the emergency must involve family or dependants, per the source title."
+   },
+   {
+    "sentence": "Where a supplier's breach ends a contract, the contract termination notice must be published within 30 days of termination and also gives information about that breach.",
+    "support": "full",
+    "why": "Source states the 30-day deadline and that breach information is included."
+   },
+   {
+    "sentence": "Current guidance says contracting authorities have flexibility to reserve competitions for below-threshold contracts to suppliers based within the UK or a local area.",
+    "support": "partly",
+    "why": "Omits policy limits; PPN 005 covers central government, local means county or borough."
+   },
+   {
+    "sentence": "The guidance points to PPN 005 for how central government departments may reserve below-threshold competitions to UK suppliers or to a single county or London borough.",
+    "support": "full",
+    "why": "Source states PPN 005 covers this; omitting agencies and bodies doesn't change meaning."
+   }
+  ],
+  "investigator": [
+   {
+    "sentence": "You may not use a company van at weekends without written approval from your manager.",
+    "support": "full",
+    "why": "The passage states this restriction in the same words."
+   },
+   {
+    "sentence": "Under the Company Vehicle Policy, you may drive a company van home, but weekend use needs written approval from your manager.",
+    "support": "full",
+    "why": "Passage states van may go home; weekend use needs manager's written approval."
+   },
+   {
+    "sentence": "The Gifts and Hospitality Policy says never accept a gift of any value from a company that is bidding for work with us.",
+    "support": "full",
+    "why": "Line 1.2 states this prohibition in the same words."
+   },
+   {
+    "sentence": "Separately, the policy says you may accept a gift worth up to £25, and to record anything worth more than £10 in the register.",
+    "support": "partly",
+    "why": "Omits the ban on any gift from companies bidding for work."
+   },
+   {
+    "sentence": "If the main Leeds control room cannot be used, calls move to the Bristol depot within 30 minutes.",
+    "support": "full",
+    "why": "Passage states the same condition, destination and timeframe."
+   },
+   {
+    "sentence": "We lost seven points on social value because our promises had no numbers.",
+    "support": "full",
+    "why": "The passage states this in the same words."
+   },
+   {
+    "sentence": "The insurance certificate was sent late, and the lessons review lists this under what went badly.",
+    "support": "full",
+    "why": "Late certificate appears under 'What went badly' in the lessons document."
+   },
+   {
+    "sentence": "Our bid scored 78 points out of 100, and the winner scored 84.",
+    "support": "full",
+    "why": "Source gives second place with 78 of 100, winner 84."
+   },
+   {
+    "sentence": "The minimum margin we normally accept is 6% on public sector work and 9% on private work.",
+    "support": "partly",
+    "why": "\"Normally\" implies exceptions; the source states a minimum without any."
+   },
+   {
+    "sentence": "Under the Eastgate College services contract, every worker must have an enhanced background check before the first visit.",
+    "support": "full",
+    "why": "Source states the same requirement in the same words."
+   },
+   {
+    "sentence": "The Sickness Policy says you should call your manager at least one hour before your shift starts.",
+    "support": "full",
+    "why": "Source says to call manager at least one hour before shift."
+   },
+   {
+    "sentence": "Statutory Sick Pay guidance says the employee should tell the employer within the time limit the employer sets, or within 7 days if there is no limit.",
+    "support": "full",
+    "why": "Source states the employer's time limit, or 7 days if none."
+   },
+   {
+    "sentence": "Your employer must not refuse you reasonable time off for a dependant, according to the guidance on time off for family and dependants.",
+    "support": "full",
+    "why": "Source lists refusing reasonable time off, in the dependants context, as prohibited."
+   },
+   {
+    "sentence": "For unpaid carer’s leave, employers cannot refuse a request, but they can ask you to take it at a different time if your absence would cause serious disruption.",
+    "support": "partly",
+    "why": "Omits that delayed leave must be rearranged within one month, with written reasons."
+   },
+   {
+    "sentence": "Guidance on below-threshold contracts says there is flexibility for competitions for below-threshold contracts to be reserved to suppliers based within the UK or a local area.",
+    "support": "full",
+    "why": "Paragraph 15 states this almost word for word."
+   },
+   {
+    "sentence": "The route to reserve below-threshold competitions to suppliers in the UK or a single county or London borough is set out in PPN 005 for central government departments and related bodies.",
+    "support": "full",
+    "why": "Point 15a says this; \"related bodies\" covers executive agencies and non-departmental bodies."
+   }
+  ],
+  "simple, removed by the second check": [
+   {
+    "sentence": "The government employer guide says staff should tell their employer within the employer's time limit, or within 7 days if none is set.",
+    "support": "full",
+    "why": "Source states employer's time limit, or 7 days if there is none."
+   },
+   {
+    "sentence": "Your employer must not refuse you reasonable time off for a dependant, but the rules cover time off for emergencies rather than planned care.",
+    "support": "partly",
+    "why": "Refusal rule supported; emergencies versus planned care distinction is not in passage."
+   },
+   {
+    "sentence": "The passages do not say whether an elderly parent counts as a dependant for this time off.",
+    "support": "full",
+    "why": "Passage mentions dependants but says nothing about whether elderly parents count."
+   },
+   {
+    "sentence": "A buyer must publish a contract performance notice within 30 days of the day section 71(5) first applies to a particular breach or failure to perform.",
+    "support": "full",
+    "why": "Passage states the same 30-day deadline and trigger for a particular breach or failure."
+   }
+  ],
+  "investigator, removed by the second check": [
+   {
+    "sentence": "The buyer must publish a contract performance notice within 30 days of the day section 71(5) first applies to a breach or failure to perform.",
+    "support": "full",
+    "why": "Same deadline and trigger as the passage; omitted wording does not change meaning."
+   },
+   {
+    "sentence": "The guidance says flexibility for below-threshold contracts might include restricting awards to small and medium-sized enterprises or voluntary, community and social enterprises.",
+    "support": "partly",
+    "why": "Omits that this flexibility may be subject to other policies and procedures."
+   }
+  ]
+ }
+}

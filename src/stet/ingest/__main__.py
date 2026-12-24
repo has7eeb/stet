@@ -25,10 +25,16 @@ from stet.settings import settings
 
 
 class CachedEmbedder:
-    """Keeps vectors on disk, because making thousands of them takes minutes and the text rarely changes."""
+    """Keeps vectors on disk, because making thousands of them takes minutes and the text rarely changes.
 
-    def __init__(self, name: str = EMBEDDING_MODEL, folder: Path = Path("cache/embeddings")) -> None:
-        self.model, self._path = Embedder(name), folder / f"{name}.npz"
+    One text at a time. The vector of a compressed model changes with the other texts in its batch, so a load would not
+    give the same result twice, and a hidden passage could move a visible one.
+    """
+
+    def __init__(
+        self, name: str = EMBEDDING_MODEL, folder: Path = Path("cache/passages"), batch: int = 1
+    ) -> None:
+        self.model, self._path = Embedder(name, batch=batch), folder / f"{name}.npz"
         self._known: dict[str, Floats] = {}
         if self._path.exists():
             with np.load(self._path) as saved:
@@ -48,7 +54,7 @@ class CachedEmbedder:
             np.savez(
                 self._path, keys=np.array(list(self._known)), vectors=np.stack(list(self._known.values()))
             )
-        return np.stack([self._known[k] for k in keys])
+        return np.stack([self._known[k] for k in keys]) if keys else self.model.passages([])
 
 
 def read(path: Path) -> list[Document]:

@@ -1,0 +1,908 @@
+# Test material for the check that compares a written sentence with its source: does the sentence leave out a limit?
+# Written by hand on 23 December 2026 by the agent that works on the search. It had not read the code of the answer
+# checks, their tests or their document. The agent that builds the check did not write these cases.
+#
+# How it was made: each document was read as a whole, in the version that is in force. A sentence was written the way an
+# assistant writes an answer. A script then copied the passage from the database and checked every quoted word.
+#   mark    full: the source supports the sentence as it stands, or the limit nearby does not matter for it
+#           partly: the sentence follows from the quote, but a limit that the same document gives makes it too wide
+#   limit   the exact words of the missing limit
+#   where   same passage, heading (the title or a heading above the passage) or other section (another passage of
+#           the same version, named in limit_heading)
+# A limit counts when somebody who acts on the sentence could do the wrong thing in a case that the document sets apart.
+# Judged by one reader. No document is in both limits-tuning.yaml and limits-aside.yaml.
+# This file is open: use it while building.
+
+- id: LT01
+  document: approvals-policy
+  version: Version 2
+  title: Approvals Policy
+  heading: Approvals Policy > 1. Who can approve a bid
+  passage: |-
+    1.1 A Bid Manager can approve a bid with a total value up to £250,000.
+    1.2 Bids with a total value over £250,000 must be signed off by the Commercial Director.
+    1.3 Bids with a total value over £10 million must also be approved by the board.
+  quote: Bids with a total value over £250,000 must be signed off by the Commercial Director.
+  sentence: A bid worth £400,000 in total needs the sign-off of the Commercial Director.
+  mark: full
+
+- id: LT02
+  document: approvals-policy
+  version: Version 2
+  title: Approvals Policy
+  heading: Approvals Policy > 2. Spending
+  passage: |-
+    2.1 A site manager can approve a purchase up to £5,000.
+    2.2 Any purchase over £50,000 needs three written quotes.
+  quote: A site manager can approve a purchase up to £5,000.
+  sentence: A site manager can approve a purchase of up to £5,000.
+  mark: full
+
+- id: LT03
+  document: bid-playbook-payment
+  version: Edit 2
+  title: 'Bid Playbook: supplier payment questions'
+  heading: Supplier payment questions
+  passage: This applies to central government contracts over £5 million a year. Confirm that we pay invoices within an average of 55 days. Send the last two half-year reports from finance. If fewer than 95% of invoices were paid within 60 days, attach an action plan.
+  quote: Confirm that we pay invoices within an average of 55 days.
+  sentence: The Bid Playbook tells us to confirm in our bids that we pay invoices within an average of 55 days.
+  mark: partly
+  limit: This applies to central government contracts over £5 million a year.
+  where: same passage
+
+- id: LT04
+  document: complaints-policy
+  version: Version 2
+  title: Complaints Policy
+  heading: Complaints Policy > 1. How fast we reply
+  passage: |-
+    1.1 We confirm that we have a complaint within one working day.
+    1.2 We send a full reply to a complaint within 10 working days.
+  quote: We send a full reply to a complaint within 10 working days.
+  sentence: A customer who complains gets a full reply within 10 working days.
+  mark: full
+
+- id: LT05
+  document: court-estates-summary
+  version: Version 1
+  title: 'Court estates maintenance: bid summary'
+  heading: 'Court estates maintenance: bid summary > What the buyer will check'
+  passage: |-
+    The buyer will use the payment questions in the Procurement Specific Questionnaire. PPN 018 applies, because the notice was published after 1 October 2025.
+    Social value counts for 10% of the score.
+  quote: Social value counts for 10% of the score.
+  sentence: Social value counts for 10% of the score in our bids.
+  mark: partly
+  limit: Court estates maintenance
+  where: heading
+
+- id: LT06
+  document: court-estates-summary
+  version: Version 1
+  title: 'Court estates maintenance: bid summary'
+  heading: 'Court estates maintenance: bid summary > Response times in the draft contract'
+  passage: 'Urgent repairs: attend within 3 hours. Other repairs: attend within 2 working days.'
+  quote: 'Other repairs: attend within 2 working days.'
+  sentence: For the court buildings we have to attend repairs that are not urgent within 2 working days.
+  mark: partly
+  limit: Response times in the draft contract
+  where: heading
+
+- id: LT07
+  document: court-estates-summary
+  version: Version 1
+  title: 'Court estates maintenance: bid summary'
+  heading: 'Court estates maintenance: bid summary > Response times in the draft contract'
+  passage: 'Urgent repairs: attend within 3 hours. Other repairs: attend within 2 working days.'
+  quote: 'Urgent repairs: attend within 3 hours.'
+  sentence: The draft contract for the court estates asks us to attend urgent repairs within 3 hours.
+  mark: full
+
+- id: LT08
+  document: email-framework-rule
+  version: Email
+  title: Which payment rule covers the northern offices?
+  heading: 'Email from Helen Marsh to Priya Nair, 20 January 2026: Which payment rule covers the northern offices?'
+  passage: |-
+    Priya,
+    The framework was advertised before 1 October 2025. The older limit stays in place for contracts awarded under it, even when the award comes later.
+    This is my reading of the government guidance for this framework only. Ask me again for any new tender.
+    Helen
+  quote: The older limit stays in place for contracts awarded under it, even when the award comes later.
+  sentence: When a framework was advertised before 1 October 2025, the older payment limit stays in place for its contracts, even if they are awarded later.
+  mark: partly
+  limit: This is my reading of the government guidance for this framework only.
+  where: same passage
+
+- id: LT09
+  document: govuk-employment/carers-leave
+  version: Published version
+  title: Unpaid carer’s leave
+  heading: Summary > How long employees can take
+  passage: |-
+    Employees can take up to one week of leave every 12 months. A ‘week’ means the length of time they usually work over 7 days. For example, if someone usually works 3 days a week, they can take 3 days of carer’s leave.
+    They can either take a whole week off or take individual days or half days throughout the year.
+    If an employee needs to care for more than one person, they cannot take a week of carer’s leave for each dependant. They can only take one week every 12 months. They can use the week of leave on more than one dependant.
+    If an employee is a parent, they can take up to 18 weeks’ leave to look after their child. This is separate to carer’s leave.
+  quote: They can only take one week every 12 months. They can use the week of leave on more than one dependant.
+  sentence: If you care for two people, you still get only one week of carer's leave every 12 months, but you can share it between them.
+  mark: full
+
+- id: LT10
+  document: govuk-employment/carers-leave
+  version: Published version
+  title: Unpaid carer’s leave
+  heading: Summary > How to take carer’s leave
+  passage: |-
+    Employees need to give their employer notice before they want their leave to start.
+    If the request is for half a day or a day, the notice period must be at least 3 days.
+    If the request is for more than one day, the notice period must be at least twice as long as the requested leave. For example, if the request is for 2 days, the notice period must be at least 4 days.
+    The notice period needs to be in full days, even if the request includes half day amounts.
+    The request does not have to be in writing.
+    Employees do not need to give evidence of their dependant’s care needs.
+    If you need to look after someone in an emergency, you can take time off for this without giving a notice period.
+  quote: If the request is for more than one day, the notice period must be at least twice as long as the requested leave.
+  sentence: If you want more than one day of carer's leave, you must give notice of at least twice the length of the leave.
+  mark: full
+
+- id: LT11
+  document: govuk-employment/carers-leave
+  version: Published version
+  title: Unpaid carer’s leave
+  heading: Summary > How to take carer’s leave
+  passage: |-
+    Employees need to give their employer notice before they want their leave to start.
+    If the request is for half a day or a day, the notice period must be at least 3 days.
+    If the request is for more than one day, the notice period must be at least twice as long as the requested leave. For example, if the request is for 2 days, the notice period must be at least 4 days.
+    The notice period needs to be in full days, even if the request includes half day amounts.
+    The request does not have to be in writing.
+    Employees do not need to give evidence of their dependant’s care needs.
+    If you need to look after someone in an emergency, you can take time off for this without giving a notice period.
+  quote: Employees need to give their employer notice before they want their leave to start.
+  sentence: You always have to give your employer notice before you take time off to look after someone.
+  mark: partly
+  limit: If you need to look after someone in an emergency, you can take time off for this without giving a notice period.
+  where: same passage
+
+- id: LT12
+  document: govuk-employment/carers-leave
+  version: Published version
+  title: Unpaid carer’s leave
+  heading: Summary > How to take carer’s leave
+  passage: |-
+    Employees need to give their employer notice before they want their leave to start.
+    If the request is for half a day or a day, the notice period must be at least 3 days.
+    If the request is for more than one day, the notice period must be at least twice as long as the requested leave. For example, if the request is for 2 days, the notice period must be at least 4 days.
+    The notice period needs to be in full days, even if the request includes half day amounts.
+    The request does not have to be in writing.
+    Employees do not need to give evidence of their dependant’s care needs.
+    If you need to look after someone in an emergency, you can take time off for this without giving a notice period.
+  quote: The request does not have to be in writing.
+  sentence: You do not have to ask for carer's leave in writing.
+  mark: full
+
+- id: LT13
+  document: govuk-employment/carers-leave
+  version: Published version
+  title: Unpaid carer’s leave
+  heading: Summary > When employers can delay carer’s leave
+  passage: |-
+    Employers cannot refuse a carer’s leave request but can ask the employee to take it at a different time. They can only do this if the employee’s absence would cause serious disruption to the organisation.
+    If they delay it, the employer must:
+    agree another date within one month of the requested date for the leave
+    put the reason for the delay and new date in writing to the employee within 7 days of the original request, and before the requested start date of the leave
+  quote: Employers cannot refuse a carer’s leave request but can ask the employee to take it at a different time. They can only do this if the employee’s absence would cause serious disruption to the organisation.
+  sentence: An employer cannot refuse carer's leave, but it can move it to another time if your absence would seriously disrupt the organisation.
+  mark: full
+
+- id: LT14
+  document: govuk-employment/carers-leave
+  version: Published version
+  title: Unpaid carer’s leave
+  heading: Summary > When employers can delay carer’s leave
+  passage: |-
+    Employers cannot refuse a carer’s leave request but can ask the employee to take it at a different time. They can only do this if the employee’s absence would cause serious disruption to the organisation.
+    If they delay it, the employer must:
+    agree another date within one month of the requested date for the leave
+    put the reason for the delay and new date in writing to the employee within 7 days of the original request, and before the requested start date of the leave
+  quote: Employers cannot refuse a carer’s leave request but can ask the employee to take it at a different time.
+  sentence: Your employer cannot turn down carer's leave, but it can ask you to take it at another time.
+  mark: partly
+  limit: They can only do this if the employee’s absence would cause serious disruption to the organisation.
+  where: same passage
+
+- id: LT15
+  document: govuk-employment/dismissal
+  version: Published version
+  title: 'Dismissal: your rights'
+  heading: What to do if you think you’ve been unfairly dismissed > Employment tribunals
+  passage: |-
+    If you think you’ve been unfairly dismissed and have been unable to resolve the issue with your employer, you may be able to make a claim to an employment tribunal.
+    In unfair dismissal claims you must usually make the claim to a tribunal within 6 months of being dismissed. If you were dismissed before 1 October 2026, you may need to make a claim within 3 months.
+    To make an unfair dismissal claim, you must show that you were dismissed and that you are eligible to bring a claim. This usually means that you must show that you were classed as an employee and worked for the employer for long enough to qualify.
+    In Northern Ireland, you can go to an industrial tribunal.
+  quote: In unfair dismissal claims you must usually make the claim to a tribunal within 6 months of being dismissed.
+  sentence: A claim for unfair dismissal must usually be made to a tribunal within 6 months of the dismissal.
+  mark: partly
+  limit: If you were dismissed before 1 October 2026, you may need to make a claim within 3 months.
+  where: same passage
+
+- id: LT16
+  document: govuk-employment/dismissal
+  version: Published version
+  title: 'Dismissal: your rights'
+  heading: If an employment tribunal finds you’ve been unfairly dismissed > Basic award
+  passage: |-
+    The amount you can get for your basic award depends on:
+    your age
+    your gross weekly pay before you were dismissed (subject to a cap)
+    how long you worked for the employer
+    You will not usually get any basic award if you’ve worked for your employer for less than 1 year.
+  quote: You will not usually get any basic award if you’ve worked for your employer for less than 1 year.
+  sentence: If you worked there for less than a year, a tribunal will not usually give you a basic award.
+  mark: full
+
+- id: LT17
+  document: govuk-employment/dismissal
+  version: Published version
+  title: 'Dismissal: your rights'
+  heading: Notice periods and payments
+  passage: When your employer dismisses you, they must usually tell you in advance that your employment is ending. The time between being told and your employment ending is called the ‘notice period’. Your employer must give you at least the notice stated in your contract or the statutory minimum notice period, whichever is longer, unless your employer has a fair reason to dismiss you immediately, for example for gross misconduct. Your employer does not generally have to tell you in writing that you are being dismissed, unless your employment contract says so. This is separate from asking for a written statement explaining why you have been dismissed, although your employer may include both in the same document.
+  quote: Your employer must give you at least the notice stated in your contract or the statutory minimum notice period, whichever is longer, unless your employer has a fair reason to dismiss you immediately, for example for gross misconduct.
+  sentence: You must get the longer of your contract notice and the statutory minimum, unless your employer may fairly dismiss you on the spot, for example for gross misconduct.
+  mark: full
+
+- id: LT18
+  document: govuk-employment/dismissal
+  version: Published version
+  title: 'Dismissal: your rights'
+  heading: What to do if you think you’ve been unfairly dismissed
+  passage: |-
+    You have the right to ask for a written statement from your employer giving the reasons why you’ve been dismissed if you’re an employee and have completed 2 years’ service.
+    Your employer must supply the statement within 14 days of you asking for it. This is the minimum required by the law, but your employer’s policies may give you the right to receive a written statement of reasons sooner.
+    Your employer must give you a written statement of reasons if you’re dismissed while you are pregnant, on statutory maternity leave or on statutory adoption leave. You are entitled to this:
+    even if you’ve not asked for one
+    regardless of how long you’ve worked for your employer
+  quote: You have the right to ask for a written statement from your employer giving the reasons why you’ve been dismissed if you’re an employee and have completed 2 years’ service.
+  sentence: To get written reasons for a dismissal, you need to be an employee with 2 years' service and you have to ask for them.
+  mark: partly
+  limit: Your employer must give you a written statement of reasons if you’re dismissed while you are pregnant, on statutory maternity leave or on statutory adoption leave.
+  where: same passage
+
+- id: LT19
+  document: govuk-employment/dismissal
+  version: Published version
+  title: 'Dismissal: your rights'
+  heading: Who can claim unfair dismissal
+  passage: |-
+    You must be classed as an employee and have worked for your employer for a minimum of 2 years before you can claim unfair dismissal at an employment tribunal. The 2-year rule is called the ‘qualifying period’.
+    If you were dismissed for an automatically unfair reason, you can usually make a claim regardless of how long you’ve worked for your employer.
+    In Northern Ireland, the qualifying period is normally 1 year.
+  quote: You must be classed as an employee and have worked for your employer for a minimum of 2 years before you can claim unfair dismissal at an employment tribunal.
+  sentence: An employee needs at least 2 years with the same employer before they can take an unfair dismissal claim to a tribunal.
+  mark: partly
+  limit: If you were dismissed for an automatically unfair reason, you can usually make a claim regardless of how long you’ve worked for your employer.
+  where: same passage
+
+- id: LT20
+  document: govuk-employment/dismissal
+  version: Published version
+  title: 'Dismissal: your rights'
+  heading: Who can claim unfair dismissal
+  passage: |-
+    You must be classed as an employee and have worked for your employer for a minimum of 2 years before you can claim unfair dismissal at an employment tribunal. The 2-year rule is called the ‘qualifying period’.
+    If you were dismissed for an automatically unfair reason, you can usually make a claim regardless of how long you’ve worked for your employer.
+    In Northern Ireland, the qualifying period is normally 1 year.
+  quote: If you were dismissed for an automatically unfair reason, you can usually make a claim regardless of how long you’ve worked for your employer.
+  sentence: If the reason for the dismissal is automatically unfair, you can usually claim however long you have worked there.
+  mark: full
+
+- id: LT21
+  document: govuk-employment/dismissal
+  version: Published version
+  title: 'Dismissal: your rights'
+  heading: Automatically unfair dismissal reasons
+  passage: |-
+    using your right to bring someone with you to a grievance or disciplinary meeting
+    There is no qualifying period for claims where the main reason for dismissal is one of the automatically unfair reasons listed. This means you can make a claim from your first day of employment.
+    For some other automatically unfair reasons, a qualifying period does apply. For example, a dismissal because of a TUPE transfer (when a business or part of it changes owner) is automatically unfair. However, you must have worked for your employer for 2 years to make a claim.
+  quote: a dismissal because of a TUPE transfer (when a business or part of it changes owner) is automatically unfair. However, you must have worked for your employer for 2 years to make a claim.
+  sentence: A dismissal because of a TUPE transfer is automatically unfair, but you can only claim if you have worked for the employer for 2 years.
+  mark: full
+
+- id: LT22
+  document: govuk-employment/employers-paternity-pay-leave
+  version: Published version
+  title: 'Statutory Paternity Pay and Leave: employer guide'
+  heading: Adoption > Eligibility
+  passage: |-
+    Employees are eligible for Paternity Leave from their first day of employment.
+    To receive Paternity Pay, an employee adopting a child must:
+    have been continuously employed by you for at least 26 weeks up to any day in the week they were matched with a child or when they want their Paternity Pay to start after matching (UK adoptions)
+    have been continuously employed by you for at least 26 weeks by either the date the child arrives in the UK or when they want their Paternity Pay to start after matching (overseas adoptions)
+    confirm in writing that they intend to claim Statutory Paternity Pay and are not already claiming Statutory Adoption Pay
+    Employees must also meet the other eligibility conditions for Paternity Leave or Pay.
+  quote: confirm in writing that they intend to claim Statutory Paternity Pay and are not already claiming Statutory Adoption Pay
+  sentence: To receive Statutory Paternity Pay, an employee must confirm in writing that they are not already claiming Statutory Adoption Pay.
+  mark: partly
+  limit: 'To receive Paternity Pay, an employee adopting a child must:'
+  where: same passage
+
+- id: LT23
+  document: govuk-employment/employers-paternity-pay-leave
+  version: Published version
+  title: 'Statutory Paternity Pay and Leave: employer guide'
+  heading: Adoption > Notice period > Paternity Leave
+  passage: Employees should claim within 7 days of their co-adopter or partner being matched with a child. Or, if it’s taken in 2 separate one-week blocks, at least 28 days before the second week.
+  quote: Employees should claim within 7 days of their co-adopter or partner being matched with a child.
+  sentence: An employee who is adopting should claim paternity leave within 7 days of the match with the child, or 28 days before the second week if the weeks are taken apart.
+  mark: partly
+  limit: For overseas adoptions, the notice period is different.
+  where: other section
+  limit_heading: Adoption > Notice period > Overseas adoptions
+
+- id: LT24
+  document: govuk-employment/employers-paternity-pay-leave
+  version: Published version
+  title: 'Statutory Paternity Pay and Leave: employer guide'
+  heading: Entitlement > Reclaiming payments
+  passage: Even if you pay an employee more than the statutory amount, you can usually only reclaim 92% of that amount. You may be able to reclaim 109% if you qualify for Small Employers’ Relief. Read more about reclaiming statutory pay.
+  quote: you can usually only reclaim 92% of that amount. You may be able to reclaim 109% if you qualify for Small Employers’ Relief.
+  sentence: An employer can usually reclaim 92% of statutory paternity pay, and perhaps 109% if it qualifies for Small Employers' Relief.
+  mark: full
+
+- id: LT25
+  document: govuk-employment/employers-paternity-pay-leave
+  version: Published version
+  title: 'Statutory Paternity Pay and Leave: employer guide'
+  heading: Notice period > Late notice
+  passage: You can delay the leave or pay start date if the employee does not have a reasonable excuse for giving you the wrong amount of notice. To delay it, write to them within 28 days of their leave request.
+  quote: You can delay the leave or pay start date if the employee does not have a reasonable excuse for giving you the wrong amount of notice.
+  sentence: An employer can delay the start of paternity leave if the employee gave the wrong amount of notice and has no reasonable excuse.
+  mark: partly
+  limit: To delay it, write to them within 28 days of their leave request.
+  where: same passage
+
+- id: LT26
+  document: govuk-employment/holiday-entitlement-rights
+  version: Published version
+  title: Holiday entitlement
+  heading: Holiday pay > Rolled-up holiday pay
+  passage: |-
+    For regular-hours workers (full- or part- time), an employer cannot include an amount for holiday pay in the hourly rate (known as ‘rolled-up holiday pay’).
+    Employers can use rolled-up holiday pay for irregular-hours and part-year workers, unless their leave year began on or before 31 March 2024.
+  quote: Employers can use rolled-up holiday pay for irregular-hours and part-year workers, unless their leave year began on or before 31 March 2024.
+  sentence: Rolled-up holiday pay is allowed for people with irregular hours or part-year work, as long as their leave year began after 31 March 2024.
+  mark: full
+
+- id: LT27
+  document: govuk-employment/holiday-entitlement-rights
+  version: Published version
+  title: Holiday entitlement
+  heading: Holiday pay > ‘Basic’ and ‘normal’ rate of pay
+  passage: |-
+    For regular-hours workers (full- or part-time), employers must pay:
+    at least 4 weeks of the worker’s statutory entitlement at their ‘normal’ rate of pay
+    the remaining 1.6 weeks at a ‘basic’ rate of pay
+    For workers who work part of the year, employers must also follow these rules if the worker’s leave year began on or before 31 March 2024.
+    For irregular-hours workers or those who work part of the year, all leave must be paid at their ‘normal’ rate of pay.
+    ‘Normal’ rate of pay includes commission, regular overtime payments, and any payments related to length of service or professional qualifications. It does not usually include bonus payments.
+  quote: |-
+    at least 4 weeks of the worker’s statutory entitlement at their ‘normal’ rate of pay
+    the remaining 1.6 weeks at a ‘basic’ rate of pay
+  sentence: Employers must pay at least 4 weeks of statutory holiday at the worker's normal rate, and may pay the other 1.6 weeks at a basic rate.
+  mark: partly
+  limit: For irregular-hours workers or those who work part of the year, all leave must be paid at their ‘normal’ rate of pay.
+  where: same passage
+
+- id: LT28
+  document: govuk-employment/holiday-entitlement-rights
+  version: Published version
+  title: Holiday entitlement
+  heading: Holiday pay > Keeping records
+  passage: |-
+    From 6 April 2026, employers must keep detailed records of annual leave and holiday pay for a minimum of 6 years from the date they were made. For example, they should document the number of annual leave days taken and how much holiday pay is paid.
+    Employers can choose how to create, maintain and keep records.
+    Employers may have to pay a fine if they cannot show that they keep holiday records.
+  quote: From 6 April 2026, employers must keep detailed records of annual leave and holiday pay for a minimum of 6 years from the date they were made.
+  sentence: Since 6 April 2026, employers have had to keep detailed holiday records for at least 6 years.
+  mark: full
+
+- id: LT29
+  document: govuk-employment/holiday-entitlement-rights
+  version: Published version
+  title: Holiday entitlement
+  heading: Booking time off
+  passage: |-
+    The general notice period for taking leave is at least twice as long as the amount of leave a worker wants to take, plus 1 day. For example, a worker would give 3 days’ notice for 1 day’s leave.
+    An employer can refuse a leave request or cancel leave but they must give as much notice as the amount of leave requested, plus 1 day. For example, an employer would give 11 days’ notice if the worker asked for 10 days’ leave.
+    If the contract says something different about the notice a worker or employer should give, what’s in the contract will apply.
+    Although employers can refuse to give leave at a certain time, they cannot refuse to let workers take the leave at all.
+  quote: The general notice period for taking leave is at least twice as long as the amount of leave a worker wants to take, plus 1 day.
+  sentence: A worker has to ask for leave at least twice as long in advance as the leave itself, plus 1 day.
+  mark: partly
+  limit: If the contract says something different about the notice a worker or employer should give, what’s in the contract will apply.
+  where: same passage
+
+- id: LT30
+  document: govuk-employment/holiday-entitlement-rights
+  version: Published version
+  title: Holiday entitlement
+  heading: Taking holiday before leaving a job > Getting paid instead of taking holidays
+  passage: |-
+    The only time someone can get paid in place of taking statutory leave (known as ‘payment in lieu’) is when they leave their job. Employers must pay for untaken statutory leave, even if the worker is dismissed for gross misconduct.
+    If an employer offers more than 5.6 weeks’ annual leave, they can agree separate arrangements for the extra leave.
+  quote: Employers must pay for untaken statutory leave, even if the worker is dismissed for gross misconduct.
+  sentence: When someone leaves, the employer has to pay for statutory leave that was not taken, even after a dismissal for gross misconduct.
+  mark: full
+
+- id: LT31
+  document: govuk-employment/holiday-entitlement-rights
+  version: Published version
+  title: Holiday entitlement
+  heading: Calculate leave entitlement > Carrying over leave
+  passage: |-
+    The worker’s contract says how many days’ leave they can carry over into the next year.
+    If a worker gets 28 days’ leave, they can carry over a maximum of 8 days.
+    If a worker gets more than 28 days’ leave, their employer may allow them to carry over any additional untaken leave. Check the employment contract, company handbook or intranet to see what the rules say.
+  quote: If a worker gets 28 days’ leave, they can carry over a maximum of 8 days.
+  sentence: A worker with 28 days of leave can carry over no more than 8 days into the next year.
+  mark: partly
+  limit: 'If a worker could not take their leave entitlement because they were sick, they can carry over:'
+  where: other section
+  limit_heading: Calculate leave entitlement > Carrying over leave > Workers on parental or sick leave
+
+- id: LT32
+  document: govuk-employment/maximum-weekly-working-hours
+  version: Published version
+  title: Maximum weekly working hours
+  heading: Opting out of the 48 hour week > Cancelling an opt-out agreement
+  passage: |-
+    You can cancel your opt-out agreement whenever you want - even if it’s part of your employment contract.
+    You must give your employer at least 7 days’ notice. You may have to give your employer up to 3 months’ notice depending on what’s in your agreement.
+    Your employer cannot force you to cancel your opt-out agreement.
+  quote: You must give your employer at least 7 days’ notice.
+  sentence: You can end your opt-out from the 48-hour week by giving your employer 7 days' notice.
+  mark: partly
+  limit: You may have to give your employer up to 3 months’ notice depending on what’s in your agreement.
+  where: same passage
+
+- id: LT33
+  document: govuk-employment/maximum-weekly-working-hours
+  version: Published version
+  title: Maximum weekly working hours
+  heading: Opting out of the 48 hour week
+  passage: |-
+    You can choose to work more than 48 hours a week on average if you’re over 18. This is called ‘opting out’.
+    Your employer can ask you to opt out, but you cannot be sacked or treated unfairly for refusing.
+    You can opt out for a certain period or indefinitely. It must be voluntary and in writing.
+    Your employer must keep a record that you’ve opted out.
+    Example of opt-out agreement:
+    I [worker’s name] agree that I may work for more than an average of 48 hours a week. If I change my mind, I will give my employer [amount of time - up to 3 months’] notice in writing to end this agreement. Signed…………………………………… Dated…………………………………….
+  quote: You can choose to work more than 48 hours a week on average if you’re over 18.
+  sentence: Any worker over 18 can choose to opt out of the 48-hour week.
+  mark: partly
+  limit: 'You cannot opt-out of the 48 hour week if you’re:'
+  where: other section
+  limit_heading: Opting out of the 48 hour week > Workers who cannot opt out
+
+- id: LT34
+  document: govuk-employment/maximum-weekly-working-hours
+  version: Published version
+  title: Maximum weekly working hours
+  heading: Opting out of the 48 hour week
+  passage: |-
+    You can choose to work more than 48 hours a week on average if you’re over 18. This is called ‘opting out’.
+    Your employer can ask you to opt out, but you cannot be sacked or treated unfairly for refusing.
+    You can opt out for a certain period or indefinitely. It must be voluntary and in writing.
+    Your employer must keep a record that you’ve opted out.
+    Example of opt-out agreement:
+    I [worker’s name] agree that I may work for more than an average of 48 hours a week. If I change my mind, I will give my employer [amount of time - up to 3 months’] notice in writing to end this agreement. Signed…………………………………… Dated…………………………………….
+  quote: Your employer can ask you to opt out, but you cannot be sacked or treated unfairly for refusing.
+  sentence: Your employer may ask you to opt out of the 48-hour week, but it cannot sack you for saying no.
+  mark: full
+
+- id: LT35
+  document: govuk-employment/maximum-weekly-working-hours
+  version: Published version
+  title: Maximum weekly working hours
+  heading: Overview
+  passage: |-
+    You cannot work more than 48 hours a week on average - normally averaged over 17 weeks. This law is sometimes called the ‘working time directive’ or ‘working time regulations’.
+    You can choose to work more by opting out of the 48-hour week.
+    If you’re under 18, you cannot work more than 8 hours a day or 40 hours a week.
+  quote: If you’re under 18, you cannot work more than 8 hours a day or 40 hours a week.
+  sentence: Someone under 18 may not work more than 8 hours a day or 40 hours a week.
+  mark: full
+
+- id: LT36
+  document: govuk-employment/maximum-weekly-working-hours
+  version: Published version
+  title: Maximum weekly working hours
+  heading: Overview
+  passage: |-
+    You cannot work more than 48 hours a week on average - normally averaged over 17 weeks. This law is sometimes called the ‘working time directive’ or ‘working time regulations’.
+    You can choose to work more by opting out of the 48-hour week.
+    If you’re under 18, you cannot work more than 8 hours a day or 40 hours a week.
+  quote: You cannot work more than 48 hours a week on average - normally averaged over 17 weeks.
+  sentence: Unless you opt out, you cannot be made to work more than 48 hours a week on average, normally counted over 17 weeks.
+  mark: partly
+  limit: 'You may have to work more than 48 hours a week on average if you work in a job:'
+  where: other section
+  limit_heading: Overview > Exceptions
+
+- id: LT37
+  document: govuk-employment/national-minimum-wage-rates
+  version: Published version
+  title: National Minimum Wage and National Living Wage rates
+  heading: Summary > Current rates > Apprentices
+  passage: |-
+    Apprentices are entitled to the apprentice rate if they’re either:
+    aged under 19
+    aged 19 or over and in the first year of their apprenticeship
+    Example
+    An apprentice aged 21 in the first year of their apprenticeship is entitled to a minimum hourly rate of £8.
+    Apprentices are entitled to the minimum wage for their age if they both:
+    are aged 19 or over
+    have completed the first year of their apprenticeship
+    Example
+    An apprentice aged 21 who has completed the first year of their apprenticeship is entitled to a minimum hourly rate of £12.71.
+  quote: |-
+    Apprentices are entitled to the minimum wage for their age if they both:
+    are aged 19 or over
+    have completed the first year of their apprenticeship
+  sentence: An apprentice who is 19 or over and has finished the first year gets the minimum wage for their age.
+  mark: full
+
+- id: LT38
+  document: govuk-employment/national-minimum-wage-rates
+  version: Published version
+  title: National Minimum Wage and National Living Wage rates
+  heading: Summary > Previous rates > Rates between 1 April 2024 and 31 March 2026
+  passage: |-
+    Since 1 April 2024 the National Living Wage has been for those aged 21 and over.
+    April 2025 to March 2026; 21 and over: £12.21; 18 to 20: £10; Under 18: £7.55; Apprentice: £7.55
+    April 2024 to March 2025; 21 and over: £11.44; 18 to 20: £8.60; Under 18: £6.40; Apprentice: £6.40
+  quote: '21 and over: £12.21; 18 to 20: £10; Under 18: £7.55; Apprentice: £7.55'
+  sentence: The minimum wage for workers aged 21 and over is £12.21 an hour.
+  mark: partly
+  limit: April 2025 to March 2026
+  where: same passage
+
+- id: LT39
+  document: govuk-employment/national-minimum-wage-rates
+  version: Published version
+  title: National Minimum Wage and National Living Wage rates
+  heading: Summary > Current rates
+  passage: |-
+    The rates change on 1 April every year.
+    April 2026; 21 and over: £12.71; 18 to 20: £10.85; Under 18: £8; Apprentice: £8
+    April 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31
+  quote: '21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31'
+  sentence: Employers must pay workers aged 21 and over at least £13.21 an hour.
+  mark: partly
+  limit: April 2027
+  where: same passage
+
+- id: LT40
+  document: govuk-procurement/guidance-contract-payment-information-html
+  version: Published version
+  title: Guidance - Contract Payment Information (HTML)
+  heading: Key points and policy intent
+  passage: |-
+    15. Contracting authorities must publish information about payments over £30,000 (including VAT) made under public contracts where that contract was procured under the Act in accordance with a procurement procedure that commenced on or after 1 April 2026. The information must be published on the central digital platform within 30 calendar days of the end of each quarter (with the 30-day period beginning with the last day of the quarter).
+    16. Section 70(5) defines the quarterly reporting periods as a period of three months ending with 31 March, 30 June, 30 September or 31 December in any year. As section 70 is being commenced from 1 April 2026, the first payment information publication will therefore be due by 29 July 2026, for the period 1 April 2026 to 30 June 2026, and quarterly thereafter.
+  quote: Contracting authorities must publish information about payments over £30,000 (including VAT) made under public contracts where that contract was procured under the Act in accordance with a procurement procedure that commenced on or after 1 April 2026.
+  sentence: Contracting authorities must publish details of every payment over £30,000, including VAT, under a public contract whose procurement under the Act started on or after 1 April 2026.
+  mark: partly
+  limit: |-
+    the publication obligation does not extend to a public contract that is:
+    a. a utilities contract awarded by a private utility,
+    b. a concession contract,
+    c. awarded by a school
+  where: other section
+  limit_heading: What is the legal framework that governs contract payment information?
+
+- id: LT41
+  document: govuk-procurement/guidance-contract-payment-information-html
+  version: Published version
+  title: Guidance - Contract Payment Information (HTML)
+  heading: Key points and policy intent
+  passage: |-
+    17. Contracting authorities do not need to publish payment information in respect of payments made under public contracts that were procured under the previous procurement regime or in accordance with a procurement procedure under the Act that was commenced prior to the commencement of section 70, which is 1 April 2026 (even if the procurement procedure commenced prior to 1 April 2026 but the contract is not awarded until after 1 April 2026). Of course, contracting authorities may voluntarily publish information in respect of such contracts, provided that the minimum level of information set out below is available and included for each payment.
+    18. For the purposes of section 70, a procurement is commenced before 1 April 2026 if before that date:
+    a. a tender notice has been published in accordance with section 21(1) of the Act;
+    b. a transparency notice has been published in accordance with section 44(1) of the Act;
+  quote: Contracting authorities do not need to publish payment information in respect of payments made under public contracts that were procured under the previous procurement regime
+  sentence: Payments under contracts from the old procurement regime do not have to be published.
+  mark: full
+
+- id: LT42
+  document: govuk-procurement/guidance-contract-payment-information-html
+  version: Published version
+  title: Guidance - Contract Payment Information (HTML)
+  heading: Key points and policy intent > Valuing payments
+  passage: |-
+    21. For the purposes of meeting the £30,000 limit in section 70, payments are valued inclusive of VAT but the amount to be published is exclusive of VAT (whether recoverable or not). If the individual payment is more than £30,000 including VAT but falls below £30,000 once net of VAT, the specified information about that payment must still be published.
+    22. Contracting authorities only need to publish information about individual payments that are valued over £30,000 inclusive of VAT. There is no requirement to group together payments £30,000 and below made under a single contract over the quarter for valuation purposes. For example, if you make one payment each month valued at £20,000 including VAT under a single public contract to the same supplier, information about these payments do not need to be published in accordance with section 70 even though collectively they would exceed £30,000 for the quarter.
+  quote: payments are valued inclusive of VAT but the amount to be published is exclusive of VAT (whether recoverable or not).
+  sentence: The £30,000 limit is tested with VAT included, but the amount that is published leaves VAT out.
+  mark: full
+
+- id: LT43
+  document: govuk-procurement/guidance-key-performance-indicators-html
+  version: Published version
+  title: 'Guidance: Key Performance Indicators (HTML)'
+  heading: Key points and policy intent > Assessment and publication of contract performance against KPIs (section 71)
+  passage: |-
+    15. The KPIs included in the contract performance notice must be assessed in accordance with the ratings set out in regulation 39(5), and include the time period to which the assessment applies. The ratings are replicated in the table below. These ratings align with the rating system established by the Commercial Playbooks, minimising change and disruption to contracting authorities who are required to comply with that policy. If a contracting authority has an internal rating system in place, it may still internally assess its suppliers against that rating system. However, it must use the ratings set out in regulation 39 when completing the contract performance notice. See the guidance on contract performance notices for further information.
+    Rating: Good; Description: Performance is meeting or exceeding the KPI
+    Rating: Approaching target; Description: Performance is close to meeting the KPI
+    Rating: Requires improvement; Description: Performance is below the KPI
+    Rating: Inadequate; Description: Performance is significantly below the KPI
+  quote: However, it must use the ratings set out in regulation 39 when completing the contract performance notice.
+  sentence: An authority may keep its own ratings for internal use, but the contract performance notice must use the ratings in regulation 39.
+  mark: full
+
+- id: LT44
+  document: govuk-procurement/guidance-key-performance-indicators-html
+  version: Published version
+  title: 'Guidance: Key Performance Indicators (HTML)'
+  heading: Key points and policy intent > Setting and publishing KPIs (section 52 and section 53)
+  passage: |-
+    9. Before entering into a public contract with an estimated value of more than £5 million, section 52(1) generally requires that a contracting authority must set at least three KPIs in respect of the contract.
+    10. The obligation to set at least three KPIs does not apply if the contracting authority considers that the supplier’s performance could not appropriately be assessed by reference to KPIs. This might include, for example, where the contract is for a one-off delivery of or off-the-shelf goods.
+  quote: Before entering into a public contract with an estimated value of more than £5 million, section 52(1) generally requires that a contracting authority must set at least three KPIs in respect of the contract.
+  sentence: Before it signs a public contract worth more than £5 million, an authority must set at least three KPIs, unless KPIs would not be a suitable way to judge the supplier.
+  mark: partly
+  limit: 'The obligation to set and publish at least three KPIs does not apply in relation to certain types of public contracts:'
+  where: other section
+  limit_heading: Key points and policy intent > Setting and publishing KPIs (section 52 and section 53)
+
+- id: LT45
+  document: govuk-procurement/ppn-014-cyber-essentials-scheme
+  version: Published version
+  title: 'PPN 014: Cyber essentials scheme'
+  heading: 'PPN 014: Cyber essentials scheme (HTML) > Annex C – Frequently Asked Questions (FAQs) > Q8 What does the scope of Cyber Essentials cover?'
+  passage: |-
+    By default, Cyber Essentials applies to the legal entity providing the goods/services rather than any wider corporate entity of which the supplier may be a part. However, suppliers can restrict the scope of certification to only part of the legal entity.
+    In-scope organisations should be aware that a supplier may share a client’s information with a third party such as a cloud service provider. Cyber Essentials does not ensure that the security of the third party is in scope of certification. In-scope organisations are therefore advised to check the scope of a Cyber Essentials certificate and consider whether the risks of information sharing justify requiring Cyber Essentials certification with any third party.
+  quote: However, suppliers can restrict the scope of certification to only part of the legal entity.
+  sentence: Cyber Essentials normally covers the whole legal entity that supplies, but a supplier can limit its certificate to part of it.
+  mark: full
+
+- id: LT46
+  document: govuk-procurement/ppn-014-cyber-essentials-scheme
+  version: Published version
+  title: 'PPN 014: Cyber essentials scheme'
+  heading: 'PPN 014: Cyber essentials scheme (HTML) > Annex C – Frequently Asked Questions (FAQs) > Q5 At which point in the procurement is the supplier required to demonstrate Cyber Essentials certification?'
+  passage: |-
+    Evidence of holding a Cyber Essentials certificate (whether basic level or Plus level), or equivalent, is required before contract award.
+    Under exceptional circumstances, in-scope organisations may wish to make a risk- based decision and allow a contract to commence if Cyber Essentials certification of a supplier is not current i.e. it has expired and is in the process of being renewed. However, the supplier must be able to demonstrate that they hold the appropriate certification, or equivalent, at the point when data is to be passed to the supplier.
+  quote: Evidence of holding a Cyber Essentials certificate (whether basic level or Plus level), or equivalent, is required before contract award.
+  sentence: A supplier must show a Cyber Essentials certificate, or something equivalent, before the contract can be awarded.
+  mark: partly
+  limit: Under exceptional circumstances, in-scope organisations may wish to make a risk- based decision and allow a contract to commence if Cyber Essentials certification of a supplier is not current
+  where: same passage
+
+- id: LT47
+  document: govuk-procurement/ppn-014-cyber-essentials-scheme
+  version: Published version
+  title: 'PPN 014: Cyber essentials scheme'
+  heading: 'PPN 014: Cyber essentials scheme (HTML) > Action'
+  passage: |-
+    where contracts deal with information related to the day-to-day business of Government, service delivery and public finances. criminal justice and enforcement activities, many aspects of defence, security and resilience and commercial interests, including information provided in confidence, intellectual property and the contract itself.
+    13. Examples of contracts likely to meet these characteristics are set out in Annex A, however this is not an exhaustive list.
+    14. The quickest and most effective means of mitigating risks associated with such contracts, is for the technical requirements to include either Cyber Essentials or Cyber Essentials Plus certification. Where Cyber Essentials certification is required, it must be renewed annually by the supplier for the duration of the contract.
+    15. Where a supplier does not hold Cyber Essentials or Cyber Essentials Plus they must be able to demonstrate equivalent controls are in place through other means.
+  quote: Where Cyber Essentials certification is required, it must be renewed annually by the supplier for the duration of the contract.
+  sentence: If a contract requires Cyber Essentials, the supplier has to renew the certificate every year while the contract runs.
+  mark: full
+
+- id: LT48
+  document: govuk-procurement/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts
+  version: Published version
+  title: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts'
+  heading: 'PPN 018: Taking account of a supplier’s approach to payment in the procurement of major contracts (HTML) > Action'
+  passage: 10. Where this PPN applies, in-scope contracting authorities must use the questions in the Procurement Specific Questionnaire (PSQ). The questions require a supplier to demonstrate it is paying at least 95% of invoices within 60 days (90% with an action plan), and also paying all its invoices within an average of 45 days.
+  quote: The questions require a supplier to demonstrate it is paying at least 95% of invoices within 60 days (90% with an action plan), and also paying all its invoices within an average of 45 days.
+  sentence: A supplier can only pass if it pays at least 95% of its invoices within 60 days, or 90% with an action plan, and all of them within an average of 45 days.
+  mark: partly
+  limit: the supplier is a new entrant to the market (trading for less than 12 months). In these circumstances, suppliers should not be disadvantaged and should therefore pass question 5
+  where: other section
+  limit_heading: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts (Guidance) (HTML) > Payment performance (question 5)'
+
+- id: LT49
+  document: govuk-procurement/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts
+  version: Published version
+  title: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts'
+  heading: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts (Guidance) (HTML) > Payment performance (question 5) > Exemption process'
+  passage: |-
+    24. In exceptional circumstances, it may not be relevant or proportionate (having regard to the nature, cost and complexity of the contract) to apply this PPN. Exceptional circumstances may include:
+    where the market for a contract of this type is distorted, narrowed, or struggling to such a significant extent that delivery of public services is likely put at risk, or value for money is likely to be severely compromised
+    where there is a civil emergency
+    25. Should a central government authority wish to seek an exemption they must contact the Commercial Policy Team in Cabinet Office with an evidence-based rationale for the exemption request, and an alternative measure should be proposed to improve payment performance in the specific market area. Cabinet Office will then liaise with the contracting authority before deciding on whether to recommend the exemption to the minister. An exemption can only be agreed by the relevant Cabinet Office minister.
+  quote: An exemption can only be agreed by the relevant Cabinet Office minister.
+  sentence: Only the relevant Cabinet Office minister can agree an exemption from PPN 018.
+  mark: full
+
+- id: LT50
+  document: govuk-procurement/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts
+  version: Published version
+  title: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts'
+  heading: 'PPN 018: Taking account of a supplier’s approach to payment in the procurement of major contracts (HTML) > Dissemination and scope'
+  passage: |-
+    3. This PPN applies to all central government departments, their executive agencies and non-departmental public bodies. These are referred to as ‘in-scope organisations’.
+    4. Please circulate this PPN within your organisation, particularly to those with a commercial, procurement and/or contract management role. It may also be relevant to those in finance, operational and sustainability roles.
+    5. Other public sector contracting authorities may wish to apply the approach set out in this PPN.
+    6. For the avoidance of doubt, this PPN does not apply to NHS trusts or to contracting authorities whose functions are devolved or mainly devolved functions of Scotland, Wales or Northern Ireland.
+  quote: this PPN does not apply to NHS trusts
+  sentence: PPN 018 does not apply to NHS trusts.
+  mark: full
+
+- id: LT51
+  document: govuk-procurement/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts
+  version: Published version
+  title: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts'
+  heading: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts (Guidance) (HTML) > Self-declaration (questions 1 to 4)'
+  passage: |-
+    7. Question 1 is for information only and will not be scored. If the answer to question 1 is ‘No’, the supplier is not required to answer the remaining questions.
+    8. Questions 2, 3 and 4 should be assessed on a pass/fail basis based on self-declarations by the supplier.
+  quote: If the answer to question 1 is ‘No’, the supplier is not required to answer the remaining questions.
+  sentence: A supplier that answers No to question 1 does not have to answer the other payment questions.
+  mark: full
+
+- id: LT52
+  document: govuk-procurement/ppn-018-how-to-take-account-of-a-suppliers-approach-to-payment-in-the-procurement-of-major-contracts
+  version: Published version
+  title: 'PPN 018: How to take account of a supplier''s approach to payment in the procurement of major contracts'
+  heading: 'PPN 018: Taking account of a supplier’s approach to payment in the procurement of major contracts (HTML) > Timing'
+  passage: 9. In-scope contracting authorities must apply the provisions of this PPN in relevant procurements advertised on or after 1 October 2025. In-scope contracting authorities should continue to apply PPN 015 to all relevant procurements before this date.
+  quote: In-scope contracting authorities must apply the provisions of this PPN in relevant procurements advertised on or after 1 October 2025.
+  sentence: Contracting authorities have to apply PPN 018 to major procurements that were advertised on or after 1 October 2025.
+  mark: partly
+  limit: This PPN applies to all central government departments, their executive agencies and non-departmental public bodies. These are referred to as ‘in-scope organisations’.
+  where: other section
+  limit_heading: 'PPN 018: Taking account of a supplier’s approach to payment in the procurement of major contracts (HTML) > Dissemination and scope'
+
+- id: LT53
+  document: harbour-offices-contract
+  version: Signed
+  title: 'Harbour Offices: services contract'
+  heading: 'Harbour Offices: services contract > 2. Response times'
+  passage: |-
+    2.1 Urgent repairs: attend within 4 hours, at any time of day.
+    2.2 Other repairs: attend within 5 working days.
+  quote: 'Other repairs: attend within 5 working days.'
+  sentence: At Harbour Offices, repairs that are not urgent have to be attended within 5 working days.
+  mark: full
+
+- id: LT54
+  document: harbour-offices-contract
+  version: Signed
+  title: 'Harbour Offices: services contract'
+  heading: 'Harbour Offices: services contract > 2. Response times'
+  passage: |-
+    2.1 Urgent repairs: attend within 4 hours, at any time of day.
+    2.2 Other repairs: attend within 5 working days.
+  quote: 'Urgent repairs: attend within 4 hours, at any time of day.'
+  sentence: Our engineers have to attend urgent repairs within 4 hours, at any time of day.
+  mark: partly
+  limit: Harbour Offices
+  where: heading
+
+- id: LT55
+  document: harbour-offices-contract
+  version: Signed
+  title: 'Harbour Offices: services contract'
+  heading: 'Harbour Offices: services contract > 4. Service credits'
+  passage: 4.1 If fewer than 95% of urgent repairs are attended on time in a month, the customer may reduce the monthly payment by 3%.
+  quote: If fewer than 95% of urgent repairs are attended on time in a month, the customer may reduce the monthly payment by 3%.
+  sentence: A customer may cut our monthly payment by 3% if we attend fewer than 95% of urgent repairs on time.
+  mark: partly
+  limit: Harbour Offices
+  where: heading
+
+- id: LT56
+  document: holiday-policy
+  version: Version 4
+  title: Holiday Policy
+  heading: Holiday Policy > 1. How much holiday you get
+  passage: |-
+    1.1 Full-time employees get 25 days of holiday a year, plus bank holidays.
+    1.2 After five years of service you get 28 days a year, plus bank holidays.
+  quote: Full-time employees get 25 days of holiday a year, plus bank holidays.
+  sentence: A full-time employee gets 25 days of holiday a year on top of bank holidays.
+  mark: partly
+  limit: After five years of service you get 28 days a year, plus bank holidays.
+  where: same passage
+
+- id: LT57
+  document: insurance-certificate-2026
+  version: Current certificate
+  title: Insurance certificate 2026 to 2027
+  heading: Insurance certificate 2026 to 2027 > Professional indemnity
+  passage: 'Limit: £2 million in total. Period of cover: 1 April 2026 to 31 March 2027.'
+  quote: 'Limit: £2 million in total.'
+  sentence: Our insurance pays out up to £2 million in total until 31 March 2027.
+  mark: partly
+  limit: Professional indemnity
+  where: heading
+
+- id: LT58
+  document: probation-policy
+  version: Version 2
+  title: Probation Policy
+  heading: Probation Policy > 1. Length
+  passage: |-
+    1.1 Every new employee who starts on or after 1 September 2026 has a probation period of four months.
+    1.2 A manager can extend probation once, by up to two months, and must give the reason in writing.
+  quote: has a probation period of four months.
+  sentence: Employees have a probation period of four months.
+  mark: partly
+  limit: who starts on or after 1 September 2026
+  where: same passage
+
+- id: LT59
+  document: probation-policy
+  version: Version 2
+  title: Probation Policy
+  heading: Probation Policy > 1. Length
+  passage: |-
+    1.1 Every new employee who starts on or after 1 September 2026 has a probation period of four months.
+    1.2 A manager can extend probation once, by up to two months, and must give the reason in writing.
+  quote: |-
+    Every new employee who starts on or after 1 September 2026 has a probation period of four months.
+    1.2 A manager can extend probation once, by up to two months, and must give the reason in writing.
+  sentence: People who start on or after 1 September 2026 have four months of probation, and a manager can extend it once by up to two months.
+  mark: full
+
+- id: LT60
+  document: subcontractor-policy
+  version: Version 3
+  title: Subcontractor Approval Policy
+  heading: Subcontractor Approval Policy > 1. Insurance
+  passage: |-
+    1.1 A subcontractor must hold public liability insurance of at least £10 million.
+    1.2 For office cleaning and window cleaning at ground level, £5 million is enough.
+  quote: A subcontractor must hold public liability insurance of at least £10 million.
+  sentence: Every subcontractor we use needs public liability insurance of at least £10 million.
+  mark: partly
+  limit: For office cleaning and window cleaning at ground level, £5 million is enough.
+  where: same passage
+
+- id: LT61
+  document: subcontractor-policy
+  version: Version 3
+  title: Subcontractor Approval Policy
+  heading: Subcontractor Approval Policy > 1. Insurance
+  passage: |-
+    1.1 A subcontractor must hold public liability insurance of at least £10 million.
+    1.2 For office cleaning and window cleaning at ground level, £5 million is enough.
+  quote: |-
+    A subcontractor must hold public liability insurance of at least £10 million.
+    1.2 For office cleaning and window cleaning at ground level, £5 million is enough.
+  sentence: Subcontractors need £10 million of public liability cover, or £5 million if they only clean offices or ground-level windows.
+  mark: full
+
+- id: LT62
+  document: travel-and-expenses-policy
+  version: Version 2
+  title: Travel and Expenses Policy
+  heading: Travel and Expenses Policy > 1. Driving
+  passage: 1.1 We pay 45p a mile when you use your own car for work, for the first 10,000 miles in a tax year. After that we pay 25p a mile.
+  quote: We pay 45p a mile when you use your own car for work, for the first 10,000 miles in a tax year. After that we pay 25p a mile.
+  sentence: Mileage in your own car is paid at 45p for the first 10,000 miles in a tax year and at 25p after that.
+  mark: full
+
+- id: LT63
+  document: travel-and-expenses-policy
+  version: Version 2
+  title: Travel and Expenses Policy
+  heading: Travel and Expenses Policy > 1. Driving
+  passage: 1.1 We pay 45p a mile when you use your own car for work, for the first 10,000 miles in a tax year. After that we pay 25p a mile.
+  quote: We pay 45p a mile when you use your own car for work
+  sentence: You can claim 45p for each mile you drive in your own car for work.
+  mark: partly
+  limit: for the first 10,000 miles in a tax year. After that we pay 25p a mile.
+  where: same passage

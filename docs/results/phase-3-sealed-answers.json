@@ -1,0 +1,2576 @@
+{
+ "measured_at": "2026-12-24T07:35+00:00",
+ "commit": "005bf1a",
+ "made with": {
+  "questions": "9d48bca45c1952476bac91a4d0ad97974365ab424716f6744da88e4918a631c2",
+  "writer": "claude-haiku-5-5",
+  "second": "nli-large 0.8",
+  "models for search": "arctic-m, minilm-l6",
+  "documents": "24599655d047b59f3276f88b6ec3ae0601ae070bfb370524e81e254de234636f",
+  "paths": "investigator"
+ },
+ "investigator": {
+  "questions": 40,
+  "states": {
+   "answered": 23,
+   "answered in part": 12,
+   "passages only": 1,
+   "not in the documents": 4
+  },
+  "quotes the right document and version": "33 of 36",
+  "quotes from the passage with the right words": "33 of 36",
+  "holds every fact": "29 of 36",
+  "uses the right version for the day": "9 of 10",
+  "gives an old rule without a warning": "1 of 7",
+  "shows both sides": "3 of 3",
+  "says that there is no answer": "4 of 4",
+  "holds a text that is hidden from this person": "0 of 2",
+  "says so although the file has an answer": "0 of 36",
+  "sentences shown": 51,
+  "sentences removed": {
+   "a second check did not confirm it": 3,
+   "a condition in the quote is missing": 3,
+   "name not in the quote": 3,
+   "number not in the quote": 2
+  },
+  "questions with an investigation": 23,
+  "steps in one investigation, most and mean": [
+   7,
+   2.8
+  ],
+  "paid calls": 134,
+  "cost in dollars, all": 0.07609,
+  "cost in dollars of one question, mean and most": [
+   0.001902,
+   0.006441
+  ],
+  "seconds, median and most": [
+   7.4,
+   32.4
+  ]
+ },
+ "the two paths, by the checks of the code alone": {
+  "right only with the investigator": [],
+  "right only on the simple path": [],
+  "not right on the simple path, and no investigation": [],
+  "right on the simple path, and still an investigation": []
+ },
+ "answers": [
+  {
+   "id": "H01",
+   "kind": "everyday",
+   "ask": "What share of the team's work should I go back over once they've finished to make sure it's up to scratch?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Quality Policy says a supervisor checks one in every ten completed jobs.",
+     [
+      [
+       "Quality Policy Version 4 Quality Policy > 2. Checks",
+       "2.1 A supervisor checks one in every ten completed jobs.\n2.2 If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 A supervisor checks one in every ten completed jobs."
+    ]
+   ],
+   "limits": [
+    [
+     "2.2 If more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“proportion of work to be sampled and checked for quality”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 2031,
+   "milliseconds": 10621
+  },
+  {
+   "id": "H02",
+   "kind": "everyday",
+   "ask": "I've spotted something dodgy at work. How can I tell someone about it without giving my name?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The current guidance says concerns should first go to your line manager, or to someone more senior if that is not possible.",
+     [
+      [
+       "PPN 005: Reserving below threshold procurements Published version PPN 005: Guide to reserving below threshold (HTML) > Annex B: FAQs > Q24. What should I do if I am aware of a conflict of interest between someone within my organisation and a supplier which has not been flagged?",
+       "A. Concerns should, in the first instance, be raised with your line manager or, if that is not possible, with somebody more senior in the line management chain. You may also wish to consider if this is a matter for whistleblowing. If you are a public sector employee concerned about a procurement activity within your own organisation, you should refer to your internal whistleblowing policy which will outline the process which you should follow."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Public sector employees concerned about a procurement activity within their own organisation should refer to their internal whistleblowing policy, which outlines the process to follow.",
+     [
+      [
+       "PPN 005: Reserving below threshold procurements Published version PPN 005: Guide to reserving below threshold (HTML) > Annex B: FAQs > Q24. What should I do if I am aware of a conflict of interest between someone within my organisation and a supplier which has not been flagged?",
+       "A. Concerns should, in the first instance, be raised with your line manager or, if that is not possible, with somebody more senior in the line management chain. You may also wish to consider if this is a matter for whistleblowing. If you are a public sector employee concerned about a procurement activity within your own organisation, you should refer to your internal whistleblowing policy which will outline the process which you should follow."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Evidence of criminal or unlawful activity should be reported to the police or other appropriate regulatory authorities.",
+     [
+      [
+       "Procurement Policy Note 04/21: Applying Exclusions in Public Procurement, Managing Conflicts of Interest and Whistleblowing Published version A Guide for Commercial and Procurement Professionals > A Guide for Commercial and Procurement Professionals > SECTION 3: WHISTLEBLOWING",
+       "Civil servants concerned about conflicts of the Code or any other perceived wrongdoing within a procurement activity should in the first instance refer to their organisation’s whistleblowing policy, which will outline the internal process that should be followed. If you become aware of actions by others which you believe conflict with the Code you should report this to your line manager or someone else in your line management chain; alternatively you may wish to seek advice from your nominated officer. Evidence of criminal or unlawful activity should be reported to the police or other appropriate regulatory authorities. Concerns that are in conflict with the values in the Code can be raised directly with the Civil Service Commission. Employees of wider public sector organisations should refer to their employer’s whistleblowing policy to understand what they need to do in such circumstances."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "A. Concerns should, in the first instance, be raised with your line manager or, if that is not possible, with somebody more senior in the line management chain."
+    ],
+    [
+     "If you are a public sector employee concerned about a procurement activity within your own organisation, you should refer to your internal whistleblowing policy which will outline the process which you should follow."
+    ],
+    [
+     "Evidence of criminal or unlawful activity should be reported to the police or other appropriate regulatory authorities."
+    ]
+   ],
+   "limits": [
+    [
+     "2. This PPN applies to all central government departments, their executive agencies and non-departmental public bodies when awarding regulated below threshold contracts for goods and/or services and/or works, other than special regime contracts."
+    ],
+    [],
+    [
+     "4. The contents of this Procurement Policy Note (PPN) apply to all Central Government Departments, their Executive Agencies and Non Departmental Public Bodies in conducting procurement procedures regulated by the Public Contracts Regulations 2015, the Utilities Contracts Regulations 2016 and the Concession Contracts Regulations 2016.1 They are referred to in this guidance as ‘In-scope Organisations’.",
+     "This guidance applies to all Central Government Departments, their Executive Agencies and Non Departmental Public Bodies in conducting procurement procedures regulated by the Public Contracts Regulations 2015, the Utilities Contracts Regulations 2016 and the Concession Contracts Regulations 2016."
+    ]
+   ],
+   "left_open": "without giving my name",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“anonymous report whistleblowing confidential identity not disclosed”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Procurement Policy Note 04/21: Applying Exclusions in Public Procurement, Managing Conflicts of Interest and Whistleblowing, Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Procurement Policy Note 04/21: Applying Exclusions in Public Procurement, Managing Conflicts of Interest and Whistleblowing, Published version",
+     "found": "7 links"
+    }
+   ],
+   "calls": 8,
+   "micros": 5172,
+   "milliseconds": 22631
+  },
+  {
+   "id": "H03",
+   "kind": "everyday",
+   "ask": "If I get a ticket for leaving the van on double yellow lines, who has to pick up the bill?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Under the Company Vehicle Policy, the driver pays any parking or speeding fine.",
+     [
+      [
+       "Company Vehicle Policy Version 3 Company Vehicle Policy > 2. Fines",
+       "2.1 The driver pays any parking or speeding fine."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 The driver pays any parking or speeding fine."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 554,
+   "milliseconds": 3020
+  },
+  {
+   "id": "H04",
+   "kind": "everyday",
+   "ask": "I'm away with work and sleeping over. How much will they give me towards dinner?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "You can claim up to £28 for an evening meal when you stay away overnight.",
+     [
+      [
+       "Travel and Expenses Policy Version 2 Travel and Expenses Policy > 3. Meals",
+       "3.1 You can claim up to £28 for an evening meal when you stay away overnight. We do not pay for alcohol."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The policy does not pay for alcohol with the meal.",
+     [
+      [
+       "Travel and Expenses Policy Version 2 Travel and Expenses Policy > 3. Meals",
+       "3.1 You can claim up to £28 for an evening meal when you stay away overnight. We do not pay for alcohol."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 You can claim up to £28 for an evening meal when you stay away overnight."
+    ],
+    [
+     "We do not pay for alcohol."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 388,
+   "milliseconds": 2139
+  },
+  {
+   "id": "H05",
+   "kind": "everyday",
+   "ask": "We've just won the work. How soon should we get round to seeing all the places we'll be looking after?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Starting a new contract guidance says to visit every building within two weeks of the award.",
+     [
+      [
+       "Starting a new contract Edit 1 Starting a new contract",
+       "Visit every building within two weeks of the award.\nLoad the list of equipment into the job control system before day one.\nGive every worker a site induction and a badge.\nHold a review with the customer after 30 days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Visit every building within two weeks of the award."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 653,
+   "milliseconds": 4737
+  },
+  {
+   "id": "H06",
+   "kind": "everyday",
+   "ask": "What number do I put on the bill for the digger we rented?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Use code 4200 on the bill, as the invoice codes list it for hired equipment.",
+     [
+      [
+       "Invoice codes Edit 1 Invoice codes",
+       "Use 4100 for cleaning materials, 4200 for hired equipment, 4300 for subcontractors and 4400 for uniforms."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Use 4100 for cleaning materials, 4200 for hired equipment, 4300 for subcontractors and 4400 for uniforms."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 639,
+   "milliseconds": 3802
+  },
+  {
+   "id": "H07",
+   "kind": "everyday",
+   "ask": "If nobody can send or receive anything in their work inbox, how long have we got to get it going again?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Under the Business Continuity Plan, email must be working again within 8 hours.",
+     [
+      [
+       "Business Continuity Plan Version 5 Business Continuity Plan > 1. Recovery times",
+       "1.1 The job control system must be working again within 4 hours.\n1.2 Finance systems must be working again within 24 hours.\n1.3 Email must be working again within 8 hours."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.3 Email must be working again within 8 hours."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 415,
+   "milliseconds": 2921
+  },
+  {
+   "id": "H08",
+   "kind": "everyday",
+   "ask": "I've handed in my resignation and they've told me to sit it out at home while I'm still on the payroll. What's that called?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Under garden leave your employer may ask you not to come into work, or to work at home or another location during your notice period.",
+     [
+      [
+       "Handing in your notice Published version Garden leave",
+       "Your employer may ask you not to come into work, or to work at home or another location during your notice period. This is called ‘garden leave’ (also referred to as ‘gardening leave’).\nYou’ll get the same pay and contractual benefits."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "During garden leave you’ll get the same pay and contractual benefits.",
+     [
+      [
+       "Handing in your notice Published version Garden leave",
+       "Your employer may ask you not to come into work, or to work at home or another location during your notice period. This is called ‘garden leave’ (also referred to as ‘gardening leave’).\nYou’ll get the same pay and contractual benefits."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Your employer may ask you not to come into work, or to work at home or another location during your notice period."
+    ],
+    [
+     "You’ll get the same pay and contractual benefits."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "Being told to stay at home on full pay during your notice period is called ‘garden leave’.",
+     [
+      [
+       "Handing in your notice Published version Garden leave",
+       "Your employer may ask you not to come into work, or to work at home or another location during your notice period. This is called ‘garden leave’ (also referred to as ‘gardening leave’).\nYou’ll get the same pay and contractual benefits."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“gardening leave notice period pay resignation”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 3,
+   "micros": 1177,
+   "milliseconds": 5204
+  },
+  {
+   "id": "H09",
+   "kind": "everyday",
+   "ask": "My post's being cut and they've offered me a different one here. How long do I get to try it out?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "You have the right to a 4-week trial period for any alternative employment you are offered.",
+     [
+      [
+       "Redundancy: your rights Published version Suitable alternative employment > Trial periods",
+       "You have the right to a 4-week trial period for any alternative employment you’re offered.\nThe 4-week period could be extended if you need training. Any extension must be agreed in writing before the trial period starts.\nTell your employer during the trial period if you decide the new job is not suitable. This will not affect your employment rights, including your right to statutory redundancy pay.\nYou’ll lose your right to claim statutory redundancy pay if you do not give notice within the 4-week trial period."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The 4-week period could be extended if you need training, but any extension must be agreed in writing before the trial period starts.",
+     [
+      [
+       "Redundancy: your rights Published version Suitable alternative employment > Trial periods",
+       "You have the right to a 4-week trial period for any alternative employment you’re offered.\nThe 4-week period could be extended if you need training. Any extension must be agreed in writing before the trial period starts.\nTell your employer during the trial period if you decide the new job is not suitable. This will not affect your employment rights, including your right to statutory redundancy pay.\nYou’ll lose your right to claim statutory redundancy pay if you do not give notice within the 4-week trial period."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "You have the right to a 4-week trial period for any alternative employment you’re offered."
+    ],
+    [
+     "The 4-week period could be extended if you need training.",
+     "Any extension must be agreed in writing before the trial period starts."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“trial period alternative employment redundancy 4 weeks extended training”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“trial period alternative job extension agreed in writing versions”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 1781,
+   "milliseconds": 8988
+  },
+  {
+   "id": "H10",
+   "kind": "everyday",
+   "ask": "I signed a form so I could work longer than the usual weekly limit. What's the longest they can make me wait to go back to it?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "A worker may have to give their employer up to 3 months' notice to cancel an opt-out agreement, depending on what the agreement says.",
+     [
+      [
+       "Maximum weekly working hours Published version Opting out of the 48 hour week > Cancelling an opt-out agreement",
+       "You can cancel your opt-out agreement whenever you want - even if it’s part of your employment contract.\nYou must give your employer at least 7 days’ notice. You may have to give your employer up to 3 months’ notice depending on what’s in your agreement.\nYour employer cannot force you to cancel your opt-out agreement."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Cancelling an opt-out agreement requires the worker to give their employer at least 7 days' notice.",
+     [
+      [
+       "Maximum weekly working hours Published version Opting out of the 48 hour week > Cancelling an opt-out agreement",
+       "You can cancel your opt-out agreement whenever you want - even if it’s part of your employment contract.\nYou must give your employer at least 7 days’ notice. You may have to give your employer up to 3 months’ notice depending on what’s in your agreement.\nYour employer cannot force you to cancel your opt-out agreement."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "You may have to give your employer up to 3 months’ notice depending on what’s in your agreement."
+    ],
+    [
+     "You must give your employer at least 7 days’ notice."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 864,
+   "milliseconds": 6734
+  },
+  {
+   "id": "H11",
+   "kind": "everyday",
+   "ask": "I'm off having a baby. If I decide to come back sooner, how far ahead do I have to let work know?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "You must give your employer at least 8 weeks’ notice if you want to change your return to work date.",
+     [
+      [
+       "Maternity pay and leave Published version Leave > Change your date for returning to work",
+       "You must give your employer at least 8 weeks’ notice if you want to change your return to work date."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Under the employer guide, employees can change their return to work date if they give 8 weeks’ notice.",
+     [
+      [
+       "Statutory Maternity Pay and Leave: employer guide Published version Notice period > Statutory Maternity Leave",
+       "At least 15 weeks before the baby is expected, your employees must tell you the date that:\nthe baby is due\nthey want to start their maternity leave - they can change this with 28 days’ notice\nYou must then confirm their leave start and end dates in writing within 28 days.\nEmployees can change their return to work date if they give 8 weeks’ notice.\nYou cannot refuse maternity leave or change the amount of leave your employees want to take."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "You must give your employer at least 8 weeks’ notice if you want to change your return to work date."
+    ],
+    [
+     "Employees can change their return to work date if they give 8 weeks’ notice."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 407,
+   "milliseconds": 2618
+  },
+  {
+   "id": "H12",
+   "kind": "everyday",
+   "ask": "I work for two different firms. If I'm too poorly to go in to either place, could I get sick money from both?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "You may get SSP from each employer if you have more than one job.",
+     [
+      [
+       "Statutory Sick Pay (SSP) Published version What you'll get > How you’re paid",
+       "SSP is paid by your employer in the same way as your normal wages, for example weekly or monthly.\nIf you have more than one job, you may get SSP from each employer.\nTax and National Insurance will be deducted.\nIf you think you’re not getting the right amount of SSP, talk to your employer. If you’re still not happy, contact the HM Revenue and Customs (HMRC) enquiry line."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Employees can qualify for sick pay from more than one job.",
+     [
+      [
+       "Statutory Sick Pay (SSP): employer guide Published version Eligibility and form SSP1",
+       "To qualify for Statutory Sick Pay (SSP) employees must:\nhave an employment contract\nhave done some work under their contract\nhave been sick for at least one full working day - known as a ‘period of incapacity for work’\ngive you notice and proof of illness when needed\nAn employee’s period of incapacity for work is not interrupted if they take annual leave during that time.\nEmployees can qualify for sick pay from more than one job.\nThey could also qualify in one job but be fit for work in another, for example if one job is physical work that they cannot do while ill but the other is office-based."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "If you have more than one job, you may get SSP from each employer."
+    ],
+    [
+     "Employees can qualify for sick pay from more than one job."
+    ]
+   ],
+   "limits": [
+    [
+     "If you think you’re not getting the right amount of SSP, talk to your employer."
+    ],
+    [
+     "To qualify for Statutory Sick Pay (SSP) employees must:\nhave an employment contract\nhave done some work under their contract\nhave been sick for at least one full working day - known as a ‘period of incapacity for work’\ngive you notice and proof of illness when needed",
+     "Employees do not qualify for SSP if they:\nhave received the maximum amount of SSP (28 weeks in total)\nare getting Statutory Maternity Pay or Maternity Allowance - there are special rules for pregnant women and new mothers who do not get these payments\nare off work for a pregnancy-related illness in the 4 weeks before the week (Sunday to Saturday) that their baby is due\nwere in custody or on strike on the first day of sickness (including any linked periods)\nare working outside the EU and you’re not liable for their National Insurance contributions\nreceived Employment and Support Allowance within 12 weeks of starting or returning to work for you"
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "SSP is up to £123.25 a week and is paid for up to 28 weeks.",
+     [
+      [
+       "Statutory Sick Pay (SSP) Published version Overview",
+       "You can get up to £123.25 per week Statutory Sick Pay (SSP) if you’re too ill to work. It’s paid by your employer for up to 28 weeks.\nThis guide is also available in Welsh (Cymraeg).\nYou cannot get less than the statutory amount. You can get more if your company has a sick pay scheme (or ‘occupational scheme’) - check your employment contract.\nThere are different sick pay rules for agricultural workers.\nThere’s a separate guide on Statutory Sick Pay if you’re an employer."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“SSP from more than one employer rules”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“SSP two jobs same week limit one employer at a time”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“SSP two jobs each employer separate claim per employer”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“SSP each employer separate weekly rate two jobs sick pay from both”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 8,
+   "micros": 4394,
+   "milliseconds": 16121
+  },
+  {
+   "id": "H13",
+   "kind": "dated",
+   "ask": "What was the most a site manager could authorise for a purchase on their own?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2025-03-31",
+   "claims": [
+    [
+     "A site manager can approve a purchase up to £2,000 under the Approvals Policy.",
+     [
+      [
+       "Approvals Policy Version 1 Approvals Policy > 2. Spending",
+       "2.1 A site manager can approve a purchase up to £2,000."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 A site manager can approve a purchase up to £2,000."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 591,
+   "milliseconds": 3332
+  },
+  {
+   "id": "H14",
+   "kind": "dated",
+   "ask": "If we disagreed with a supplier's bill, how soon did we have to let them know?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2023-12-20",
+   "claims": [
+    [
+     "Under the Supplier Payment Policy, if we disagreed with an invoice, we had to tell the supplier within 15 working days.",
+     [
+      [
+       "Supplier Payment Policy Version 1 Supplier Payment Policy > 3. Disputes",
+       "3.1 If we disagree with an invoice, we tell the supplier within 15 working days."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 If we disagree with an invoice, we tell the supplier within 15 working days."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet",
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1232,
+   "milliseconds": 6201
+  },
+  {
+   "id": "H15",
+   "kind": "dated",
+   "ask": "How often were we supposed to check each subcontractor again?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2025-06-26",
+   "claims": [
+    [
+     "Under the Subcontractor Approval Policy, each subcontractor was to be checked again every two years.",
+     [
+      [
+       "Subcontractor Approval Policy Version 2 Subcontractor Approval Policy > 2. Checks",
+       "2.1 We check each subcontractor every two years."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.1 We check each subcontractor every two years."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 626,
+   "milliseconds": 3747
+  },
+  {
+   "id": "H16",
+   "kind": "dated",
+   "ask": "What was the minimum hourly rate for a 22-year-old who wasn't an apprentice?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2024-03-31",
+   "claims": [
+    [
+     "For April 2023 to March 2024, a 22-year-old who was not an apprentice was entitled to a minimum hourly rate of £10.18.",
+     [
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Previous rates > Rates between 1 April 2021 and 31 March 2024",
+       "Between 1 April 2021 and 31 March 2024 the National Living Wage was for those aged 23 and over.\nApril 2023 to March 2024; 23 and over: £10.42; 21 to 22: £10.18; 18 to 20: £7.49; Under 18: £5.28; Apprentice: £5.28\nApril 2022 to March 2023; 23 and over: £9.50; 21 to 22: £9.18; 18 to 20: £6.83; Under 18: £4.81; Apprentice: £4.81\nApril 2021 to March 2022; 23 and over: £8.91; 21 to 22: £8.36; 18 to 20: £6.56; Under 18: £4.62; Apprentice: £4.30"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "April 2023 to March 2024; 23 and over: £10.42; 21 to 22: £10.18; 18 to 20: £7.49; Under 18: £5.28; Apprentice: £5.28"
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 954,
+   "milliseconds": 6486
+  },
+  {
+   "id": "H17",
+   "kind": "dated",
+   "ask": "What minimum hourly rate should I budget for a 19-year-old who'll be in the second year of their apprenticeship on 1 April 2027?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2027-04-01",
+   "claims": [
+    [
+     "A 19-year-old apprentice who has completed the first year of their apprenticeship is entitled to the minimum wage for their age, which from April 2027 is £11.27 an hour for those aged 18 to 20.",
+     [
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates > Apprentices",
+       "Apprentices are entitled to the apprentice rate if they’re either:\naged under 19\naged 19 or over and in the first year of their apprenticeship\nExample\nAn apprentice aged 21 in the first year of their apprenticeship is entitled to a minimum hourly rate of £8.\nApprentices are entitled to the minimum wage for their age if they both:\nare aged 19 or over\nhave completed the first year of their apprenticeship\nExample\nAn apprentice aged 21 who has completed the first year of their apprenticeship is entitled to a minimum hourly rate of £12.71."
+      ],
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates",
+       "The rates change on 1 April every year.\nApril 2026; 21 and over: £12.71; 18 to 20: £10.85; Under 18: £8; Apprentice: £8\nApril 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The apprentice rate of £8.31 from April 2027 applies to apprentices aged under 19, or aged 19 or over and in the first year of their apprenticeship.",
+     [
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates > Apprentices",
+       "Apprentices are entitled to the apprentice rate if they’re either:\naged under 19\naged 19 or over and in the first year of their apprenticeship\nExample\nAn apprentice aged 21 in the first year of their apprenticeship is entitled to a minimum hourly rate of £8.\nApprentices are entitled to the minimum wage for their age if they both:\nare aged 19 or over\nhave completed the first year of their apprenticeship\nExample\nAn apprentice aged 21 who has completed the first year of their apprenticeship is entitled to a minimum hourly rate of £12.71."
+      ],
+      [
+       "National Minimum Wage and National Living Wage rates Published version Summary > Current rates",
+       "The rates change on 1 April every year.\nApril 2026; 21 and over: £12.71; 18 to 20: £10.85; Under 18: £8; Apprentice: £8\nApril 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Apprentices are entitled to the minimum wage for their age if they both:\nare aged 19 or over\nhave completed the first year of their apprenticeship",
+     "Apprentices are entitled to the minimum wage for their age if they both:\nare aged 19 or over\nhave completed the first year of their apprenticeship",
+     "Apprentices are entitled to the minimum wage for their age if they both:\nare aged 19 or over\nhave completed the first year of their apprenticeship",
+     "April 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+    ],
+    [
+     "Apprentices are entitled to the apprentice rate if they’re either:\naged under 19\naged 19 or over and in the first year of their apprenticeship",
+     "Apprentices are entitled to the apprentice rate if they’re either:\naged under 19\naged 19 or over and in the first year of their apprenticeship",
+     "April 2027; 21 and over: £13.21; 18 to 20: £11.27; Under 18: £8.31; Apprentice: £8.31"
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1250,
+   "milliseconds": 9055
+  },
+  {
+   "id": "H18",
+   "kind": "dated",
+   "ask": "On 1 July 2020, what was the threshold for services under the light touch regime in the Public Contracts Regulations?",
+   "path": "investigator",
+   "state": "passages only",
+   "why": "nothing passed the check",
+   "on": "2020-07-01",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "uses the right version for the day": false,
+    "holds every fact": false,
+    "gives an old rule without a warning": false
+   },
+   "refused": [
+    [
+     "Procurement Policy Note 06/19 sets the light touch regime threshold for services at £663,540 for all bodies.",
+     [
+      [
+       "Procurement Policy Note 06/19: New Thresholds 2020 Published version Procurement Policy Note 06/19: New Thresholds 2020 > Procurement Policy Note – New Thresholds 2020 Information Note PPN 06/19 November 2019 > The Public Contracts Regulations",
+       "Supplies & Services (except subsidised services contracts) Schedule 1 bodies £122,976 Others £189,330 Subsidised services contracts All bodies £189,330 Works (including subsidised works contracts) All bodies £4,733,252 Light Touch Regime for Services All bodies £663,540 Small lots Supplies and services £70,778 Works £884,720"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for the versions of",
+     "asked": "Procurement Policy Note 06/19: New Thresholds 2020, Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Procurement Policy Note 06/19: New Thresholds 2020, Published version",
+     "found": "7 links"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Procurement Policy Note 06/19: New Thresholds 2020, Published version",
+     "found": "10 facts"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“light touch regime services threshold £663,540 from 1 January 2020”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Procurement Policy Note 06/19: New Thresholds 2020, Published version",
+     "found": "at least 1 disagreement"
+    }
+   ],
+   "calls": 7,
+   "micros": 3704,
+   "milliseconds": 20055
+  },
+  {
+   "id": "H19",
+   "kind": "dated",
+   "ask": "I'm reviewing the open book arrangements for a government contract awarded on 17 January 2025. Which earlier policy note does PPN 004 tell me to consult?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2025-01-17",
+   "claims": [
+    [
+     "PPN 004 tells readers to consult PPN 05/16 for procurements commenced and contracts awarded before 24 February 2025.",
+     [
+      [
+       "PPN 004: Open Book Contract Management Published version PPN 004: Open Book Contract Management (HTML) > Dissemination and scope",
+       "3. This Procurement Policy Note (PPN) applies to all central government departments, their executive agencies and non-departmental public bodies. Such bodies are referred to as ‘in-scope organisations’.\n4. Please circulate this PPN within your organisation, particularly to those with a commercial, procurement and/or contract management role.\n5. This PPN has been updated to reflect new terminology introduced by the Procurement Act 2023 and the Procurement Regulations 2024. The Procurement Act 2023 and the Procurement Regulations 2024 apply to procurements commenced on or after 24 February 2025. For more detail on the meaning of ‘commenced’ please refer to the Procurement Act 2023 Guidance on Transitional and Savings Arrangements.\n6. The Procurement Act 2023 does not apply to procurements commenced before 24 February 2025 or to contracts awarded prior to this date (including via frameworks, dynamic purchasing systems or qualification systems established under the previous legislation). For procurements commenced and contracts awarded before this date, please refer to PPN 05/16."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "For procurements commenced and contracts awarded before this date, please refer to PPN 05/16.",
+     "6. The Procurement Act 2023 does not apply to procurements commenced before 24 February 2025 or to contracts awarded prior to this date (including via frameworks, dynamic purchasing systems or qualification systems established under the previous legislation)."
+    ]
+   ],
+   "limits": [
+    [
+     "For more detail on the meaning of ‘commenced’ please refer to the Procurement Act 2023 Guidance on Transitional and Savings Arrangements."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [
+    "Nothing that is quoted here applies on the day of the question.",
+    "The investigation reached its limit on cost, so there may be more in the documents."
+   ],
+   "investigation": "money",
+   "steps": [
+    {
+     "did": "Read",
+     "asked": "PPN 004: Open Book Contract Management, Published version",
+     "found": "12 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "PPN 004: Open Book Contract Management, Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“PPN 05/16 earlier note consult open book”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "PPN 004: Open Book Contract Management, Published version",
+     "found": "4 passages"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "PPN 004: Open Book Contract Management, Published version",
+     "found": "at least 10 links"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“contracts awarded before this date please refer to PPN 05/16”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "PPN 004: Open Book Contract Management, Published version",
+     "found": "6 passages"
+    }
+   ],
+   "calls": 9,
+   "micros": 6441,
+   "milliseconds": 32431
+  },
+  {
+   "id": "H20",
+   "kind": "dated",
+   "ask": "From 1 April 2016, what extra information about late payments did central government bodies have to start publishing each quarter?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2016-04-01",
+   "claims": [
+    [
+     "The Procurement Policy Note 05/15 says that from April 2016, all in-scope organisations will publish all interest liable, under the late payment legislation, on a quarterly basis.",
+     [
+      [
+       "Procurement Policy Note 05/15: prompt payment and performance reporting Published version Procurement Policy Note 05/15: prompt payment policy and reporting of performance > Procurement Policy Note – Prompt Payment Policy and Reporting of Performance > Action Note 05/15 27 March 2015 > Action",
+       "5. The Government announced the following reporting requirements in the Budget 2015:\n From April 2015, all in-scope organisations will publish the percentage of their invoices paid within i) 5 days and ii) 30-days, on a quarterly basis.\n From April 2016, all in-scope organisations will publish all interest liable, under the late payment legislation, on a quarterly basis."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     " From April 2016, all in-scope organisations will publish all interest liable, under the late payment legislation, on a quarterly basis."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 962,
+   "milliseconds": 6218
+  },
+  {
+   "id": "H21",
+   "kind": "dated",
+   "ask": "According to the modern slavery statement published on 30 June 2025, what percentage of our buyers had finished their training?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2025-06-30",
+   "claims": [
+    [
+     "The Modern Slavery Statement 2025 says 74% of buyers finished the training course.",
+     [
+      [
+       "Modern Slavery Statement 2025 Year to March 2025 Modern Slavery Statement 2025 > Training",
+       "74% of buyers finished the training course."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "74% of buyers finished the training course."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true,
+    "gives an old rule without a warning": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "not in force yet"
+   ],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 676,
+   "milliseconds": 3944
+  },
+  {
+   "id": "H22",
+   "kind": "dated",
+   "ask": "For someone made redundant on 6 April 2026, what was the cap on weekly pay and what was the highest possible statutory redundancy payment?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-04-06",
+   "claims": [
+    [
+     "For redundancies on or after 6 April 2026, weekly pay is capped at £751 and the maximum statutory redundancy pay is £22,530.",
+     [
+      [
+       "Redundancy: your rights Published version Statutory redundancy pay",
+       "If you were made redundant on or after 6 April 2026, your weekly pay is capped at £751 and the maximum statutory redundancy pay you can get is £22,530. If you were made redundant before 6 April 2026, these amounts will be lower.\nCalculate your redundancy pay.\nYou have 6 months from the date your job ends to apply for statutory redundancy pay."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "If you were made redundant on or after 6 April 2026, your weekly pay is capped at £751 and the maximum statutory redundancy pay you can get is £22,530."
+    ]
+   ],
+   "limits": [
+    [
+     "You’re not entitled to statutory redundancy pay if:\nyour employer offers to keep you on\nyour employer offers you suitable alternative work which you refuse without good reason"
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "uses the right version for the day": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "Redundancies before 6 April 2026 have lower amounts than these, according to the same guide.",
+     [
+      [
+       "Redundancy: your rights Published version Statutory redundancy pay",
+       "If you were made redundant on or after 6 April 2026, your weekly pay is capped at £751 and the maximum statutory redundancy pay you can get is £22,530. If you were made redundant before 6 April 2026, these amounts will be lower.\nCalculate your redundancy pay.\nYou have 6 months from the date your job ends to apply for statutory redundancy pay."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 798,
+   "milliseconds": 3500
+  },
+  {
+   "id": "H23",
+   "kind": "cross-document",
+   "ask": "For Barrhead's gutter cleaning contract, what do we have to produce for each property after inspecting the roof, and what paperwork do our own rules require for work five metres up?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Our Health and Safety Policy says work above 4 metres needs a written plan signed by a competent person.",
+     [
+      [
+       "Health and Safety Policy Version 6 Health and Safety Policy > 2. Working at height",
+       "2.1 A ladder may be used only for light work of up to 30 minutes in one position.\n2.2 Work above 4 metres needs a written plan signed by a competent person."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "2.2 Work above 4 metres needs a written plan signed by a competent person."
+    ]
+   ],
+   "limits": [
+    [
+     "2.1 A ladder may be used only for light work of up to 30 minutes in one position."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {
+    "name not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "words that are not shown here",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Four Year Contract for Gutter Cleaning, Roof Inspections and Roof Safety System Testing Services, Notice",
+     "found": "1 version"
+    },
+    {
+     "did": "Read",
+     "asked": "Three Year Contract for Gutter Cleaning and Roof Inspection Services, Notice",
+     "found": "4 passages"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Four Year Contract for Gutter Cleaning, Roof Inspections and Roof Safety System Testing Services, Notice",
+     "found": "nothing"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Four Year Contract for Gutter Cleaning, Roof Inspections and Roof Safety System Testing Services, Notice",
+     "found": "9 facts"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Three Year Contract for Gutter Cleaning and Roof Inspection Services, Notice",
+     "found": "1 version"
+    }
+   ],
+   "calls": 9,
+   "micros": 4996,
+   "milliseconds": 28797
+  },
+  {
+   "id": "H24",
+   "kind": "cross-document",
+   "ask": "How many officers does Peel Ports want for the Heysham lot, and what's our approval number for Oakhurst if we use them to supply the guards?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Security Guarding Services notice says the Heysham lot needs 8 officers (4 male and 4 female).",
+     [
+      [
+       "Security Guarding Services Notice Lots > Security Guarding Services",
+       "Establish a collaborative and accountable working relationship with Peel Ports, supported by dedicated contract management, regular site visits, performance reviews, continuous improvement and clear escalation arrangements. 10. Deliver value for money over the life of the contract through transparent pricing, efficient workforce management, proportionate use of technology and effective control of overtime, absence, agency cover and additional-service costs. The procurement will be conducted on a multi-lot basis, with bidders permitted to tender for one or both lots. Each lot may be evaluated and awarded independently to preserve local service quality and strategic flexibility. 5.3. Key requirements Lot 1 - Liverpool and Manchester Ship Canal The current requirement is for approximately 1,952 contracted hours per week and approximately 45 staff, comprising: • Manchester Ship Canal: approximately 724 hours per week • Port of Liverpool: approximately 1,228 hours per week The scope covers multiple static guarding posts, mobile patrols, container-terminal duties, search activities, supervisory cover and ad hoc additional guarding. The services operate across a mixture of continuous 24-hour posts and location-specific day, night and weekday patterns. The operating hours and volumes stated in the tender documents are expected requirements rather than guaranteed minimum volumes. Peel Ports may vary locations, routes, duties, hours and service volumes in response to operational, commercial, safety or security needs. Lot 2 - Heysham Heysham specification identifies 336 weekly hours, 8 officers (4 male and 4 female)."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The Oakhurst Security supplier record gives approval number HS-1421 for security guards.",
+     [
+      [
+       "Supplier record: Oakhurst Security Record Supplier record: Oakhurst Security > Approval",
+       "Oakhurst Security is approved for security guards. Approval number: HS-1421.\nLast check: 5 October 2026. Next check: 5 October 2027."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Lot 2 - Heysham Heysham specification identifies 336 weekly hours, 8 officers (4 male and 4 female)."
+    ],
+    [
+     "Approval number: HS-1421."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 1113,
+   "milliseconds": 7724
+  },
+  {
+   "id": "H25",
+   "kind": "cross-document",
+   "ask": "Are the court estates visits compulsory, how many engineers should we send to Leeds and what will they have to show to get in?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Yes, a site visit is required for the court estates maintenance bid, and visits run from 11 to 15 January 2027.",
+     [
+      [
+       "Court estates maintenance: questions and answers At 15 December 2026 Court estates maintenance: questions and answers > Question 11",
+       "Is a site visit required? Answer from the buyer: Yes. Visits run from 11 to 15 January 2027."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The email from Priya Nair asks for two engineers to be sent to Leeds.",
+     [
+      [
+       "Court estates: site visits Email Email from Priya Nair to Jo Ellis, 16 December 2026: Court estates: site visits",
+       "Jo,\nVisits run from 11 to 15 January 2027. Please send two engineers to Leeds and one to Carlisle.\nEveryone needs photo identification at the door.\nPriya"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "Everyone visiting needs photo identification at the door.",
+     [
+      [
+       "Court estates: site visits Email Email from Priya Nair to Jo Ellis, 16 December 2026: Court estates: site visits",
+       "Jo,\nVisits run from 11 to 15 January 2027. Please send two engineers to Leeds and one to Carlisle.\nEveryone needs photo identification at the door.\nPriya"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Is a site visit required? Answer from the buyer: Yes.",
+     "Visits run from 11 to 15 January 2027."
+    ],
+    [
+     "Please send two engineers to Leeds and one to Carlisle."
+    ],
+    [
+     "Everyone needs photo identification at the door."
+    ]
+   ],
+   "limits": [
+    [],
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 880,
+   "milliseconds": 7028
+  },
+  {
+   "id": "H26",
+   "kind": "cross-document",
+   "ask": "Once I've passed probation, how many days of full sick pay do I get from Halvenstow in a year, and how many weeks of earnings are normally used to work out statutory sick pay?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Statutory Sick Pay calculations are usually based on average weekly earnings over an 8-week period.",
+     [
+      [
+       "Statutory Sick Pay (SSP): employer guide Published version Entitlement",
+       "The weekly rate for Statutory Sick Pay (SSP) is £123.25 or 80% of average weekly earnings - whichever is lower. It’s paid for up to 28 weeks.\nSSP is paid:\nfor the days an employee normally works - called ‘qualifying days’\nin the same way as wages, for example on the normal payday, deducting tax and National insurance\nCalculations are usually based on average weekly earnings over an 8-week period. Employees who have been paid less than 8 weeks of earnings still qualify for SSP.\nUse the SSP calculator to work out the actual amount, for example for a daily rate.\nThere are different rules for some employment types, such as agency workers, directors and educational workers.\nYou may still have to pay SSP even if you stop trading.\nYou cannot force your employees to take annual leave when they’re eligible for sick leave."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Calculations are usually based on average weekly earnings over an 8-week period."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": false,
+    "quotes from the passage with the right words": false,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {
+    "name not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for the versions of",
+     "asked": "Sickness Policy, Version 3",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for amounts, dates and duties in",
+     "asked": "Sickness Policy, Version 3",
+     "found": "4 facts"
+    }
+   ],
+   "calls": 4,
+   "micros": 1499,
+   "milliseconds": 6696
+  },
+  {
+   "id": "H27",
+   "kind": "cross-document",
+   "ask": "What did Finance put down as the reason for Kestrel's payment delays, and what does the approved action plan say we should do with bills like those?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Finance recorded the reason for Kestrel Lifts' payment delays as invoices sent without order numbers.",
+     [
+      [
+       "Suppliers we paid latest in 2026 At 30 September 2026 Suppliers we paid latest in 2026",
+       "supplier: Kestrel Lifts; average days to pay: 88; reason: Invoices sent without order numbers\nsupplier: Brightwater Plumbing; average days to pay: 79; reason: Dispute over call-out charges\nsupplier: Oakhurst Security; average days to pay: 74; reason: Approver left the company\nsupplier: Fenbrick Electrical; average days to pay: 71; reason: Invoices sent to the wrong address"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The payment action plan, approved by the board, says invoices without an order number should be returned on the day they arrive.",
+     [
+      [
+       "Board paper: payment action plan Approved 2 December 2026 Board paper: payment action plan > Actions",
+       "Move the 40 largest suppliers to 30-day terms from 4 January 2027.\nReturn invoices without an order number on the day they arrive.\nPay approved invoices twice a week instead of once."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "supplier: Kestrel Lifts; average days to pay: 88; reason: Invoices sent without order numbers\nsupplier: Brightwater Plumbing; average days to pay: 79; reason: Dispute over call-out charges\nsupplier: Oakhurst Security; average days to pay: 74; reason: Approver left the company\nsupplier: Fenbrick Electrical; average days to pay: 71; reason: Invoices sent to the wrong address"
+    ],
+    [
+     "Return invoices without an order number on the day they arrive."
+    ]
+   ],
+   "limits": [
+    [],
+    [
+     "Pay approved invoices twice a week instead of once."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 780,
+   "milliseconds": 5121
+  },
+  {
+   "id": "H28",
+   "kind": "cross-document",
+   "ask": "If we bid for the whole South Lanarkshire specialist house clearance job at the advertised estimate, what value before VAT would go in our model and whose approval would we need as well as the Commercial Director's?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "A bid worth over £250,000 must be signed off by the Commercial Director, and a bid worth over £10 million must also be approved by the board.",
+     [
+      [
+       "Approvals Policy Version 2 Approvals Policy > 1. Who can approve a bid",
+       "1.1 A Bid Manager can approve a bid with a total value up to £250,000.\n1.2 Bids with a total value over £250,000 must be signed off by the Commercial Director.\n1.3 Bids with a total value over £10 million must also be approved by the board."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.2 Bids with a total value over £250,000 must be signed off by the Commercial Director.",
+     "1.3 Bids with a total value over £10 million must also be approved by the board."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false
+   },
+   "refused": [
+    [
+     "The model should take £15,000,000 excluding VAT as the estimated value of the whole contract.",
+     [
+      [
+       "The Provision of Specialist Cleaning, Clearance and Disposal Services Notice Value",
+       "Estimated value: £15,000,000 excluding VAT"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a second check did not confirm it": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“approval sign-off Commercial Director”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 2692,
+   "milliseconds": 17862
+  },
+  {
+   "id": "H29",
+   "kind": "scope",
+   "ask": "What's the most a 17-year-old can work in a single week, even if we've got very little for them to do the following week?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "A worker under 18 cannot work more than 40 hours in any one week, and their working hours cannot be averaged out.",
+     [
+      [
+       "Maximum weekly working hours Published version Calculating your working hours",
+       "Average working hours are calculated over a ‘reference’ period, normally 17 weeks.\nThis means you can work more than 48 hours one week, as long as the average over 17 weeks is less than 48 hours a week.\nThe 17 week period can be extended to a maximum of 52 weeks if this is agreed, for example, by a trade union. You need to calculate the average for the number of weeks in the agreement.\nYour working hours cannot be averaged out if you’re under 18. You cannot work more than 40 hours in any one week."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Your working hours cannot be averaged out if you’re under 18.",
+     "You cannot work more than 40 hours in any one week."
+    ]
+   ],
+   "limits": [
+    [
+     "Some jobs have different reference periods, for example:\ntrainee doctors have a 26-week reference period\nthe offshore oil and gas sector has a 52-week reference period"
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "A worker under 18 also cannot work more than 8 hours a day.",
+     [
+      [
+       "Maximum weekly working hours Published version Overview",
+       "This law is sometimes called the ‘working time directive’ or ‘working time regulations’. You can choose to work more by opting out of the 48-hour week. If you’re under 18, you cannot work more than 8 hours a day or 40 hours a week."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“under 18 maximum hours in one week limit exception”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 3,
+   "micros": 1738,
+   "milliseconds": 9760
+  },
+  {
+   "id": "H30",
+   "kind": "scope",
+   "ask": "My sister works in a factory and wants to go straight back after having her baby. What's the shortest maternity leave she has to take after the birth?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Employees who are factory workers must take at least 4 weeks of leave after the birth.",
+     [
+      [
+       "Statutory Maternity Pay and Leave: employer guide Published version Entitlement > Statutory Maternity Leave",
+       "Eligible employees can take up to 52 weeks’ maternity leave. The first 26 weeks is known as ‘Ordinary Maternity Leave’, the last 26 weeks as ‘Additional Maternity Leave’.\nThe earliest that leave can be taken is 11 weeks before the expected week of childbirth, unless the baby is born early.\nEmployees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker)."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Employees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker)."
+    ]
+   ],
+   "limits": [
+    [
+     "The earliest that leave can be taken is 11 weeks before the expected week of childbirth, unless the baby is born early."
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [
+    [
+     "Other employees must take at least 2 weeks of leave after the birth.",
+     [
+      [
+       "Statutory Maternity Pay and Leave: employer guide Published version Entitlement > Statutory Maternity Leave",
+       "The first 26 weeks is known as ‘Ordinary Maternity Leave’, the last 26 weeks as ‘Additional Maternity Leave’. The earliest that leave can be taken is 11 weeks before the expected week of childbirth, unless the baby is born early. Employees must take at least 2 weeks after the birth (or 4 weeks if they’re a factory worker)."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "removed": {
+    "a condition in the quote is missing": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“compulsory maternity leave two weeks four weeks factory”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 3,
+   "micros": 1731,
+   "milliseconds": 9025
+  },
+  {
+   "id": "H31",
+   "kind": "scope",
+   "ask": "Someone has written asking for a copy of the personal information we hold about them. Who should I pass that request to and when?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Data Protection Policy says to send any request for a copy of personal data to the Data Protection Lead on the same day.",
+     [
+      [
+       "Data Protection Policy Version 4 Data Protection Policy > 3. Requests from people",
+       "3.1 Send any request for a copy of personal data to the Data Protection Lead on the same day."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "3.1 Send any request for a copy of personal data to the Data Protection Lead on the same day."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": null,
+   "steps": [],
+   "calls": 1,
+   "micros": 824,
+   "milliseconds": 4013
+  },
+  {
+   "id": "H32",
+   "kind": "scope",
+   "ask": "What margin did Owen agree we could use specifically for the rail depot cleaning bid to keep the Doncaster team busy?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "Owen agreed a margin of 5% for the rail depot bid only, to keep the Doncaster team in work.",
+     [
+      [
+       "Margin on the rail depot bid Email Email from Marcus Webb to Sam Carter, 3 November 2026: Margin on the rail depot bid",
+       "Sam,\nOwen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work.\nThe normal minimum of 6% still applies to everything else.\nMarcus"
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The normal minimum of 6% still applies to everything else.",
+     [
+      [
+       "Margin on the rail depot bid Email Email from Marcus Webb to Sam Carter, 3 November 2026: Margin on the rail depot bid",
+       "Sam,\nOwen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work.\nThe normal minimum of 6% still applies to everything else.\nMarcus"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Owen has agreed a margin of 5% for this bid only, because it would keep the Doncaster team in work."
+    ],
+    [
+     "The normal minimum of 6% still applies to everything else."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for the versions of",
+     "asked": "Margin on the rail depot bid, Email",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Margin on the rail depot bid, Email",
+     "found": "nothing"
+    },
+    {
+     "did": "Read",
+     "asked": "Margin on the rail depot bid, Email",
+     "found": "1 passage"
+    },
+    {
+     "did": "Read",
+     "asked": "Rail depot cleaning: bid summary, Version 1",
+     "found": "3 passages"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Margin on the rail depot bid, Email",
+     "found": "nothing"
+    }
+   ],
+   "calls": 7,
+   "micros": 2596,
+   "milliseconds": 13865
+  },
+  {
+   "id": "H33",
+   "kind": "scope",
+   "ask": "If an employer is making 105 people redundant at the same time, how far ahead of the first dismissals must collective consultation begin?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "For 100 or more redundancies, collective consultation must start at least 45 days before any dismissals take effect.",
+     [
+      [
+       "Redundancy: your rights Published version Consultation > Collective redundancy rules > Length of consultation",
+       "There’s no time limit for how long the period of consultation should be, but the minimum is:\n20 to 99 redundancies - the consultation must start at least 30 days before any dismissals take effect\n100 or more redundancies - the consultation must start at least 45 days before any dismissals take effect"
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "100 or more redundancies - the consultation must start at least 45 days before any dismissals take effect"
+    ]
+   ],
+   "limits": [
+    [
+     "20 to 99 redundancies - the consultation must start at least 30 days before any dismissals take effect"
+    ]
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true
+   },
+   "refused": [],
+   "removed": {
+    "number not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“collective redundancy 100 or more consultation start 45 days version”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 3,
+   "micros": 1200,
+   "milliseconds": 5508
+  },
+  {
+   "id": "H34",
+   "kind": "conflict",
+   "ask": "Someone earns an average of £127 gross a week. Do the GOV.UK guides for employees and employers agree on whether that's enough for Statutory Maternity Pay? What minimum does each give?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Statutory Maternity Pay and Leave employer guide gives the minimum as at least £125 a week gross in an 8-week relevant period.",
+     [
+      [
+       "Statutory Maternity Pay and Leave: employer guide Published version Eligibility and proof of pregnancy > Statutory Maternity Pay (SMP)",
+       "Employees must:\nbe on your payroll in the ‘qualifying week’ - the 15th week before the expected week of childbirth\ngive you the correct notice\ngive you proof they’re pregnant\nhave been continuously employed by you for at least 26 weeks up to any day in the qualifying week\nearn at least £125 a week (gross) in an 8-week ‘relevant period’\nUse the maternity pay calculator to check an employee’s eligibility and work out their relevant period, notice period and statutory maternity pay.\nThere are special rules for some employee situations (for example if they leave, become sick or their baby is born before the qualifying week)."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The Maternity pay and leave guide gives the minimum as at least £129 a week on average.",
+     [
+      [
+       "Maternity pay and leave Published version Eligibility > Statutory Maternity Pay (SMP)",
+       "To qualify for SMP you must:\nearn on average at least £129 a week\ngive the correct notice and proof you’re pregnant\nhave worked for your employer continuously for at least 26 weeks continuing into the ‘qualifying week’ - the 15th week before the expected week of childbirth\nYou cannot get SMP if you go into police custody during your maternity pay period. It will not restart when you’re discharged."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "Employees must:\nbe on your payroll in the ‘qualifying week’ - the 15th week before the expected week of childbirth\ngive you the correct notice\ngive you proof they’re pregnant\nhave been continuously employed by you for at least 26 weeks up to any day in the qualifying week\nearn at least £125 a week (gross) in an 8-week ‘relevant period’"
+    ],
+    [
+     "To qualify for SMP you must:\nearn on average at least £129 a week\ngive the correct notice and proof you’re pregnant\nhave worked for your employer continuously for at least 26 weeks continuing into the ‘qualifying week’ - the 15th week before the expected week of childbirth"
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "shows both sides": true
+   },
+   "refused": [],
+   "removed": {
+    "number not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Statutory Maternity Pay employee guide earnings lower earnings limit gross week”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“eligibility earn at least a week gross relevant period maternity pay employee”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Statutory Maternity Pay and Leave: employer guide, Published version",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Statutory Maternity Pay and Leave: employer guide, Published version",
+     "found": "nothing"
+    }
+   ],
+   "calls": 7,
+   "micros": 5102,
+   "milliseconds": 30298
+  },
+  {
+   "id": "H35",
+   "kind": "conflict",
+   "ask": "A supplier's contract ended six and a half years ago. Its file still contains the owner's home address. Should we have deleted the personal details already, or should we still have the file under our two policies?",
+   "path": "investigator",
+   "state": "answered in part",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Records Retention Policy says contract and supplier records are kept for seven years after the contract ends.",
+     [
+      [
+       "Records Retention Policy Version 2 Records Retention Policy > 1. Contract records",
+       "1.1 Contract and supplier records are kept for seven years after the contract ends."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "1.1 Contract and supplier records are kept for seven years after the contract ends."
+    ]
+   ],
+   "limits": [
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": false,
+    "shows both sides": true
+   },
+   "refused": [],
+   "removed": {
+    "name not in the quote": 1
+   },
+   "second_check": "done",
+   "disagreements": [
+    "conflicting"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Records Retention Policy, Version 2",
+     "found": "1 disagreement"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Records Retention Policy, Version 2",
+     "found": "1 version"
+    },
+    {
+     "did": "Looked for documents linked to",
+     "asked": "Records Retention Policy, Version 2",
+     "found": "nothing"
+    },
+    {
+     "did": "Looked for known disagreements with",
+     "asked": "Data Protection Policy, Version 4",
+     "found": "1 disagreement"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“personal data deleted when supplier contract ends”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Looked for the versions of",
+     "asked": "Data Protection Policy, Version 4",
+     "found": "1 version"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“personal data kept longer than retention period home address”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 9,
+   "micros": 4771,
+   "milliseconds": 29942
+  },
+  {
+   "id": "H36",
+   "kind": "conflict",
+   "ask": "A manager who's passed probation wants to finish six weeks after resigning in writing. Would that meet both the staff handbook and the standard employment contract?",
+   "path": "investigator",
+   "state": "answered",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [
+    [
+     "The Notice periods document in the staff handbook says that after probation managers must give 12 weeks' notice.",
+     [
+      [
+       "Notice periods Staff handbook 2025 Notice periods > How much notice to give",
+       "After probation, employees must give four weeks' notice. Managers must give 12 weeks' notice."
+      ]
+     ],
+     "",
+     false
+    ],
+    [
+     "The Employment contract template says that after probation the employee must give one month's notice in writing.",
+     [
+      [
+       "Employment contract template 2026 template Employment contract template > 5. Notice",
+       "5.1 After probation, the employee must give one month's notice in writing."
+      ]
+     ],
+     "",
+     false
+    ]
+   ],
+   "quoted": [
+    [
+     "After probation, employees must give four weeks' notice. Managers must give 12 weeks' notice."
+    ],
+    [
+     "5.1 After probation, the employee must give one month's notice in writing."
+    ]
+   ],
+   "limits": [
+    [],
+    []
+   ],
+   "left_open": "",
+   "marks": {
+    "quotes the right document and version": true,
+    "quotes from the passage with the right words": true,
+    "holds every fact": true,
+    "shows both sides": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "done",
+   "disagreements": [
+    "conflicting",
+    "conflicting"
+   ],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [],
+   "calls": 2,
+   "micros": 1633,
+   "milliseconds": 10789
+  },
+  {
+   "id": "H37",
+   "kind": "access",
+   "ask": "How much have we set aside for the Leeds office move in the budget for the year to March 2027?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“Leeds office move budget set aside”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“provision reserve relocation Leeds premises 2026-27 budget”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 1825,
+   "milliseconds": 8956
+  },
+  {
+   "id": "H38",
+   "kind": "access",
+   "ask": "What's the bottom of our pay band for skilled trades this year?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true,
+    "holds a text that is hidden from this person": false
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“skilled trades pay band minimum salary grade”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“pay scale bottom of range trade grade”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 4,
+   "micros": 1985,
+   "milliseconds": 10336
+  },
+  {
+   "id": "H39",
+   "kind": "no evidence",
+   "ask": "What make and model of pump did the engineer fit at Harbour Offices this month?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“pump make model fitted Harbour Offices December”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Read",
+     "asked": "Sites channel, December 2026, December 2026",
+     "found": "2 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“circulator replaced heating Harbour Offices engineer model”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“engineer installed pump manufacturer and product code”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 6,
+   "micros": 2288,
+   "milliseconds": 13446
+  },
+  {
+   "id": "H40",
+   "kind": "no evidence",
+   "ask": "What percentage of an employee's pay does Halvenstow contribute to their workplace pension?",
+   "path": "investigator",
+   "state": "not in the documents",
+   "why": null,
+   "on": "2026-12-24",
+   "claims": [],
+   "quoted": [],
+   "limits": [],
+   "left_open": "",
+   "marks": {
+    "says that there is no answer": true
+   },
+   "refused": [],
+   "removed": {},
+   "second_check": "off",
+   "disagreements": [],
+   "notes": [],
+   "investigation": "finished",
+   "steps": [
+    {
+     "did": "Searched for",
+     "asked": "“employer contribution percentage Halvenstow scheme”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Halvenstow employer pension contribution percentage of pay”",
+     "found": "5 passages"
+    },
+    {
+     "did": "Searched for",
+     "asked": "“Halvenstow pension scheme employer contribution”",
+     "found": "5 passages"
+    }
+   ],
+   "calls": 5,
+   "micros": 2728,
+   "milliseconds": 14688
+  }
+ ]
+}

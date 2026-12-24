@@ -1,0 +1,195 @@
+{
+ "measured_at": "2026-12-24T04:05+00:00",
+ "commit": "667e6bb",
+ "questions": 23,
+ "right_version_first": 21,
+ "one_that_did_not_apply_before_it": 0,
+ "another_version_before_it": 0,
+ "found": 21,
+ "rows": [
+  {
+   "id": "practice/P01",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P02",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P06",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P07",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P08",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P13",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P14",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P29",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice/P31",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "final/F01",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "final/F02",
+   "day": "2026-12-24",
+   "right_version_first": false,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": false
+  },
+  {
+   "id": "final/F07",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "final/F08",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "final/F09",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "final/F14",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "final/F21",
+   "day": "2026-12-24",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice-2/Q19",
+   "day": "2023-12-29",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice-2/Q20",
+   "day": "2026-05-12",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice-2/Q21",
+   "day": "2022-08-15",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice-2/Q22",
+   "day": "2026-09-30",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice-2/Q23",
+   "day": "2026-06-20",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice-2/Q24",
+   "day": "2025-02-14",
+   "right_version_first": true,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": true
+  },
+  {
+   "id": "practice-2/Q26",
+   "day": "2023-06-02",
+   "right_version_first": false,
+   "one_that_did_not_apply_before_it": false,
+   "another_version_before_it": false,
+   "found": false
+  }
+ ]
+}

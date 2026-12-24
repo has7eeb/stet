@@ -9,17 +9,22 @@ from psycopg import sql
 MIGRATIONS = Path(__file__).resolve().parents[3] / "migrations"
 
 
+def check_owner(conn: psycopg.Connection) -> None:
+    """Without this right the access rules hide rows from the owner too, and the work goes on with half the data."""
+    free = conn.execute(
+        "SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user"
+    ).fetchone()
+    if not (free and free[0]):
+        raise RuntimeError(
+            "The owner's login needs BYPASSRLS. Without it the access rules also stop the loader."
+        )
+
+
 def migrate(owner_url: str, app_password: str | None = None) -> list[str]:
     """Bring the database up to date. Returns the names of the files that were applied."""
     applied = []
     with psycopg.connect(owner_url) as conn:
-        free = conn.execute(
-            "SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = current_user"
-        ).fetchone()
-        if not (free and free[0]):
-            raise RuntimeError(
-                "The owner's login needs BYPASSRLS. Without it the access rules also stop the loader."
-            )
+        check_owner(conn)
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('stet-migrate'))")
         conn.execute(
             "CREATE TABLE IF NOT EXISTS public.stet_migrations"

@@ -15,7 +15,14 @@ COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-default-groups --no-install-project
 # Only used here, to fetch the two search models. It is not copied into the final image.
 COPY scripts/download_models.py scripts/models.sha256 scripts/
-RUN uv run --no-project --with huggingface-hub==2.8.0 python scripts/download_models.py
+RUN uv run --no-project --with huggingface-hub==2.8.0 python scripts/download_models.py --server
+# The model that checks sentences adds 700 MB, and it has work only when the server writes answers
+ARG LOCAL_CHECK=no
+COPY scripts/shrink_model.py scripts/
+RUN [ "$LOCAL_CHECK" = no ] || HF_HOME=/tmp/official uv run --no-project --with onnx==1.24.0 --with onnx-ir==1.2.0 \
+    --with onnxruntime==1.32.0 --with huggingface-hub==2.8.0 python scripts/shrink_model.py && rm -rf /tmp/official
+# The live server runs as another user, and the weights file is made for its maker only
+RUN chmod -R a+rX models
 COPY src/ src/
 RUN uv sync --frozen --no-default-groups --no-editable
 

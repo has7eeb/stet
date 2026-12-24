@@ -15,7 +15,7 @@ TODAY = date(2026, 12, 22)
 
 @pytest.fixture
 def client(pool, owner, searchable):  # noqa: F811
-    owner.execute("TRUNCATE stet.questions, stet.answers RESTART IDENTITY")
+    owner.execute("TRUNCATE stet.questions, stet.calls, stet.answers RESTART IDENTITY")
     owner.execute("UPDATE stet.limits SET visitor_questions = 20, day_questions = 200")
     owner.execute("UPDATE stet.users SET is_demo = key <> 'admin'")
     fake = Fake()
@@ -158,7 +158,7 @@ def test_one_home_with_many_version_6_addresses_counts_once():
 
 
 def test_the_same_visitor_keeps_the_same_code_after_a_restart(pool, owner, searchable):  # noqa: F811
-    owner.execute("TRUNCATE stet.questions")
+    owner.execute("TRUNCATE stet.questions, stet.calls")
     owner.execute("UPDATE stet.users SET is_demo = true WHERE key = 'priya'")
     fake = Fake()
     for _ in range(2):
@@ -171,6 +171,8 @@ def test_a_database_that_is_too_busy_gives_a_clear_message(app_url, searchable):
     fake = Fake()
     with ConnectionPool(app_url, min_size=1, max_size=1, timeout=0.2) as small:
         app = create_app(small, Ask(small, Search(fake, fake), fake))
+        # The pool opens its connection in the background. The 0.2 seconds are for the application, not for that
+        small.wait()
         with small.connection():
             reply = ask(TestClient(app, raise_server_exceptions=False))
     assert (reply.status_code, reply.json()["detail"]) == (503, "Stet is busy. Please try again in a moment.")
@@ -222,3 +224,25 @@ def test_an_old_address_inside_a_new_one_is_still_one_visitor():
 
 def test_the_reply_does_not_say_that_someone_else_asked_the_same(client):
     assert "saved" not in ask(client).json()
+
+
+def test_the_day_of_the_question_can_be_sent_and_must_be_a_real_one(client):
+    assert ask(client, on="2025-03-01").json()["on"] == "2025-03-01"
+    for wrong in ("yesterday", "2025-02-30", "0001-01-01", "9999-12-31"):
+        assert ask(client, on=wrong).status_code == 422
+
+
+def test_the_document_and_the_answer_say_the_same_about_a_version(client, owner):
+    """A link to another document can end a version, also when the version itself says nothing about it."""
+    owner.execute(
+        "INSERT INTO stet.links (workspace_id, kind, from_document, to_document, passage_id, starts_at, ends_at, from_day)"
+        " SELECT 1, 'replaces', a.id, b.id, p.id, 0, 5, '2025-01-01' FROM stet.documents a, stet.documents b, stet.passages p"
+        " WHERE a.key = 'note' AND b.key = 'pay' AND p.body LIKE 'Procurement%'"
+    )
+    source = next(s for s in ask(client).json()["sources"] if s["document"] == "pay")
+    [version] = client.get("/api/documents/pay?person=priya&workspace=bids").json()["versions"]
+    assert (version["status"], version["reason"]) == (source["status"], source["reason"])
+    assert (
+        version["reason"]
+        == "This ended on 31 December 2024 and was replaced by note, so it does not apply today."
+    )

@@ -1,0 +1,67 @@
+{
+ "measured_at": "2026-12-23T13:48+00:00",
+ "commit": "5eb5540",
+ "claims": "claims-own aside",
+ "second checker": "local",
+ "rules alone": {
+  "right sentences kept": "82 of 93",
+  "wrong sentences removed": "96 of 121",
+  "removed by kind of mistake": {
+   "condition left out": "18 of 20",
+   "limit turned round": "10 of 12",
+   "negation": "11 of 11",
+   "number changed": "6 of 6",
+   "other subject": "12 of 14",
+   "swapped": "11 of 13",
+   "time": "5 of 5",
+   "too general": "10 of 14",
+   "unit changed": "9 of 10",
+   "wrong conclusion": "4 of 16"
+  },
+  "why right sentences were removed": {
+   "a condition in the quote is missing": 4,
+   "number not in the quote": 2,
+   "wider than the quote": 1,
+   "a 'not' that is not in the quote": 1,
+   "a conclusion that is not in the quote": 1,
+   "a word in the quote is exchanged": 1,
+   "a plan is told as done": 1
+  }
+ },
+ "second checker alone": {
+  "right sentences kept": "93 of 93",
+  "wrong sentences removed": "116 of 121",
+  "removed by kind of mistake": {
+   "condition left out": "19 of 20",
+   "limit turned round": "12 of 12",
+   "negation": "11 of 11",
+   "number changed": "6 of 6",
+   "other subject": "14 of 14",
+   "swapped": "13 of 13",
+   "time": "5 of 5",
+   "too general": "12 of 14",
+   "unit changed": "10 of 10",
+   "wrong conclusion": "14 of 16"
+  },
+  "why right sentences were removed": {}
+ },
+ "both together": {
+  "right sentences kept": "91 of 93",
+  "wrong sentences removed": "116 of 121",
+  "removed by kind of mistake": {
+   "condition left out": "19 of 20",
+   "limit turned round": "12 of 12",
+   "negation": "11 of 11",
+   "number changed": "6 of 6",
+   "other subject": "14 of 14",
+   "swapped": "13 of 13",
+   "time": "5 of 5",
+   "too general": "12 of 14",
+   "unit changed": "10 of 10",
+   "wrong conclusion": "14 of 16"
+  },
+  "why right sentences were removed": {
+   "number not in the quote": 2
+  }
+ }
+}

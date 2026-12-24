@@ -1,0 +1,317 @@
+{
+ "measured_at": "2026-12-24T04:52+00:00",
+ "commit": "c8fad64",
+ "judge": "claude-sonnet-5-6",
+ "right answers with every sentence fully supported": {
+  "investigator": "26 of 38"
+ },
+ "paths": {
+  "investigator": {
+   "sentences": 52,
+   "full": 46,
+   "partly": 6,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "46 of 52"
+  },
+  "investigator, removed by the second check": {
+   "sentences": 5,
+   "full": 3,
+   "partly": 2,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "3 of 5"
+  }
+ },
+ "each sentence": {
+  "investigator": [
+   {
+    "sentence": "A lone worker who misses a check-in by 20 minutes has the control room call them, and if there is no answer after two calls, the control room sends the nearest supervisor.",
+    "support": "full",
+    "why": "Passage 2.2 states the delay, calls, and supervisor dispatch."
+   },
+   {
+    "sentence": "Under the Health and Safety Policy, every site worker completes a safety refresher every 12 months.",
+    "support": "full",
+    "why": "Source states exactly this."
+   },
+   {
+    "sentence": "Under the Social Value Policy, the company creates one apprenticeship for every £2 million of yearly contract value.",
+    "support": "full",
+    "why": "Passage 2.1 states the same apprenticeship commitment."
+   },
+   {
+    "sentence": "A customer who is still unhappy can ask the Operations Director for a review.",
+    "support": "full",
+    "why": "Heading and 2.1 support asking the Operations Director for review."
+   },
+   {
+    "sentence": "The review takes up to 15 working days.",
+    "support": "full",
+    "why": "The passage states the review takes up to 15 working days."
+   },
+   {
+    "sentence": "Walton Community Council's notice says questions may be sent by post or email to Amanda Harmsworth, Deputy Clerk.",
+    "support": "full",
+    "why": "Passage allows questions by post or email to Amanda Harmsworth, Deputy Clerk."
+   },
+   {
+    "sentence": "The Walton Community Council notice gives the deadline for questions as 5pm on Monday 9 November 2026.",
+    "support": "full",
+    "why": "Passage gives 5pm on Monday 9 November 2026 as the question deadline."
+   },
+   {
+    "sentence": "The Bid Playbook says to send questions at least 10 days before the closing date.",
+    "support": "full",
+    "why": "The passage states this timing for sending questions."
+   },
+   {
+    "sentence": "The Bid Playbook says to send all questions through the tender portal, never by email.",
+    "support": "full",
+    "why": "The passage says exactly this."
+   },
+   {
+    "sentence": "The supplier must first provide a complete list of all the sub-contractors it intends to use for the contract.",
+    "support": "partly",
+    "why": "Omits that unknown sub-contractors may be notified later; \"first\" is unsupported."
+   },
+   {
+    "sentence": "If a sub-contractor is unknown at the start, the guidance says the supplier should make this clear and share its details once its identity and role are confirmed.",
+    "support": "partly",
+    "why": "Omits that details must be shared as soon as possible, at least by final tenders."
+   },
+   {
+    "sentence": "The Bid Playbook says to add a yearly price rise linked to the Consumer Prices Index when the contract is longer than two years.",
+    "support": "full",
+    "why": "Source states the CPI-linked yearly rise for contracts over two years."
+   },
+   {
+    "sentence": "Ask the current supplier for staff details at least 28 days before the contract starts.",
+    "support": "full",
+    "why": "The source states this in identical words."
+   },
+   {
+    "sentence": "The Company Vehicle Policy limits vans to 68 miles an hour.",
+    "support": "full",
+    "why": "Source says vans are limited to 68 miles an hour."
+   },
+   {
+    "sentence": "We came second for the school kitchens job, with 78 points out of 100.",
+    "support": "full",
+    "why": "Source states second place with 78 of 100 for school kitchens bid."
+   },
+   {
+    "sentence": "The winner of the school kitchens job had 84 points.",
+    "support": "full",
+    "why": "Source says the winner had 84 points."
+   },
+   {
+    "sentence": "Employees who are the baby’s father can take unpaid leave to accompany the expectant mother to 2 antenatal appointments of up to 6 and a half hours each.",
+    "support": "full",
+    "why": "Source covers father, unpaid leave, two appointments, up to 6.5 hours each."
+   },
+   {
+    "sentence": "Employees should tell their employer in writing if they want to withdraw their application.",
+    "support": "full",
+    "why": "Source states this verbatim."
+   },
+   {
+    "sentence": "For half a day or a day of carer's leave, employees must give their employer at least 3 days' notice.",
+    "support": "partly",
+    "why": "Omits that emergencies allow time off without any notice period."
+   },
+   {
+    "sentence": "The notice period needs to be in full days, even if the request includes half day amounts.",
+    "support": "full",
+    "why": "Source states this verbatim."
+   },
+   {
+    "sentence": "The request for carer's leave does not have to be in writing.",
+    "support": "full",
+    "why": "Source states the request does not have to be in writing."
+   },
+   {
+    "sentence": "If the baby is early, maternity leave starts the day after the birth.",
+    "support": "full",
+    "why": "Source says leave starts the day after birth if baby is early."
+   },
+   {
+    "sentence": "The earliest a worker should start again after finishing at 8pm is 7am the next day, according to the document's example.",
+    "support": "full",
+    "why": "Example says not to start again until 7am after 8pm finish."
+   },
+   {
+    "sentence": "Workers have the right to 11 hours rest between working days.",
+    "support": "full",
+    "why": "The source states this word for word."
+   },
+   {
+    "sentence": "If an employer decides an employee is not eligible for Statutory Maternity Pay, they must give form SMP1 within 7 days of making that decision and explain why.",
+    "support": "full",
+    "why": "Source gives the same form, seven-day deadline and explanation requirement."
+   },
+   {
+    "sentence": "An employee is entitled to 18 weeks of unpaid parental leave for each child, and this applies to each child, not to an individual's job.",
+    "support": "partly",
+    "why": "Omits the limit 'up to their 18th birthday' and eligibility condition."
+   },
+   {
+    "sentence": "In the example, an employee who has used 10 weeks with a previous employer can use up to 8 weeks with a new employer if they are eligible.",
+    "support": "full",
+    "why": "The example states 10 weeks used, up to 8 with new employer if eligible."
+   },
+   {
+    "sentence": "The limit on how much parental leave each parent can take in a year is 4 weeks for each child, unless the employer agrees otherwise.",
+    "support": "full",
+    "why": "The passage states the same 4-week yearly limit and employer exception."
+   },
+   {
+    "sentence": "The Head of Procurement reviews the Supplier Payment Policy every three years.",
+    "support": "full",
+    "why": "Source says the Head of Procurement reviews this policy every three years."
+   },
+   {
+    "sentence": "The Carbon Reduction Plan 2025 gave total emissions of 4,120 tonnes of carbon dioxide equivalent for the year to March 2025.",
+    "support": "full",
+    "why": "Source states the same total, unit and period."
+   },
+   {
+    "sentence": "For works contracts, including subsidised works contracts, the threshold for all bodies is £5,336,937 under the Public Contracts Regulations from 1 January 2022.",
+    "support": "full",
+    "why": "Table gives £5,336,937 for all bodies' works; effective 1 January 2022 stated."
+   },
+   {
+    "sentence": "From 1 January 2022, the contract value estimation should be inclusive of VAT where applicable.",
+    "support": "full",
+    "why": "Passage states VAT-inclusive estimation where applicable from 1 January 2022."
+   },
+   {
+    "sentence": "For a problem that happened before 1 October 2026, an employee may need to complain to an employment tribunal within 3 months.",
+    "support": "full",
+    "why": "Source states this almost word for word, including the date and \"may need\"."
+   },
+   {
+    "sentence": "Under PPN 05/23, such a contract is therefore subject to the full regime.",
+    "support": "partly",
+    "why": "Omits that this applies only once the SI comes into effect."
+   },
+   {
+    "sentence": "PPN 05/23 says its provisions should be applied to new procurements once the relevant secondary legislation comes into force on 25 May 2023.",
+    "support": "full",
+    "why": "Timing passage states this, including the 25 May 2023 date."
+   },
+   {
+    "sentence": "The tender notice for Provision of Pest Control & Associated Services (2027-31) sets an emergency 4-hour response time for Student Residence requirements.",
+    "support": "full",
+    "why": "Notice states emergency 4-hour response for Student Residence requirements; title matches."
+   },
+   {
+    "sentence": "Swale Pest Control's public liability cover is £10 million and the policy ends on 24 May 2027.",
+    "support": "full",
+    "why": "Source states £10 million cover and policy end date of 24 May 2027."
+   },
+   {
+    "sentence": "The buyer will also ask for Cyber Essentials Plus.",
+    "support": "full",
+    "why": "Passage says the buyer will also ask for Cyber Essentials Plus."
+   },
+   {
+    "sentence": "The closing date is 8 January 2027, and our assessment is booked for 19 January 2027.",
+    "support": "full",
+    "why": "Closing date and booked assessment date are both stated in the sources."
+   },
+   {
+    "sentence": "The Sickness Policy says to send a fit note if ill for more than seven days in a row.",
+    "support": "full",
+    "why": "Source gives the same fit note rule for over seven consecutive days."
+   },
+   {
+    "sentence": "The Statutory Sick Pay employer guide says an employer cannot withhold SSP if the employee is late sending a fit note.",
+    "support": "full",
+    "why": "Source states SSP cannot be withheld for a late fit note."
+   },
+   {
+    "sentence": "Marcus Webb is named as owner of the largest risk to the court estates maintenance bid.",
+    "support": "full",
+    "why": "Passage calls it the largest risk to the bid, owner Marcus Webb."
+   },
+   {
+    "sentence": "The board minutes of 2 December 2026 say Marcus Webb will report progress every month on the approved payment action plan.",
+    "support": "full",
+    "why": "Minutes show plan approved and Marcus Webb reporting progress monthly."
+   },
+   {
+    "sentence": "Under the Quality Policy, if more than 5% of checked jobs fail, the site manager writes an improvement plan within seven days.",
+    "support": "full",
+    "why": "Passage 2.2 states the same threshold, person, action and deadline."
+   },
+   {
+    "sentence": "For utilities contracts, the reasons for not splitting the procurement into lots may be included in the tender notice, or the contracting authority may keep its own record.",
+    "support": "full",
+    "why": "Paragraph 13 says this for utilities contracts; omitting light touch changes nothing."
+   },
+   {
+    "sentence": "For an employee whose SSP is expected to end before their sickness does, send form SSP1 on or before the beginning of the 23rd week.",
+    "support": "full",
+    "why": "Source states the same form, deadline and condition."
+   },
+   {
+    "sentence": "For overseas adoptions, leave must be taken within 52 weeks of the date of the child's arrival in England, Scotland or Wales.",
+    "support": "full",
+    "why": "Source gives the same 52-week limit from arrival for overseas adoptions."
+   },
+   {
+    "sentence": "Leave must be taken within 52 weeks of the date of the child's placement.",
+    "support": "partly",
+    "why": "Omits that overseas adoptions count from arrival, and Northern Ireland differs."
+   },
+   {
+    "sentence": "The rules on when Paternity Leave can start and finish are different in Northern Ireland.",
+    "support": "full",
+    "why": "The passage states this in the same words."
+   },
+   {
+    "sentence": "The welcome letter's 60-day payment period differs from the policy's 30 days for small suppliers whose shorter terms are agreed.",
+    "support": "full",
+    "why": "Letter states 60 days; policy gives 30 days for small suppliers once agreed."
+   },
+   {
+    "sentence": "The policy defines a small supplier as one with fewer than 50 employees.",
+    "support": "full",
+    "why": "Passage states a small supplier has fewer than 50 employees."
+   },
+   {
+    "sentence": "The welcome letter says valid invoices are paid 60 days after the company receives them.",
+    "support": "full",
+    "why": "Letter says valid invoices are paid 60 days after receipt."
+   }
+  ],
+  "investigator, removed by the second check": [
+   {
+    "sentence": "Procurement Policy Note 06/19: New Thresholds 2020 gives the works threshold, including subsidised works contracts, as £4,733,252 for all bodies under the Public Contracts Regulations.",
+    "support": "full",
+    "why": "Passage gives this works threshold for all bodies under those Regulations."
+   },
+   {
+    "sentence": "Under PPN 05/23, a contracting authority that cannot estimate a contract's value must treat it as being equal to the relevant threshold.",
+    "support": "partly",
+    "why": "Omits that this applies only once the SI comes into effect."
+   },
+   {
+    "sentence": "The Flexible Working Policy says the employer decides within two months, including any appeal.",
+    "support": "full",
+    "why": "Source states decision within two months, including appeal; 'we' is the employer."
+   },
+   {
+    "sentence": "The government guide Flexible working says the employer should change the employee's contract as soon as possible but no later than 28 days after the request was approved.",
+    "support": "full",
+    "why": "Source states the contract change and the 28-day deadline after approval."
+   },
+   {
+    "sentence": "The 2026 letter to new suppliers gives no payment period; its text is only a thank you for agreeing to work with Halvenstow.",
+    "support": "partly",
+    "why": "Quoted Welcome passage thanks suppliers, but doesn't show it is the letter's entire text."
+   }
+  ]
+ }
+}

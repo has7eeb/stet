@@ -1,0 +1,25 @@
+{
+ "measured_at": "2026-12-24T00:25+00:00",
+ "commit": "f9db511",
+ "cases": "disagreements-2-aside.yaml",
+ "right_label": "6 of 18 (33%)",
+ "pairs_that_differ_and_are_shown": "10 of 12 (83%)",
+ "warnings_with_the_right_label": "4 of 11 (36%)",
+ "right_label_by_label": {
+  "same meaning": "1 of 3 (33%)",
+  "replaced": "1 of 3 (33%)",
+  "different scope": "2 of 3 (67%)",
+  "not in force yet": "1 of 3 (33%)",
+  "real conflict": "0 of 3 (0%)",
+  "unclear": "1 of 3 (33%)"
+ },
+ "reported": {
+  "unclear": 3,
+  "same meaning": 1,
+  "nothing": 3,
+  "replaced": 1,
+  "real conflict": 3,
+  "different scope": 6,
+  "not in force yet": 1
+ }
+}

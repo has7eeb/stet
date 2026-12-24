@@ -1,0 +1,28 @@
+{
+ "measured_at": "2026-12-23T08:02+00:00",
+ "commit": "e9ad50d",
+ "claims": "claims-own-2 tuning",
+ "right sentences kept": "57 of 71",
+ "wrong sentences removed": "46 of 69",
+ "removed by kind of mistake": {
+  "condition left out": "10 of 12",
+  "limit turned round": "7 of 8",
+  "negation": "5 of 6",
+  "number changed": "3 of 4",
+  "other subject": "5 of 8",
+  "swapped": "5 of 7",
+  "time": "1 of 4",
+  "too general": "4 of 8",
+  "unit changed": "1 of 1",
+  "wrong conclusion": "5 of 11"
+ },
+ "why right sentences were removed": {
+  "a 'not' that is not in the quote": 4,
+  "a 'not' in the quote is missing": 3,
+  "a limit or a duty is turned round": 2,
+  "a word in the quote is exchanged": 2,
+  "a conclusion that is not in the quote": 1,
+  "name not in the quote": 1,
+  "two things are exchanged": 1
+ }
+}

@@ -2,6 +2,7 @@
 
 The readers then have to do real work on real formats, as they would in a company.
     uv run python scripts/build_halvenstow.py
+    uv run python scripts/build_halvenstow.py --from data/held-back/org --to cache/held-back ferries
 """
 
 import csv
@@ -159,4 +160,8 @@ def build(workspace: str) -> int:
 
 
 if __name__ == "__main__":
-    print({name: build(name) for name in sys.argv[1:] or ("bids", "hr")})
+    args = sys.argv[1:]
+    if args[:1] == ["--from"]:
+        SOURCE, OUT, args = ROOT / args[1], ROOT / args[3], args[4:]
+        NOTICE = "Invented document. This company is fictional."
+    print({name: build(name) for name in args or ("bids", "hr")})

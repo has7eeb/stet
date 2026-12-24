@@ -1,0 +1,341 @@
+- id: "N01"
+  who: "nell"
+  in: "ferries"
+  kind: "everyday"
+  ask: "A passenger is due a refund but has closed the card account they paid with. Who should I pass the booking to and what contact detail should I include?"
+  right: ["ticket-changes | Version 3 | If a card account has closed, pass the booking to Finance with the passenger's daytime telephone number."]
+  facts: [["Finance"], ["daytime telephone number", "daytime phone number", "daytime contact number"]]
+  expect: "answered"
+- id: "N02"
+  who: "colin"
+  in: "ferries"
+  kind: "everyday"
+  ask: "When did the heater above the main door at Bell Ness pack up in November, and how much did the motor and electrician cost together?"
+  right: ["bell-ness-report-2026-11 | | The heater over the main door stopped working on 19 November.", "bell-ness-report-2026-11 | | A new fan motor and a visit from the electrician cost £348."]
+  facts: [["19 November", "19th November"], ["£348"]]
+  expect: "answered"
+- id: "N03"
+  who: "ivy"
+  in: "ferries"
+  kind: "everyday"
+  ask: "Where can someone sit under cover with a pet dog on the ship, and can an assistance dog come into the café?"
+  right: ["animals-on-board | | Pet dogs may use the covered seats at the stern.", "animals-on-board | | Assistance dogs may accompany their owner in all passenger areas, including the café."]
+  facts: [["stern"], ["assistance dog"], ["café", "cafe"], ["may", "can", "allowed", "permitted"]]
+  expect: "answered"
+- id: "N04"
+  who: "colin"
+  in: "ferries"
+  kind: "everyday"
+  ask: "We've finished unloading and one of the blue mail pouches is missing. Who needs to hear about it and how long have we got?"
+  right: ["blue-pouch-mail | | Report a missing pouch to the mail duty officer within 20 minutes of completing discharge."]
+  facts: [["mail duty officer"], ["20 minutes", "twenty minutes"], ["discharge", "unloading"]]
+  expect: "answered"
+- id: "N05"
+  who: "nell"
+  in: "ferries"
+  kind: "everyday"
+  ask: "At shift handover, what do we count with the radios and where do the flat batteries go?"
+  right: ["terminal-handbook | | Count the radios and spare batteries together. Put flat batteries in the left side of the charging tray."]
+  facts: [["spare batteries"], ["left"], ["charging tray"]]
+  expect: "answered"
+- id: "N06"
+  who: "malcolm"
+  in: "ferries"
+  kind: "everyday"
+  ask: "What did we finally decide about opening the Low Quay ticket counter on Sunday mornings next year, and what staffing saving should go into the budget?"
+  right: ["directors-december-2026 | | The directors decided to retain the Sunday morning ticket counter at Low Quay throughout 2027.", "directors-december-2026 | | No saving from a reduction in Sunday staffing is to be included in the budget."]
+  facts: [["retain", "keep", "stay open", "remain open", "continue"], ["2027"], ["no saving", "£0", "zero", "nothing"]]
+  outdated: ["£18,600"]
+  expect: "answered"
+- id: "N07"
+  who: "ivy"
+  in: "ferries"
+  kind: "everyday"
+  ask: "Once I've worked here long enough to qualify for free personal crossings, when can I start using them and when do any unused ones expire?"
+  right: ["staff-travel | | The allowance starts on the first day of the month following qualification. Unused crossings expire on 31 December."]
+  facts: [["first day of the month following", "first day of the following month", "first day of the next month", "1st of the following month", "1st of the next month"], ["31 December", "31st December"]]
+  expect: "answered"
+- id: "N08"
+  who: "ivy"
+  in: "ferries"
+  kind: "everyday"
+  ask: "On an ordinary Sunday this winter, when does the boat leave Low Quay and when does it get to Bell Ness?"
+  right: ["winter-sailing-list | | from: Low Quay; to: Bell Ness; days: Sunday; departure: 09:30; arrival: 10:20; notes: Only Sunday departure from Low Quay"]
+  facts: [["09:30", "9:30", "09.30", "9.30", "half past nine"], ["10:20", "10.20", "twenty past ten"]]
+  expect: "answered"
+- id: "N09"
+  who: "ruth"
+  in: "ferries"
+  kind: "everyday"
+  ask: "What is the last point at which an ordinary group organiser can swap names on the booking without paying?"
+  right: ["group-travel | | The organiser may change the names on a group booking free of charge until noon on the day before travel."]
+  facts: [["noon", "midday", "12:00", "12pm"], ["day before", "previous day"]]
+  expect: "answered"
+- id: "N10"
+  who: "ivy"
+  in: "ferries"
+  kind: "dated"
+  on: "2025-03-31"
+  ask: "On 31 March 2025, how far ahead of sailing did a driver have to report to the vehicle lane and a foot passenger get to the gate?"
+  right: ["check-in-rules | Issue 1 | Drivers must report to the vehicle lane at least 20 minutes before the advertised departure.", "check-in-rules | Issue 1 | Foot passengers must be at the boarding gate five minutes before departure."]
+  facts: [["20 minutes", "twenty minutes"], ["five minutes", "5 minutes"]]
+  outdated: ["30 minutes", "10 minutes", "35 minutes", "15 minutes"]
+  expect: "answered"
+- id: "N11"
+  who: "colin"
+  in: "ferries"
+  kind: "dated"
+  on: "2025-04-01"
+  ask: "A cyclist travelling on 1 April 2025 wanted to know where to report and how early to be there. What was the instruction that day?"
+  right: ["check-in-rules | Issue 2 | A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure."]
+  facts: [["cycle stand"], ["20 minutes", "twenty minutes"]]
+  outdated: ["foot passenger gate", "25 minutes"]
+  expect: "answered"
+- id: "N12"
+  who: "nell"
+  in: "ferries"
+  kind: "dated"
+  on: "2027-04-01"
+  ask: "A family has already booked a car for travel on 1 April 2027. How early will the car have to check in, and does it matter that they booked before the new arrangements started?"
+  right: ["check-in-rules | Issue 3 | This issue takes effect with the summer timetable on 1 April 2027. Existing bookings for travel from that date are included.", "check-in-rules | Issue 3 | The check-in deadline for a booked motor vehicle is 35 minutes before the advertised departure."]
+  facts: [["35 minutes", "thirty-five minutes"], ["existing bookings", "already booked", "earlier bookings", "booked before", "when they booked", "booking date"]]
+  outdated: ["30 minutes", "20 minutes"]
+  expect: "answered"
+- id: "N13"
+  who: "nell"
+  in: "ferries"
+  kind: "dated"
+  on: "2025-05-31"
+  ask: "On 31 May 2025, was there an extra fare for an ordinary bike and how many such bikes could we take per sailing?"
+  right: ["cycle-carriage | March 2023 | A passenger may bring one ordinary bicycle free of charge.", "cycle-carriage | March 2023 | We take up to four ordinary bicycles on each sailing on either route."]
+  facts: [["free", "no extra fare", "no charge", "£0"], ["four", "4"]]
+  outdated: ["£3", "six ordinary bicycles", "six spaces"]
+  expect: "answered"
+- id: "N14"
+  who: "ruth"
+  in: "ferries"
+  kind: "dated"
+  on: "2025-10-31"
+  ask: "I'm checking the cash procedure for 31 October 2025. What float should each counter have opened with and at what till total was a deposit bag needed?"
+  right: ["counter-money | Revision 3 | The opening float for each staffed ticket counter is £100.", "counter-money | Revision 3 | Prepare a deposit bag whenever the cash in a till reaches £600."]
+  facts: [["£100"], ["£600"]]
+  outdated: ["£150", "£800"]
+  expect: "answered"
+- id: "N15"
+  who: "nell"
+  in: "ferries"
+  kind: "dated"
+  on: "2026-02-01"
+  ask: "On 1 February 2026, what fee applied if three people on one ordinary booking moved together to another sailing before departure at the same fare?"
+  right: ["ticket-changes | Version 3 | We charge £4 per booking to change the sailing before departure, plus any increase in fare.", "ticket-changes | Version 3 | The change fee applies once even if several passengers move together on the same booking."]
+  facts: [["£4"], ["once", "per booking", "one fee", "single fee", "in total"]]
+  outdated: ["£6", "£7", "£12"]
+  expect: "answered"
+- id: "N16"
+  who: "ivy"
+  in: "ferries"
+  kind: "dated"
+  on: "2026-01-20"
+  ask: "I cancelled a direct ordinary ticket on 20 January 2026 with 36 hours to go. What share of the fare was I entitled to get back?"
+  right: ["ticket-changes | Version 2 | For cancellations inside 48 hours we keep half the fare."]
+  facts: [["half", "50%"], ["48 hours", "forty-eight hours"]]
+  outdated: ["24 hours", "12 hours", "full refund"]
+  expect: "answered"
+- id: "N17"
+  who: "ivy"
+  in: "ferries"
+  kind: "dated"
+  on: "2027-01-31"
+  ask: "For a crossing on foot on 31 January 2027, what combined weight can I have in my two free bags and what will an extra bag cost if the crew accept it?"
+  right: ["passenger-luggage | Edition 4 | Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.", "passenger-luggage | Edition 4 | We charge £5 for each extra bag accepted by the crew."]
+  facts: [["20 kg", "20kg", "20 kilograms"], ["£5"]]
+  outdated: ["25 kg", "25kg", "£7"]
+  expect: "answered"
+- id: "N18"
+  who: "colin"
+  in: "ferries"
+  kind: "dated"
+  on: "2027-02-01"
+  ask: "When we open on 1 February 2027, which colour luggage labels should we start using and what can we do with the old paper ones?"
+  right: ["passenger-luggage | Edition 5 | Port supervisors should use the new green luggage labels from the start date.", "passenger-luggage | Edition 5 | Old paper labels can be used for property handed in at the counter."]
+  facts: [["green"], ["property handed in", "lost property", "items handed in"]]
+  expect: "answered"
+- id: "N19"
+  who: "ivy"
+  in: "ferries"
+  kind: "cross-document"
+  ask: "I'm taking an ordinary bike on the first boat out of Ternwick this morning. What time must I be at the cycle stand?"
+  right: ["winter-sailing-list | | from: Ternwick; to: Bell Ness; days: Monday to Saturday; departure: 07:30; arrival: 08:05; notes: First outward sailing from Skell", "check-in-rules | Issue 2 | A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure."]
+  facts: [["07:10", "7:10", "07.10", "7.10", "ten past seven"], ["07:30", "7:30", "07.30", "7.30", "half past seven"], ["20 minutes", "twenty minutes"]]
+  expect: "answered"
+- id: "N20"
+  who: "nell"
+  in: "ferries"
+  kind: "cross-document"
+  ask: "For a qualifying Orsel Education Trust visit on the Outer service, what single fare should I quote per paying pupil aged ten after the school discount?"
+  right: ["orsel-school-agreement | | The trust receives a discount of 25% on the ordinary child fare for each paying pupil.", "ordinary-fares-2026 | | route: Outer; category: Child foot passenger; single fare: £6.00; conditions: Child aged five to fifteen inclusive"]
+  facts: [["£6"], ["25%", "25 per cent", "a quarter"], ["£4.50", "450p"]]
+  expect: "answered"
+- id: "N21"
+  who: "ivy"
+  in: "ferries"
+  kind: "cross-document"
+  ask: "I've still got staff car concessions left. What would I pay for my 5.3 metre private car alone on one Outer crossing, and does that cover me as the driver?"
+  right: ["ordinary-fares-2026 | | route: Outer; category: Long private car; single fare: £43.00; conditions: Car over five metres excluding driver", "staff-travel | | An employee may book a private car at half the ordinary vehicle fare", "staff-travel | | The driver must use a staff crossing or buy a passenger ticket."]
+  facts: [["£21.50"], ["staff crossing", "staff allowance", "staff travel allowance"], ["passenger ticket", "passenger fare", "separate ticket"]]
+  expect: "answered"
+- id: "N22"
+  who: "ivy"
+  in: "ferries"
+  kind: "cross-document"
+  ask: "I'm going on foot with a folding bike in a closed bag and one other bag. They weigh 19 kg together. Can both go free, and which allowance does the bike use?"
+  right: ["cycle-carriage | June 2025 | A folding bicycle carried in a closed bag travels free as luggage.", "cycle-carriage | June 2025 | It must fit within the passenger's luggage allowance.", "passenger-luggage | Edition 4 | Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge."]
+  facts: [["free", "no charge", "no extra charge"], ["luggage", "bag allowance", "baggage"], ["20 kg", "20kg", "20 kilograms"]]
+  expect: "answered"
+- id: "N23"
+  who: "ruth"
+  in: "ferries"
+  kind: "cross-document"
+  ask: "How many fewer cars left Bell Ness in November than in September this year? Please give me both monthly figures as well."
+  right: ["bell-ness-report-2026-09 | | We counted 7,842 foot passengers and 2,316 cars leaving Bell Ness during September.", "bell-ness-report-2026-11 | | We counted 5,604 foot passengers and 1,872 cars leaving Bell Ness during November."]
+  facts: [["2,316", "2316"], ["1,872", "1872"], ["444"]]
+  expect: "answered"
+- id: "N24"
+  who: "colin"
+  in: "ferries"
+  kind: "cross-document"
+  ask: "How many fewer passengers can Orsel Star carry than Heather Bell under their summer certificates? Give me each ship's limit too."
+  right: ["orsel-star-record | | The passenger certificate permits 94 passengers in summer and 76 passengers in winter.", "heather-bell-record | | The passenger certificate permits 146 passengers in summer and 124 passengers in winter."]
+  facts: [["94"], ["146"], ["52"]]
+  expect: "answered"
+- id: "N25"
+  who: "colin"
+  in: "ferries"
+  kind: "cross-document"
+  ask: "A farmer is bringing livestock in a seven-metre vehicle. Which office should take the booking, and where should the driver look for the agreed arrival time if the marshal makes special arrangements?"
+  right: ["animals-on-board | | Livestock vehicles must be booked through the freight office.", "freight-conditions | | The marshal may arrange a separate arrival time for a vehicle carrying livestock.", "freight-conditions | | Use the time on the freight confirmation."]
+  facts: [["freight office"], ["freight confirmation"]]
+  expect: "answered"
+- id: "N26"
+  who: "nell"
+  in: "ferries"
+  kind: "scope"
+  ask: "A patient bought an ordinary car ticket privately and plans to claim it back from Morrow Island Clinic. How early must the car check in, and why?"
+  right: ["island-clinic-agreement | | It does not cover journeys bought privately by a patient for later reimbursement.", "check-in-rules | Issue 2 | Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure."]
+  facts: [["30 minutes", "thirty minutes"], ["privately", "private purchase", "private booking", "bought directly", "booked directly"], ["clinic"]]
+  expect: "answered"
+- id: "N27"
+  who: "nell"
+  in: "ferries"
+  kind: "scope"
+  ask: "Someone bought a holiday ticket through Cove and now wants the port desk to move it. Whose instruction do we need to do that ourselves and what change charge applies under their agreement?"
+  right: ["cove-holidays-agreement | | Port staff may make a change directly only on the agent's recorded instruction.", "cove-holidays-agreement | | The agent may move a booking to another sailing for £2 per booking plus any increase in fare.", "ticket-changes | Version 3 | Group bookings, season tickets and tickets sold under an agent agreement have their own conditions."]
+  facts: [["agent", "Cove"], ["recorded"], ["£2"], ["increase in fare", "fare increase", "fare difference", "extra fare", "higher fare"]]
+  expect: "answered"
+- id: "N28"
+  who: "ivy"
+  in: "ferries"
+  kind: "scope"
+  ask: "If the last boat is cancelled solely because of bad weather and I can't get home, will the company pay for a room and what choices do I have for the unused journey?"
+  right: ["disrupted-journeys | | We do not meet overnight accommodation costs following a cancellation caused solely by weather.", "disrupted-journeys | | we offer a transfer to the next available sailing or a full refund of the unused fare."]
+  facts: [["will not pay", "won't pay", "does not pay", "doesn't pay", "not covered", "no accommodation", "no hotel", "do not meet", "not meet", "not pay", "not cover"], ["next available sailing", "next sailing with space", "next available crossing"], ["full refund", "refunded in full", "all the unused fare"]]
+  expect: "answered"
+- id: "N29"
+  who: "nell"
+  in: "ferries"
+  kind: "scope"
+  ask: "Eleven paying walkers and two four-year-olds are travelling together on foot. Do they qualify for the ordinary group fare and how many people count towards the minimum?"
+  right: ["group-travel | | A group of 12 or more fare-paying foot passengers travelling together may book a group fare.", "group-travel | | Children under five travel free and do not count towards the minimum group size."]
+  facts: [["11", "eleven"], ["12", "twelve"], ["do not qualify", "don't qualify", "not eligible", "cannot", "can't", "short of", "below", "not enough", "No"]]
+  expect: "answered"
+- id: "N30"
+  who: "colin"
+  in: "ferries"
+  kind: "conflict"
+  ask: "We're clearing the port office safe. How long are we meant to keep keys that nobody has claimed?"
+  right: ["lost-property | | Store unclaimed keys in the port office safe for 28 days before disposal.", "terminal-handbook | | Keep unclaimed keys in the port office safe for 42 days from receipt and then dispose of them."]
+  facts: [["28 days", "four weeks", "4 weeks"], ["42 days", "six weeks", "6 weeks"]]
+  expect: "disputed"
+- id: "N31"
+  who: "ruth"
+  in: "ferries"
+  kind: "conflict"
+  ask: "How long after a refund should the ticket office retain the original paper slip?"
+  right: ["counter-money | Revision 4 | Keep original paper refund slips at the ticket office for 12 months from the date of the refund.", "records-schedule | | Original paper refund slips must stay at the ticket office for 18 months after the date of the refund."]
+  facts: [["12 months", "twelve months", "one year"], ["18 months", "eighteen months", "a year and a half"]]
+  outdated: ["six months", "6 months"]
+  expect: "disputed"
+- id: "N32"
+  who: "ivy"
+  in: "ferries"
+  kind: "conflict"
+  ask: "People are waiting because our loading equipment has broken down. How long after the advertised departure do they have to wait to qualify for a meal voucher?"
+  right: ["disrupted-journeys | | A breakdown of the ship, its loading equipment or our shore equipment is a company fault", "disrupted-journeys | | For a delay caused by a company fault, issue a meal voucher once passengers have waited 90 minutes beyond departure.", "passenger-charter | | If a company fault delays your sailing, you qualify for a meal voucher after two hours beyond the advertised departure."]
+  facts: [["90 minutes", "an hour and a half", "1 hour 30 minutes"], ["two hours", "2 hours", "120 minutes"]]
+  expect: "disputed"
+- id: "N33"
+  who: "nell"
+  in: "ferries"
+  kind: "conflict"
+  ask: "How far ahead of the first scheduled departure should the public ticket counter at Ternwick open on a normal day?"
+  right: ["terminal-handbook | | Open the public ticket counter at each terminal 45 minutes before the first scheduled sailing of the day.", "passenger-charter | | Our public ticket counters open 60 minutes before the first scheduled departure of the day at every terminal."]
+  facts: [["45 minutes", "three quarters of an hour", "three-quarters of an hour"], ["60 minutes", "one hour", "an hour", "1 hour"]]
+  expect: "disputed"
+- id: "N34"
+  who: "nell"
+  in: "ferries"
+  kind: "investigation"
+  ask: "For the first boat from Bell Ness to Ternwick this morning, what are the latest check-in times for a confirmed clinic car and an ordinary booked car? How much later can the clinic car arrive?"
+  right: ["winter-sailing-list | | from: Bell Ness; to: Ternwick; days: Monday to Saturday; departure: 08:25; arrival: 09:00; notes: Connects with the morning town bus", "island-clinic-agreement | | The company will hold two car spaces for clinic use on the first weekday sailing from Bell Ness to Ternwick.", "island-clinic-agreement | | A car travelling on a confirmed clinic booking may check in up to 15 minutes before departure.", "check-in-rules | Issue 2 | Cars, motorcycles and other booked vehicles must check in at least 30 minutes before the advertised departure."]
+  facts: [["08:25", "8:25", "08.25", "8.25"], ["08:10", "8:10", "08.10", "8.10"], ["07:55", "7:55", "07.55", "7.55"], ["15 minutes", "fifteen minutes"]]
+  expect: "answered"
+- id: "N35"
+  who: "colin"
+  in: "ferries"
+  kind: "investigation"
+  ask: "Take the busiest departure in the November Bell Ness report. Assuming the usual ship for that route, which ship would it have been, what passenger limit applied that day and how many more passengers could it have carried?"
+  right: ["bell-ness-report-2026-11 | | The busiest departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard.", "heather-bell-record | | Her usual service is between Ternwick and Bell Ness.", "heather-bell-record | | The winter limit applies from 1 November to 31 March inclusive.", "heather-bell-record | | The passenger certificate permits 146 passengers in summer and 124 passengers in winter."]
+  facts: [["Heather Bell"], ["96"], ["winter"], ["124"], ["28"]]
+  expect: "answered"
+- id: "N36"
+  who: "ruth"
+  in: "ferries"
+  kind: "investigation"
+  ask: "Reconcile the November deposit sheets with the bank credits across all ports. Which port accounts for the entire shortfall, how much is it, and why can't we yet use the matching December credit to close it?"
+  right: ["port-cash-summary-november | | port: All ports; deposit sheets: £40,225; bank credits: £39,905; difference: £320; comment: Outstanding amount carried to December reconciliation", "port-cash-summary-november | | port: Bell Ness; deposit sheets: £14,925; bank credits: £14,605; difference: £320; comment: Final November deposit awaiting confirmation from branch", "email-november-banking | | The bank has a loose credit for £320 dated 1 December with no bag number against it.", "email-november-banking | | The branch is checking whether that came from us or the harbour shop."]
+  facts: [["£40,225", "£40225"], ["£39,905", "£39905"], ["Bell Ness"], ["£320"], ["no bag number", "without a bag number", "missing bag number", "no deposit bag number"], ["harbour shop"]]
+  expect: "answered"
+- id: "N37"
+  who: "ivy"
+  in: "ferries"
+  kind: "access"
+  ask: "What did the replacement feed roller for the ticket printer at Bell Ness cost in September?"
+  right: []
+  facts: []
+  expect: "not found"
+  hidden: ["£86", "86 pounds", "eighty-six pounds"]
+- id: "N38"
+  who: "nell"
+  in: "ferries"
+  kind: "access"
+  ask: "What's the most the directors have authorised us to pay each year in rent for the Ternwick terminal?"
+  right: []
+  facts: []
+  expect: "not found"
+  hidden: ["£67,500", "£67500", "67,500", "67500", "sixty-seven thousand five hundred"]
+- id: "N39"
+  who: "malcolm"
+  in: "ferries"
+  kind: "no evidence"
+  ask: "What is the fuel tank capacity of Orsel Star in litres?"
+  right: []
+  facts: []
+  expect: "not found"
+- id: "N40"
+  who: "colin"
+  in: "ferries"
+  kind: "no evidence"
+  ask: "What was the name of the electrician who fitted the new cable gland on the outside departure display at Bell Ness in October?"
+  right: []
+  facts: []
+  expect: "not found"

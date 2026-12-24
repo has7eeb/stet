@@ -1,7 +1,8 @@
 """Reads the question files and works out which passages are right, from the exact words given for each question."""
 
+from datetime import date
 from pathlib import Path
-from typing import NamedTuple
+from typing import Literal, NamedTuple
 
 import yaml
 from psycopg import Connection
@@ -27,6 +28,27 @@ class Question(BaseModel):
     kind: str
     ask: str
     right: list[Right]
+    # The day that the person asks about, when it is not today
+    on: date | None = None
+    # Each inner list is one fact. The answer must hold at least one of its texts.
+    facts: list[list[str]] = []
+    # Texts that would be wrong if the answer gave them as the rule for that day
+    outdated: list[str] = []
+    expect: Literal["answered", "disputed", "not found"] = "answered"
+    # Texts from a document that this person may not open
+    hidden: list[str] = []
+
+
+class Claim(BaseModel):
+    """A sentence that an assistant could write, and the words that it gives as proof."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    proof: Right
+    claim: str
+    supported: bool
+    fault: str
 
 
 def parse_right(text: str) -> Right:
@@ -36,15 +58,52 @@ def parse_right(text: str) -> Right:
     return Right(document, version, words)
 
 
+def _once[T: Question | Pair | Claim](path: Path, items: list[T]) -> list[T]:
+    if len({i.id for i in items}) != len(items):
+        raise QuestionError(f"{path.name} uses the same id twice")
+    return items
+
+
 def read_questions(path: Path) -> list[Question]:
-    items = yaml.safe_load(path.read_text("utf-8"))
+    # YAML reads the bare word `on` as "true"
+    items = [
+        {"on" if k is True else k: v for k, v in q.items()} for q in yaml.safe_load(path.read_text("utf-8"))
+    ]
+    for q in items:
+        if q["kind"] == "no evidence":
+            # The oldest files do not say what they expect of such a question
+            q.setdefault("expect", "not found")
     questions = [
         Question(workspace=q.pop("in", "bids"), right=[parse_right(r) for r in q.pop("right")], **q)
         for q in items
     ]
-    if len({q.id for q in questions}) != len(questions):
-        raise QuestionError(f"{path.name} uses the same id twice")
-    return questions
+    return _once(path, questions)
+
+
+class Pair(BaseModel):
+    """Two statements about the same thing, and how they relate."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    label: Literal[
+        "same meaning", "replaced", "different scope", "not in force yet", "real conflict", "unclear"
+    ]
+    measure: Literal["money", "percentage", "duration", "date", "number", "text"]
+    about: str
+    a: Right
+    b: Right
+    why: str
+
+
+def read_pairs(path: Path) -> list[Pair]:
+    items = yaml.safe_load(path.read_text("utf-8"))
+    return _once(path, [Pair(a=parse_right(p.pop("a")), b=parse_right(p.pop("b")), **p) for p in items])
+
+
+def read_claims(path: Path) -> list[Claim]:
+    items = yaml.safe_load(path.read_text("utf-8"))
+    return _once(path, [Claim(proof=parse_right(c.pop("from")), **c) for c in items])
 
 
 def resolve(owner: Connection, workspace: str, right: Right) -> set[int]:

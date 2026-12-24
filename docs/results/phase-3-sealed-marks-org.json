@@ -1,0 +1,392 @@
+{
+ "measured_at": "2026-12-24T07:46+00:00",
+ "commit": "005bf1a",
+ "judge": "claude-sonnet-5-6",
+ "right answers with every sentence fully supported": {
+  "investigator": "20 of 40"
+ },
+ "paths": {
+  "investigator": {
+   "sentences": 67,
+   "full": 57,
+   "partly": 10,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "57 of 67"
+  },
+  "investigator, removed by the second check": {
+   "sentences": 5,
+   "full": 3,
+   "partly": 2,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "3 of 5"
+  }
+ },
+ "each sentence": {
+  "investigator": [
+   {
+    "sentence": "Pass the booking to Finance, with the passenger's daytime telephone number, when a card account has closed.",
+    "support": "full",
+    "why": "Clause 4.3 states the same action, detail and condition."
+   },
+   {
+    "sentence": "Do not take fresh card details by email.",
+    "support": "full",
+    "why": "Clause 4.3 says this in the same words."
+   },
+   {
+    "sentence": "The heater over the main door at Bell Ness stopped working on 19 November.",
+    "support": "full",
+    "why": "The Bell Ness report gives the same heater, location and date."
+   },
+   {
+    "sentence": "A new fan motor and a visit from the electrician at Bell Ness cost £348 in total.",
+    "support": "full",
+    "why": "Bell Ness report states fan motor and electrician visit cost £348."
+   },
+   {
+    "sentence": "Pet dogs may use the covered seats at the stern, but they may not enter the main saloon or the café.",
+    "support": "full",
+    "why": "Line 1.4 states the permission and both exclusions for pet dogs."
+   },
+   {
+    "sentence": "Assistance dogs may accompany their owner in all passenger areas, including the café.",
+    "support": "full",
+    "why": "Line 2.1 says this word for word."
+   },
+   {
+    "sentence": "Under the Island Letter Service mail carriage contract, a missing pouch must be reported to the mail duty officer within 20 minutes of completing discharge.",
+    "support": "full",
+    "why": "Source states the same reporting officer, time limit and starting point."
+   },
+   {
+    "sentence": "Under the same contract, if a seal is broken, the pouch stays closed and the duty officer is called before it is handed to the collecting driver.",
+    "support": "full",
+    "why": "Source says leave pouch closed and call duty officer before handover to driver."
+   },
+   {
+    "sentence": "At handover, count the radios and spare batteries together.",
+    "support": "full",
+    "why": "Clause 4.2 under Handover says to count radios and spare batteries together."
+   },
+   {
+    "sentence": "Flat batteries go in the left side of the charging tray.",
+    "support": "full",
+    "why": "Line 4.2 says to put flat batteries in the tray's left side."
+   },
+   {
+    "sentence": "The directors decided to retain the Sunday morning ticket counter at Low Quay throughout 2027.",
+    "support": "full",
+    "why": "The passage states this decision word for word."
+   },
+   {
+    "sentence": "No saving from a reduction in Sunday staffing is to be included in the budget.",
+    "support": "full",
+    "why": "The passage states this word for word."
+   },
+   {
+    "sentence": "After three months of continuous service an employee may make 16 free single crossings on foot in each calendar year.",
+    "support": "partly",
+    "why": "Omits that the allowance starts the first of the month after qualification."
+   },
+   {
+    "sentence": "The allowance starts on the first day of the month following qualification.",
+    "support": "full",
+    "why": "The source states this in the same words."
+   },
+   {
+    "sentence": "Unused crossings expire on 31 December.",
+    "support": "full",
+    "why": "The source states this in the same words."
+   },
+   {
+    "sentence": "On an ordinary Sunday this winter, the Outer boat leaves Low Quay at 09:30 and reaches Bell Ness at 10:20.",
+    "support": "full",
+    "why": "Sunday row gives 09:30 departure and 10:20 arrival; Christmas exception excluded by \"ordinary\"."
+   },
+   {
+    "sentence": "An organiser of a group booking may change the names free of charge until noon on the day before travel.",
+    "support": "full",
+    "why": "The passage states the same permission, price and deadline."
+   },
+   {
+    "sentence": "On the Sound and Outer services, a driver had to report to the vehicle lane at least 20 minutes before the advertised departure.",
+    "support": "partly",
+    "why": "Times and services match, but \"had to\" implies a past rule; sources say \"must\"."
+   },
+   {
+    "sentence": "On the Sound and Outer services, a foot passenger had to be at the boarding gate five minutes before departure.",
+    "support": "full",
+    "why": "Rule 2.2 states five minutes; section 1 confirms Sound and Outer services."
+   },
+   {
+    "sentence": "A passenger bringing a bicycle must report to the cycle stand 20 minutes before departure.",
+    "support": "full",
+    "why": "Rule 2.3 says exactly this."
+   },
+   {
+    "sentence": "The time is the one printed on the ticket, even when the ship is running late, unless the port announces a new check-in time.",
+    "support": "full",
+    "why": "Rule 2.4 states the printed time, late running, and the port exception."
+   },
+   {
+    "sentence": "Issue 3 takes effect with the summer timetable on 1 April 2027, and existing bookings for travel from that date are included.",
+    "support": "full",
+    "why": "Source states both the effective date and inclusion of existing bookings."
+   },
+   {
+    "sentence": "Under the Morrow Island Clinic patient travel agreement, a car on a confirmed clinic booking may check in up to 15 minutes before departure.",
+    "support": "full",
+    "why": "Clause 3.1 states this; the other lines do not change the time limit."
+   },
+   {
+    "sentence": "On scheduled services, we take up to four ordinary bicycles on each sailing on either route.",
+    "support": "full",
+    "why": "Heading and passage state the four-bicycle limit per sailing on either route."
+   },
+   {
+    "sentence": "On scheduled services, a passenger may bring one ordinary bicycle free of charge.",
+    "support": "partly",
+    "why": "Omits the limit of four ordinary bicycles on each sailing."
+   },
+   {
+    "sentence": "Each staffed ticket counter opens with a float of £100.",
+    "support": "full",
+    "why": "Source states the £100 opening float for each staffed ticket counter."
+   },
+   {
+    "sentence": "The instruction is to prepare a deposit bag whenever the cash in a till reaches £600.",
+    "support": "full",
+    "why": "Source gives the same instruction at £600."
+   },
+   {
+    "sentence": "Under the current conditions, single and return tickets bought direct at the ordinary fare keep half the fare for cancellations inside 48 hours.",
+    "support": "partly",
+    "why": "Omits no refund after sailing; sources also don't say these conditions are current."
+   },
+   {
+    "sentence": "Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.",
+    "support": "full",
+    "why": "Matches clause 1.1 word for word."
+   },
+   {
+    "sentence": "We charge £5 for each extra bag accepted by the crew.",
+    "support": "full",
+    "why": "Matches the first part of clause 1.2 exactly."
+   },
+   {
+    "sentence": "From the start date, port supervisors should use the new green luggage labels.",
+    "support": "partly",
+    "why": "Omits that old paper labels may be used for property handed in at counter."
+   },
+   {
+    "sentence": "A passenger with a bicycle must report to the cycle stand 20 minutes before departure, so for the 07:30 Ternwick sailing on Monday to Saturday that is the first boat out.",
+    "support": "partly",
+    "why": "Bicycle rule and 07:30 sailing supported; source says first outward sailing from Skell."
+   },
+   {
+    "sentence": "For a party of at least eight paying pupils, the trust receives a 25% discount on the ordinary child fare for each paying pupil.",
+    "support": "full",
+    "why": "Clauses 2.1 and 2.2 state the minimum party size and the discount."
+   },
+   {
+    "sentence": "The ordinary single fare for a car over five metres on the Outer route is £43.00, excluding the driver.",
+    "support": "full",
+    "why": "Tariff lists £43.00 for Outer cars over five metres, excluding driver."
+   },
+   {
+    "sentence": "An employee may book a private car at half the ordinary vehicle fare, on up to eight single crossings each year.",
+    "support": "full",
+    "why": "Passage states the same entitlement, fare fraction and annual crossing limit."
+   },
+   {
+    "sentence": "The driver must use a staff crossing or buy a passenger ticket, because the car fare excludes the driver.",
+    "support": "partly",
+    "why": "Both facts appear, but no source says one is because of the other."
+   },
+   {
+    "sentence": "On the Outer route, an adult foot passenger ticket for a single passenger aged 16 or over costs £12.00.",
+    "support": "full",
+    "why": "Outer route adult foot passenger fare is £12.00 with the same age condition."
+   },
+   {
+    "sentence": "A folding bicycle carried in a closed bag travels free as luggage and must fit within the passenger's luggage allowance.",
+    "support": "full",
+    "why": "Source states both free carriage in closed bag and luggage allowance limit."
+   },
+   {
+    "sentence": "Each fare-paying foot passenger may bring two bags weighing no more than 20 kg in total without charge.",
+    "support": "full",
+    "why": "Matches clause 1.1 word for word."
+   },
+   {
+    "sentence": "Fewer cars left Bell Ness in November than in September, with 1,872 in November against 2,316 in September.",
+    "support": "full",
+    "why": "Reports give 1,872 cars in November and 2,316 in September leaving Bell Ness."
+   },
+   {
+    "sentence": "In November 2026, 1,872 cars left Bell Ness.",
+    "support": "full",
+    "why": "November 2026 report states 1,872 cars left Bell Ness during November."
+   },
+   {
+    "sentence": "In September 2026, 2,316 cars left Bell Ness.",
+    "support": "full",
+    "why": "September 2026 report states 2,316 cars left Bell Ness during September."
+   },
+   {
+    "sentence": "Orsel Star's summer passenger limit is 94, and Heather Bell's summer limit is 146, so Orsel Star can carry fewer passengers in summer.",
+    "support": "full",
+    "why": "Certificates give summer limits of 94 and 146, so the comparison follows."
+   },
+   {
+    "sentence": "A commercial vehicle over 6 metres long must be booked with the freight office.",
+    "support": "full",
+    "why": "The passage states this requirement in the same words."
+   },
+   {
+    "sentence": "If the marshal arranges a separate arrival time for a vehicle carrying livestock, the driver should use the time on the freight confirmation.",
+    "support": "full",
+    "why": "Clause 2.2 gives the separate livestock arrival time and says to use confirmation."
+   },
+   {
+    "sentence": "Under the passenger and vehicle check-in rules, cars and other booked vehicles must check in at least 30 minutes before the advertised departure.",
+    "support": "partly",
+    "why": "Omits clause 2.4's exception: the port may announce a new check-in time."
+   },
+   {
+    "sentence": "The Morrow Island Clinic agreement's 15-minute check-in covers only confirmed clinic bookings and does not cover journeys bought privately by a patient for later reimbursement.",
+    "support": "partly",
+    "why": "Omits that the 15-minute check-in applies to cars on confirmed clinic bookings."
+   },
+   {
+    "sentence": "Port staff may change a Cove Island Holidays booking directly only on the agent's recorded instruction, and the customer must first contact the agent.",
+    "support": "full",
+    "why": "Clause 4.2 states both the agent contact requirement and the recorded-instruction condition."
+   },
+   {
+    "sentence": "Under the Cove Island Holidays agreement, the agent may move a booking to another sailing for £2 per booking plus any increase in fare.",
+    "support": "full",
+    "why": "Clause 4.1 says this in the same words."
+   },
+   {
+    "sentence": "The company does not pay for overnight accommodation when a cancellation is caused solely by weather.",
+    "support": "full",
+    "why": "Line 5.2 states this, including the 'solely by weather' condition."
+   },
+   {
+    "sentence": "For a route closed by weather, the company offers a transfer to the next available sailing or a full refund of the unused fare.",
+    "support": "full",
+    "why": "Line 5.1 states both options for weather-closed routes."
+   },
+   {
+    "sentence": "A group fare may be booked by a group of 12 or more fare-paying foot passengers travelling together, and children under five do not count towards that minimum.",
+    "support": "full",
+    "why": "Both the group size and under-five exclusion are stated in the passage."
+   },
+   {
+    "sentence": "The group discount is 15% off the ordinary foot passenger fare for each paying member.",
+    "support": "partly",
+    "why": "Omits that separate conditions apply to school journeys covered by an education contract."
+   },
+   {
+    "sentence": "The Terminal opening, handover and closing instructions say unclaimed keys are kept in the port office safe for 42 days from receipt, then disposed of.",
+    "support": "full",
+    "why": "Passage 5.2 states safe storage, 42 days from receipt, then disposal."
+   },
+   {
+    "sentence": "The Property left on ships and at terminals document says unclaimed keys are stored in the port office safe for 28 days before disposal.",
+    "support": "full",
+    "why": "Passage states keys are stored in port office safe 28 days before disposal."
+   },
+   {
+    "sentence": "The schedule for keeping office records says original paper refund slips must stay at the ticket office for 18 months after the date of the refund.",
+    "support": "full",
+    "why": "Line 2.1 states the same location, period and starting point."
+   },
+   {
+    "sentence": "The ticket office cash and banking instructions say to keep original paper refund slips at the ticket office for 12 months from the date of the refund.",
+    "support": "full",
+    "why": "Line 5.1 states the same location, period and starting point."
+   },
+   {
+    "sentence": "For a company fault, the Disrupted journeys and passenger expenses document says a meal voucher is issued once passengers have waited 90 minutes beyond departure.",
+    "support": "full",
+    "why": "Line 3.1 states the company fault condition and 90-minute wait for vouchers."
+   },
+   {
+    "sentence": "For a company fault, the Our passenger service charter document says passengers qualify for a meal voucher after two hours beyond the advertised departure.",
+    "support": "full",
+    "why": "Charter states company-fault delay earns meal voucher two hours after advertised departure."
+   },
+   {
+    "sentence": "The terminal opening, handover and closing instructions say the public ticket counter at each terminal opens 45 minutes before the first scheduled sailing of the day.",
+    "support": "full",
+    "why": "Step 2.2 states counter opens 45 minutes before first scheduled sailing."
+   },
+   {
+    "sentence": "For the 08:25 boat from Bell Ness to Ternwick, an ordinary booked car must check in at least 30 minutes before the advertised departure.",
+    "support": "full",
+    "why": "Timetable gives the 08:25 sailing; rule 2.1 gives 30 minutes for booked cars."
+   },
+   {
+    "sentence": "Heather Bell is the usual ship for the Ternwick and Bell Ness service.",
+    "support": "full",
+    "why": "Source says her usual service is between Ternwick and Bell Ness."
+   },
+   {
+    "sentence": "Heather Bell's passenger certificate permits 124 passengers in winter, and that winter limit applies from 1 November to 31 March inclusive, excluding working crew.",
+    "support": "full",
+    "why": "Winter figure, inclusive dates and crew exclusion are all stated."
+   },
+   {
+    "sentence": "The busiest November departure was the 16.40 to Ternwick on Friday 27 November, with 96 passengers aboard.",
+    "support": "full",
+    "why": "November report states this departure, date and passenger count as busiest."
+   },
+   {
+    "sentence": "The winter timetable lists the 16:40 sailing from Bell Ness to Ternwick on Monday to Saturday.",
+    "support": "full",
+    "why": "Winter timetable lists 16:40 Bell Ness to Ternwick, Monday to Saturday."
+   },
+   {
+    "sentence": "The bank has a loose credit for £320 dated 1 December with no bag number against it.",
+    "support": "full",
+    "why": "Email states the loose credit, amount, date and missing bag number."
+   },
+   {
+    "sentence": "The electrician fitted a new cable gland on the outside departure display at Bell Ness in October, at a cost of £124.",
+    "support": "full",
+    "why": "Title gives port and month; text gives display, gland and cost."
+   }
+  ],
+  "investigator, removed by the second check": [
+   {
+    "sentence": "Old paper labels can be used only for property handed in at the counter.",
+    "support": "partly",
+    "why": "Source permits labels at the counter but never says \"only\"."
+   },
+   {
+    "sentence": "The ordinary single fares for scheduled crossings list Outer route fares only for vehicles and bicycles, with no child foot passenger fare.",
+    "support": "full",
+    "why": "Outer entries cover only cars, motorcycle and bicycle; no child fare."
+   },
+   {
+    "sentence": "A car on a confirmed clinic booking may check in up to 15 minutes before departure, which is 15 minutes later than the 30 minutes required for an ordinary booked car.",
+    "support": "partly",
+    "why": "Omits the condition that the driver must show the transport desk's journey number."
+   },
+   {
+    "sentence": "Bell Ness accounts for the whole £320 shortfall, with deposit sheets of £14,925 against bank credits of £14,605.",
+    "support": "full",
+    "why": "Bell Ness figures match; other ports show no difference, total £320."
+   },
+   {
+    "sentence": "The passages do not give the electrician's name.",
+    "support": "full",
+    "why": "The passage mentions an electrician but gives no name."
+   }
+  ]
+ }
+}

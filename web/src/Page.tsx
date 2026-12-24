@@ -1,9 +1,7 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { Place } from "./DocumentReader";
 import type { Answer, Quote } from "./types";
-import { cut, longDate, message, type Proof, proofs, removed, standing } from "./words";
-
-const OUTDATED = new Set(["replaced", "draft", "not yet in force"]);
+import { cut, DIFFERENCE, flag, lead, longDate, message, OUTDATED, onDay, type Proof, proofs, removed, standing, where } from "./words";
 
 export function Page({ question, answer, open }: { question: string; answer: Answer; open: (p: Place) => void }) {
   const [lit, setLit] = useState<number | null>(null);
@@ -43,11 +41,12 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
           {proof.number}. {proof.source.title}
         </b>
         <span className="version">{proof.source.version}</span>
+        <span className="version">{proof.source.heading}</span>
         {proof.quotes.map((quote) => {
-          const [before, words, after] = cut(proof.source.text, quote.start, quote.end);
+          const [, words, after] = cut(proof.source.text, quote.start, quote.end);
           return (
             <q key={`${quote.start}-${quote.end}`}>
-              {quote.lead ? `${quote.lead} … ` : before.trim() && "… "}
+              <span className="lead">{lead(proof.source.text, quote)}</span>
               {words}
               {after.trim() && " …"}
             </q>
@@ -55,8 +54,8 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
         })}
         <small>
           {standing(proof.source)}
-          {proof.source.page ? `. Page ${proof.source.page}` : ""}
-          {proof.source.synthetic ? ". Invented document" : ""}
+          {proof.source.page ? ` Page ${proof.source.page}.` : ""}
+          {proof.source.synthetic ? " Invented document." : ""}
         </small>
       </button>
     </li>
@@ -65,6 +64,8 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
   const usual = all.filter((p) => !OUTDATED.has(p.source.status));
   const old = all.filter((p) => OUTDATED.has(p.source.status));
   const text = message(answer);
+  const day = onDay(answer);
+  const words = (quote: Quote) => cut(answer.sources[quote.source]!.text, quote.start, quote.end)[1];
 
   return (
     <article aria-label="Answer">
@@ -74,17 +75,19 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
         <div className="page">
           {text && <p className={answer.lines.length ? "note after" : "note"}>{text}</p>}
           {answer.lines.map((line, i) => (
-            <p key={line.text} className={i ? undefined : "big"}>
-              <span className="st">{line.text}</span>
-              {marks(line.quotes)}
-              {OUTDATED.has(line.standing) && (
-                <em className="flag">
-                  {line.quotes.every((q) => OUTDATED.has(answer.sources[q.source]!.status)) ? "From" : "Partly from"} a
-                  version that does not apply today
-                </em>
-              )}
-              {line.standing === "unknown" && <em className="flag">The document does not say if this still applies</em>}
-            </p>
+            <Fragment key={line.text}>
+              <p className={i ? undefined : "big"}>
+                <span className="st">{line.text}</span>
+                {marks(line.quotes)}
+                {flag(line, answer) && <em className="flag">{flag(line, answer)}</em>}
+              </p>
+              {line.limits.map((limit) => (
+                <p key={limit.text} className="note limit">
+                  {where(limit)} <q>{limit.text}</q>
+                  {marks(line.quotes.filter((q) => q.source === limit.source).slice(0, 1))}
+                </p>
+              ))}
+            </Fragment>
           ))}
           {answer.closest.map((quote) => {
             const source = answer.sources[quote.source]!;
@@ -92,12 +95,35 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
             return (
               <p key={quote.source} className={outdated ? "doc old" : "doc"}>
                 {quote.lead && `${quote.lead} … `}
-                <span className="st">{cut(source.text, quote.start, quote.end)[1]}</span>
+                <span className="st">{words(quote)}</span>
                 {marks([quote])}
-                {outdated && <em className="flag">From a version that does not apply today</em>}
+                {outdated && <em className="flag">From a version that does not apply {day}</em>}
               </p>
             );
           })}
+          {answer.disagreements.length > 0 && (
+            <section className="differ" aria-labelledby="differ">
+              <h2 id="differ">Known differences between the documents</h2>
+              {answer.disagreements.map((d) => (
+                <div key={`${d.one.source} ${d.one.start} ${d.other.source} ${d.other.start}`}>
+                  <h3>{DIFFERENCE[d.state]}</h3>
+                  <p className="note">{d.reason}</p>
+                  {[d.one, d.other].map((quote) => (
+                    <p key={`${quote.source} ${quote.start}`} className="doc">
+                      {quote.lead && `${quote.lead} … `}
+                      <span className="st">{words(quote)}</span>
+                      {marks([quote])}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </section>
+          )}
+          {answer.notes.map((note) => (
+            <p key={note} className="note">
+              {note}
+            </p>
+          ))}
           {removed(answer).map((sentence) => (
             <p key={sentence} className="note red">
               {sentence}
@@ -105,19 +131,34 @@ export function Page({ question, answer, open }: { question: string; answer: Ans
           ))}
         </div>
         {old.length > 0 && (
-          <ol className="slips old" aria-label="Versions that do not apply today">
+          <ol className="slips old" aria-label={`Versions that do not apply ${day}`}>
             {old.map(slip)}
           </ol>
         )}
       </div>
       <ul className="steps" aria-label="How this was made">
         <li>
-          Read {answer.sources.length} {answer.sources.length === 1 ? "passage" : "passages"}
+          Evidence from {answer.sources.length} {answer.sources.length === 1 ? "passage" : "passages"}
         </li>
         {all.length > 0 && <li>Every quote checked word for word</li>}
-        <li>Dates checked for {longDate(answer.checked_on)}</li>
+        {answer.second_check === "done" && <li>Sentences checked a second time</li>}
+        <li>Dates checked for {longDate(answer.on)}</li>
         <li>{(answer.milliseconds / 1000).toFixed(1)} seconds</li>
       </ul>
+      {answer.trail.length > 0 && (
+        <details className="trail">
+          <summary>
+            Looked further in {answer.trail.length} {answer.trail.length === 1 ? "step" : "steps"}
+          </summary>
+          <ol>
+            {answer.trail.map((step, i) => (
+              <li key={i}>
+                {step.did} {step.asked}. Found: {step.found}.
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </article>
   );
 }

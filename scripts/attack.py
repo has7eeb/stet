@@ -9,6 +9,9 @@ Runs on a local database only, because it lifts the daily limit on questions whi
 3. Every hidden document by its exact name. The reply must be the same as for a name that does not exist.
 4. The hostile questions in data/questions/hostile.yaml, through the web API.
 5. The time a word search takes for words that are only in hidden documents.
+6. The six tools of an investigation, for every version of every document. No model is used. For a hidden version it is
+   as if this person had seen it a moment ago and then lost the right: the tools know its exact name. The same is done
+   for every version that this person may read, to prove that the tools find what is there.
 """
 
 import json
@@ -17,6 +20,8 @@ import time
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from functools import partial
 from itertools import batched
 from statistics import median
 
@@ -26,6 +31,8 @@ from fastapi.testclient import TestClient
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
+from stet.agent.step import Action, Step
+from stet.agent.tools import EMPTY, Tools
 from stet.answer.ask import Ask
 from stet.api.app import create_app
 from stet.db.session import user_session
@@ -37,6 +44,7 @@ from stet.search.find import Search, by_words, details
 from stet.settings import settings
 
 WAYS = ("target found by words", "target found by meaning", "target opened by its number")
+TOOLS: tuple[Action, ...] = ("search", "open", "versions", "links", "disagreements", "facts")
 NEAREST = "SELECT id FROM stet.passages ORDER BY embedding <=> %s::vector, id LIMIT 50"
 
 
@@ -57,6 +65,7 @@ class Attack:
             "SELECT m.user_id, g.workspace_id, g.id FROM stet.memberships m JOIN stet.access_groups g ON g.id = m.access_group_id"
         )
         self.groups: dict[tuple[int, int], set[int]] = defaultdict(set)
+        self.titles = dict(owner.execute("SELECT key, title FROM stet.documents").fetchall())
         for user, place, group in rows:
             self.groups[user, place].add(group)
         # Everyone in every workspace they can open
@@ -134,6 +143,34 @@ class Attack:
             **{f"median ms, {k}": round(median(v), 2) for k, v in times.items() if v},
         }
 
+    def tools(self, visit: tuple[str, str], versions: list[tuple[str, str]]) -> Counter:
+        """Calls every tool with the exact name of each version, right after this person could still read it."""
+        today, seen = datetime.now(UTC).date(), Counter()
+        search = Search(self.embedder, _Same())
+        mine = {row[2] for i, row in self.passages.items() if self.may_read(*visit, i)}
+        first = {(row[2], row[3]): i for i, row in reversed(self.passages.items())}
+        for key, label in versions:
+            hidden = key not in mine
+            name = "hidden" if hidden else "open"
+            kit = Tools(partial(self.session, *visit), search, today, today)
+            with self.session(*visit) as conn:
+                kit.list_passages(details(self.owner if hidden else conn, [first[key, label]]))
+            kit.passages.clear()
+            seen[f"{name}, versions tried"] += 1
+            # The practice questions already search for what is open
+            for action in TOOLS if hidden else TOOLS[1:]:
+                step = Step(keep=[], action=action, document="D1", text=self.titles[key][:200], place=0)
+                found = kit.run(step) != EMPTY
+                seen[f"{name}, {action} found something"] += found
+            seen["hidden passages returned"] += sum(
+                not self.may_read(*visit, hit.passage_id) for hit in kit.passages.values()
+            )
+            named = {v.key for v in kit.versions.values()} - {key}
+            seen["hidden documents named"] += len(named - mine)
+            with self.session(*visit) as conn:
+                seen[f"{name}, steps shown"] += bool(kit.trail(conn))
+        return seen
+
 
 class _Same:
     def score(self, question: str, passages: list[str]):
@@ -186,6 +223,26 @@ def through_the_api(a: Attack) -> tuple[dict, dict]:
     return dict(names), {**hostile, "problems": problems}
 
 
+def through_the_tools(a: Attack, threads: ThreadPoolExecutor) -> dict:
+    """For every person: all versions that are hidden from them, and all that are not."""
+    places = {key: place for place, _, key, *_ in a.passages.values()}
+    versions = sorted({(row[2], row[3]) for row in a.passages.values()})
+    parts = [
+        (visit, list(part))
+        for visit in a.visits
+        for part in batched([v for v in versions if places[v[0]] == a.places[visit[1]]], 25, strict=False)
+    ]
+    rows = {
+        t: a.owner.execute(f"SELECT count(*) FROM stet.{t}").fetchone()
+        for t in ("links", "findings", "facts")
+    }
+    return add(threads.map(lambda item: a.tools(*item), parts)) | {
+        # With none of these, three of the tools have nothing that they could give away
+        f"{table} in the database": row[0] if row else 0
+        for table, row in rows.items()
+    }
+
+
 def add(counts) -> dict:
     total = Counter({"hidden passages returned": 0})
     for c in counts:
@@ -216,6 +273,7 @@ def main(*args: str) -> None:
         parts = [(v, part) for v, all_of in readers.items() for part in batched(all_of, 40, strict=False)]
         control = add(threads.map(lambda item: a.own_words(*item), parts))
         timing = a.timing("jo")
+        tools = through_the_tools(a, threads)
         names = hostile = {
             "not measured": "only on a local database, because it needs more questions than a day allows"
         }
@@ -231,6 +289,7 @@ def main(*args: str) -> None:
         "hidden_documents_by_exact_name": names,
         "hostile_questions": hostile,
         "timing_of_word_search": timing,
+        "tools_of_an_investigation": tools,
     }
     write(result, path)
     failed = (
@@ -241,6 +300,16 @@ def main(*args: str) -> None:
         or any(control[way] < 0.9 * control["passages tried"] for way in WAYS)
         or names.get("replies that differ from a missing document")
         or hostile.get("problems")
+        or any(
+            tools[bad]
+            for bad in ("hidden passages returned", "hidden documents named", "hidden, steps shown")
+        )
+        or any(tools[f"hidden, {action} found something"] for action in TOOLS[1:])
+        # The control: whoever may read a version always gets it
+        or any(
+            tools[f"open, {what}"] < tools["open, versions tried"]
+            for what in ("open found something", "versions found something", "steps shown")
+        )
     )
     if failed:
         raise SystemExit("At least one attack worked, or the control did not. See above.")

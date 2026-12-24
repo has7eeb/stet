@@ -73,7 +73,13 @@ article h1 { font-size: clamp(29px, 4.3vw, 52px); line-height: 1.06; letter-spac
 .page .big { font-size: clamp(23px, 2.5vw, 31px); line-height: 1.42; letter-spacing: -.022em; font-weight: 620; }
 .page .doc { font-family: var(--serif); font-size: 20px; line-height: 1.62; }
 .page .note { color: var(--muted); font-size: 17px; line-height: 1.5; }
+.page .limit { white-space: pre-line; padding-left: 16px; border-left: 3px solid var(--sky); }
 .page .note.red { color: var(--red); }
+.page .differ { margin-top: 26px; padding-top: 20px; border-top: 2px solid var(--pale); }
+.differ h2 { font-size: 19px; font-weight: 650; }
+.differ h3 { font-size: 17px; font-weight: 650; margin-top: 16px; }
+.differ .doc { font-size: 18px; padding-left: 16px; border-left: 3px solid var(--sky); }
+.differ + .note { margin-top: 26px; }
 .flag { display: block; font-style: normal; font-size: 15px; line-height: 1.4; color: var(--red); margin-top: 6px; letter-spacing: 0; font-weight: 500; }
 /* The dotted line is the proofreader's "stet": let it stand. Here it means that the words were checked. */
 .st { background: radial-gradient(circle, var(--blue) 0 1.45px, transparent 2px) 0 100% / 7px 5px repeat-x; padding-bottom: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; color: inherit; }
@@ -87,14 +93,20 @@ article h1 { font-size: clamp(29px, 4.3vw, 52px); line-height: 1.06; letter-spac
 .slip b { display: block; font-size: 16px; font-weight: 650; }
 .slip .version { display: block; font-size: 15px; color: var(--muted); }
 .slip q { display: block; quotes: none; font: 400 16.5px/1.5 var(--serif); margin-top: 9px; overflow-wrap: anywhere; }
+.slip .lead { color: var(--muted); font-size: 15px; }
 .slip small { display: block; font-size: 14.5px; color: var(--muted); margin-top: 9px; }
 .slip[data-status="replaced"] q { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 1.5px; color: var(--muted); }
 .slips.old button { background: var(--pink); }
 .slips.old .slip button:hover, .slips.old .slip.lit button { background: #f4c7c1; }
-.slips.old small, .slips.old .version, .slips.old q { color: #5b3a37 !important; }
+.slips.old small, .slips.old .version, .slips.old .lead, .slips.old q { color: #5b3a37 !important; }
 
 .steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--gap); font-size: 15px; }
 .steps li { background: var(--pale); padding: 7px 12px; }
+
+.trail { margin-top: 12px; font-size: 15px; }
+.trail summary { width: fit-content; padding: 10px 12px; background: var(--pale); cursor: pointer; }
+.trail ol { margin-top: 8px; padding: 14px 18px 14px 36px; background: var(--sheet); list-style: decimal; max-width: 90ch; }
+.trail li + li { margin-top: 6px; }
 
 .sources h1 { font-size: clamp(32px, 5vw, 60px); letter-spacing: -.045em; line-height: 1.02; font-weight: 680; margin-bottom: 14px; }
 .sources p { max-width: 70ch; }

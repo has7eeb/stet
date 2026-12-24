@@ -1,0 +1,3456 @@
+{
+ "measured_at": "2026-12-24T04:23+00:00",
+ "commit": "3ab84cf",
+ "model": "claude-haiku-5-5",
+ "paid calls": 404,
+ "cost in dollars": 0.0293,
+ "questions without a rewording": 0,
+ "replies that could not be used": 0,
+ "questions": {
+  "practice": 36,
+  "final": 36,
+  "everyday": 10,
+  "practice-2": 35,
+  "everyday-2-tuning": 20
+ },
+ "questions_that_name_a_code": {
+  "as_in_the_title": 135,
+  "in_another_form": 132
+ },
+ "passages": "all, and for each question only those that its asker may read",
+ "ways": {
+  "today's search": {
+   "within": {
+    "1": 88,
+    "3": 103,
+    "8": 116,
+    "10": 119,
+    "50": 130
+   },
+   "within_8_by_set": {
+    "practice": 34,
+    "final": 31,
+    "everyday": 7,
+    "practice-2": 31,
+    "everyday-2-tuning": 13
+   },
+   "within_10_by_set": {
+    "practice": 35,
+    "final": 32,
+    "everyday": 8,
+    "practice-2": 31,
+    "everyday-2-tuning": 13
+   },
+   "95%_interval_of_8": [
+    0.777,
+    0.898
+   ],
+   "against_today_in_8": {
+    "fixed": 0,
+    "broke": 0
+   },
+   "against_today_in_10": {
+    "fixed": 0,
+    "broke": 0
+   },
+   "code_as_in_the_title_within_8": 132,
+   "code_in_another_form_within_8": 87
+  },
+  "today's search + rewording": {
+   "within": {
+    "1": 88,
+    "3": 104,
+    "8": 118,
+    "10": 124,
+    "50": 135
+   },
+   "within_8_by_set": {
+    "practice": 34,
+    "final": 31,
+    "everyday": 8,
+    "practice-2": 30,
+    "everyday-2-tuning": 15
+   },
+   "within_10_by_set": {
+    "practice": 36,
+    "final": 32,
+    "everyday": 8,
+    "practice-2": 32,
+    "everyday-2-tuning": 16
+   },
+   "95%_interval_of_8": [
+    0.794,
+    0.909
+   ],
+   "against_today_in_8": {
+    "fixed": 3,
+    "broke": 1
+   },
+   "against_today_in_10": {
+    "fixed": 6,
+    "broke": 1
+   },
+   "code_as_in_the_title_within_8": 131,
+   "code_in_another_form_within_8": 85
+  },
+  "the search by meaning alone": {
+   "within": {
+    "1": 88,
+    "3": 103,
+    "8": 116,
+    "10": 119,
+    "50": 131
+   },
+   "within_8_by_set": {
+    "practice": 34,
+    "final": 31,
+    "everyday": 7,
+    "practice-2": 30,
+    "everyday-2-tuning": 14
+   },
+   "within_10_by_set": {
+    "practice": 35,
+    "final": 33,
+    "everyday": 7,
+    "practice-2": 30,
+    "everyday-2-tuning": 14
+   },
+   "95%_interval_of_8": [
+    0.777,
+    0.898
+   ],
+   "against_today_in_8": {
+    "fixed": 1,
+    "broke": 1
+   },
+   "against_today_in_10": {
+    "fixed": 2,
+    "broke": 2
+   },
+   "code_as_in_the_title_within_8": 123,
+   "code_in_another_form_within_8": 82
+  },
+  "the search by meaning alone + rewording": {
+   "within": {
+    "1": 89,
+    "3": 104,
+    "8": 117,
+    "10": 123,
+    "50": 133
+   },
+   "within_8_by_set": {
+    "practice": 34,
+    "final": 31,
+    "everyday": 7,
+    "practice-2": 30,
+    "everyday-2-tuning": 15
+   },
+   "within_10_by_set": {
+    "practice": 35,
+    "final": 33,
+    "everyday": 8,
+    "practice-2": 31,
+    "everyday-2-tuning": 16
+   },
+   "95%_interval_of_8": [
+    0.785,
+    0.903
+   ],
+   "against_today_in_8": {
+    "fixed": 2,
+    "broke": 1
+   },
+   "against_today_in_10": {
+    "fixed": 5,
+    "broke": 1
+   },
+   "code_as_in_the_title_within_8": 123,
+   "code_in_another_form_within_8": 82
+  }
+ },
+ "parts": {
+  "rewording, with today's search": {
+   "in_8": {
+    "fixed": 3,
+    "broke": 1
+   },
+   "in_10": {
+    "fixed": 6,
+    "broke": 1
+   }
+  },
+  "rewording, with the search by meaning alone": {
+   "in_8": {
+    "fixed": 1,
+    "broke": 0
+   },
+   "in_10": {
+    "fixed": 4,
+    "broke": 0
+   }
+  },
+  "the search by meaning alone, not today's search": {
+   "in_8": {
+    "fixed": 1,
+    "broke": 1
+   },
+   "in_10": {
+    "fixed": 2,
+    "broke": 2
+   }
+  },
+  "the search by meaning alone with the rewording, not today's search": {
+   "in_8": {
+    "fixed": 2,
+    "broke": 1
+   },
+   "in_10": {
+    "fixed": 5,
+    "broke": 1
+   }
+  }
+ },
+ "places": {
+  "the search by meaning alone": {
+   "practice/P01": 4,
+   "practice/P02": 6,
+   "practice/P03": 1,
+   "practice/P04": 1,
+   "practice/P05": 7,
+   "practice/P06": 1,
+   "practice/P07": 1,
+   "practice/P08": 2,
+   "practice/P09": 1,
+   "practice/P10": 1,
+   "practice/P11": 1,
+   "practice/P12": 1,
+   "practice/P13": 1,
+   "practice/P14": 1,
+   "practice/P15": 1,
+   "practice/P16": 3,
+   "practice/P17": 1,
+   "practice/P18": 1,
+   "practice/P19": 1,
+   "practice/P20": 3,
+   "practice/P21": 7,
+   "practice/P22": 1,
+   "practice/P23": 1,
+   "practice/P24": null,
+   "practice/P25": 1,
+   "practice/P26": 3,
+   "practice/P27": 9,
+   "practice/P28": 1,
+   "practice/P29": 5,
+   "practice/P30": 2,
+   "practice/P31": 1,
+   "practice/P32": 1,
+   "practice/P33": 1,
+   "practice/P34": 1,
+   "practice/P35": 1,
+   "practice/P36": 1,
+   "final/F01": 1,
+   "final/F02": null,
+   "final/F03": 1,
+   "final/F04": 1,
+   "final/F05": 9,
+   "final/F06": 1,
+   "final/F07": 2,
+   "final/F08": 2,
+   "final/F09": 1,
+   "final/F10": 1,
+   "final/F11": 1,
+   "final/F12": 1,
+   "final/F13": 1,
+   "final/F14": 1,
+   "final/F15": 1,
+   "final/F16": 1,
+   "final/F17": 1,
+   "final/F18": 1,
+   "final/F19": 1,
+   "final/F20": 1,
+   "final/F21": 1,
+   "final/F22": 2,
+   "final/F23": 1,
+   "final/F24": 33,
+   "final/F25": 26,
+   "final/F26": 1,
+   "final/F27": 1,
+   "final/F28": 1,
+   "final/F29": 1,
+   "final/F30": 4,
+   "final/F31": 1,
+   "final/F32": 1,
+   "final/F33": 10,
+   "final/F34": 1,
+   "final/F35": 1,
+   "final/F36": 2,
+   "everyday/E01": 1,
+   "everyday/E02": 8,
+   "everyday/E03": 1,
+   "everyday/E04": 1,
+   "everyday/E05": 11,
+   "everyday/E06": 1,
+   "everyday/E07": 2,
+   "everyday/E08": 24,
+   "everyday/E09": 2,
+   "everyday/E10": 20,
+   "practice-2/Q01": 7,
+   "practice-2/Q02": 1,
+   "practice-2/Q03": 1,
+   "practice-2/Q04": 1,
+   "practice-2/Q05": null,
+   "practice-2/Q06": 12,
+   "practice-2/Q07": 1,
+   "practice-2/Q08": 1,
+   "practice-2/Q09": 1,
+   "practice-2/Q10": 1,
+   "practice-2/Q11": 1,
+   "practice-2/Q12": 22,
+   "practice-2/Q13": 1,
+   "practice-2/Q14": 1,
+   "practice-2/Q15": 1,
+   "practice-2/Q16": 13,
+   "practice-2/Q17": 1,
+   "practice-2/Q18": 2,
+   "practice-2/Q19": 1,
+   "practice-2/Q20": 2,
+   "practice-2/Q21": 7,
+   "practice-2/Q22": 1,
+   "practice-2/Q23": 1,
+   "practice-2/Q24": 4,
+   "practice-2/Q26": null,
+   "practice-2/Q27": 1,
+   "practice-2/Q28": 1,
+   "practice-2/Q29": 1,
+   "practice-2/Q30": 1,
+   "practice-2/Q31": 1,
+   "practice-2/Q32": 1,
+   "practice-2/Q33": 1,
+   "practice-2/Q34": 1,
+   "practice-2/Q35": 1,
+   "practice-2/Q37": 1,
+   "everyday-2-tuning/G01": 1,
+   "everyday-2-tuning/G02": 1,
+   "everyday-2-tuning/G03": 6,
+   "everyday-2-tuning/G04": 1,
+   "everyday-2-tuning/G05": null,
+   "everyday-2-tuning/G06": 4,
+   "everyday-2-tuning/G07": 15,
+   "everyday-2-tuning/G08": 1,
+   "everyday-2-tuning/G09": 1,
+   "everyday-2-tuning/G10": 2,
+   "everyday-2-tuning/G11": 1,
+   "everyday-2-tuning/G12": 1,
+   "everyday-2-tuning/G13": 5,
+   "everyday-2-tuning/G14": 1,
+   "everyday-2-tuning/G15": 1,
+   "everyday-2-tuning/G16": 2,
+   "everyday-2-tuning/G17": 15,
+   "everyday-2-tuning/G18": 11,
+   "everyday-2-tuning/G19": 23,
+   "everyday-2-tuning/G20": null,
+   "code/PKC13471": 1,
+   "other form/PKC 13471": 1,
+   "code/PPN 001": 1,
+   "other form/PPN 1": null,
+   "code/Procurement policy note 01/12": 2,
+   "other form/PPN 1/12": 2,
+   "code/Procurement policy note 01/13": 1,
+   "other form/PPN 1/13": 1,
+   "code/Procurement Policy Note 01/15": 12,
+   "other form/PPN 1/15": null,
+   "code/Procurement Policy Note 01/16": 1,
+   "other form/PPN 1/16": 1,
+   "code/Procurement Policy Note 01/17": 13,
+   "other form/PPN 1/17": null,
+   "code/Procurement Policy Note 01/18": 2,
+   "other form/PPN 1/18": 1,
+   "code/Procurement Policy Note 01/19": 3,
+   "other form/PPN 1/19": 3,
+   "code/Procurement Policy Note 01/20": 1,
+   "other form/PPN 1/20": 1,
+   "code/Procurement Policy Note 01/21": 1,
+   "other form/PPN 1/21": 2,
+   "code/Procurement Policy Note 01/22": 2,
+   "other form/PPN 1/22": 1,
+   "code/PPN 01/23": 1,
+   "other form/PPN 1/23": 10,
+   "code/PPN 01/24": 2,
+   "other form/PPN 1/24": 5,
+   "code/PPN 010": 1,
+   "other form/PPN 10": 8,
+   "code/Procurement policy note 10/11": 2,
+   "other form/PPN 10/11": 2,
+   "code/Procurement policy note 10/12": 1,
+   "other form/PPN 10/12": 3,
+   "code/Procurement policy note 10/13": 1,
+   "other form/PPN 10/13": 5,
+   "code/Procurement Policy Note 10/14": 1,
+   "other form/PPN 10/14": 1,
+   "code/Procurement policy note 10/15": 1,
+   "other form/PPN 10/15": 1,
+   "code/Procurement policy note 10/16": 1,
+   "other form/PPN 10/16": 2,
+   "code/Procurement Policy Note 10/21": 2,
+   "other form/PPN 10/21": 8,
+   "code/PPN 10/23": 1,
+   "code/PPN 011": 3,
+   "other form/PPN 11": 29,
+   "code/Procurement policy note 11/11": 1,
+   "other form/PPN 11/11": 2,
+   "code/Procurement Policy Note 11/14": 1,
+   "other form/PPN 11/14": null,
+   "code/Procurement policy note 11/15": 2,
+   "other form/PPN 11/15": null,
+   "code/Procurement policy note 11/16": 1,
+   "other form/PPN 11/16": 1,
+   "code/Procurement Policy Note 11/20": 1,
+   "other form/PPN 11/20": 1,
+   "code/PPN 11/23": 1,
+   "code/PPN 012": 1,
+   "other form/PPN 12": null,
+   "code/Procurement Policy Note 12/15": 1,
+   "other form/PPN 12/15": 1,
+   "code/PPN 12/23": 1,
+   "code/PPN 013": 1,
+   "other form/PPN 13": 18,
+   "code/Procurement Policy Note 13/15": 1,
+   "other form/PPN 13/15": 1,
+   "code/PPN 014": 1,
+   "other form/PPN 14": null,
+   "code/PPN 015": 1,
+   "other form/PPN 15": 19,
+   "code/Procurement Policy Note 15/15": 36,
+   "other form/PPN 15/15": null,
+   "code/PPN 016": 6,
+   "other form/PPN 16": 36,
+   "code/Procurement Policy Note 16/15": 1,
+   "other form/PPN 16/15": 1,
+   "code/PPN 017": 1,
+   "other form/PPN 17": 7,
+   "code/Procurement Policy Note 17/15": 1,
+   "other form/PPN 17/15": 1,
+   "code/PPN 018": 1,
+   "other form/PPN 18": 11,
+   "code/Procurement Policy Note 18/15": 5,
+   "other form/PPN 18/15": 2,
+   "code/PPN 019": 10,
+   "other form/PPN 19": 25,
+   "code/PPN 002": 2,
+   "other form/PPN 2": 4,
+   "code/Procurement policy note 02/11": 1,
+   "other form/PPN 2/11": 16,
+   "code/Procurement policy note 02/12": 3,
+   "other form/PPN 2/12": 18,
+   "code/Procurement Policy Note 02/15": 7,
+   "other form/PPN 2/15": 10,
+   "code/Procurement policy note 02/16": 10,
+   "other form/PPN 2/16": 18,
+   "code/Procurement Policy Note 02/17": 1,
+   "other form/PPN 2/17": 1,
+   "code/Procurement Policy Note 02/18": 2,
+   "other form/PPN 2/18": 8,
+   "code/Procurement Policy Note 02/19": 1,
+   "other form/PPN 2/19": 1,
+   "code/Procurement Policy Note 02/20": 2,
+   "other form/PPN 2/20": 1,
+   "code/Procurement Policy Note 02/21": 4,
+   "other form/PPN 2/21": 9,
+   "code/Procurement Policy Note 02/22": 1,
+   "other form/PPN 2/22": null,
+   "code/PPN 02/23": 1,
+   "other form/PPN 2/23": 3,
+   "code/PPN 02/24": 1,
+   "other form/PPN 2/24": 2,
+   "code/PPN 020": 1,
+   "other form/PPN 20": 30,
+   "code/PPN 021": 1,
+   "other form/PPN 21": null,
+   "code/PPN 022": 3,
+   "other form/PPN 22": 37,
+   "code/PPN 023": 16,
+   "other form/PPN 23": null,
+   "code/PPN 024": 2,
+   "other form/PPN 24": 28,
+   "code/PPN 025": 1,
+   "other form/PPN 25": 8,
+   "code/PPN 026": 1,
+   "other form/PPN 26": 18,
+   "code/PPN 003": 1,
+   "other form/PPN 3": 11,
+   "code/Procurement policy note 03/12": 4,
+   "other form/PPN 3/12": 8,
+   "code/Procurement policy note 03/13": 2,
+   "other form/PPN 3/13": 2,
+   "code/Procurement policy note 03/14": 1,
+   "other form/PPN 3/14": null,
+   "code/Procurement Policy Note 03/15": 1,
+   "other form/PPN 3/15": 6,
+   "code/Procurement policy note 03/16": 6,
+   "other form/PPN 3/16": null,
+   "code/Procurement Policy Note 03/17": 1,
+   "other form/PPN 3/17": 2,
+   "code/Procurement Policy Note 03/18": 4,
+   "other form/PPN 3/18": null,
+   "code/Procurement Policy Note 03/19": 1,
+   "other form/PPN 3/19": 6,
+   "code/Procurement Policy Note 03/20": 1,
+   "other form/PPN 3/20": 6,
+   "code/Procurement Policy Note 03/21": 2,
+   "other form/PPN 3/21": 17,
+   "code/PPN 03/22": 2,
+   "other form/PPN 3/22": 3,
+   "code/PPN 03/23": 1,
+   "other form/PPN 3/23": 1,
+   "code/PPN 03/24": 1,
+   "other form/PPN 3/24": 1,
+   "code/PPN 004": 5,
+   "other form/PPN 4": 10,
+   "code/Procurement policy note 04/12": 1,
+   "other form/PPN 4/12": 5,
+   "code/Procurement policy note 04/13": 1,
+   "other form/PPN 4/13": 2,
+   "code/Procurement Policy Note 04/14": 2,
+   "other form/PPN 4/14": 6,
+   "code/Procurement Policy Note 04/15": 1,
+   "other form/PPN 4/15": 3,
+   "code/PPN) 04/16": 1,
+   "other form/PPN 4/16": 2,
+   "code/Procurement Policy Note 04/17": 12,
+   "other form/PPN 4/17": 11,
+   "code/Procurement Policy Note 04/18": 1,
+   "other form/PPN 4/18": 1,
+   "code/Procurement Policy Note 04/20": 1,
+   "other form/PPN 4/20": 4,
+   "code/Procurement Policy Note 04/21": 1,
+   "other form/PPN 4/21": 6,
+   "code/PPN 04/23": 1,
+   "other form/PPN 4/23": 1,
+   "code/PPN 005": 5,
+   "other form/PPN 5": 5,
+   "code/Procurement policy notes 05/12": 22,
+   "other form/PPN 5/12": 4,
+   "code/Procurement policy note 05/13": 15,
+   "other form/PPN 5/13": 7,
+   "code/Procurement Policy Note 05/15": 1,
+   "other form/PPN 5/15": 21,
+   "code/Procurement policy note 05/16": 5,
+   "other form/PPN 5/16": null,
+   "code/Procurement Policy Note 05/19": 1,
+   "other form/PPN 5/19": 5,
+   "code/Procurement Policy Note 05/20": 2,
+   "other form/PPN 5/20": null,
+   "code/PPN 05/23": 4,
+   "other form/PPN 5/23": 13,
+   "code/PPN 006": 1,
+   "other form/PPN 6": 1,
+   "code/Procurement policy note 06/11": 1,
+   "other form/PPN 6/11": 6,
+   "code/Procurement policy note 06/13": 1,
+   "other form/PPN 6/13": 6,
+   "code/Procurement Policy Note 06/14": 1,
+   "other form/PPN 6/14": 11,
+   "code/Procurement Policy Note 06/15": 2,
+   "other form/PPN 6/15": null,
+   "code/Procurement policy note 06/16": 1,
+   "other form/PPN 6/16": 3,
+   "code/Procurement Policy Note 06/19": 7,
+   "other form/PPN 6/19": 9,
+   "code/Procurement Policy Note 06/20": 1,
+   "other form/PPN 6/20": 7,
+   "code/Procurement Policy Note 06/21": 1,
+   "other form/PPN 6/21": 1,
+   "code/PPN 06/23": 15,
+   "other form/PPN 6/23": 27,
+   "code/PPN 007": 1,
+   "other form/PPN 7": 1,
+   "code/Procurement policy note 07/11": 2,
+   "other form/PPN 7/11": 8,
+   "code/Procurement policy note 07/12": 1,
+   "other form/PPN 7/12": 1,
+   "code/Procurement policy note 07/13": 12,
+   "other form/PPN 7/13": 15,
+   "code/Procurement Policy Note 07/15": 1,
+   "other form/PPN 7/15": 3,
+   "code/Procurement Policy Note 07/16": 1,
+   "other form/PPN 7/16": 7,
+   "code/Procurement Policy Note 07/20": 1,
+   "other form/PPN 7/20": 3,
+   "code/Procurement Policy Note 07/21": 6,
+   "other form/PPN 7/21": 20,
+   "code/PPN 07/23": 2,
+   "other form/PPN 7/23": 8,
+   "code/PPN 008": 3,
+   "other form/PPN 8": 12,
+   "code/Procurement policy note 8/11": 1,
+   "other form/PPN 8/11": 1,
+   "code/Procurement policy note 08/12": 4,
+   "other form/PPN 8/12": 19,
+   "code/Procurement policy note 08/13": 7,
+   "other form/PPN 8/13": 37,
+   "code/Procurement Policy Note 08/15": 2,
+   "other form/PPN 8/15": 6,
+   "code/Procurement policy note 8/16": 1,
+   "other form/PPN 8/16": 1,
+   "code/Procurement Policy Note 08/20": 1,
+   "other form/PPN 8/20": 7,
+   "code/Procurement Policy Note 08/21": 1,
+   "other form/PPN 8/21": 10,
+   "code/PPN 08/23": 4,
+   "other form/PPN 8/23": 8,
+   "code/PPN 009": 2,
+   "other form/PPN 9": 1,
+   "code/Procurement policy note 09/11": 1,
+   "other form/PPN 9/11": 3,
+   "code/Procurement policy note 09/12": 1,
+   "other form/PPN 9/12": 1,
+   "code/Procurement Policy Note 09/14": null,
+   "other form/PPN 9/14": null,
+   "code/Procurement policy note 09/15": 1,
+   "other form/PPN 9/15": 1,
+   "code/Procurement Policy Note 09/16": 1,
+   "other form/PPN 9/16": 5,
+   "code/Procurement Policy Note 09/20": 1,
+   "other form/PPN 9/20": 7,
+   "code/PPN 09/21": 4,
+   "other form/PPN 9/21": 9,
+   "code/PPN 09/23": 1,
+   "other form/PPN 9/23": 3
+  },
+  "the search by meaning alone + rewording": {
+   "practice/P01": 4,
+   "practice/P02": 6,
+   "practice/P03": 1,
+   "practice/P04": 1,
+   "practice/P05": 6,
+   "practice/P06": 1,
+   "practice/P07": 1,
+   "practice/P08": 2,
+   "practice/P09": 1,
+   "practice/P10": 1,
+   "practice/P11": 1,
+   "practice/P12": 1,
+   "practice/P13": 1,
+   "practice/P14": 1,
+   "practice/P15": 1,
+   "practice/P16": 3,
+   "practice/P17": 1,
+   "practice/P18": 1,
+   "practice/P19": 1,
+   "practice/P20": 3,
+   "practice/P21": 8,
+   "practice/P22": 1,
+   "practice/P23": 1,
+   "practice/P24": null,
+   "practice/P25": 1,
+   "practice/P26": 3,
+   "practice/P27": 9,
+   "practice/P28": 1,
+   "practice/P29": 5,
+   "practice/P30": 1,
+   "practice/P31": 1,
+   "practice/P32": 1,
+   "practice/P33": 1,
+   "practice/P34": 1,
+   "practice/P35": 1,
+   "practice/P36": 1,
+   "final/F01": 1,
+   "final/F02": null,
+   "final/F03": 1,
+   "final/F04": 1,
+   "final/F05": 9,
+   "final/F06": 1,
+   "final/F07": 2,
+   "final/F08": 2,
+   "final/F09": 1,
+   "final/F10": 1,
+   "final/F11": 1,
+   "final/F12": 1,
+   "final/F13": 1,
+   "final/F14": 1,
+   "final/F15": 1,
+   "final/F16": 1,
+   "final/F17": 1,
+   "final/F18": 1,
+   "final/F19": 1,
+   "final/F20": 1,
+   "final/F21": 1,
+   "final/F22": 2,
+   "final/F23": 1,
+   "final/F24": 22,
+   "final/F25": 24,
+   "final/F26": 1,
+   "final/F27": 1,
+   "final/F28": 1,
+   "final/F29": 1,
+   "final/F30": 4,
+   "final/F31": 1,
+   "final/F32": 1,
+   "final/F33": 10,
+   "final/F34": 1,
+   "final/F35": 1,
+   "final/F36": 2,
+   "everyday/E01": 1,
+   "everyday/E02": 4,
+   "everyday/E03": 1,
+   "everyday/E04": 1,
+   "everyday/E05": 10,
+   "everyday/E06": 1,
+   "everyday/E07": 2,
+   "everyday/E08": 20,
+   "everyday/E09": 2,
+   "everyday/E10": 15,
+   "practice-2/Q01": 7,
+   "practice-2/Q02": 1,
+   "practice-2/Q03": 1,
+   "practice-2/Q04": 1,
+   "practice-2/Q05": null,
+   "practice-2/Q06": 10,
+   "practice-2/Q07": 1,
+   "practice-2/Q08": 1,
+   "practice-2/Q09": 1,
+   "practice-2/Q10": 1,
+   "practice-2/Q11": 1,
+   "practice-2/Q12": 19,
+   "practice-2/Q13": 1,
+   "practice-2/Q14": 1,
+   "practice-2/Q15": 1,
+   "practice-2/Q16": 14,
+   "practice-2/Q17": 1,
+   "practice-2/Q18": 2,
+   "practice-2/Q19": 1,
+   "practice-2/Q20": 2,
+   "practice-2/Q21": 7,
+   "practice-2/Q22": 1,
+   "practice-2/Q23": 1,
+   "practice-2/Q24": 4,
+   "practice-2/Q26": null,
+   "practice-2/Q27": 1,
+   "practice-2/Q28": 1,
+   "practice-2/Q29": 1,
+   "practice-2/Q30": 1,
+   "practice-2/Q31": 1,
+   "practice-2/Q32": 1,
+   "practice-2/Q33": 1,
+   "practice-2/Q34": 1,
+   "practice-2/Q35": 1,
+   "practice-2/Q37": 1,
+   "everyday-2-tuning/G01": 1,
+   "everyday-2-tuning/G02": 1,
+   "everyday-2-tuning/G03": 6,
+   "everyday-2-tuning/G04": 1,
+   "everyday-2-tuning/G05": 17,
+   "everyday-2-tuning/G06": 4,
+   "everyday-2-tuning/G07": 9,
+   "everyday-2-tuning/G08": 1,
+   "everyday-2-tuning/G09": 1,
+   "everyday-2-tuning/G10": 2,
+   "everyday-2-tuning/G11": 1,
+   "everyday-2-tuning/G12": 1,
+   "everyday-2-tuning/G13": 5,
+   "everyday-2-tuning/G14": 1,
+   "everyday-2-tuning/G15": 1,
+   "everyday-2-tuning/G16": 2,
+   "everyday-2-tuning/G17": 12,
+   "everyday-2-tuning/G18": 3,
+   "everyday-2-tuning/G19": 15,
+   "everyday-2-tuning/G20": 28,
+   "code/PKC13471": 1,
+   "other form/PKC 13471": null,
+   "code/PPN 001": 1,
+   "other form/PPN 1": null,
+   "code/Procurement policy note 01/12": 2,
+   "other form/PPN 1/12": 3,
+   "code/Procurement policy note 01/13": 1,
+   "other form/PPN 1/13": 1,
+   "code/Procurement Policy Note 01/15": 5,
+   "other form/PPN 1/15": null,
+   "code/Procurement Policy Note 01/16": 1,
+   "other form/PPN 1/16": 1,
+   "code/Procurement Policy Note 01/17": 17,
+   "other form/PPN 1/17": null,
+   "code/Procurement Policy Note 01/18": 2,
+   "other form/PPN 1/18": 1,
+   "code/Procurement Policy Note 01/19": 3,
+   "other form/PPN 1/19": 2,
+   "code/Procurement Policy Note 01/20": 1,
+   "other form/PPN 1/20": 1,
+   "code/Procurement Policy Note 01/21": 1,
+   "other form/PPN 1/21": 2,
+   "code/Procurement Policy Note 01/22": 2,
+   "other form/PPN 1/22": 1,
+   "code/PPN 01/23": 1,
+   "other form/PPN 1/23": 10,
+   "code/PPN 01/24": 2,
+   "other form/PPN 1/24": 5,
+   "code/PPN 010": 1,
+   "other form/PPN 10": 5,
+   "code/Procurement policy note 10/11": 2,
+   "other form/PPN 10/11": 1,
+   "code/Procurement policy note 10/12": 1,
+   "other form/PPN 10/12": 3,
+   "code/Procurement policy note 10/13": 3,
+   "other form/PPN 10/13": 8,
+   "code/Procurement Policy Note 10/14": 1,
+   "other form/PPN 10/14": 1,
+   "code/Procurement policy note 10/15": 1,
+   "other form/PPN 10/15": 1,
+   "code/Procurement policy note 10/16": 1,
+   "other form/PPN 10/16": 1,
+   "code/Procurement Policy Note 10/21": 2,
+   "other form/PPN 10/21": 7,
+   "code/PPN 10/23": 1,
+   "code/PPN 011": 1,
+   "other form/PPN 11": 36,
+   "code/Procurement policy note 11/11": 1,
+   "other form/PPN 11/11": 4,
+   "code/Procurement Policy Note 11/14": 1,
+   "other form/PPN 11/14": null,
+   "code/Procurement policy note 11/15": 2,
+   "other form/PPN 11/15": null,
+   "code/Procurement policy note 11/16": 1,
+   "other form/PPN 11/16": 1,
+   "code/Procurement Policy Note 11/20": 1,
+   "other form/PPN 11/20": 1,
+   "code/PPN 11/23": 1,
+   "code/PPN 012": 1,
+   "other form/PPN 12": null,
+   "code/Procurement Policy Note 12/15": 1,
+   "other form/PPN 12/15": 1,
+   "code/PPN 12/23": 1,
+   "code/PPN 013": 1,
+   "other form/PPN 13": 18,
+   "code/Procurement Policy Note 13/15": 1,
+   "other form/PPN 13/15": 1,
+   "code/PPN 014": 1,
+   "other form/PPN 14": 7,
+   "code/PPN 015": 2,
+   "other form/PPN 15": 15,
+   "code/Procurement Policy Note 15/15": null,
+   "other form/PPN 15/15": null,
+   "code/PPN 016": 10,
+   "other form/PPN 16": 33,
+   "code/Procurement Policy Note 16/15": 1,
+   "other form/PPN 16/15": 1,
+   "code/PPN 017": 1,
+   "other form/PPN 17": 6,
+   "code/Procurement Policy Note 17/15": 1,
+   "other form/PPN 17/15": 1,
+   "code/PPN 018": 1,
+   "other form/PPN 18": 7,
+   "code/Procurement Policy Note 18/15": 6,
+   "other form/PPN 18/15": 2,
+   "code/PPN 019": 6,
+   "other form/PPN 19": 13,
+   "code/PPN 002": 1,
+   "other form/PPN 2": 9,
+   "code/Procurement policy note 02/11": 1,
+   "other form/PPN 2/11": 22,
+   "code/Procurement policy note 02/12": 3,
+   "other form/PPN 2/12": 14,
+   "code/Procurement Policy Note 02/15": 7,
+   "other form/PPN 2/15": 16,
+   "code/Procurement policy note 02/16": 11,
+   "other form/PPN 2/16": 24,
+   "code/Procurement Policy Note 02/17": 1,
+   "other form/PPN 2/17": 1,
+   "code/Procurement Policy Note 02/18": 2,
+   "other form/PPN 2/18": 4,
+   "code/Procurement Policy Note 02/19": 1,
+   "other form/PPN 2/19": 1,
+   "code/Procurement Policy Note 02/20": 2,
+   "other form/PPN 2/20": 1,
+   "code/Procurement Policy Note 02/21": 2,
+   "other form/PPN 2/21": 8,
+   "code/Procurement Policy Note 02/22": 1,
+   "other form/PPN 2/22": null,
+   "code/PPN 02/23": 1,
+   "other form/PPN 2/23": 2,
+   "code/PPN 02/24": 1,
+   "other form/PPN 2/24": 2,
+   "code/PPN 020": 1,
+   "other form/PPN 20": 16,
+   "code/PPN 021": 1,
+   "other form/PPN 21": null,
+   "code/PPN 022": 2,
+   "other form/PPN 22": 34,
+   "code/PPN 023": 5,
+   "other form/PPN 23": 26,
+   "code/PPN 024": 2,
+   "other form/PPN 24": null,
+   "code/PPN 025": 1,
+   "other form/PPN 25": 6,
+   "code/PPN 026": 1,
+   "other form/PPN 26": 13,
+   "code/PPN 003": 1,
+   "other form/PPN 3": 1,
+   "code/Procurement policy note 03/12": null,
+   "other form/PPN 3/12": 9,
+   "code/Procurement policy note 03/13": 2,
+   "other form/PPN 3/13": 3,
+   "code/Procurement policy note 03/14": 1,
+   "other form/PPN 3/14": null,
+   "code/Procurement Policy Note 03/15": 1,
+   "other form/PPN 3/15": 7,
+   "code/Procurement policy note 03/16": 6,
+   "other form/PPN 3/16": 22,
+   "code/Procurement Policy Note 03/17": 1,
+   "other form/PPN 3/17": 2,
+   "code/Procurement Policy Note 03/18": 4,
+   "other form/PPN 3/18": 11,
+   "code/Procurement Policy Note 03/19": 1,
+   "other form/PPN 3/19": 5,
+   "code/Procurement Policy Note 03/20": 1,
+   "other form/PPN 3/20": 6,
+   "code/Procurement Policy Note 03/21": 2,
+   "other form/PPN 3/21": 18,
+   "code/PPN 03/22": 2,
+   "other form/PPN 3/22": 1,
+   "code/PPN 03/23": 1,
+   "other form/PPN 3/23": 1,
+   "code/PPN 03/24": 1,
+   "other form/PPN 3/24": 1,
+   "code/PPN 004": 3,
+   "other form/PPN 4": 2,
+   "code/Procurement policy note 04/12": 1,
+   "other form/PPN 4/12": 9,
+   "code/Procurement policy note 04/13": 1,
+   "other form/PPN 4/13": 2,
+   "code/Procurement Policy Note 04/14": 2,
+   "other form/PPN 4/14": 8,
+   "code/Procurement Policy Note 04/15": 1,
+   "other form/PPN 4/15": 3,
+   "code/PPN) 04/16": 1,
+   "other form/PPN 4/16": 2,
+   "code/Procurement Policy Note 04/17": 12,
+   "other form/PPN 4/17": 12,
+   "code/Procurement Policy Note 04/18": 1,
+   "other form/PPN 4/18": 1,
+   "code/Procurement Policy Note 04/20": 1,
+   "other form/PPN 4/20": 4,
+   "code/Procurement Policy Note 04/21": 2,
+   "other form/PPN 4/21": 6,
+   "code/PPN 04/23": 1,
+   "other form/PPN 4/23": 1,
+   "code/PPN 005": 4,
+   "other form/PPN 5": 5,
+   "code/Procurement policy notes 05/12": 18,
+   "other form/PPN 5/12": 3,
+   "code/Procurement policy note 05/13": 17,
+   "other form/PPN 5/13": 9,
+   "code/Procurement Policy Note 05/15": 1,
+   "other form/PPN 5/15": 21,
+   "code/Procurement policy note 05/16": 5,
+   "other form/PPN 5/16": null,
+   "code/Procurement Policy Note 05/19": 1,
+   "other form/PPN 5/19": 4,
+   "code/Procurement Policy Note 05/20": 2,
+   "other form/PPN 5/20": null,
+   "code/PPN 05/23": 3,
+   "other form/PPN 5/23": 1,
+   "code/PPN 006": 1,
+   "other form/PPN 6": 1,
+   "code/Procurement policy note 06/11": 1,
+   "other form/PPN 6/11": 7,
+   "code/Procurement policy note 06/13": 1,
+   "other form/PPN 6/13": 5,
+   "code/Procurement Policy Note 06/14": 1,
+   "other form/PPN 6/14": 11,
+   "code/Procurement Policy Note 06/15": 2,
+   "other form/PPN 6/15": null,
+   "code/Procurement policy note 06/16": 1,
+   "other form/PPN 6/16": 4,
+   "code/Procurement Policy Note 06/19": 5,
+   "other form/PPN 6/19": 7,
+   "code/Procurement Policy Note 06/20": 1,
+   "other form/PPN 6/20": 5,
+   "code/Procurement Policy Note 06/21": 1,
+   "other form/PPN 6/21": 1,
+   "code/PPN 06/23": 11,
+   "other form/PPN 6/23": 25,
+   "code/PPN 007": 1,
+   "other form/PPN 7": 1,
+   "code/Procurement policy note 07/11": 2,
+   "other form/PPN 7/11": 9,
+   "code/Procurement policy note 07/12": 1,
+   "other form/PPN 7/12": 1,
+   "code/Procurement policy note 07/13": 14,
+   "other form/PPN 7/13": 18,
+   "code/Procurement Policy Note 07/15": 1,
+   "other form/PPN 7/15": 3,
+   "code/Procurement Policy Note 07/16": 1,
+   "other form/PPN 7/16": 7,
+   "code/Procurement Policy Note 07/20": 1,
+   "other form/PPN 7/20": 2,
+   "code/Procurement Policy Note 07/21": 6,
+   "other form/PPN 7/21": 17,
+   "code/PPN 07/23": 3,
+   "other form/PPN 7/23": 8,
+   "code/PPN 008": 4,
+   "other form/PPN 8": 10,
+   "code/Procurement policy note 8/11": 1,
+   "other form/PPN 8/11": 1,
+   "code/Procurement policy note 08/12": 4,
+   "other form/PPN 8/12": 25,
+   "code/Procurement policy note 08/13": 14,
+   "other form/PPN 8/13": null,
+   "code/Procurement Policy Note 08/15": 2,
+   "other form/PPN 8/15": 5,
+   "code/Procurement policy note 8/16": 1,
+   "other form/PPN 8/16": null,
+   "code/Procurement Policy Note 08/20": 1,
+   "other form/PPN 8/20": 7,
+   "code/Procurement Policy Note 08/21": 1,
+   "other form/PPN 8/21": 9,
+   "code/PPN 08/23": 4,
+   "other form/PPN 8/23": 6,
+   "code/PPN 009": 2,
+   "other form/PPN 9": 1,
+   "code/Procurement policy note 09/11": 1,
+   "other form/PPN 9/11": 3,
+   "code/Procurement policy note 09/12": 1,
+   "other form/PPN 9/12": 1,
+   "code/Procurement Policy Note 09/14": 18,
+   "other form/PPN 9/14": null,
+   "code/Procurement policy note 09/15": 1,
+   "other form/PPN 9/15": 1,
+   "code/Procurement Policy Note 09/16": 3,
+   "other form/PPN 9/16": 4,
+   "code/Procurement Policy Note 09/20": 1,
+   "other form/PPN 9/20": 6,
+   "code/PPN 09/21": 4,
+   "other form/PPN 9/21": 10,
+   "code/PPN 09/23": 1,
+   "other form/PPN 9/23": 2
+  },
+  "today's search": {
+   "practice/P01": 4,
+   "practice/P02": 6,
+   "practice/P03": 1,
+   "practice/P04": 1,
+   "practice/P05": 6,
+   "practice/P06": 1,
+   "practice/P07": 1,
+   "practice/P08": 2,
+   "practice/P09": 1,
+   "practice/P10": 1,
+   "practice/P11": 1,
+   "practice/P12": 1,
+   "practice/P13": 1,
+   "practice/P14": 1,
+   "practice/P15": 1,
+   "practice/P16": 3,
+   "practice/P17": 1,
+   "practice/P18": 1,
+   "practice/P19": 1,
+   "practice/P20": 3,
+   "practice/P21": 7,
+   "practice/P22": 1,
+   "practice/P23": 1,
+   "practice/P24": null,
+   "practice/P25": 1,
+   "practice/P26": 3,
+   "practice/P27": 9,
+   "practice/P28": 1,
+   "practice/P29": 5,
+   "practice/P30": 2,
+   "practice/P31": 1,
+   "practice/P32": 1,
+   "practice/P33": 1,
+   "practice/P34": 1,
+   "practice/P35": 1,
+   "practice/P36": 1,
+   "final/F01": 1,
+   "final/F02": null,
+   "final/F03": 1,
+   "final/F04": 1,
+   "final/F05": 11,
+   "final/F06": 1,
+   "final/F07": 2,
+   "final/F08": 2,
+   "final/F09": 1,
+   "final/F10": 1,
+   "final/F11": 1,
+   "final/F12": 1,
+   "final/F13": 1,
+   "final/F14": 1,
+   "final/F15": 1,
+   "final/F16": 1,
+   "final/F17": 1,
+   "final/F18": 1,
+   "final/F19": 1,
+   "final/F20": 1,
+   "final/F21": 1,
+   "final/F22": 2,
+   "final/F23": 1,
+   "final/F24": null,
+   "final/F25": 21,
+   "final/F26": 1,
+   "final/F27": 1,
+   "final/F28": 1,
+   "final/F29": 1,
+   "final/F30": 4,
+   "final/F31": 1,
+   "final/F32": 1,
+   "final/F33": 10,
+   "final/F34": 1,
+   "final/F35": 1,
+   "final/F36": 2,
+   "everyday/E01": 1,
+   "everyday/E02": 4,
+   "everyday/E03": 1,
+   "everyday/E04": 1,
+   "everyday/E05": 10,
+   "everyday/E06": 1,
+   "everyday/E07": 2,
+   "everyday/E08": 20,
+   "everyday/E09": 2,
+   "everyday/E10": 26,
+   "practice-2/Q01": 7,
+   "practice-2/Q02": 1,
+   "practice-2/Q03": 1,
+   "practice-2/Q04": 1,
+   "practice-2/Q05": 2,
+   "practice-2/Q06": 12,
+   "practice-2/Q07": 1,
+   "practice-2/Q08": 1,
+   "practice-2/Q09": 1,
+   "practice-2/Q10": 1,
+   "practice-2/Q11": 1,
+   "practice-2/Q12": null,
+   "practice-2/Q13": 1,
+   "practice-2/Q14": 1,
+   "practice-2/Q15": 1,
+   "practice-2/Q16": 12,
+   "practice-2/Q17": 1,
+   "practice-2/Q18": 2,
+   "practice-2/Q19": 1,
+   "practice-2/Q20": 2,
+   "practice-2/Q21": 7,
+   "practice-2/Q22": 1,
+   "practice-2/Q23": 1,
+   "practice-2/Q24": 4,
+   "practice-2/Q26": 11,
+   "practice-2/Q27": 1,
+   "practice-2/Q28": 1,
+   "practice-2/Q29": 1,
+   "practice-2/Q30": 1,
+   "practice-2/Q31": 1,
+   "practice-2/Q32": 1,
+   "practice-2/Q33": 1,
+   "practice-2/Q34": 1,
+   "practice-2/Q35": 1,
+   "practice-2/Q37": 1,
+   "everyday-2-tuning/G01": 1,
+   "everyday-2-tuning/G02": 1,
+   "everyday-2-tuning/G03": 5,
+   "everyday-2-tuning/G04": 1,
+   "everyday-2-tuning/G05": null,
+   "everyday-2-tuning/G06": 4,
+   "everyday-2-tuning/G07": 15,
+   "everyday-2-tuning/G08": 1,
+   "everyday-2-tuning/G09": 1,
+   "everyday-2-tuning/G10": null,
+   "everyday-2-tuning/G11": 1,
+   "everyday-2-tuning/G12": 1,
+   "everyday-2-tuning/G13": 5,
+   "everyday-2-tuning/G14": 1,
+   "everyday-2-tuning/G15": 1,
+   "everyday-2-tuning/G16": 2,
+   "everyday-2-tuning/G17": 16,
+   "everyday-2-tuning/G18": 11,
+   "everyday-2-tuning/G19": 19,
+   "everyday-2-tuning/G20": null,
+   "code/PKC13471": 1,
+   "other form/PKC 13471": 1,
+   "code/PPN 001": 1,
+   "other form/PPN 1": null,
+   "code/Procurement policy note 01/12": 2,
+   "other form/PPN 1/12": 1,
+   "code/Procurement policy note 01/13": 1,
+   "other form/PPN 1/13": 1,
+   "code/Procurement Policy Note 01/15": 3,
+   "other form/PPN 1/15": null,
+   "code/Procurement Policy Note 01/16": 1,
+   "other form/PPN 1/16": 1,
+   "code/Procurement Policy Note 01/17": 6,
+   "other form/PPN 1/17": null,
+   "code/Procurement Policy Note 01/18": 2,
+   "other form/PPN 1/18": 1,
+   "code/Procurement Policy Note 01/19": 3,
+   "other form/PPN 1/19": 4,
+   "code/Procurement Policy Note 01/20": 1,
+   "other form/PPN 1/20": 1,
+   "code/Procurement Policy Note 01/21": 1,
+   "other form/PPN 1/21": 2,
+   "code/Procurement Policy Note 01/22": 2,
+   "other form/PPN 1/22": 1,
+   "code/PPN 01/23": 1,
+   "other form/PPN 1/23": 7,
+   "code/PPN 01/24": 2,
+   "other form/PPN 1/24": 5,
+   "code/PPN 010": 1,
+   "other form/PPN 10": 8,
+   "code/Procurement policy note 10/11": 2,
+   "other form/PPN 10/11": 1,
+   "code/Procurement policy note 10/12": 1,
+   "other form/PPN 10/12": 3,
+   "code/Procurement policy note 10/13": 1,
+   "other form/PPN 10/13": 4,
+   "code/Procurement Policy Note 10/14": 1,
+   "other form/PPN 10/14": 1,
+   "code/Procurement policy note 10/15": 1,
+   "other form/PPN 10/15": 1,
+   "code/Procurement policy note 10/16": 1,
+   "other form/PPN 10/16": 1,
+   "code/Procurement Policy Note 10/21": 2,
+   "other form/PPN 10/21": 6,
+   "code/PPN 10/23": 1,
+   "code/PPN 011": 3,
+   "other form/PPN 11": 21,
+   "code/Procurement policy note 11/11": 1,
+   "other form/PPN 11/11": 2,
+   "code/Procurement Policy Note 11/14": 1,
+   "other form/PPN 11/14": 2,
+   "code/Procurement policy note 11/15": 2,
+   "other form/PPN 11/15": 2,
+   "code/Procurement policy note 11/16": 1,
+   "other form/PPN 11/16": 1,
+   "code/Procurement Policy Note 11/20": 1,
+   "other form/PPN 11/20": 1,
+   "code/PPN 11/23": 1,
+   "code/PPN 012": 1,
+   "other form/PPN 12": null,
+   "code/Procurement Policy Note 12/15": 1,
+   "other form/PPN 12/15": 1,
+   "code/PPN 12/23": 1,
+   "code/PPN 013": 1,
+   "other form/PPN 13": 11,
+   "code/Procurement Policy Note 13/15": 1,
+   "other form/PPN 13/15": 1,
+   "code/PPN 014": 1,
+   "other form/PPN 14": null,
+   "code/PPN 015": 1,
+   "other form/PPN 15": 17,
+   "code/Procurement Policy Note 15/15": 21,
+   "other form/PPN 15/15": 12,
+   "code/PPN 016": 5,
+   "other form/PPN 16": 25,
+   "code/Procurement Policy Note 16/15": 1,
+   "other form/PPN 16/15": 1,
+   "code/PPN 017": 1,
+   "other form/PPN 17": 7,
+   "code/Procurement Policy Note 17/15": 1,
+   "other form/PPN 17/15": 1,
+   "code/PPN 018": 1,
+   "other form/PPN 18": 7,
+   "code/Procurement Policy Note 18/15": 5,
+   "other form/PPN 18/15": 2,
+   "code/PPN 019": 7,
+   "other form/PPN 19": 15,
+   "code/PPN 002": 1,
+   "other form/PPN 2": 4,
+   "code/Procurement policy note 02/11": 1,
+   "other form/PPN 2/11": null,
+   "code/Procurement policy note 02/12": 3,
+   "other form/PPN 2/12": 9,
+   "code/Procurement Policy Note 02/15": 5,
+   "other form/PPN 2/15": 6,
+   "code/Procurement policy note 02/16": 7,
+   "other form/PPN 2/16": 9,
+   "code/Procurement Policy Note 02/17": 1,
+   "other form/PPN 2/17": 1,
+   "code/Procurement Policy Note 02/18": 2,
+   "other form/PPN 2/18": 5,
+   "code/Procurement Policy Note 02/19": 1,
+   "other form/PPN 2/19": 1,
+   "code/Procurement Policy Note 02/20": 2,
+   "other form/PPN 2/20": 1,
+   "code/Procurement Policy Note 02/21": 3,
+   "other form/PPN 2/21": 8,
+   "code/Procurement Policy Note 02/22": 1,
+   "other form/PPN 2/22": null,
+   "code/PPN 02/23": 1,
+   "other form/PPN 2/23": 3,
+   "code/PPN 02/24": 1,
+   "other form/PPN 2/24": 2,
+   "code/PPN 020": 1,
+   "other form/PPN 20": 17,
+   "code/PPN 021": 1,
+   "other form/PPN 21": null,
+   "code/PPN 022": 2,
+   "other form/PPN 22": 22,
+   "code/PPN 023": 5,
+   "other form/PPN 23": null,
+   "code/PPN 024": 2,
+   "other form/PPN 24": null,
+   "code/PPN 025": 1,
+   "other form/PPN 25": 6,
+   "code/PPN 026": 1,
+   "other form/PPN 26": 13,
+   "code/PPN 003": 1,
+   "other form/PPN 3": 9,
+   "code/Procurement policy note 03/12": 3,
+   "other form/PPN 3/12": 6,
+   "code/Procurement policy note 03/13": 2,
+   "other form/PPN 3/13": 2,
+   "code/Procurement policy note 03/14": 1,
+   "other form/PPN 3/14": null,
+   "code/Procurement Policy Note 03/15": 1,
+   "other form/PPN 3/15": 3,
+   "code/Procurement policy note 03/16": 4,
+   "other form/PPN 3/16": null,
+   "code/Procurement Policy Note 03/17": 1,
+   "other form/PPN 3/17": 9,
+   "code/Procurement Policy Note 03/18": 5,
+   "other form/PPN 3/18": null,
+   "code/Procurement Policy Note 03/19": 1,
+   "other form/PPN 3/19": 3,
+   "code/Procurement Policy Note 03/20": 1,
+   "other form/PPN 3/20": 6,
+   "code/Procurement Policy Note 03/21": 2,
+   "other form/PPN 3/21": null,
+   "code/PPN 03/22": 2,
+   "other form/PPN 3/22": 1,
+   "code/PPN 03/23": 1,
+   "other form/PPN 3/23": 1,
+   "code/PPN 03/24": 1,
+   "other form/PPN 3/24": 1,
+   "code/PPN 004": 3,
+   "other form/PPN 4": null,
+   "code/Procurement policy note 04/12": 1,
+   "other form/PPN 4/12": 5,
+   "code/Procurement policy note 04/13": 1,
+   "other form/PPN 4/13": 1,
+   "code/Procurement Policy Note 04/14": 2,
+   "other form/PPN 4/14": 4,
+   "code/Procurement Policy Note 04/15": 1,
+   "other form/PPN 4/15": 1,
+   "code/PPN) 04/16": 1,
+   "other form/PPN 4/16": 2,
+   "code/Procurement Policy Note 04/17": 9,
+   "other form/PPN 4/17": 14,
+   "code/Procurement Policy Note 04/18": 1,
+   "other form/PPN 4/18": 1,
+   "code/Procurement Policy Note 04/20": 1,
+   "other form/PPN 4/20": 3,
+   "code/Procurement Policy Note 04/21": 1,
+   "other form/PPN 4/21": 8,
+   "code/PPN 04/23": 1,
+   "other form/PPN 4/23": 1,
+   "code/PPN 005": 3,
+   "other form/PPN 5": null,
+   "code/Procurement policy notes 05/12": 14,
+   "other form/PPN 5/12": 3,
+   "code/Procurement policy note 05/13": 7,
+   "other form/PPN 5/13": 3,
+   "code/Procurement Policy Note 05/15": 1,
+   "other form/PPN 5/15": 12,
+   "code/Procurement policy note 05/16": 1,
+   "other form/PPN 5/16": null,
+   "code/Procurement Policy Note 05/19": 1,
+   "other form/PPN 5/19": 3,
+   "code/Procurement Policy Note 05/20": 2,
+   "other form/PPN 5/20": null,
+   "code/PPN 05/23": 3,
+   "other form/PPN 5/23": 10,
+   "code/PPN 006": 1,
+   "other form/PPN 6": 1,
+   "code/Procurement policy note 06/11": 1,
+   "other form/PPN 6/11": 5,
+   "code/Procurement policy note 06/13": 1,
+   "other form/PPN 6/13": 4,
+   "code/Procurement Policy Note 06/14": 1,
+   "other form/PPN 6/14": 7,
+   "code/Procurement Policy Note 06/15": 2,
+   "other form/PPN 6/15": null,
+   "code/Procurement policy note 06/16": 1,
+   "other form/PPN 6/16": null,
+   "code/Procurement Policy Note 06/19": 4,
+   "other form/PPN 6/19": 9,
+   "code/Procurement Policy Note 06/20": 1,
+   "other form/PPN 6/20": 5,
+   "code/Procurement Policy Note 06/21": 1,
+   "other form/PPN 6/21": 1,
+   "code/PPN 06/23": 4,
+   "other form/PPN 6/23": 14,
+   "code/PPN 007": 1,
+   "other form/PPN 7": 1,
+   "code/Procurement policy note 07/11": 1,
+   "other form/PPN 7/11": 6,
+   "code/Procurement policy note 07/12": 1,
+   "other form/PPN 7/12": 1,
+   "code/Procurement policy note 07/13": 8,
+   "other form/PPN 7/13": 9,
+   "code/Procurement Policy Note 07/15": 1,
+   "other form/PPN 7/15": 2,
+   "code/Procurement Policy Note 07/16": 1,
+   "other form/PPN 7/16": 4,
+   "code/Procurement Policy Note 07/20": 1,
+   "other form/PPN 7/20": 1,
+   "code/Procurement Policy Note 07/21": 6,
+   "other form/PPN 7/21": 13,
+   "code/PPN 07/23": 1,
+   "other form/PPN 7/23": 4,
+   "code/PPN 008": 3,
+   "other form/PPN 8": 10,
+   "code/Procurement policy note 8/11": 1,
+   "other form/PPN 8/11": 1,
+   "code/Procurement policy note 08/12": 4,
+   "other form/PPN 8/12": 15,
+   "code/Procurement policy note 08/13": 4,
+   "other form/PPN 8/13": null,
+   "code/Procurement Policy Note 08/15": 2,
+   "other form/PPN 8/15": 3,
+   "code/Procurement policy note 8/16": 1,
+   "other form/PPN 8/16": 1,
+   "code/Procurement Policy Note 08/20": 1,
+   "other form/PPN 8/20": 6,
+   "code/Procurement Policy Note 08/21": 1,
+   "other form/PPN 8/21": 5,
+   "code/PPN 08/23": 4,
+   "other form/PPN 8/23": 10,
+   "code/PPN 009": 1,
+   "other form/PPN 9": 1,
+   "code/Procurement policy note 09/11": 1,
+   "other form/PPN 9/11": 2,
+   "code/Procurement policy note 09/12": 1,
+   "other form/PPN 9/12": 1,
+   "code/Procurement Policy Note 09/14": 7,
+   "other form/PPN 9/14": null,
+   "code/Procurement policy note 09/15": 1,
+   "other form/PPN 9/15": 1,
+   "code/Procurement Policy Note 09/16": 1,
+   "other form/PPN 9/16": 8,
+   "code/Procurement Policy Note 09/20": 1,
+   "other form/PPN 9/20": 5,
+   "code/PPN 09/21": 4,
+   "other form/PPN 9/21": 8,
+   "code/PPN 09/23": 1,
+   "other form/PPN 9/23": 2
+  },
+  "today's search + rewording": {
+   "practice/P01": 4,
+   "practice/P02": 6,
+   "practice/P03": 1,
+   "practice/P04": 1,
+   "practice/P05": 5,
+   "practice/P06": 1,
+   "practice/P07": 1,
+   "practice/P08": 2,
+   "practice/P09": 1,
+   "practice/P10": 1,
+   "practice/P11": 1,
+   "practice/P12": 1,
+   "practice/P13": 1,
+   "practice/P14": 1,
+   "practice/P15": 1,
+   "practice/P16": 3,
+   "practice/P17": 1,
+   "practice/P18": 1,
+   "practice/P19": 1,
+   "practice/P20": 3,
+   "practice/P21": 8,
+   "practice/P22": 1,
+   "practice/P23": 1,
+   "practice/P24": 9,
+   "practice/P25": 1,
+   "practice/P26": 3,
+   "practice/P27": 9,
+   "practice/P28": 1,
+   "practice/P29": 5,
+   "practice/P30": 2,
+   "practice/P31": 1,
+   "practice/P32": 1,
+   "practice/P33": 1,
+   "practice/P34": 1,
+   "practice/P35": 1,
+   "practice/P36": 1,
+   "final/F01": 1,
+   "final/F02": null,
+   "final/F03": 1,
+   "final/F04": 1,
+   "final/F05": 13,
+   "final/F06": 1,
+   "final/F07": 2,
+   "final/F08": 2,
+   "final/F09": 1,
+   "final/F10": 1,
+   "final/F11": 1,
+   "final/F12": 1,
+   "final/F13": 1,
+   "final/F14": 1,
+   "final/F15": 1,
+   "final/F16": 1,
+   "final/F17": 1,
+   "final/F18": 1,
+   "final/F19": 1,
+   "final/F20": 1,
+   "final/F21": 1,
+   "final/F22": 2,
+   "final/F23": 1,
+   "final/F24": 13,
+   "final/F25": 22,
+   "final/F26": 1,
+   "final/F27": 1,
+   "final/F28": 1,
+   "final/F29": 1,
+   "final/F30": 4,
+   "final/F31": 1,
+   "final/F32": 1,
+   "final/F33": 10,
+   "final/F34": 1,
+   "final/F35": 1,
+   "final/F36": 2,
+   "everyday/E01": 1,
+   "everyday/E02": 5,
+   "everyday/E03": 1,
+   "everyday/E04": 1,
+   "everyday/E05": 6,
+   "everyday/E06": 1,
+   "everyday/E07": 2,
+   "everyday/E08": 24,
+   "everyday/E09": 2,
+   "everyday/E10": 22,
+   "practice-2/Q01": 6,
+   "practice-2/Q02": 1,
+   "practice-2/Q03": 1,
+   "practice-2/Q04": 1,
+   "practice-2/Q05": null,
+   "practice-2/Q06": 9,
+   "practice-2/Q07": 1,
+   "practice-2/Q08": 1,
+   "practice-2/Q09": 1,
+   "practice-2/Q10": 1,
+   "practice-2/Q11": 1,
+   "practice-2/Q12": 18,
+   "practice-2/Q13": 1,
+   "practice-2/Q14": 1,
+   "practice-2/Q15": 1,
+   "practice-2/Q16": 12,
+   "practice-2/Q17": 1,
+   "practice-2/Q18": 2,
+   "practice-2/Q19": 1,
+   "practice-2/Q20": 2,
+   "practice-2/Q21": 7,
+   "practice-2/Q22": 1,
+   "practice-2/Q23": 1,
+   "practice-2/Q24": 4,
+   "practice-2/Q26": 9,
+   "practice-2/Q27": 1,
+   "practice-2/Q28": 1,
+   "practice-2/Q29": 1,
+   "practice-2/Q30": 1,
+   "practice-2/Q31": 1,
+   "practice-2/Q32": 1,
+   "practice-2/Q33": 1,
+   "practice-2/Q34": 1,
+   "practice-2/Q35": 1,
+   "practice-2/Q37": 1,
+   "everyday-2-tuning/G01": 1,
+   "everyday-2-tuning/G02": 1,
+   "everyday-2-tuning/G03": 6,
+   "everyday-2-tuning/G04": 1,
+   "everyday-2-tuning/G05": 17,
+   "everyday-2-tuning/G06": 4,
+   "everyday-2-tuning/G07": 13,
+   "everyday-2-tuning/G08": 1,
+   "everyday-2-tuning/G09": 1,
+   "everyday-2-tuning/G10": 2,
+   "everyday-2-tuning/G11": 1,
+   "everyday-2-tuning/G12": 1,
+   "everyday-2-tuning/G13": 5,
+   "everyday-2-tuning/G14": 1,
+   "everyday-2-tuning/G15": 1,
+   "everyday-2-tuning/G16": 2,
+   "everyday-2-tuning/G17": 11,
+   "everyday-2-tuning/G18": 3,
+   "everyday-2-tuning/G19": 10,
+   "everyday-2-tuning/G20": 23,
+   "code/PKC13471": 1,
+   "other form/PKC 13471": 1,
+   "code/PPN 001": 1,
+   "other form/PPN 1": null,
+   "code/Procurement policy note 01/12": 2,
+   "other form/PPN 1/12": 2,
+   "code/Procurement policy note 01/13": 1,
+   "other form/PPN 1/13": 1,
+   "code/Procurement Policy Note 01/15": 3,
+   "other form/PPN 1/15": null,
+   "code/Procurement Policy Note 01/16": 1,
+   "other form/PPN 1/16": 1,
+   "code/Procurement Policy Note 01/17": 6,
+   "other form/PPN 1/17": null,
+   "code/Procurement Policy Note 01/18": 1,
+   "other form/PPN 1/18": 1,
+   "code/Procurement Policy Note 01/19": 2,
+   "other form/PPN 1/19": 2,
+   "code/Procurement Policy Note 01/20": 1,
+   "other form/PPN 1/20": 1,
+   "code/Procurement Policy Note 01/21": 1,
+   "other form/PPN 1/21": 2,
+   "code/Procurement Policy Note 01/22": 2,
+   "other form/PPN 1/22": 1,
+   "code/PPN 01/23": 1,
+   "other form/PPN 1/23": 10,
+   "code/PPN 01/24": 1,
+   "other form/PPN 1/24": 5,
+   "code/PPN 010": 1,
+   "other form/PPN 10": 5,
+   "code/Procurement policy note 10/11": 1,
+   "other form/PPN 10/11": 1,
+   "code/Procurement policy note 10/12": 1,
+   "other form/PPN 10/12": 1,
+   "code/Procurement policy note 10/13": 3,
+   "other form/PPN 10/13": 6,
+   "code/Procurement Policy Note 10/14": 1,
+   "other form/PPN 10/14": 1,
+   "code/Procurement policy note 10/15": 1,
+   "other form/PPN 10/15": 1,
+   "code/Procurement policy note 10/16": 1,
+   "other form/PPN 10/16": 1,
+   "code/Procurement Policy Note 10/21": 2,
+   "other form/PPN 10/21": 6,
+   "code/PPN 10/23": 1,
+   "code/PPN 011": 1,
+   "other form/PPN 11": 29,
+   "code/Procurement policy note 11/11": 1,
+   "other form/PPN 11/11": 3,
+   "code/Procurement Policy Note 11/14": 1,
+   "other form/PPN 11/14": 2,
+   "code/Procurement policy note 11/15": 2,
+   "other form/PPN 11/15": 2,
+   "code/Procurement policy note 11/16": 1,
+   "other form/PPN 11/16": 1,
+   "code/Procurement Policy Note 11/20": 1,
+   "other form/PPN 11/20": 1,
+   "code/PPN 11/23": 1,
+   "code/PPN 012": 1,
+   "other form/PPN 12": null,
+   "code/Procurement Policy Note 12/15": 1,
+   "other form/PPN 12/15": 1,
+   "code/PPN 12/23": 1,
+   "code/PPN 013": 1,
+   "other form/PPN 13": 22,
+   "code/Procurement Policy Note 13/15": 1,
+   "other form/PPN 13/15": 1,
+   "code/PPN 014": 1,
+   "other form/PPN 14": 12,
+   "code/PPN 015": 1,
+   "other form/PPN 15": null,
+   "code/Procurement Policy Note 15/15": 16,
+   "other form/PPN 15/15": 15,
+   "code/PPN 016": 5,
+   "other form/PPN 16": 31,
+   "code/Procurement Policy Note 16/15": 1,
+   "other form/PPN 16/15": 1,
+   "code/PPN 017": 1,
+   "other form/PPN 17": 9,
+   "code/Procurement Policy Note 17/15": 1,
+   "other form/PPN 17/15": 1,
+   "code/PPN 018": 1,
+   "other form/PPN 18": 9,
+   "code/Procurement Policy Note 18/15": 6,
+   "other form/PPN 18/15": 2,
+   "code/PPN 019": 5,
+   "other form/PPN 19": 17,
+   "code/PPN 002": 1,
+   "other form/PPN 2": 7,
+   "code/Procurement policy note 02/11": 1,
+   "other form/PPN 2/11": 21,
+   "code/Procurement policy note 02/12": 3,
+   "other form/PPN 2/12": 13,
+   "code/Procurement Policy Note 02/15": 6,
+   "other form/PPN 2/15": 10,
+   "code/Procurement policy note 02/16": 11,
+   "other form/PPN 2/16": 21,
+   "code/Procurement Policy Note 02/17": 1,
+   "other form/PPN 2/17": 1,
+   "code/Procurement Policy Note 02/18": 2,
+   "other form/PPN 2/18": 4,
+   "code/Procurement Policy Note 02/19": 1,
+   "other form/PPN 2/19": 1,
+   "code/Procurement Policy Note 02/20": 2,
+   "other form/PPN 2/20": 1,
+   "code/Procurement Policy Note 02/21": 2,
+   "other form/PPN 2/21": 8,
+   "code/Procurement Policy Note 02/22": 1,
+   "other form/PPN 2/22": null,
+   "code/PPN 02/23": 1,
+   "other form/PPN 2/23": 2,
+   "code/PPN 02/24": 1,
+   "other form/PPN 2/24": 2,
+   "code/PPN 020": 1,
+   "other form/PPN 20": 12,
+   "code/PPN 021": 1,
+   "other form/PPN 21": null,
+   "code/PPN 022": 1,
+   "other form/PPN 22": 21,
+   "code/PPN 023": 5,
+   "other form/PPN 23": 17,
+   "code/PPN 024": 2,
+   "other form/PPN 24": null,
+   "code/PPN 025": 1,
+   "other form/PPN 25": 5,
+   "code/PPN 026": 1,
+   "other form/PPN 26": 12,
+   "code/PPN 003": 1,
+   "other form/PPN 3": 2,
+   "code/Procurement policy note 03/12": 4,
+   "other form/PPN 3/12": 9,
+   "code/Procurement policy note 03/13": 2,
+   "other form/PPN 3/13": 3,
+   "code/Procurement policy note 03/14": 1,
+   "other form/PPN 3/14": null,
+   "code/Procurement Policy Note 03/15": 1,
+   "other form/PPN 3/15": 6,
+   "code/Procurement policy note 03/16": 6,
+   "other form/PPN 3/16": 19,
+   "code/Procurement Policy Note 03/17": 1,
+   "other form/PPN 3/17": 2,
+   "code/Procurement Policy Note 03/18": 5,
+   "other form/PPN 3/18": null,
+   "code/Procurement Policy Note 03/19": 1,
+   "other form/PPN 3/19": 4,
+   "code/Procurement Policy Note 03/20": 1,
+   "other form/PPN 3/20": 6,
+   "code/Procurement Policy Note 03/21": 2,
+   "other form/PPN 3/21": 10,
+   "code/PPN 03/22": 2,
+   "other form/PPN 3/22": 1,
+   "code/PPN 03/23": 1,
+   "other form/PPN 3/23": 1,
+   "code/PPN 03/24": 1,
+   "other form/PPN 3/24": 1,
+   "code/PPN 004": 3,
+   "other form/PPN 4": 2,
+   "code/Procurement policy note 04/12": 1,
+   "other form/PPN 4/12": 9,
+   "code/Procurement policy note 04/13": 1,
+   "other form/PPN 4/13": 2,
+   "code/Procurement Policy Note 04/14": 2,
+   "other form/PPN 4/14": 7,
+   "code/Procurement Policy Note 04/15": 1,
+   "other form/PPN 4/15": 2,
+   "code/PPN) 04/16": 1,
+   "other form/PPN 4/16": 2,
+   "code/Procurement Policy Note 04/17": 10,
+   "other form/PPN 4/17": 11,
+   "code/Procurement Policy Note 04/18": 1,
+   "other form/PPN 4/18": 1,
+   "code/Procurement Policy Note 04/20": 1,
+   "other form/PPN 4/20": 3,
+   "code/Procurement Policy Note 04/21": 1,
+   "other form/PPN 4/21": 6,
+   "code/PPN 04/23": 1,
+   "other form/PPN 4/23": 1,
+   "code/PPN 005": 3,
+   "other form/PPN 5": 5,
+   "code/Procurement policy notes 05/12": 12,
+   "other form/PPN 5/12": 2,
+   "code/Procurement policy note 05/13": 7,
+   "other form/PPN 5/13": 8,
+   "code/Procurement Policy Note 05/15": 1,
+   "other form/PPN 5/15": 20,
+   "code/Procurement policy note 05/16": 1,
+   "other form/PPN 5/16": null,
+   "code/Procurement Policy Note 05/19": 1,
+   "other form/PPN 5/19": 3,
+   "code/Procurement Policy Note 05/20": 2,
+   "other form/PPN 5/20": null,
+   "code/PPN 05/23": 3,
+   "other form/PPN 5/23": 1,
+   "code/PPN 006": 1,
+   "other form/PPN 6": 1,
+   "code/Procurement policy note 06/11": 1,
+   "other form/PPN 6/11": 6,
+   "code/Procurement policy note 06/13": 1,
+   "other form/PPN 6/13": 4,
+   "code/Procurement Policy Note 06/14": 1,
+   "other form/PPN 6/14": 10,
+   "code/Procurement Policy Note 06/15": 2,
+   "other form/PPN 6/15": null,
+   "code/Procurement policy note 06/16": 1,
+   "other form/PPN 6/16": 3,
+   "code/Procurement Policy Note 06/19": 4,
+   "other form/PPN 6/19": 8,
+   "code/Procurement Policy Note 06/20": 1,
+   "other form/PPN 6/20": 5,
+   "code/Procurement Policy Note 06/21": 1,
+   "other form/PPN 6/21": 1,
+   "code/PPN 06/23": 4,
+   "other form/PPN 6/23": null,
+   "code/PPN 007": 1,
+   "other form/PPN 7": 2,
+   "code/Procurement policy note 07/11": 2,
+   "other form/PPN 7/11": 5,
+   "code/Procurement policy note 07/12": 1,
+   "other form/PPN 7/12": 1,
+   "code/Procurement policy note 07/13": 8,
+   "other form/PPN 7/13": 16,
+   "code/Procurement Policy Note 07/15": 1,
+   "other form/PPN 7/15": 3,
+   "code/Procurement Policy Note 07/16": 1,
+   "other form/PPN 7/16": 6,
+   "code/Procurement Policy Note 07/20": 1,
+   "other form/PPN 7/20": 2,
+   "code/Procurement Policy Note 07/21": 6,
+   "other form/PPN 7/21": 19,
+   "code/PPN 07/23": 1,
+   "other form/PPN 7/23": 9,
+   "code/PPN 008": 3,
+   "other form/PPN 8": 11,
+   "code/Procurement policy note 8/11": 1,
+   "other form/PPN 8/11": 1,
+   "code/Procurement policy note 08/12": 3,
+   "other form/PPN 8/12": 22,
+   "code/Procurement policy note 08/13": 6,
+   "other form/PPN 8/13": null,
+   "code/Procurement Policy Note 08/15": 2,
+   "other form/PPN 8/15": 5,
+   "code/Procurement policy note 8/16": 1,
+   "other form/PPN 8/16": 1,
+   "code/Procurement Policy Note 08/20": 1,
+   "other form/PPN 8/20": 6,
+   "code/Procurement Policy Note 08/21": 1,
+   "other form/PPN 8/21": 9,
+   "code/PPN 08/23": 4,
+   "other form/PPN 8/23": 6,
+   "code/PPN 009": 2,
+   "other form/PPN 9": 1,
+   "code/Procurement policy note 09/11": 1,
+   "other form/PPN 9/11": 3,
+   "code/Procurement policy note 09/12": 1,
+   "other form/PPN 9/12": 1,
+   "code/Procurement Policy Note 09/14": 7,
+   "other form/PPN 9/14": null,
+   "code/Procurement policy note 09/15": 1,
+   "other form/PPN 9/15": 1,
+   "code/Procurement Policy Note 09/16": 1,
+   "other form/PPN 9/16": 4,
+   "code/Procurement Policy Note 09/20": 1,
+   "other form/PPN 9/20": 6,
+   "code/PPN 09/21": 4,
+   "other form/PPN 9/21": 10,
+   "code/PPN 09/23": 1,
+   "other form/PPN 9/23": 2
+  },
+  "rewordings": {
+   "practice/P01": [
+    "What are the standard settlement terms for supplier invoices?",
+    "What is the prescribed period for payment of creditor accounts?"
+   ],
+   "practice/P02": [
+    "What maximum payment period must suppliers demonstrate for high-value central government contracts currently being advertised?",
+    "What average payment terms are required of suppliers bidding on major central government procurement notices currently published?"
+   ],
+   "practice/P03": [
+    "What does the Bid Playbook specify regarding the timeframe for settling supplier invoices?",
+    "What payment terms does the Bid Playbook set out for the processing of invoices?"
+   ],
+   "practice/P04": [
+    "What was the mean number of days taken to settle supplier invoices during the first six months of 2026?",
+    "What was the average payment period in days for accounts payable in the period from January to June 2026?"
+   ],
+   "practice/P05": [
+    "Is there a policy or programme to accelerate payment of trade creditors, and what is the target payment period?",
+    "Does the organisation have a supplier payment acceleration strategy, and what are the prescribed payment timescale targets?"
+   ],
+   "practice/P06": [
+    "Which officer must approve a tender with a value of £300,000?",
+    "What is the authorisation level required for a procurement bid of £300,000?"
+   ],
+   "practice/P07": [
+    "What mileage allowance is payable for using a privately owned vehicle for business travel?",
+    "What is the reimbursement rate for travel by employee-owned car on work duties?"
+   ],
+   "practice/P08": [
+    "What is the time limit for notifying an accident or incident occurring on the premises?",
+    "Within what period must a workplace accident on site be reported?"
+   ],
+   "practice/P09": [
+    "What is the number of courthouse premises covered by the court estate agreement?",
+    "How many court facilities are listed under the courts estate contract?"
+   ],
+   "practice/P10": [
+    "What monetary threshold governs the northern offices framework?",
+    "What is the maximum payment amount stipulated under the northern offices framework?"
+   ],
+   "practice/P11": [
+    "What is the required response time for attendance at an urgent repair at Harbour Offices?",
+    "What timescale applies to attending a priority maintenance call-out at Harbour Offices?"
+   ],
+   "practice/P12": [
+    "Is the organisation currently certified under the Cyber Essentials Plus scheme, and is that certification in force?",
+    "Does the organisation hold a current, unexpired Cyber Essentials Plus certification?"
+   ],
+   "practice/P13": [
+    "What is the target year for Halvenstow to achieve net zero emissions?",
+    "By which year is Halvenstow committed to attaining carbon neutrality?"
+   ],
+   "practice/P14": [
+    "What minimum insurance coverage must a subcontractor hold before commencing work under the contract?",
+    "What insurance certificates or policies are required of a subcontractor prior to engagement or mobilisation?"
+   ],
+   "practice/P15": [
+    "What is the retention period for contract documentation following the expiry or termination of an agreement?",
+    "What is the required duration for archiving contractual records after contract completion?"
+   ],
+   "practice/P16": [
+    "What incident or failure occurred at Harbour Offices in October 2026?",
+    "What adverse event or non-conformance was recorded at Harbour Offices during October 2026?"
+   ],
+   "practice/P17": [
+    "What is the authorisation reference for Fenbrick Electrical?",
+    "What registration or licence number has been assigned to Fenbrick Electrical?"
+   ],
+   "practice/P18": [
+    "What rating did Eastgate College award for the period from 1 July 2026 to 30 September 2026?",
+    "What assessment result did Eastgate College issue for the quarter covering July to September 2026?"
+   ],
+   "practice/P19": [
+    "Which supplier had the longest outstanding payment period during the current year?",
+    "Which vendor experienced the greatest delay in settlement of accounts payable this financial year?"
+   ],
+   "practice/P20": [
+    "What was the legal counsel's opinion regarding the Kestrel Lifts claim?",
+    "What advice did the legal department provide concerning the Kestrel Lifts claim?"
+   ],
+   "practice/P21": [
+    "What is the required frequency for night-shift cleaning staff to check in?",
+    "How frequently must overnight cleaning personnel report attendance or sign in?"
+   ],
+   "practice/P22": [
+    "Is it permitted to input client personal data into a generative artificial intelligence tool?",
+    "May third-party AI language model services be used to process client information?"
+   ],
+   "practice/P23": [
+    "What is the earliest date before the start of the financial year on which a pipeline notice may be published, and what is the publication deadline?",
+    "What is the permissible lead time prior to the commencement of the financial year for issuing a pipeline notice, and by when must it be issued?"
+   ],
+   "practice/P24": [
+    "What is the statutory payment period within which a contracting authority must settle a supplier's invoice under the Procurement Act?",
+    "What is the maximum number of days allowed for a contracting authority to make payment against an invoice pursuant to the Procurement Act?"
+   ],
+   "practice/P25": [
+    "What is the minimum period of engagement or attendance required during a declared state of emergency?",
+    "What is the least duration of participation stipulated under conditions of a declared public emergency?"
+   ],
+   "practice/P26": [
+    "Which prior guidance directed purchasers to exclude vendors under the control of persons in the Russian Federation or the Republic of Belarus?",
+    "Which earlier advisory instructed procurement officers to bar suppliers subject to Russian or Belarusian ownership or control?"
+   ],
+   "practice/P27": [
+    "What is the definition of a Prior Information Notice (PIN) under public procurement rules?",
+    "How is a qualifying planned procurement notice defined in official procurement guidance?"
+   ],
+   "practice/P28": [
+    "What is the maximum administrative fine amount under the GDPR that was set out in the 2018 guidance note?",
+    "Which upper limits on monetary penalties under Regulation (EU) 2016/679 were identified in the 2018 notice?"
+   ],
+   "practice/P29": [
+    "What is the effective date of the new social value guidance note?",
+    "From what date does the revised social value practice note come into force?"
+   ],
+   "practice/P30": [
+    "Do the payment provisions apply to micro and small enterprises submitting tenders for high-value procurement contracts?",
+    "Are small and medium-sized enterprises that tender for major contracts subject to the payment terms?"
+   ],
+   "practice/P31": [
+    "What is the duration of the probationary period for an employee commencing employment next month?",
+    "What is the length of the trial or probationary term applicable to a new appointment taking effect next month?"
+   ],
+   "practice/P32": [
+    "What is the annual leave entitlement for full-time employees?",
+    "How many days of paid annual leave are full-time employees entitled to?"
+   ],
+   "practice/P33": [
+    "What period of written notice must an employee give to terminate employment following the probationary period?",
+    "What is the required notice period for resignation by an employee after completion of probation?"
+   ],
+   "practice/P34": [
+    "What is the maximum remuneration payable to a site manager?",
+    "What is the upper limit of salary or compensation for the position of site manager?"
+   ],
+   "practice/P35": [
+    "What is the minimum duration of a rest period for an employee whose working day exceeds six hours?",
+    "What entitlement to a break in working time applies where daily working hours are more than six hours?"
+   ],
+   "practice/P36": [
+    "What is the weekly rate of statutory sick pay?",
+    "What is the amount of Statutory Sick Pay payable per week?"
+   ],
+   "final/F01": [
+    "What is the time limit for issuing a substantive response to a customer complaint?",
+    "What is the deadline for providing a full written resolution to a complaint received from a customer?"
+   ],
+   "final/F02": [
+    "What is the threshold value at which the full public procurement regulations apply to a public services contract awarded by a central government authority?",
+    "At what estimated contract value do the complete public procurement rules become mandatory for a services contract let by a government department?"
+   ],
+   "final/F03": [
+    "Which payment provision governs the museum roofs framework agreement?",
+    "What remuneration terms apply under the museum roofs framework?"
+   ],
+   "final/F04": [
+    "Number of supplier invoices settled within 60 days of receipt between July and December 2025",
+    "Count of accounts payable invoices paid within sixty (60) days during the period 1 July 2025 to 31 December 2025"
+   ],
+   "final/F05": [
+    "Can the seller represent that it already complies with the 45-day time limit?",
+    "Can the seller confirm to the purchaser that performance is already within the 45-day period?"
+   ],
+   "final/F06": [
+    "Are subsistence expenses for meals claimable while on business travel away from the usual place of work?",
+    "Is reimbursement available for meal costs incurred during official duty travel away from home?"
+   ],
+   "final/F07": [
+    "What is the maximum accommodation expenditure permitted for hotel stays in London?",
+    "What is the upper limit on hotel accommodation costs for London?"
+   ],
+   "final/F08": [
+    "What is the deadline for submitting expense claims?",
+    "What is the time limit for lodging reimbursement claims?"
+   ],
+   "final/F09": [
+    "What is the minimum required length for a password?",
+    "What are the password length requirements?"
+   ],
+   "final/F10": [
+    "What is the annual contract value of the court estate agreement?",
+    "What is the yearly consideration payable under the courts estate contract?"
+   ],
+   "final/F11": [
+    "What is the response time target for emergency maintenance at Eastgate College on a term-time day?",
+    "What timeframe applies to attending a priority repair request at Eastgate College during a school day?"
+   ],
+   "final/F12": [
+    "What is the payment period for subcontractors engaged on works at Harbour Offices?",
+    "When must payment be made to subcontractors for services performed at Harbour Offices?"
+   ],
+   "final/F13": [
+    "Which clients may be nominated as referees in a tender submission?",
+    "Which existing customers are eligible to be cited as reference sites in a bid?"
+   ],
+   "final/F14": [
+    "How many supplier audits were conducted in the most recent fiscal year?",
+    "What was the total number of vendor assessments performed in the latest reporting period?"
+   ],
+   "final/F15": [
+    "What is the professional indemnity insurance cover limit for the current policy year?",
+    "What is the maximum aggregate liability amount under our professional indemnity policy for this year?"
+   ],
+   "final/F16": [
+    "What is the procedure for reporting the loss or theft of a company-issued mobile device, and within what timeframe must it be reported?",
+    "Which persons or departments must be notified of the theft of an organisation-provided mobile telephone, and what is the required notification period?"
+   ],
+   "final/F17": [
+    "What was the number of emergency calls received by Riverside Hospital in June 2026?",
+    "How many priority or emergency call attendances were recorded at Riverside Hospital during June 2026?"
+   ],
+   "final/F18": [
+    "What are the remittance conditions and invoice settlement period applicable to Caldrow Roofing?",
+    "What payment schedule and credit terms govern the contract with Caldrow Roofing?"
+   ],
+   "final/F19": [
+    "What observations did Northfield Airport record regarding our organisation in the April to June review?",
+    "What comments did Northfield Airport make concerning us in the review covering April to June?"
+   ],
+   "final/F20": [
+    "What are the contingency arrangements for the Doncaster depot should the rail tender be unsuccessful?",
+    "What is the position regarding the Doncaster depot in the event that the rail contract bid is not awarded?"
+   ],
+   "final/F21": [
+    "Did we acquire Pennine Window Cleaning?",
+    "Was Pennine Window Cleaning purchased by the organisation?"
+   ],
+   "final/F22": [
+    "What is the required duration of fire watch monitoring following hot work conducted on site?",
+    "How long must a fire watch be maintained after welding or cutting operations on the premises?"
+   ],
+   "final/F23": [
+    "Is paid leave available for volunteering activities with a registered charity?",
+    "Can an employee take paid time off to undertake voluntary community service with a charitable organisation?"
+   ],
+   "final/F24": [
+    "Is it permissible for a lone worker to access a roof without a second person present?",
+    "Can a person work at height on a roof unaccompanied when a co-worker is absent?"
+   ],
+   "final/F25": [
+    "What is the validity period of PPN 015?",
+    "What is the effective date range stated for PPN 015?"
+   ],
+   "final/F26": [
+    "Within what period may repeat works of a similar nature be awarded by negotiated procedure without a further competitive tender following an initial competitive contract?",
+    "What is the maximum time limit for awarding subsequent or follow-on works of similar character directly, after the original contract was let through open competition?"
+   ],
+   "final/F27": [
+    "What is the meaning of 'wholly or mainly' as applied to a devolved authority?",
+    "How is the phrase 'wholly or mainly' defined in relation to a devolved authority?"
+   ],
+   "final/F28": [
+    "What is the maximum period of exclusion of an economic operator for grave professional misconduct under the Public Contracts Regulations 2015?",
+    "What is the duration of exclusion of a tenderer on grounds of grave professional misconduct under the 2015 Regulations?"
+   ],
+   "final/F29": [
+    "What level of price increase may result from a clandestine collusive agreement among competitors?",
+    "To what extent can covert anti-competitive coordination among suppliers inflate market prices?"
+   ],
+   "final/F30": [
+    "During the COVID-19 pandemic note, what is the maximum permissible increase in contract price where a contract variation was required due to unforeseeable circumstances?",
+    "What percentage or amount of contract price adjustment is permitted under the pandemic guidance for variations arising from unforeseen events?"
+   ],
+   "final/F31": [
+    "What is the minimum period of continuous employment required to bring a claim for unfair dismissal?",
+    "What qualifying period of service is necessary before an employee may submit an unfair dismissal complaint?"
+   ],
+   "final/F32": [
+    "Can an employee request a variation to their working hours during their probationary commencement period?",
+    "Is it permissible for a new starter to submit a request for amendment of contracted working hours on the date of commencement of employment?"
+   ],
+   "final/F33": [
+    "What is the maximum number of accrued but untaken annual leave days that may be carried forward into the following leave year?",
+    "To what extent may unused annual leave entitlement be carried over to the next calendar year?"
+   ],
+   "final/F34": [
+    "What is the number of persons affected by a closure of Doncaster?",
+    "What is the estimated population at risk in the event of a Doncaster site closure?"
+   ],
+   "final/F35": [
+    "What is the annual entitlement to carer's leave?",
+    "What is the maximum amount of carers leave permitted per calendar year?"
+   ],
+   "final/F36": [
+    "What is the tax-free amount of statutory redundancy payment?",
+    "What is the exemption threshold for tax on termination payments on redundancy?"
+   ],
+   "everyday/E01": [
+    "Is the employee permitted to use a company-owned vehicle for personal travel to a recreational location on a Saturday?",
+    "Does the vehicle use policy authorise private use of the work van outside business hours, including a weekend trip to a beach?"
+   ],
+   "everyday/E02": [
+    "Can an employee accept a gift of modest value worth £20 from a supplier or prospective subcontractor seeking a contract?",
+    "Is acceptance of a hospitality or gift item worth £20 from a contractor bidding for a subcontract permitted under the gifts and hospitality policy?"
+   ],
+   "everyday/E03": [
+    "Who is responsible for handling telephone communications in the event that the Leeds office is destroyed by fire?",
+    "What arrangements apply to call handling if the Leeds office premises are rendered inoperable by fire?"
+   ],
+   "everyday/E04": [
+    "What factors led to the school kitchens competition score deduction?",
+    "What were the reasons for the point reduction in the school kitchens competition evaluation?"
+   ],
+   "everyday/E05": [
+    "What is the minimum acceptable profit margin on a project?",
+    "What is the lowest permissible profit threshold for a contract or engagement?"
+   ],
+   "everyday/E06": [
+    "What background screening or security clearance is required for personnel before access to the college premises?",
+    "What pre-employment checks or authorisation must staff and visitors complete prior to entering the college site?"
+   ],
+   "everyday/E07": [
+    "What is the procedure for notifying an absence due to sickness for the following working day?",
+    "What is the required time and method for reporting sickness absence before a scheduled shift?"
+   ],
+   "everyday/E08": [
+    "Can an employer refuse a request for leave to provide care for an elderly dependent relative?",
+    "What are the rights of an employee to take time off for the care of a dependant with an elderly family member?"
+   ],
+   "everyday/E09": [
+    "What is the time limit for a purchaser to issue a notice of supplier breach of contract?",
+    "Within what period must a contracting authority give notice of a vendor's default under the agreement?"
+   ],
+   "everyday/E10": [
+    "Can a local authority reserve low-value procurements exclusively for local suppliers?",
+    "Is a public body permitted to restrict below-threshold contracts to businesses established within its area?"
+   ],
+   "practice-2/Q01": [
+    "What is the procedure for conducting a welfare check on a lone worker who is unresponsive to two contact attempts?",
+    "Who is designated to perform an unscheduled welfare visit for a lone worker after failed communication attempts?"
+   ],
+   "practice-2/Q02": [
+    "What is the required frequency of refresher safety training for field-based or site-based employees?",
+    "How often must workers assigned to off-site or on-location duties complete recurring health and safety refresher instruction?"
+   ],
+   "practice-2/Q03": [
+    "What is the minimum annual income threshold per apprenticeship place offered by the organisation?",
+    "What annual earnings must an apprenticeship position generate for each place provided?"
+   ],
+   "practice-2/Q04": [
+    "How can a customer request an escalation or review of the handling of their complaint by a higher or independent authority, and what is the expected timeframe for that review?",
+    "What is the procedure for a complainant to appeal or seek reconsideration of an unresolved complaint, and within what period is a decision on the appeal issued?"
+   ],
+   "practice-2/Q05": [
+    "Which channel should be used to lodge a written enquiry with the council, and what is the required lead time before the closing date?",
+    "What is the designated contact point for submitting a clarification request regarding council documentation, and within what period before the deadline must it be submitted?"
+   ],
+   "practice-2/Q06": [
+    "What must a contractor do before subcontracting any part of the works to a third party?",
+    "What prior consent or notification requirements apply when a principal contractor proposes to engage a subcontractor?"
+   ],
+   "practice-2/Q07": [
+    "What index or benchmark should be used to determine the annual escalation of fees under a four-year contract term?",
+    "What indexation mechanism should govern the yearly price adjustment for charges over a four-year contract period?"
+   ],
+   "practice-2/Q08": [
+    "What is the required lead time for requesting employee information from a transferring undertaking when staff are to transfer to a new provider under a relevant transfer?",
+    "How far in advance of the transfer date must the outgoing contractor be asked to provide information on the affected employees?"
+   ],
+   "practice-2/Q09": [
+    "What is the maximum speed limiter setting for the company van used on motorways?",
+    "What speed governor limit applies to the firm's commercial vehicles when driven on motorways?"
+   ],
+   "practice-2/Q10": [
+    "What was the evaluation score ranking for the school kitchen contract tender, and what was the margin between our bid and the successful bidder's score?",
+    "Where did our submission place in the tender evaluation for the school kitchens procurement, and what was the score differential relative to the awarded supplier?"
+   ],
+   "practice-2/Q11": [
+    "What is the entitlement of a father or partner to attend antenatal appointments during working hours, and what is the permitted duration of absence for each appointment?",
+    "How many antenatal appointments may an employee's spouse or partner attend with paid time off, and what is the maximum time off allowed per appointment?"
+   ],
+   "practice-2/Q12": [
+    "How can an employee withdraw a pending request to change their working hours?",
+    "What is the procedure for cancelling an earlier application for a revised working pattern?"
+   ],
+   "practice-2/Q13": [
+    "What notice period must an employee give the employer to request time off for the care of a dependant with a disability?",
+    "What is the required advance notification for taking time off to provide care to a disabled family member?"
+   ],
+   "practice-2/Q14": [
+    "When does maternity leave commence for an employee whose child was born three weeks earlier than the expected date, and who had not yet ceased working?",
+    "What is the effective start date of statutory maternity leave where birth occurred prematurely, two weeks ahead of the estimated delivery date, while the employee was still in active employment?"
+   ],
+   "practice-2/Q15": [
+    "What is the minimum rest period between the end of an employee's working day and the start of the next working day, where the employee has worked beyond normal hours?",
+    "What is the earliest permitted start time for the next working day following an extended shift ending at 20:00 for an employee whose standard hours are 09:00 to 17:00?"
+   ],
+   "practice-2/Q16": [
+    "What written notice must an employer provide to an employee stating the reason for ineligibility for statutory maternity pay during maternity leave, and within what time limit?",
+    "What documentation or statement of non-entitlement to maternity allowance or statutory maternity pay must be issued by the employer to a pregnant employee, and by what deadline?"
+   ],
+   "practice-2/Q17": [
+    "How many weeks of parental leave remain available for a child under the parental leave entitlement, after six weeks of unpaid parental leave already taken with a previous employer, if eligible with the current employer?",
+    "What is the remaining total entitlement to unpaid parental leave for one child, where six weeks were previously taken under a prior employer's parental leave scheme?"
+   ],
+   "practice-2/Q18": [
+    "What is the maximum paternity leave entitlement available to a father of twins, excluding any portion of maternity or shared parental leave taken by the mother?",
+    "What is the maximum period of paternity leave a biological father of multiple births may take independently of the mother's maternity or shared parental leave entitlement?"
+   ],
+   "practice-2/Q19": [
+    "Which role or officer held accountability for reviewing the Supplier Payment Policy, and what is the prescribed review frequency?",
+    "What is the designated ownership and periodic review cycle specified for the Supplier Payment Policy?"
+   ],
+   "practice-2/Q20": [
+    "What aggregate greenhouse gas emissions value was reported for the reporting period in the latest published carbon reduction plan?",
+    "What total carbon emissions quantity is stated for the reporting year in the most recent published climate action plan?"
+   ],
+   "practice-2/Q21": [
+    "What is the monetary value threshold for a public works contract under the Public Contracts Regulations 2015, including subsidised works contracts?",
+    "What financial limit applies to a works contract, including works subsidised by a contracting authority, under regulation 2015 public procurement rules for public contracts?"
+   ],
+   "practice-2/Q22": [
+    "What is the reduced time limit for presenting a claim to the employment tribunal concerning an alleged breach of the statutory flexible working request procedure occurring on 30 September 2026?",
+    "Which shortened period applies for lodging an employment tribunal complaint about a flexible working application decision or handling dated 30 September 2026?"
+   ],
+   "practice-2/Q23": [
+    "Statutory paternity leave eligibility where the employee has less than 26 weeks' continuous employment by the end of the qualifying week, expected week of childbirth 20 June 2026, and the notice requirements for the start date and duration of paternity leave",
+    "Relief from the requirement to give advance notice of paternity leave for an employee with under 26 weeks' qualifying service, and the minimum period of notice required for the dates and length of paternity leave"
+   ],
+   "practice-2/Q24": [
+    "Which policy note governs the Armed Forces Covenant provisions applicable to the government department's procurement exercise initiated on 14 February 2025?",
+    "What guidance document sets out the Armed Forces Covenant requirements for the invitation to tender issued by the government department on 14 February 2025?"
+   ],
+   "practice-2/Q26": [
+    "Under PPN 05/23, how must a contracting authority calculate the estimated value of a procurement commenced on 2 June 2023 where the value cannot be reasonably estimated, and which regulatory threshold regime applies as a result?",
+    "Which valuation assumption specified in Procurement Policy Note 05/23 applies to an English county council's procurement initiated on 2 June 2023 where the contract value is not reasonably estimable, and what procurement rules are consequently triggered?"
+   ],
+   "practice-2/Q27": [
+    "What response time must Swale Pest Control meet for emergency call-outs at student accommodation under a University of Strathclyde contract, and what is the expiry date of their current public liability insurance cover?",
+    "What are the contractual emergency attendance timescales for Swale Pest Control at student residences on the University of Strathclyde engagement, and on what date does the current public liability policy terminate?"
+   ],
+   "practice-2/Q28": [
+    "For the rail depot cleaning tender, which information security certification will the purchaser require, and how many calendar days following the submission deadline is our evaluation scheduled?",
+    "Regarding the rail depot cleaning invitation to tender, what cybersecurity accreditation must the contracting authority stipulate, and within how many days after the bid closing date is our assessment arranged?"
+   ],
+   "practice-2/Q29": [
+    "What evidence of incapacity for work must an employee provide for a period of absence of eight consecutive days under the sickness absence policy, and may the employer withhold Statutory Sick Pay solely on the ground that such evidence is submitted late?",
+    "What form of fit note or self-certification is required from an employee absent for eight continuous days under the sick leave procedure, and is non-payment of Statutory Sick Pay permissible where notification of incapacity is delayed?"
+   ],
+   "practice-2/Q30": [
+    "Who is designated as the risk owner for the highest-rated risk in the court estate tender, and at what frequency did the board require that owner to report on progress against the payment remediation action plan?",
+    "Which individual has been assigned accountability for the principal risk within the courts estate bid, and what reporting interval did the board specify for updates on the payment mitigation action plan?"
+   ],
+   "practice-2/Q31": [
+    "What is the statutory or policy time limit for an employer to issue a decision on a flexible working request at Halvenstow, including the period for lodging and determining an appeal?",
+    "Following acceptance of a variation to working pattern, what timeframe does GOV.UK guidance specify for amending the employment contract?"
+   ],
+   "practice-2/Q32": [
+    "Following a sample inspection of 100 completed works, six were found non-conforming: which party is required to prepare a corrective action plan under the quality management procedures, and what is the deadline for its submission?",
+    "Where six of 100 completed jobs fail inspection, who is responsible for producing a remedial or corrective action plan under the quality assurance requirements, and within what timeframe must it be issued?"
+   ],
+   "practice-2/Q33": [
+    "Under the Procurement Act, where must a contracting authority record its reasons for not dividing a utilities contract into lots when those reasons are omitted from the tender notice?",
+    "Where in the procurement file should a utilities buyer document the justification for not splitting a contract into lots under the Procurement Act if that justification is not stated in the tender notice?"
+   ],
+   "practice-2/Q34": [
+    "When an employee's entitlement to Statutory Sick Pay is due to end while they are still incapable of work, by what date must form SSP1 be issued?",
+    "What is the deadline for issuing an SSP1 notification to an employee whose sickness absence will exceed the maximum period of Statutory Sick Pay entitlement?"
+   ],
+   "practice-2/Q35": [
+    "Which event triggers the start of the 52-week entitlement period for paternity leave following an overseas adoption placement of a child?",
+    "From what date is the 52-week leave period calculated for a partner taking paternity leave in connection with an intercountry adoption, and what event determines that date?"
+   ],
+   "practice-2/Q37": [
+    "Does the standard onboarding notice issued to a newly registered vendor of 18 staff, whose request for a reduced payment term has been approved, conform to the stated payment period set out in the procurement policy, and what payment period does each document specify?"
+   ],
+   "everyday-2-tuning/G01": [
+    "Which person must be notified of a workplace injury requiring emergency medical transport to hospital, and within what timeframe?",
+    "What is the reporting procedure and notification deadline following an employee accident resulting in ambulance transfer from a fall from height?"
+   ],
+   "everyday-2-tuning/G02": [
+    "What proportion of completed work is subject to managerial review or inspection?",
+    "To what extent is completed work verified or audited by a supervisor or line manager?"
+   ],
+   "everyday-2-tuning/G03": [
+    "Can a person make a confidential or anonymous report of suspected misconduct or wrongdoing?",
+    "Is anonymous whistleblowing permitted for reporting suspected unlawful or improper conduct?"
+   ],
+   "everyday-2-tuning/G04": [
+    "What is the mandated retention period for records relating to asbestos-containing materials found in older buildings?",
+    "How long must documentation concerning asbestos surveys and hazardous building materials be retained?"
+   ],
+   "everyday-2-tuning/G05": [
+    "Which of our operating sites or jurisdictions retains the lowest proportion of each pound of revenue after deductions?",
+    "Which work location or client entity yields the smallest net margin per pound of income after taxes and costs?"
+   ],
+   "everyday-2-tuning/G06": [
+    "What complaint did the airport raise about us during the summer?",
+    "What concerns or grievances did the airport formally report regarding our organisation over the summer period?"
+   ],
+   "everyday-2-tuning/G07": [
+    "What equipment failure or breakdown occurred at the hospital last month resulting in repair or replacement costs of nearly £3,000?",
+    "What incident of equipment malfunction at the hospital last month incurred a financial loss of approximately three thousand pounds?"
+   ],
+   "everyday-2-tuning/G08": [
+    "When is payment due to Tarn: after one month or after two months?",
+    "What is the payment term for Tarn: one month or two months?"
+   ],
+   "everyday-2-tuning/G09": [
+    "What is the deadline for conducting site inspections following contract award?",
+    "What is the required timeframe for carrying out a site visit to each location after a contract is awarded?"
+   ],
+   "everyday-2-tuning/G10": [
+    "What is the current-year budget allocated for staff training and professional development?",
+    "How much funding has been set aside this fiscal year for employee learning and development programmes?"
+   ],
+   "everyday-2-tuning/G11": [
+    "What amount is outstanding under the lift maintenance contract to the elevator contractor?",
+    "What balance remains payable to the lift service provider for outstanding invoices?"
+   ],
+   "everyday-2-tuning/G12": [
+    "What is the maximum remuneration payable to an electrician or plumber engaged by the organisation?",
+    "What is the highest pay rate or salary scale applicable to electrician and plumber roles within the organisation?"
+   ],
+   "everyday-2-tuning/G13": [
+    "What is the minimum notice period an employee must give when resigning from employment?",
+    "What is the shortest period of advance notice required for an employee to terminate their employment contract?"
+   ],
+   "everyday-2-tuning/G14": [
+    "What is the minimum hourly wage payable to an apprentice aged 19 employed under a training contract with an employer?",
+    "What is the statutory minimum rate of pay per hour for a young worker aged 19 undertaking an apprenticeship or vocational training position?"
+   ],
+   "everyday-2-tuning/G15": [
+    "What weight is given to price when evaluating and selecting the successful tenderer for the cleaning services contract at the Arran ferry terminal?",
+    "To what extent is the tendered cost considered in the award criteria for the Arran ferry terminal cleaning contract?"
+   ],
+   "everyday-2-tuning/G16": [
+    "If the employer becomes insolvent, are accrued pension benefits lost?",
+    "Does the insolvency of the sponsoring employer affect the member's accrued retirement savings?"
+   ],
+   "everyday-2-tuning/G17": [
+    "Can an employee take up a trial period in an alternative role offered as a redeployment before giving final acceptance?",
+    "What is the policy on a trial period in a suitable alternative position following notice of redundancy?"
+   ],
+   "everyday-2-tuning/G18": [
+    "What is the maximum term of a framework agreement under which a contracting authority establishes a panel of suppliers and calls off works, goods or services from them as required?",
+    "What is the maximum duration permitted for a framework agreement concluded with multiple economic operators, from which call-off contracts are awarded?"
+   ],
+   "everyday-2-tuning/G19": [
+    "What is the time limit for bringing judicial review proceedings against a local authority decision made in breach of procurement rules?",
+    "Within what period must a claim be issued challenging an unlawful contract award decision by a council?"
+   ],
+   "everyday-2-tuning/G20": [
+    "What is the validity period of the environmental sustainability certification?",
+    "What is the duration of effectiveness of the eco-friendly accreditation or green credential?"
+   ],
+   "code/PKC13471": [
+    "What obligations or required actions are set out in PKC13471?",
+    "What does PKC13471 require the organisation to do?"
+   ],
+   "other form/PKC 13471": [
+    "What obligations or required actions does PKC 13471 set out?",
+    "What does PKC 13471 require or mandate be done?"
+   ],
+   "code/PPN 001": [
+    "What obligations does PPN 001 impose on staff?",
+    "What actions are required under PPN 001?"
+   ],
+   "other form/PPN 1": [
+    "What obligations or requirements does PPN 1 impose?",
+    "What does Procurement Policy Note 1 require?"
+   ],
+   "code/Procurement policy note 01/12": [
+    "What obligations or required actions are set out in Procurement policy note 01/12?",
+    "What does Procurement policy note 01/12 require or direct staff to do?"
+   ],
+   "other form/PPN 1/12": [
+    "What obligations or requirements does PPN 1/12 set out?",
+    "What actions does Procurement Policy Note PPN 1/12 require?"
+   ],
+   "code/Procurement policy note 01/13": [
+    "What obligations or required actions are set out in Procurement policy note 01/13?",
+    "What does Procurement policy note 01/13 require or direct staff to do?"
+   ],
+   "other form/PPN 1/13": [
+    "What obligations does PPN 1/13 impose?",
+    "What actions are required under PPN 1/13?"
+   ],
+   "code/Procurement Policy Note 01/15": [
+    "What obligations does Procurement Policy Note 01/15 impose?",
+    "What requirements are set out in Procurement Policy Note 01/15?"
+   ],
+   "other form/PPN 1/15": [
+    "What obligations does PPN 1/15 impose?",
+    "What actions are required under PPN 1/15?"
+   ],
+   "code/Procurement Policy Note 01/16": [
+    "What obligations or requirements does Procurement Policy Note 01/16 set out?",
+    "What actions does Procurement Policy Note 01/16 direct organisations to take?"
+   ],
+   "other form/PPN 1/16": [
+    "What obligations does PPN 1/16 impose?",
+    "What actions are required under PPN 1/16?"
+   ],
+   "code/Procurement Policy Note 01/17": [
+    "What obligations does Procurement Policy Note 01/17 impose?",
+    "What requirements are set out in Procurement Policy Note 01/17?"
+   ],
+   "other form/PPN 1/17": [
+    "What obligations or requirements does PPN 1/17 set out?",
+    "What does Procurement Policy Note PPN 1/17 require organisations to do?"
+   ],
+   "code/Procurement Policy Note 01/18": [
+    "What obligations does Procurement Policy Note 01/18 impose?",
+    "What requirements are set out in Procurement Policy Note 01/18?"
+   ],
+   "other form/PPN 1/18": [
+    "What obligations or requirements does PPN 1/18 set out?",
+    "What actions does Procurement Policy Note PPN 1/18 require of organisations?"
+   ],
+   "code/Procurement Policy Note 01/19": [
+    "What obligations does Procurement Policy Note 01/19 impose?",
+    "What requirements are set out in Procurement Policy Note 01/19?"
+   ],
+   "other form/PPN 1/19": [
+    "What obligations or actions are set out in PPN 1/19?",
+    "What does Procurement Policy Note 1/19 require organisations to do?"
+   ],
+   "code/Procurement Policy Note 01/20": [
+    "What obligations does Procurement Policy Note 01/20 impose?",
+    "What actions does Procurement Policy Note 01/20 require of organisations?"
+   ],
+   "other form/PPN 1/20": [
+    "What obligations or requirements does PPN 1/20 set out?",
+    "What actions does Procurement Policy Note PPN 1/20 require?"
+   ],
+   "code/Procurement Policy Note 01/21": [
+    "What obligations does Procurement Policy Note 01/21 impose?",
+    "What requirements are set out in Procurement Policy Note 01/21?"
+   ],
+   "other form/PPN 1/21": [
+    "What obligations or requirements does PPN 1/21 set out?",
+    "What does Procurement Policy Note 1/21 require organisations to do?"
+   ],
+   "code/Procurement Policy Note 01/22": [
+    "What obligations does Procurement Policy Note 01/22 impose?",
+    "What requirements are set out in Procurement Policy Note 01/22?"
+   ],
+   "other form/PPN 1/22": [
+    "What obligations or requirements does PPN 1/22 set out?",
+    "What actions does Procurement Policy Note PPN 1/22 require?"
+   ],
+   "code/PPN 01/23": [
+    "What obligations or requirements does PPN 01/23 set out?",
+    "What actions does Procurement Policy Note PPN 01/23 require of organisations?"
+   ],
+   "other form/PPN 1/23": [
+    "What obligations does PPN 1/23 impose?",
+    "What requirements are set out in PPN 1/23?"
+   ],
+   "code/PPN 01/24": [
+    "What actions or requirements are set out in Procurement Policy Note PPN 01/24?",
+    "What obligations does PPN 01/24 impose on the organisation?"
+   ],
+   "other form/PPN 1/24": [
+    "What obligations or requirements does PPN 1/24 set out?",
+    "What actions does Procurement Policy Note PPN 1/24 require?"
+   ],
+   "code/PPN 010": [
+    "What obligations does PPN 010 impose?",
+    "What actions are required under PPN 010?"
+   ],
+   "other form/PPN 10": [
+    "What are the requirements set out in PPN 10?",
+    "What obligations does Procurement Policy Note 10 impose?"
+   ],
+   "code/Procurement policy note 10/11": [
+    "What obligations does Procurement policy note 10/11 impose?",
+    "What actions are required under Procurement policy note 10/11?"
+   ],
+   "other form/PPN 10/11": [
+    "What obligations does PPN 10/11 impose?",
+    "What requirements are set out in PPN 10/11?"
+   ],
+   "code/Procurement policy note 10/12": [
+    "What obligations does Procurement policy note 10/12 set out?",
+    "What actions are required under Procurement policy note 10/12?"
+   ],
+   "other form/PPN 10/12": [
+    "What obligations does PPN 10/12 impose?",
+    "What requirements are set out in PPN 10/12?"
+   ],
+   "code/Procurement policy note 10/13": [
+    "What obligations does Procurement policy note 10/13 impose?",
+    "What actions are required under Procurement policy note 10/13?"
+   ],
+   "other form/PPN 10/13": [
+    "What obligations does PPN 10/13 impose?",
+    "What actions are required under PPN 10/13?"
+   ],
+   "code/Procurement Policy Note 10/14": [
+    "What obligations does Procurement Policy Note 10/14 impose?",
+    "What actions are required under Procurement Policy Note 10/14?"
+   ],
+   "other form/PPN 10/14": [
+    "What obligations does PPN 10/14 impose?",
+    "What requirements are set out in PPN 10/14?"
+   ],
+   "code/Procurement policy note 10/15": [
+    "What obligations or required actions are set out in Procurement policy note 10/15?",
+    "What does Procurement policy note 10/15 require or direct staff to do?"
+   ],
+   "other form/PPN 10/15": [
+    "What obligations does PPN 10/15 impose?",
+    "What requirements are set out in PPN 10/15?"
+   ],
+   "code/Procurement policy note 10/16": [
+    "What obligations or required actions are set out in Procurement policy note 10/16?",
+    "What does Procurement policy note 10/16 direct or require staff to do?"
+   ],
+   "other form/PPN 10/16": [
+    "What obligations does PPN 10/16 impose?",
+    "What requirements are set out in PPN 10/16?"
+   ],
+   "code/Procurement Policy Note 10/21": [
+    "What obligations does Procurement Policy Note 10/21 impose?",
+    "What requirements are set out in Procurement Policy Note 10/21?"
+   ],
+   "other form/PPN 10/21": [
+    "What obligations or requirements does PPN 10/21 set out?",
+    "What actions does Procurement Policy Note PPN 10/21 require of organisations?"
+   ],
+   "code/PPN 10/23": [
+    "What obligations or requirements does PPN 10/23 set out?",
+    "What actions does Procurement Policy Note PPN 10/23 require organisations to take?"
+   ],
+   "code/PPN 011": [
+    "What obligations does PPN 011 impose?",
+    "What requirements are set out in PPN 011?"
+   ],
+   "other form/PPN 11": [
+    "What obligations does PPN 11 impose on the organisation?",
+    "What actions are required under Procurement Policy Note PPN 11?"
+   ],
+   "code/Procurement policy note 11/11": [
+    "What obligations or required actions are set out in Procurement policy note 11/11?",
+    "What does clause or note 11/11 of the Procurement policy direct staff to do?"
+   ],
+   "other form/PPN 11/11": [
+    "What are the requirements set out in PPN 11/11?",
+    "What obligations does PPN 11/11 impose?"
+   ],
+   "code/Procurement Policy Note 11/14": [
+    "What obligations does Procurement Policy Note 11/14 impose?",
+    "What requirements are set out in Procurement Policy Note 11/14?"
+   ],
+   "other form/PPN 11/14": [
+    "What obligations does PPN 11/14 impose?",
+    "What actions are required under PPN 11/14?"
+   ],
+   "code/Procurement policy note 11/15": [
+    "What obligations or required actions are set out in Procurement policy note 11/15?",
+    "What does Procurement policy note 11/15 require or direct staff to do?"
+   ],
+   "other form/PPN 11/15": [
+    "What obligations does PPN 11/15 impose?",
+    "What requirements are set out in PPN 11/15?"
+   ],
+   "code/Procurement policy note 11/16": [
+    "What obligations does Procurement policy note 11/16 impose?",
+    "What actions are required under Procurement policy note 11/16?"
+   ],
+   "other form/PPN 11/16": [
+    "What obligations does PPN 11/16 impose on organisations?",
+    "What actions are required under PPN 11/16?"
+   ],
+   "code/Procurement Policy Note 11/20": [
+    "What obligations does Procurement Policy Note 11/20 impose?",
+    "What requirements are set out in Procurement Policy Note 11/20?"
+   ],
+   "other form/PPN 11/20": [
+    "What obligations does PPN 11/20 impose?",
+    "What requirements are set out in PPN 11/20?"
+   ],
+   "code/PPN 11/23": [
+    "What obligations or requirements does PPN 11/23 set out?",
+    "What actions does Procurement Policy Note PPN 11/23 require of organisations?"
+   ],
+   "code/PPN 012": [
+    "What obligations or requirements are set out in PPN 012?",
+    "What actions does Procurement Policy Note 012 require of organisations?"
+   ],
+   "other form/PPN 12": [
+    "What obligations does PPN 12 impose?",
+    "What requirements are set out in PPN 12?"
+   ],
+   "code/Procurement Policy Note 12/15": [
+    "What obligations or requirements does Procurement Policy Note 12/15 set out?",
+    "What actions does Procurement Policy Note 12/15 direct organisations to take?"
+   ],
+   "other form/PPN 12/15": [
+    "What obligations does PPN 12/15 impose?",
+    "What requirements are set out in PPN 12/15?"
+   ],
+   "code/PPN 12/23": [
+    "What obligations does PPN 12/23 impose?",
+    "What actions are required under PPN 12/23?"
+   ],
+   "code/PPN 013": [
+    "What are the requirements set out in PPN 013?",
+    "What obligations does PPN 013 impose?"
+   ],
+   "other form/PPN 13": [
+    "What obligations does PPN 13 impose?",
+    "What actions are required under PPN 13?"
+   ],
+   "code/Procurement Policy Note 13/15": [
+    "What obligations does Procurement Policy Note 13/15 impose?",
+    "What actions are required under Procurement Policy Note 13/15?"
+   ],
+   "other form/PPN 13/15": [
+    "What obligations does PPN 13/15 impose?",
+    "What actions are required under PPN 13/15?"
+   ],
+   "code/PPN 014": [
+    "What are the requirements set out in PPN 014?",
+    "What actions does PPN 014 require of the organisation?"
+   ],
+   "other form/PPN 14": [
+    "What obligations does PPN 14 impose on us?",
+    "What actions are required under PPN 14?"
+   ],
+   "code/PPN 015": [
+    "What are the requirements set out in PPN 015?",
+    "What actions does Procurement Policy Note 015 require of organisations?"
+   ],
+   "other form/PPN 15": [
+    "What are the requirements set out in PPN 15?",
+    "What actions does Procurement Policy Note 15 require of organisations?"
+   ],
+   "code/Procurement Policy Note 15/15": [
+    "What obligations does Procurement Policy Note 15/15 impose?",
+    "What requirements are set out in Procurement Policy Note 15/15?"
+   ],
+   "other form/PPN 15/15": [
+    "What obligations does PPN 15/15 impose?",
+    "What actions are required under PPN 15/15?"
+   ],
+   "code/PPN 016": [
+    "What obligations or requirements does PPN 016 impose?",
+    "What actions are set out under PPN 016?"
+   ],
+   "other form/PPN 16": [
+    "What obligations or requirements does PPN 16 set out?",
+    "What actions does Procurement Policy Note 16 direct organisations to take?"
+   ],
+   "code/Procurement Policy Note 16/15": [
+    "What obligations does Procurement Policy Note 16/15 impose?",
+    "What actions are required under Procurement Policy Note 16/15?"
+   ],
+   "other form/PPN 16/15": [
+    "What obligations does PPN 16/15 impose?",
+    "What actions are required under PPN 16/15?"
+   ],
+   "code/PPN 017": [
+    "What obligations does PPN 017 impose?",
+    "What requirements are set out in PPN 017?"
+   ],
+   "other form/PPN 17": [
+    "What obligations does PPN 17 impose?",
+    "What actions are required under PPN 17?"
+   ],
+   "code/Procurement Policy Note 17/15": [
+    "What obligations does Procurement Policy Note 17/15 impose?",
+    "What actions are required under Procurement Policy Note 17/15?"
+   ],
+   "other form/PPN 17/15": [
+    "What obligations does PPN 17/15 impose?",
+    "What requirements are set out in PPN 17/15?"
+   ],
+   "code/PPN 018": [
+    "What obligations does PPN 018 impose on organisations?",
+    "What actions are required under PPN 018?"
+   ],
+   "other form/PPN 18": [
+    "What obligations or requirements does PPN 18 set out?",
+    "What actions does Procurement Policy Note 18 direct organisations to take?"
+   ],
+   "code/Procurement Policy Note 18/15": [
+    "What requirements does Procurement Policy Note 18/15 set out for public bodies?",
+    "What obligations or actions are specified under Procurement Policy Note 18/15?"
+   ],
+   "other form/PPN 18/15": [
+    "What obligations does PPN 18/15 impose?",
+    "What actions are required under PPN 18/15?"
+   ],
+   "code/PPN 019": [
+    "What are the requirements set out in PPN 019?",
+    "What actions does Procurement Policy Note 019 require of organisations?"
+   ],
+   "other form/PPN 19": [
+    "What are the requirements set out in PPN 19?",
+    "What actions does Procurement Policy Note 19 require of organisations?"
+   ],
+   "code/PPN 002": [
+    "What obligations or requirements does PPN 002 set out?",
+    "What actions does PPN 002 direct or mandate an organisation to take?"
+   ],
+   "other form/PPN 2": [
+    "What are the requirements set out in PPN 2?",
+    "What obligations does Procurement Policy Note 2 impose?"
+   ],
+   "code/Procurement policy note 02/11": [
+    "What obligations does Procurement policy note 02/11 impose?",
+    "What actions are required under Procurement policy note 02/11?"
+   ],
+   "other form/PPN 2/11": [
+    "What obligations does PPN 2/11 place on organisations?",
+    "What actions are required under PPN 2/11?"
+   ],
+   "code/Procurement policy note 02/12": [
+    "What obligations does Procurement policy note 02/12 impose?",
+    "What actions are required under Procurement policy note 02/12?"
+   ],
+   "other form/PPN 2/12": [
+    "What does Procurement Policy Note 2/12 require of organisations?",
+    "What obligations or actions are set out in PPN 2/12?"
+   ],
+   "code/Procurement Policy Note 02/15": [
+    "What obligations does Procurement Policy Note 02/15 impose?",
+    "What requirements are set out in Procurement Policy Note 02/15?"
+   ],
+   "other form/PPN 2/15": [
+    "What obligations or requirements does PPN 2/15 set out?",
+    "What actions does Procurement Policy Note PPN 2/15 require of organisations?"
+   ],
+   "code/Procurement policy note 02/16": [
+    "What obligations does Procurement policy note 02/16 impose?",
+    "What actions are required under Procurement policy note 02/16?"
+   ],
+   "other form/PPN 2/16": [
+    "What obligations or actions does Procurement Policy Note PPN 2/16 require of organisations?",
+    "What requirements are set out in PPN 2/16 for public sector buyers and suppliers?"
+   ],
+   "code/Procurement Policy Note 02/17": [
+    "What obligations does Procurement Policy Note 02/17 impose?",
+    "What requirements are set out in Procurement Policy Note 02/17?"
+   ],
+   "other form/PPN 2/17": [
+    "What obligations or requirements does PPN 2/17 set out?",
+    "What actions does Procurement Policy Note PPN 2/17 direct organisations to take?"
+   ],
+   "code/Procurement Policy Note 02/18": [
+    "What obligations does Procurement Policy Note 02/18 impose?",
+    "What actions are required under Procurement Policy Note 02/18?"
+   ],
+   "other form/PPN 2/18": [
+    "What obligations does PPN 2/18 place on organisations?",
+    "What actions are required under PPN 2/18?"
+   ],
+   "code/Procurement Policy Note 02/19": [
+    "What obligations does Procurement Policy Note 02/19 impose?",
+    "What requirements are set out in Procurement Policy Note 02/19?"
+   ],
+   "other form/PPN 2/19": [
+    "What obligations or requirements does PPN 2/19 set out?",
+    "What actions does Procurement Policy Note PPN 2/19 direct organisations to take?"
+   ],
+   "code/Procurement Policy Note 02/20": [
+    "What obligations does Procurement Policy Note 02/20 impose?",
+    "What requirements are set out in Procurement Policy Note 02/20?"
+   ],
+   "other form/PPN 2/20": [
+    "What obligations does PPN 2/20 impose on organisations?",
+    "What requirements are set out in Procurement Policy Note PPN 2/20?"
+   ],
+   "code/Procurement Policy Note 02/21": [
+    "What obligations does Procurement Policy Note 02/21 impose on the organisation?",
+    "What actions are required under Procurement Policy Note 02/21?"
+   ],
+   "other form/PPN 2/21": [
+    "What obligations does PPN 2/21 impose on suppliers or buyers?",
+    "What actions are required under Procurement Policy Note PPN 2/21?"
+   ],
+   "code/Procurement Policy Note 02/22": [
+    "What obligations does Procurement Policy Note 02/22 impose?",
+    "What requirements are set out in Procurement Policy Note 02/22?"
+   ],
+   "other form/PPN 2/22": [
+    "What obligations or requirements does PPN 2/22 set out?",
+    "What actions does Procurement Policy Note PPN 2/22 require of organisations?"
+   ],
+   "code/PPN 02/23": [
+    "What actions does PPN 02/23 require of organisations?",
+    "What obligations are set out in PPN 02/23?"
+   ],
+   "other form/PPN 2/23": [
+    "What obligations or requirements does PPN 2/23 set out?",
+    "What does Procurement Policy Note PPN 2/23 require of organisations?"
+   ],
+   "code/PPN 02/24": [
+    "What obligations does PPN 02/24 impose?",
+    "What actions are required under PPN 02/24?"
+   ],
+   "other form/PPN 2/24": [
+    "What obligations or requirements does PPN 2/24 set out?",
+    "What actions does Procurement Policy Note PPN 2/24 require of organisations?"
+   ],
+   "code/PPN 020": [
+    "What are the requirements set out in PPN 020?",
+    "What actions does Procurement Policy Note 020 require of organisations?"
+   ],
+   "other form/PPN 20": [
+    "What obligations does PPN 20 impose?",
+    "What requirements are set out in PPN 20?"
+   ],
+   "code/PPN 021": [
+    "What are the requirements set out in PPN 021?",
+    "What actions does Procurement Policy Note PPN 021 require of organisations?"
+   ],
+   "other form/PPN 21": [
+    "What obligations or requirements does Procurement Policy Note PPN 21 set out?",
+    "What actions are organisations required to take under PPN 21?"
+   ],
+   "code/PPN 022": [
+    "What obligations or requirements does PPN 022 set out?",
+    "What actions does PPN 022 require of the organisation?"
+   ],
+   "other form/PPN 22": [
+    "What obligations does PPN 22 impose?",
+    "What requirements are set out in PPN 22?"
+   ],
+   "code/PPN 023": [
+    "What obligations or requirements does PPN 023 set out?",
+    "What actions does Procurement Policy Note PPN 023 require of organisations?"
+   ],
+   "other form/PPN 23": [
+    "What actions or requirements does Procurement Policy Note PPN 23 set out?",
+    "What obligations are imposed under PPN 23?"
+   ],
+   "code/PPN 024": [
+    "What are the requirements set out in PPN 024?",
+    "What obligations does Procurement Policy Note 024 impose?"
+   ],
+   "other form/PPN 24": [
+    "What obligations or requirements does PPN 24 set out?",
+    "What actions does Procurement Policy Note 24 require of organisations?"
+   ],
+   "code/PPN 025": [
+    "What obligations or requirements does PPN 025 set out?",
+    "What actions does Procurement Policy Note PPN 025 require of organisations?"
+   ],
+   "other form/PPN 25": [
+    "What obligations does PPN 25 impose?",
+    "What actions are required under PPN 25?"
+   ],
+   "code/PPN 026": [
+    "What obligations or requirements does PPN 026 set out?",
+    "What actions does PPN 026 require organisations to take?"
+   ],
+   "other form/PPN 26": [
+    "What are the requirements set out in PPN 26?",
+    "What obligations does Procurement Policy Note PPN 26 impose?"
+   ],
+   "code/PPN 003": [
+    "What obligations does PPN 003 impose?",
+    "What actions are required under PPN 003?"
+   ],
+   "other form/PPN 3": [
+    "What obligations or requirements does PPN 3 set out?",
+    "What actions are prescribed under PPN 3?"
+   ],
+   "code/Procurement policy note 03/12": [
+    "What obligations or requirements are set out in Procurement policy note 03/12?",
+    "What actions does Procurement policy note 03/12 direct or require the organisation to take?"
+   ],
+   "other form/PPN 3/12": [
+    "What obligations does PPN 3/12 impose?",
+    "What requirements are set out in PPN 3/12?"
+   ],
+   "code/Procurement policy note 03/13": [
+    "What obligations or actions are set out in Procurement policy note 03/13?",
+    "What requirements does Procurement policy note 03/13 impose?"
+   ],
+   "other form/PPN 3/13": [
+    "What obligations does PPN 3/13 impose?",
+    "What requirements are set out in PPN 3/13?"
+   ],
+   "code/Procurement policy note 03/14": [
+    "What obligations or actions does Procurement policy note 03/14 require?",
+    "What does procurement policy note 03/14 direct or mandate?"
+   ],
+   "other form/PPN 3/14": [
+    "What obligations does PPN 3/14 impose?",
+    "What requirements are set out in PPN 3/14?"
+   ],
+   "code/Procurement Policy Note 03/15": [
+    "What obligations does Procurement Policy Note 03/15 impose on the organisation?",
+    "What actions are required under Procurement Policy Note 03/15?"
+   ],
+   "other form/PPN 3/15": [
+    "What obligations or requirements are set out in PPN 3/15?",
+    "What actions does Procurement Policy Note PPN 3/15 require of organisations?"
+   ],
+   "code/Procurement policy note 03/16": [
+    "What obligations or required actions are set out in Procurement policy note 03/16?",
+    "What does Procurement policy note 03/16 direct or require staff to do?"
+   ],
+   "other form/PPN 3/16": [
+    "What obligations does PPN 3/16 impose?",
+    "What requirements are set out in PPN 3/16?"
+   ],
+   "code/Procurement Policy Note 03/17": [
+    "What obligations does Procurement Policy Note 03/17 impose?",
+    "What requirements are set out in Procurement Policy Note 03/17?"
+   ],
+   "other form/PPN 3/17": [
+    "What obligations or requirements are set out in PPN 3/17?",
+    "What does Procurement Policy Note PPN 3/17 require organisations to do?"
+   ],
+   "code/Procurement Policy Note 03/18": [
+    "What obligations does Procurement Policy Note 03/18 place on contracting authorities?",
+    "What requirements are set out in Procurement Policy Note 03/18?"
+   ],
+   "other form/PPN 3/18": [
+    "What obligations or requirements does PPN 3/18 set out?",
+    "What actions does Procurement Policy Note PPN 3/18 require?"
+   ],
+   "code/Procurement Policy Note 03/19": [
+    "What obligations does Procurement Policy Note 03/19 impose?",
+    "What requirements are set out in Procurement Policy Note 03/19?"
+   ],
+   "other form/PPN 3/19": [
+    "What obligations or requirements does PPN 3/19 set out?",
+    "What actions does Procurement Policy Note PPN 3/19 require of organisations?"
+   ],
+   "code/Procurement Policy Note 03/20": [
+    "What obligations does Procurement Policy Note 03/20 impose?",
+    "What requirements are set out in Procurement Policy Note 03/20?"
+   ],
+   "other form/PPN 3/20": [
+    "What obligations or requirements does PPN 3/20 set out?",
+    "What actions does Procurement Policy Note PPN 3/20 require of organisations?"
+   ],
+   "code/Procurement Policy Note 03/21": [
+    "What obligations does Procurement Policy Note 03/21 impose?",
+    "What requirements are set out in Procurement Policy Note 03/21?"
+   ],
+   "other form/PPN 3/21": [
+    "What obligations or requirements does PPN 3/21 set out?",
+    "What actions does Procurement Policy Note PPN 3/21 require organisations to take?"
+   ],
+   "code/PPN 03/22": [
+    "What obligations or requirements does PPN 03/22 set out?",
+    "What actions does Procurement Policy Note PPN 03/22 require?"
+   ],
+   "other form/PPN 3/22": [
+    "What obligations or requirements does PPN 3/22 set out?",
+    "What actions does Procurement Policy Note PPN 3/22 require?"
+   ],
+   "code/PPN 03/23": [
+    "What actions or requirements are set out in Procurement Policy Note PPN 03/23?",
+    "What obligations does PPN 03/23 impose on contracting authorities?"
+   ],
+   "other form/PPN 3/23": [
+    "What obligations or requirements does PPN 3/23 set out?",
+    "What actions does Procurement Policy Note PPN 3/23 require?"
+   ],
+   "code/PPN 03/24": [
+    "What actions does Procurement Policy Note PPN 03/24 require organisations to take?",
+    "What obligations or requirements are set out in PPN 03/24?"
+   ],
+   "other form/PPN 3/24": [
+    "What obligations does PPN 3/24 impose?",
+    "What actions are required under PPN 3/24?"
+   ],
+   "code/PPN 004": [
+    "What obligations does PPN 004 impose on staff?",
+    "What actions are required under PPN 004?"
+   ],
+   "other form/PPN 4": [
+    "What obligations does PPN 4 impose?",
+    "What requirements are set out in PPN 4?"
+   ],
+   "code/Procurement policy note 04/12": [
+    "What obligations does Procurement policy note 04/12 impose?",
+    "What actions are required under Procurement policy note 04/12?"
+   ],
+   "other form/PPN 4/12": [
+    "What obligations does PPN 4/12 impose?",
+    "What actions are required under PPN 4/12?"
+   ],
+   "code/Procurement policy note 04/13": [
+    "What obligations does Procurement policy note 04/13 impose?",
+    "What actions are required under Procurement policy note 04/13?"
+   ],
+   "other form/PPN 4/13": [
+    "What obligations or requirements does PPN 4/13 set out?",
+    "What actions does PPN 4/13 require of organisations?"
+   ],
+   "code/Procurement Policy Note 04/14": [
+    "What obligations does Procurement Policy Note 04/14 impose?",
+    "What requirements are set out in Procurement Policy Note 04/14?"
+   ],
+   "other form/PPN 4/14": [
+    "What obligations does PPN 4/14 impose?",
+    "What requirements are set out in PPN 4/14?"
+   ],
+   "code/Procurement Policy Note 04/15": [
+    "What obligations does Procurement Policy Note 04/15 impose?",
+    "What requirements are set out in Procurement Policy Note 04/15?"
+   ],
+   "other form/PPN 4/15": [
+    "What obligations or requirements does PPN 4/15 set out?",
+    "What actions does Procurement Policy Note PPN 4/15 require?"
+   ],
+   "code/PPN) 04/16": [
+    "What obligations or requirements does PPN) 04/16 set out?",
+    "What actions does PPN) 04/16 direct an organisation to take?"
+   ],
+   "other form/PPN 4/16": [
+    "What obligations or requirements does PPN 4/16 set out?",
+    "What actions does Procurement Policy Note PPN 4/16 require of organisations?"
+   ],
+   "code/Procurement Policy Note 04/17": [
+    "What obligations does Procurement Policy Note 04/17 impose?",
+    "What actions are required under Procurement Policy Note 04/17?"
+   ],
+   "other form/PPN 4/17": [
+    "What actions or requirements does Procurement Policy Note PPN 4/17 set out?",
+    "What obligations are imposed by PPN 4/17?"
+   ],
+   "code/Procurement Policy Note 04/18": [
+    "What obligations does Procurement Policy Note 04/18 impose?",
+    "What requirements are set out in Procurement Policy Note 04/18?"
+   ],
+   "other form/PPN 4/18": [
+    "What obligations or requirements does PPN 4/18 set out?",
+    "What actions does PPN 4/18 direct organisations to take?"
+   ],
+   "code/Procurement Policy Note 04/20": [
+    "What obligations does Procurement Policy Note 04/20 impose?",
+    "What requirements are set out in Procurement Policy Note 04/20?"
+   ],
+   "other form/PPN 4/20": [
+    "What obligations or requirements does PPN 4/20 set out?",
+    "What actions does Procurement Policy Note PPN 4/20 require?"
+   ],
+   "code/Procurement Policy Note 04/21": [
+    "What obligations does Procurement Policy Note 04/21 impose?",
+    "What actions are required under Procurement Policy Note 04/21?"
+   ],
+   "other form/PPN 4/21": [
+    "What obligations or requirements does PPN 4/21 set out?",
+    "What actions does PPN 4/21 direct organisations to take?"
+   ],
+   "code/PPN 04/23": [
+    "What obligations or requirements does PPN 04/23 set out?",
+    "What actions does Procurement Policy Note PPN 04/23 require of organisations?"
+   ],
+   "other form/PPN 4/23": [
+    "What obligations does PPN 4/23 impose?",
+    "What requirements are set out in PPN 4/23?"
+   ],
+   "code/PPN 005": [
+    "What obligations does PPN 005 impose on the organisation?",
+    "What actions are required under PPN 005?"
+   ],
+   "other form/PPN 5": [
+    "What actions or requirements does PPN 5 set out for organisations to follow?",
+    "What obligations are specified under PPN 5?"
+   ],
+   "code/Procurement policy notes 05/12": [
+    "What obligations does the Procurement policy note 05/12 impose?",
+    "What actions are required under Procurement policy note 05/12?"
+   ],
+   "other form/PPN 5/12": [
+    "What obligations does PPN 5/12 impose?",
+    "What actions are required under PPN 5/12?"
+   ],
+   "code/Procurement policy note 05/13": [
+    "What obligations or requirements are set out in Procurement policy note 05/13?",
+    "What actions does Procurement policy note 05/13 direct or require?"
+   ],
+   "other form/PPN 5/13": [
+    "What obligations does PPN 5/13 impose?",
+    "What requirements are set out in PPN 5/13?"
+   ],
+   "code/Procurement Policy Note 05/15": [
+    "What are the requirements set out in Procurement Policy Note 05/15?",
+    "What obligations does Procurement Policy Note 05/15 impose?"
+   ],
+   "other form/PPN 5/15": [
+    "What obligations does PPN 5/15 impose?",
+    "What actions are required under PPN 5/15?"
+   ],
+   "code/Procurement policy note 05/16": [
+    "What obligations or required actions are set out in Procurement policy note 05/16?",
+    "What does Procurement policy note 05/16 require or direct staff to do?"
+   ],
+   "other form/PPN 5/16": [
+    "What obligations does PPN 5/16 impose?",
+    "What requirements are set out in PPN 5/16?"
+   ],
+   "code/Procurement Policy Note 05/19": [
+    "What obligations or requirements does Procurement Policy Note 05/19 set out?",
+    "What actions does Procurement Policy Note 05/19 direct organisations to take?"
+   ],
+   "other form/PPN 5/19": [
+    "What obligations does PPN 5/19 impose?",
+    "What actions are required under PPN 5/19?"
+   ],
+   "code/Procurement Policy Note 05/20": [
+    "What obligations does Procurement Policy Note 05/20 impose?",
+    "What requirements are set out in Procurement Policy Note 05/20?"
+   ],
+   "other form/PPN 5/20": [
+    "What obligations does PPN 5/20 impose?",
+    "What actions are required under PPN 5/20?"
+   ],
+   "code/PPN 05/23": [
+    "What obligations or requirements does PPN 05/23 set out?",
+    "What actions does Procurement Policy Note PPN 05/23 require?"
+   ],
+   "other form/PPN 5/23": [
+    "What obligations does PPN 5/23 impose?",
+    "What actions are required under PPN 5/23?"
+   ],
+   "code/PPN 006": [
+    "What obligations does PPN 006 impose?",
+    "What actions are required under PPN 006?"
+   ],
+   "other form/PPN 6": [
+    "What obligations does PPN 6 impose?",
+    "What requirements are set out in PPN 6?"
+   ],
+   "code/Procurement policy note 06/11": [
+    "What obligations or required actions are set out in Procurement policy note 06/11?",
+    "What does Procurement policy note 06/11 require or direct staff to do?"
+   ],
+   "other form/PPN 6/11": [
+    "What obligations does PPN 6/11 impose?",
+    "What requirements are set out in PPN 6/11?"
+   ],
+   "code/Procurement policy note 06/13": [
+    "What obligations or required actions are set out in Procurement policy note 06/13?",
+    "What does Procurement policy note 06/13 direct or require staff to do?"
+   ],
+   "other form/PPN 6/13": [
+    "What obligations or requirements does PPN 6/13 set out?",
+    "What actions does Procurement Policy Note PPN 6/13 require of organisations?"
+   ],
+   "code/Procurement Policy Note 06/14": [
+    "What obligations does Procurement Policy Note 06/14 impose?",
+    "What requirements are set out in Procurement Policy Note 06/14?"
+   ],
+   "other form/PPN 6/14": [
+    "What obligations does PPN 6/14 impose?",
+    "What actions are required under PPN 6/14?"
+   ],
+   "code/Procurement Policy Note 06/15": [
+    "What obligations does Procurement Policy Note 06/15 impose?",
+    "What requirements are set out in Procurement Policy Note 06/15?"
+   ],
+   "other form/PPN 6/15": [
+    "What obligations does PPN 6/15 impose?",
+    "What actions are required under PPN 6/15?"
+   ],
+   "code/Procurement policy note 06/16": [
+    "What obligations does Procurement policy note 06/16 impose?",
+    "What actions are required under Procurement policy note 06/16?"
+   ],
+   "other form/PPN 6/16": [
+    "What obligations or requirements does PPN 6/16 set out?",
+    "What actions does Procurement Policy Note PPN 6/16 require organisations to take?"
+   ],
+   "code/Procurement Policy Note 06/19": [
+    "What obligations does Procurement Policy Note 06/19 impose?",
+    "What requirements are set out in Procurement Policy Note 06/19?"
+   ],
+   "other form/PPN 6/19": [
+    "What obligations or requirements does PPN 6/19 set out?",
+    "What actions does Procurement Policy Note PPN 6/19 require of organisations?"
+   ],
+   "code/Procurement Policy Note 06/20": [
+    "What obligations does Procurement Policy Note 06/20 impose?",
+    "What requirements are set out in Procurement Policy Note 06/20?"
+   ],
+   "other form/PPN 6/20": [
+    "What obligations or requirements does PPN 6/20 set out?",
+    "What actions does Procurement Policy Note PPN 6/20 require?"
+   ],
+   "code/Procurement Policy Note 06/21": [
+    "What obligations does Procurement Policy Note 06/21 impose?",
+    "What requirements are set out in Procurement Policy Note 06/21?"
+   ],
+   "other form/PPN 6/21": [
+    "What obligations or requirements does PPN 6/21 set out?",
+    "What actions does Procurement Policy Note PPN 6/21 require of organisations?"
+   ],
+   "code/PPN 06/23": [
+    "What obligations does PPN 06/23 impose?",
+    "What actions are required under PPN 06/23?"
+   ],
+   "other form/PPN 6/23": [
+    "What obligations or requirements does PPN 6/23 set out?",
+    "What actions does Procurement Policy Note PPN 6/23 direct organisations to take?"
+   ],
+   "code/PPN 007": [
+    "What are the requirements set out in PPN 007?",
+    "What obligations does PPN 007 impose?"
+   ],
+   "other form/PPN 7": [
+    "What obligations does PPN 7 impose?",
+    "What actions are required under PPN 7?"
+   ],
+   "code/Procurement policy note 07/11": [
+    "What obligations does Procurement policy note 07/11 impose?",
+    "What actions are required under Procurement policy note 07/11?"
+   ],
+   "other form/PPN 7/11": [
+    "What obligations does PPN 7/11 place on us?",
+    "What requirements are set out in PPN 7/11?"
+   ],
+   "code/Procurement policy note 07/12": [
+    "What obligations or required actions are set out in Procurement policy note 07/12?",
+    "What does Procurement policy note 07/12 require or direct staff to do?"
+   ],
+   "other form/PPN 7/12": [
+    "What obligations does PPN 7/12 impose?",
+    "What requirements are set out in PPN 7/12?"
+   ],
+   "code/Procurement policy note 07/13": [
+    "What obligations or required actions are set out in Procurement policy note 07/13?",
+    "What does Procurement policy note 07/13 require or mandate?"
+   ],
+   "other form/PPN 7/13": [
+    "What obligations does PPN 7/13 impose?",
+    "What actions are required under PPN 7/13?"
+   ],
+   "code/Procurement Policy Note 07/15": [
+    "What obligations does Procurement Policy Note 07/15 impose?",
+    "What requirements are set out in Procurement Policy Note 07/15?"
+   ],
+   "other form/PPN 7/15": [
+    "What obligations does PPN 7/15 impose?",
+    "What actions are required under PPN 7/15?"
+   ],
+   "code/Procurement Policy Note 07/16": [
+    "What obligations does Procurement Policy Note 07/16 impose?",
+    "What actions are required under Procurement Policy Note 07/16?"
+   ],
+   "other form/PPN 7/16": [
+    "What obligations does PPN 7/16 impose?",
+    "What requirements are set out in PPN 7/16?"
+   ],
+   "code/Procurement Policy Note 07/20": [
+    "What obligations does Procurement Policy Note 07/20 impose?",
+    "What requirements are set out in Procurement Policy Note 07/20?"
+   ],
+   "other form/PPN 7/20": [
+    "What obligations or requirements does PPN 7/20 set out?",
+    "What actions does Procurement Policy Note PPN 7/20 require of organisations?"
+   ],
+   "code/Procurement Policy Note 07/21": [
+    "What obligations does Procurement Policy Note 07/21 impose?",
+    "What actions does Procurement Policy Note 07/21 require of the organisation?"
+   ],
+   "other form/PPN 7/21": [
+    "What obligations or requirements does PPN 7/21 set out?",
+    "What actions does Procurement Policy Note PPN 7/21 require of organisations?"
+   ],
+   "code/PPN 07/23": [
+    "What obligations does PPN 07/23 impose?",
+    "What actions are required under PPN 07/23?"
+   ],
+   "other form/PPN 7/23": [
+    "What obligations does PPN 7/23 impose?",
+    "What actions are required under PPN 7/23?"
+   ],
+   "code/PPN 008": [
+    "What obligations or requirements does PPN 008 set out?",
+    "What actions does Procurement Policy Note PPN 008 require of organisations?"
+   ],
+   "other form/PPN 8": [
+    "What obligations or requirements does PPN 8 impose?",
+    "What actions does Procurement Policy Note 8 require of organisations?"
+   ],
+   "code/Procurement policy note 8/11": [
+    "What obligations or requirements does Procurement policy note 8/11 set out?",
+    "What actions are mandated under Procurement policy note 8/11?"
+   ],
+   "other form/PPN 8/11": [
+    "What obligations does PPN 8/11 impose?",
+    "What requirements are set out in PPN 8/11?"
+   ],
+   "code/Procurement policy note 08/12": [
+    "What obligations or required actions are set out in Procurement policy note 08/12?",
+    "What does Procurement policy note 08/12 require or direct staff to do?"
+   ],
+   "other form/PPN 8/12": [
+    "What obligations does PPN 8/12 impose?",
+    "What actions are required under PPN 8/12?"
+   ],
+   "code/Procurement policy note 08/13": [
+    "What obligations or required actions are set out in Procurement policy note 08/13?",
+    "What does Procurement policy note 08/13 require or direct staff to do?"
+   ],
+   "other form/PPN 8/13": [
+    "What obligations or requirements are set out in PPN 8/13?",
+    "What does Procurement Policy Note 8/13 require organisations to do?"
+   ],
+   "code/Procurement Policy Note 08/15": [
+    "What obligations does Procurement Policy Note 08/15 impose?",
+    "What actions are required under Procurement Policy Note 08/15?"
+   ],
+   "other form/PPN 8/15": [
+    "What obligations does PPN 8/15 impose?",
+    "What requirements are set out in PPN 8/15?"
+   ],
+   "code/Procurement policy note 8/16": [
+    "What obligations or required actions does Procurement policy note 8/16 set out?",
+    "What does Procurement policy note 8/16 direct or require staff to do?"
+   ],
+   "other form/PPN 8/16": [
+    "What obligations does PPN 8/16 impose?",
+    "What requirements are set out in PPN 8/16?"
+   ],
+   "code/Procurement Policy Note 08/20": [
+    "What obligations does Procurement Policy Note 08/20 place on contracting authorities?",
+    "What requirements are set out in Procurement Policy Note 08/20?"
+   ],
+   "other form/PPN 8/20": [
+    "What obligations does PPN 8/20 impose?",
+    "What requirements are set out in PPN 8/20?"
+   ],
+   "code/Procurement Policy Note 08/21": [
+    "What obligations does Procurement Policy Note 08/21 impose?",
+    "What actions are required under Procurement Policy Note 08/21?"
+   ],
+   "other form/PPN 8/21": [
+    "What obligations or requirements does PPN 8/21 set out?",
+    "What actions does Procurement Policy Note PPN 8/21 require of organisations?"
+   ],
+   "code/PPN 08/23": [
+    "What actions or requirements does Procurement Policy Note PPN 08/23 set out?",
+    "What obligations are imposed by PPN 08/23?"
+   ],
+   "other form/PPN 8/23": [
+    "What obligations does PPN 8/23 impose?",
+    "What actions are required under PPN 8/23?"
+   ],
+   "code/PPN 009": [
+    "What are the requirements set out in PPN 009?",
+    "What actions does Procurement Policy Note 009 require of organisations?"
+   ],
+   "other form/PPN 9": [
+    "What obligations does PPN 9 impose on organisations?",
+    "What actions are required under Procurement Policy Note 9?"
+   ],
+   "code/Procurement policy note 09/11": [
+    "What obligations or required actions are set out in Procurement policy note 09/11?",
+    "What does procurement policy note 09/11 require or direct staff to do?"
+   ],
+   "other form/PPN 9/11": [
+    "What actions does PPN 9/11 require of suppliers or buyers?",
+    "What obligations or requirements are set out in PPN 9/11?"
+   ],
+   "code/Procurement policy note 09/12": [
+    "What obligations or required actions are set out in Procurement policy note 09/12?",
+    "What does procurement policy note 09/12 require or direct staff to do?"
+   ],
+   "other form/PPN 9/12": [
+    "What are the requirements set out in Procurement Policy Note PPN 9/12?",
+    "What obligations does PPN 9/12 impose?"
+   ],
+   "code/Procurement Policy Note 09/14": [
+    "What obligations does Procurement Policy Note 09/14 impose?",
+    "What requirements are set out in Procurement Policy Note 09/14?"
+   ],
+   "other form/PPN 9/14": [
+    "What obligations or requirements does Procurement Policy Note PPN 9/14 set out?",
+    "What actions does PPN 9/14 direct or require organisations to take?"
+   ],
+   "code/Procurement policy note 09/15": [
+    "What obligations or required actions are set out in Procurement policy note 09/15?",
+    "What does Procurement policy note 09/15 direct or require staff to do?"
+   ],
+   "other form/PPN 9/15": [
+    "What obligations does PPN 9/15 impose?",
+    "What actions are required under PPN 9/15?"
+   ],
+   "code/Procurement Policy Note 09/16": [
+    "What obligations does Procurement Policy Note 09/16 impose?",
+    "What actions are required under Procurement Policy Note 09/16?"
+   ],
+   "other form/PPN 9/16": [
+    "What does Procurement Policy Note 9/16 require of contracting authorities?",
+    "What obligations are set out in PPN 9/16?"
+   ],
+   "code/Procurement Policy Note 09/20": [
+    "What obligations does Procurement Policy Note 09/20 impose?",
+    "What requirements are set out in Procurement Policy Note 09/20?"
+   ],
+   "other form/PPN 9/20": [
+    "What obligations does Procurement Policy Note PPN 9/20 impose?",
+    "What requirements are set out in PPN 9/20?"
+   ],
+   "code/PPN 09/21": [
+    "What actions or requirements does Procurement Policy Note PPN 09/21 set out?",
+    "What obligations does PPN 09/21 impose on the organisation?"
+   ],
+   "other form/PPN 9/21": [
+    "What obligations does PPN 9/21 impose?",
+    "What actions are required under PPN 9/21?"
+   ],
+   "code/PPN 09/23": [
+    "What actions does PPN 09/23 require of organisations?",
+    "What obligations are set out in PPN 09/23?"
+   ],
+   "other form/PPN 9/23": [
+    "What obligations or requirements does PPN 9/23 set out?",
+    "What actions does Procurement Policy Note PPN 9/23 require organisations to take?"
+   ]
+  }
+ }
+}

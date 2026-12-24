@@ -5,5 +5,5 @@ useDefault = true
 [[allowlists]]
 condition = "AND"
 regexTarget = "match"
-regexes = ['''^\s*key: [a-z0-9-]{3,60}\s*$''']
-paths = ['''^data/halvenstow/.+\.md$''']
+regexes = ['''^\s*key: '?[a-z0-9-]{3,60}'?\s*$''']
+paths = ['''^data/(?:halvenstow|held-back)/.+\.md$''', '''^data/questions/disagreements-[a-z0-9-]+\.yaml$''']

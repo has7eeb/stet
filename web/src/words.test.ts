@@ -1,13 +1,20 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, Source } from "./types";
-import { cut, message, proofs, removed, standing } from "./words";
+import { cut, flag, lead, message, onDay, proofs, removed, standing, where } from "./words";
 
 const none = { valid_from: null, valid_to: null, published_on: null, file_changed_on: null, publisher_note: null };
 const answer = (part: Partial<Answer>): Answer => ({
   state: "answered",
   why: null,
   lines: [],
+  left_open: "",
+  on: "2026-12-22",
   closest: [],
+  disagreements: [],
+  notes: [],
+  investigation: null,
+  trail: [],
+  second_check: "off",
   sources: [{ title: "A" }, { title: "B" }, { title: "C" }] as Source[],
   removed: {},
   checked_on: "2026-12-22",
@@ -22,38 +29,87 @@ describe("cut", () => {
   });
 });
 
-describe("standing", () => {
-  it("uses the dates of the document first", () => {
-    expect(standing({ ...none, status: "current", valid_from: "2026-02-02" })).toBe("In force since 2 February 2026");
-    expect(standing({ ...none, status: "replaced", valid_to: "2023-12-31" })).toBe("Ended on 31 December 2023");
+describe("what stands in front of a quote", () => {
+  const text = "You must not:\n- run. They fall.\nRules\n- They must sign.";
+  const at = (words: string, before: string) => lead(text, { source: 0, start: text.indexOf(words), end: text.length, lead: before });
+  it("runs on when nothing is left out, whatever the line breaks", () => {
+    expect(at("Rules", "- run. They fall.")).toBe("- run. They fall. ");
   });
-  it("does not guess when the document gives nothing", () => {
-    expect(standing({ ...none, status: "unknown" })).toBe("It gives no date");
-    expect(standing({ ...none, status: "replaced" })).toBe("Marked as out of date");
+  it("shows a gap when something is left out", () => {
+    expect(at("- They must", "You must not:")).toBe("You must not: … ");
+    expect(at("They fall", "")).toBe("… ");
+    expect(at("You must", "")).toBe("");
   });
 });
 
-describe("where the standing comes from", () => {
-  it("repeats the note that says who marked it, and claims nothing more", () => {
-    const wiki = { ...none, status: "replaced" as const, file_changed_on: "2024-05-01", publisher_note: "Replaced by a later edit" };
-    expect(standing(wiki)).toBe("Replaced by a later edit");
+describe("a line that limits a sentence", () => {
+  it("does not call another passage the same one when it has no heading", () => {
+    expect(where({ source: 0, heading: "", text: "" })).toBe("The same document also says:");
   });
-  it("shows the date of the last change when it is the only date", () => {
-    expect(standing({ ...none, status: "unknown", file_changed_on: "2024-05-01" })).toBe(
-      "Last changed on 1 May 2024. It does not say if it still applies",
+
+  it("says where it stands", () => {
+    expect(where({ source: 0, heading: null, text: "Only for staff." })).toBe("The same passage also says:");
+    expect(where({ source: 0, heading: "Rules > Scope", text: "Only for staff." })).toBe(
+      "The same document also says, under “Rules > Scope”:",
     );
+  });
+});
+
+describe("standing", () => {
+  const reason = "The server says why.";
+  it("repeats the reason of the server when there are dates", () => {
+    expect(standing({ ...none, reason, status: "current", valid_from: "2026-02-02", publisher_note: "A note" })).toBe(reason);
+  });
+  it("adds the note that says who marked it", () => {
+    const wiki = { ...none, reason, status: "replaced" as const, file_changed_on: "2024-05-01", publisher_note: "Replaced by a later edit" };
+    expect(standing(wiki)).toBe("The server says why. Replaced by a later edit.");
+  });
+  it("adds the only date when it is not known whether it applies", () => {
+    expect(standing({ ...none, reason, status: "unknown", file_changed_on: "2024-05-01" })).toBe(
+      "The server says why. It was last changed on 1 May 2024.",
+    );
+    expect(standing({ ...none, reason, status: "unknown" })).toBe(reason);
+  });
+});
+
+describe("the day of the answer", () => {
+  it("is named when it is not today", () => {
+    expect(onDay(answer({}))).toBe("today");
+    expect(onDay(answer({ on: "2025-03-01" }))).toBe("on 1 March 2025");
+  });
+});
+
+describe("what the page says about a sentence whose source may not apply", () => {
+  const states = ["current", "unknown", "replaced", "draft", "not yet in force"] as const;
+  const sources = states.map((status) => ({ status })) as Source[];
+  const line = (...n: number[]) => ({ text: "", quotes: n.map(q), standing: states[Math.max(...n)]!, limits: [] });
+  it("covers every standing but current", () => {
+    expect(flag(line(0), answer({ sources }))).toBeNull();
+    expect(flag(line(1), answer({ sources }))).toBe("The document does not say if this still applies");
+    for (const n of [2, 3, 4]) expect(flag(line(n), answer({ sources }))).toBe("From a version that does not apply today");
+  });
+  it("says when only a part of the proof is old, and names the day", () => {
+    expect(flag(line(0, 2), answer({ sources, on: "2025-03-01" }))).toBe("Partly from a version that does not apply on 1 March 2025");
   });
 });
 
 describe("proofs", () => {
   it("numbers the sources in reading order and lists each one once", () => {
     const lines = [
-      { text: "1", quotes: [q(2), q(0)], standing: "current" as const },
-      { text: "2", quotes: [q(2)], standing: "current" as const },
+      { text: "1", quotes: [q(2), q(0)], standing: "current" as const, limits: [] },
+      { text: "2", quotes: [q(2)], standing: "current" as const, limits: [] },
     ];
     expect(proofs(answer({ lines })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
       [1, "C", 2],
       [2, "A", 1],
+    ]);
+  });
+  it("gives both sides of a disagreement a number, and no sentence twice", () => {
+    const lines = [{ text: "1", quotes: [q(1)], standing: "current" as const, limits: [] }];
+    const disagreements = [{ state: "conflicting" as const, reason: "", one: q(1), other: q(2) }];
+    expect(proofs(answer({ lines, disagreements })).map((p) => [p.number, p.source.title, p.quotes.length])).toEqual([
+      [1, "B", 1],
+      [2, "C", 1],
     ]);
   });
 });
@@ -75,6 +131,16 @@ describe("messages", () => {
     expect(message(answer({ state: "not in the documents" }))).toContain("passages that were read do not answer");
     expect(message(answer({ state: "answered in part" }))).toContain("passages that were read answer only part");
     expect(message(answer({ state: "answered in part", removed: { "no quote": 1 } }))).toContain("did not pass the check");
+  });
+  it("says what was read and what stays open", () => {
+    const sources = [{ document: "a" }, { document: "a" }, { document: "b" }] as Source[];
+    expect(message(answer({ state: "not in the documents", sources }))).toContain("This page rests on 3 passages from 2 documents.");
+    expect(message(answer({ state: "passages only", why: "limit", sources: sources.slice(0, 1) }))).toContain(
+      "This page rests on 1 passage from 1 document.",
+    );
+    expect(message(answer({ state: "answered in part", left_open: "who signs them", sources }))).toContain(
+      "Still open: “who signs them”.",
+    );
   });
   it("explains each removed sentence", () => {
     expect(removed(answer({ removed: { "quote not found": 1, "no quote": 2 } }))).toEqual([

@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Protocol
 
+import numpy as np
 from psycopg import Connection
 from psycopg.rows import class_row
 
@@ -48,6 +49,15 @@ class Hit:
     valid_to: date | None
     publisher_status: str | None
     publisher_note: str | None
+    # The first day of what replaced this version, and its name: a later version, or a document with a confirmed link
+    replaced_from: date | None = None
+    replaced_by: str | None = None
+    # A document with a confirmed link replaced it, does not say when, and is in use today
+    replaced_already: bool = False
+    # The day from which this version says that it replaces another document
+    replaces_from: date | None = None
+    # A document that says it replaces this one, when that is not confirmed. It changes no date.
+    replaced_claim: str | None = None
 
 
 @dataclass
@@ -82,14 +92,41 @@ LIMIT %(limit)s
 # Compares the question with every readable passage. At this size that takes a few milliseconds and misses nothing.
 # shortcut: no vector index, add one above about 50,000 passages (docs/decisions/0004-exact-vector-search.md)
 MEANING_SQL = "SELECT id FROM stet.passages ORDER BY embedding <=> %s::vector, id LIMIT %s"
+CLOSE_SQL = "SELECT id, 1 - (embedding <=> %s::vector) FROM stet.passages WHERE id = ANY(%s) AND embedding IS NOT NULL"
+# How much closeness in meaning adds to the score of the second sort. For a question in everyday words the second model
+# gives nearly every passage the same low score, and closeness then decides. Any weight from 5 to 12 does about as well
+# (docs/search-phase-3.md).
+CLOSENESS = 10
 DETAILS_SQL = """
 SELECT p.id AS passage_id, d.key AS document, d.title, v.label AS version, p.heading, p.page, p.ordinal, p.body, p.context,
        s.key AS source, s.name AS source_name, s.authority, d.owner, d.url, d.licence, d.synthetic,
-       v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note
+       v.published_on, v.file_changed_on, v.valid_from, v.valid_to, v.publisher_status, v.publisher_note,
+       r.from_day AS replaced_from, r.title AS replaced_by, b.from_day AS replaces_from, c.title AS replaced_claim,
+       -- The version that says it must be in use. When the old document says it, any version of the newer one will do.
+       EXISTS (SELECT 1 FROM stet.replacements k JOIN stet.document_versions n ON n.document_id = k.from_document
+               JOIN stet.document_versions said ON said.id = k.said_by AND said.document_id IN (d.id, n.document_id)
+               WHERE k.to_document = d.id AND k.confirmed AND k.from_day IS NULL
+                 AND (said.id = n.id OR said.document_id = d.id)
+                 AND n.publisher_status IN ('current', 'out of date')) AS replaced_already
 FROM stet.passages p
 JOIN stet.document_versions v ON v.id = p.version_id
 JOIN stet.documents d ON d.id = v.document_id
 JOIN stet.sources s ON s.id = d.source_id
+LEFT JOIN LATERAL (
+  SELECT k.from_day, k.title FROM stet.replacements k WHERE k.to_document = d.id AND k.confirmed
+  UNION ALL
+  SELECT coalesce(n.valid_from, n.published_on), n.label FROM stet.document_versions n
+  WHERE n.document_id = d.id AND n.publisher_status IS DISTINCT FROM 'draft'
+    AND coalesce(n.valid_from, n.published_on) > coalesce(v.valid_from, v.published_on)
+  ORDER BY 1 NULLS LAST, 2 LIMIT 1
+) r ON true
+LEFT JOIN LATERAL (
+  SELECT min(k.from_day) AS from_day FROM stet.replacements k
+  WHERE k.from_document = d.id AND k.said_by = v.id AND k.confirmed
+) b ON true
+LEFT JOIN LATERAL (
+  SELECT k.title FROM stet.replacements k WHERE k.to_document = d.id AND NOT k.confirmed ORDER BY k.id LIMIT 1
+) c ON true
 WHERE p.id = ANY(%s)
 """
 
@@ -98,9 +135,17 @@ def by_words(conn: Connection, question: str, limit: int) -> list[int]:
     return [row[0] for row in conn.execute(WORDS_SQL, {"question": question, "limit": limit})]
 
 
+def as_text(vector: Floats) -> str:
+    """The form that pgvector reads."""
+    return "[" + ",".join(f"{x:.6f}" for x in vector) + "]"
+
+
 def by_meaning(conn: Connection, vector: Floats, limit: int) -> list[int]:
-    text = "[" + ",".join(f"{x:.6f}" for x in vector) + "]"
-    return [row[0] for row in conn.execute(MEANING_SQL, (text, limit))]
+    return [row[0] for row in conn.execute(MEANING_SQL, (as_text(vector), limit))]
+
+
+def closeness(conn: Connection, vector: Floats, passages: list[int]) -> dict[int, float]:
+    return dict(conn.execute(CLOSE_SQL, (as_text(vector), passages)).fetchall())
 
 
 def details(conn: Connection, passages: list[int]) -> list[Hit]:
@@ -126,7 +171,7 @@ def check_model(conn: Connection, name: str) -> None:
 class Search:
     """Two searches, one merged list, then a slower and more careful sort of the best ones."""
 
-    def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 50) -> None:
+    def __init__(self, embedder: QuestionEmbedder, reranker: PassageScorer, pool: int = 40) -> None:
         self._embedder, self._reranker, self._pool = embedder, reranker, pool
 
     def __call__(self, session: AbstractContextManager[Connection], question: str, keep: int = 8) -> Found:
@@ -140,9 +185,11 @@ class Search:
             times["words"], start = round((clock() - start) * 1000), clock()
             meaning = by_meaning(conn, vector, self._pool)
             hits = details(conn, merge([words, meaning])[: self._pool])
+            close = closeness(conn, vector, [h.passage_id for h in hits])
         times["meaning"], start = round((clock() - start + embedding) * 1000), clock()
         if hits:
             scores = self._reranker.score(question, [f"{h.context}\n{h.body}" for h in hits])
+            scores = scores + CLOSENESS * np.array([close.get(h.passage_id, 0) for h in hits])
             hits = [hits[i] for i in (-scores).argsort(kind="stable")]
         times["reranking"] = round((clock() - start) * 1000)
         return Found(hits[:keep], times)

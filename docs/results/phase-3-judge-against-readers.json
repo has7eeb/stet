@@ -1,0 +1,665 @@
+{
+ "measured_at": "2026-12-24T04:25+00:00",
+ "commit": "ebf6111",
+ "judge": "claude-sonnet-5-6",
+ "the judge and the readers": {
+  "first reader": {
+   "the same": "111 of 126",
+   "full, judge full": 102,
+   "full, judge partly": 12,
+   "partly, judge full": 3,
+   "partly, judge partly": 9
+  },
+  "second reader": {
+   "the same": "109 of 126",
+   "full, judge full": 103,
+   "full, judge partly": 15,
+   "partly, judge full": 2,
+   "partly, judge partly": 6
+  }
+ },
+ "paths": {
+  "written": {
+   "sentences": 126,
+   "full": 105,
+   "partly": 21,
+   "none": 0,
+   "no mark": 0,
+   "fully supported": "105 of 126"
+  }
+ },
+ "each sentence": {
+  "written": [
+   {
+    "sentence": "If you work more than 6 hours a day, you are entitled to one uninterrupted 20 minute rest break.",
+    "support": "full",
+    "why": "Source states the same entitlement, threshold, duration and uninterrupted condition."
+   },
+   {
+    "sentence": "Workers above school leaving age and under 18 usually get a 30 minute break if they work more than 4.5 hours, continuous if possible.",
+    "support": "full",
+    "why": "Age range, duration, threshold, 'usually' and continuity all match the source."
+   },
+   {
+    "sentence": "Kestrel Lifts had the longest average wait for payment this year, at 88 days.",
+    "support": "partly",
+    "why": "Figures match, but omits that data only runs to 30 September 2026."
+   },
+   {
+    "sentence": "Full-time staff receive 25 days of annual holiday plus bank holidays.",
+    "support": "full",
+    "why": "Source states 25 days plus bank holidays for full-time employees."
+   },
+   {
+    "sentence": "After five years of service, this increases to 28 days a year plus bank holidays.",
+    "support": "full",
+    "why": "Source states 28 days plus bank holidays after five years."
+   },
+   {
+    "sentence": "The customer can ask the Operations Director to review their complaint, which can take up to 15 working days.",
+    "support": "partly",
+    "why": "Omits condition that review applies if unhappy with the reply."
+   },
+   {
+    "sentence": "At Harbour Offices in October 2026, Lift 2 stopped twice and repairs cost about £600.",
+    "support": "full",
+    "why": "Title gives site and month; passage gives two stoppages and £600."
+   },
+   {
+    "sentence": "Harbour Offices lost 7 working days to sickness that month, and nobody was hurt.",
+    "support": "full",
+    "why": "Passage states 7 sick days and no injuries; title gives site, month."
+   },
+   {
+    "sentence": "At Harbour Offices, 4 jobs remained unfinished at the end of the month.",
+    "support": "full",
+    "why": "Passage says 4 jobs were still open at month end."
+   },
+   {
+    "sentence": "The Bid Playbook says to submit questions through the tender portal, never by email, at least 10 days before the closing date.",
+    "support": "full",
+    "why": "Portal only, never email, and the 10-day minimum are all stated."
+   },
+   {
+    "sentence": "For Walton Community Council’s Community Asset Security tender, questions could go to Amanda Harmsworth by post or email no later than 5pm on Monday 9 November 2026.",
+    "support": "full",
+    "why": "Recipient, post or email, and 5pm 9 November 2026 deadline all match."
+   },
+   {
+    "sentence": "Request staff details from the current supplier at least 28 days before the contract begins.",
+    "support": "full",
+    "why": "Source says the same: ask current supplier at least 28 days before start."
+   },
+   {
+    "sentence": "Probation lasts four months for new employees starting on or after 1 September 2026.",
+    "support": "partly",
+    "why": "Omits that a manager can extend probation once, by up to two months."
+   },
+   {
+    "sentence": "A manager can extend it once by up to two months and must explain why in writing.",
+    "support": "full",
+    "why": "Source states one extension, up to two months, with written reason."
+   },
+   {
+    "sentence": "The Carbon Reduction Plan gives Halvenstow’s net zero target as 2040.",
+    "support": "full",
+    "why": "Source commits Halvenstow to net zero by 2040 in the 2026 plan."
+   },
+   {
+    "sentence": "The Bid Playbook gives a different net zero target of 2045 for Halvenstow.",
+    "support": "partly",
+    "why": "Source gives 2045, but nothing shows it differs from another target."
+   },
+   {
+    "sentence": "Legal advised offering £85,000 to settle the Kestrel Lifts claim before court proceedings begin.",
+    "support": "full",
+    "why": "Legal note advises £85,000 offer on Kestrel Lifts claim before court action."
+   },
+   {
+    "sentence": "Legal considered our records weak.",
+    "support": "full",
+    "why": "The legal note states that our records are weak."
+   },
+   {
+    "sentence": "For central government contracts over £5 million a year, the Bid Playbook says to confirm that we pay invoices within an average of 55 days.",
+    "support": "full",
+    "why": "Threshold, confirmation and 55-day average all match the passage."
+   },
+   {
+    "sentence": "The Bid Playbook also says to attach an action plan if fewer than 95% of invoices were paid within 60 days.",
+    "support": "partly",
+    "why": "Omits that this applies to central government contracts over £5 million a year."
+   },
+   {
+    "sentence": "The Bid Playbook asks for the last two half-year reports from finance.",
+    "support": "partly",
+    "why": "Omits the limit to central government contracts over £5 million a year."
+   },
+   {
+    "sentence": "Where PPN 018 applies, suppliers must demonstrate payment within an average of 45 days across all invoices.",
+    "support": "full",
+    "why": "Source requires paying all invoices within an average of 45 days where PPN applies."
+   },
+   {
+    "sentence": "PPN 018 also requires suppliers in scope to demonstrate payment of at least 95% of invoices within 60 days (90% with an action plan).",
+    "support": "full",
+    "why": "Source states 95% within 60 days, 90% with action plan."
+   },
+   {
+    "sentence": "Yes, from 1 October 2025 the payment questions cover suppliers of any size bidding for public contracts over £5 million per year including VAT.",
+    "support": "partly",
+    "why": "Omits that smaller suppliers' expectation is tied to using a supply chain."
+   },
+   {
+    "sentence": "Smaller suppliers using a supply chain to deliver the contract are still expected to answer the questions and meet the required standard.",
+    "support": "partly",
+    "why": "Omits that this applies to bids over £5 million yearly from 1 October 2025."
+   },
+   {
+    "sentence": "If your employer decides you’re not eligible for Statutory Maternity Pay, they must explain why and give you form SMP1 within 7 days of their decision.",
+    "support": "full",
+    "why": "First source states the explanation, form SMP1 and seven-day deadline."
+   },
+   {
+    "sentence": "You must also receive the form within 28 days of your request for Statutory Maternity Pay or the birth, whichever comes first.",
+    "support": "full",
+    "why": "Employer guide states the 28-day deadline, whichever of request or birth is earlier."
+   },
+   {
+    "sentence": "Eastgate College awarded us 8 out of 10 for July to September 2026.",
+    "support": "full",
+    "why": "Source states the same score for the same period."
+   },
+   {
+    "sentence": "The Sickness Policy requires employees to send a fit note if they are ill for more than seven days in a row.",
+    "support": "full",
+    "why": "Passage states the same requirement and threshold."
+   },
+   {
+    "sentence": "You cannot withhold Statutory Sick Pay simply because the employee sends the fit note late.",
+    "support": "full",
+    "why": "Passage says SSP cannot be withheld for a late fit note."
+   },
+   {
+    "sentence": "The court estates contract would cover 38 court buildings in the north of England for five years.",
+    "support": "full",
+    "why": "Source states 38 court buildings, north of England, five years."
+   },
+   {
+    "sentence": "We finished second in the school kitchens bid with 78 points out of 100, while the winner scored 84.",
+    "support": "full",
+    "why": "Source gives second place, 78 of 100, winner 84, school kitchens."
+   },
+   {
+    "sentence": "The Carbon Reduction Plan reported total emissions of 4,120 tonnes of carbon dioxide equivalent for the year to March 2025.",
+    "support": "full",
+    "why": "Plan states 4,120 tonnes CO2e for year to March 2025."
+   },
+   {
+    "sentence": "If you finish at 8pm tonight, you should not start work again before 7am tomorrow.",
+    "support": "full",
+    "why": "Matches the source's 8pm to 7am next day example."
+   },
+   {
+    "sentence": "Workers are entitled to 11 hours of rest between working days.",
+    "support": "full",
+    "why": "Source states the 11 hours' rest right between working days."
+   },
+   {
+    "sentence": "The Records Retention Policy says we keep contract and supplier records for seven years after the contract ends.",
+    "support": "full",
+    "why": "Policy title and passage state seven years after contract ends."
+   },
+   {
+    "sentence": "The Data Protection Policy says we keep supplier and contract records containing personal data for six years after the contract ends, then delete them.",
+    "support": "full",
+    "why": "Source states the same record types, retention period and deletion."
+   },
+   {
+    "sentence": "From 1 January 2027, organisations in scope should use PPN 026 for new covered procurements worth £1m or more.",
+    "support": "partly",
+    "why": "Omits exception for awards using frameworks set up before 1 January 2027."
+   },
+   {
+    "sentence": "A procurement starts when the tender notice is published.",
+    "support": "full",
+    "why": "Source says procurement commences when a tender notice is published."
+   },
+   {
+    "sentence": "A planned procurement notice qualifies if published at least 40 days but not more than 12 months before the tender notice is published.",
+    "support": "full",
+    "why": "The passage states the same 40-day and 12-month timing requirement."
+   },
+   {
+    "sentence": "A contracting authority that publishes a qualifying notice may shorten the tendering period to a minimum of ten days.",
+    "support": "full",
+    "why": "Passage says a qualifying notice allows reducing the tendering period to ten days minimum."
+   },
+   {
+    "sentence": "The authority cannot use the notice to shorten the tendering period if the procurement has changed substantially.",
+    "support": "full",
+    "why": "Passage states a substantially changed procurement cannot use the notice to reduce tendering."
+   },
+   {
+    "sentence": "For half a day or a day of unpaid carer’s leave, you must give your employer at least 3 days’ notice.",
+    "support": "partly",
+    "why": "Omits the source's exception: emergency time off needs no notice period."
+   },
+   {
+    "sentence": "You must count the notice period in full days, even when requesting half days.",
+    "support": "full",
+    "why": "Source says notice must be full days, even with half day amounts."
+   },
+   {
+    "sentence": "You do not have to make the request in writing.",
+    "support": "full",
+    "why": "Source states the request does not have to be in writing."
+   },
+   {
+    "sentence": "Link the annual increase in charges to the Consumer Prices Index for contracts lasting longer than two years.",
+    "support": "full",
+    "why": "Source states a yearly CPI-linked rise for contracts longer than two years."
+   },
+   {
+    "sentence": "We took an average of 51 days to pay from January to June 2026.",
+    "support": "full",
+    "why": "Source gives January to June 2026 and an average of 51 days."
+   },
+   {
+    "sentence": "PPN 015 covers relevant procurements advertised from 24 February 2025 until before 1 October 2025.",
+    "support": "partly",
+    "why": "End date supported; sources don't say the 24 February start applies to advertisement dates."
+   },
+   {
+    "sentence": "For a DM advertised before 1 October 2025, PPN 015 applies throughout its lifetime, including to suppliers applying after 1 October 2025.",
+    "support": "full",
+    "why": "Source states PPN 015 applies throughout, including suppliers applying after 1 October 2025."
+   },
+   {
+    "sentence": "Yes, you can request a change to your working hours from your first day.",
+    "support": "full",
+    "why": "Policy allows first-day requests; overview includes changes to hours worked."
+   },
+   {
+    "sentence": "You can submit two flexible working requests in any 12 months.",
+    "support": "full",
+    "why": "Policy says two requests can be made in any 12 months."
+   },
+   {
+    "sentence": "Under the Harbour Offices services contract, the supplier pays subcontractors within 30 days of a valid invoice.",
+    "support": "full",
+    "why": "Source states the same payment term for work under this contract."
+   },
+   {
+    "sentence": "Under the COVID-19 note, the price increase could not exceed 50% of the original contract or framework agreement value.",
+    "support": "partly",
+    "why": "The 50% limit is supported, but nothing in the source mentions COVID-19."
+   },
+   {
+    "sentence": "A diligent contracting authority could not have foreseen the circumstances requiring the change, and the change could not alter the contract’s overall nature.",
+    "support": "partly",
+    "why": "Omits that these are conditions for relying on a modification; reads as fact."
+   },
+   {
+    "sentence": "For ordinary unfair dismissal, you must be an employee and usually have worked for your employer for a minimum of 2 years.",
+    "support": "full",
+    "why": "Sources state employee status and two years; \"usually\" allows for the Northern Ireland exception."
+   },
+   {
+    "sentence": "In Northern Ireland, the usual qualifying period is 1 year.",
+    "support": "full",
+    "why": "Source says the Northern Ireland qualifying period is normally 1 year."
+   },
+   {
+    "sentence": "There is no qualifying period if the main reason for dismissal is one of the listed automatically unfair reasons.",
+    "support": "full",
+    "why": "Source states this directly, limited to the listed automatically unfair reasons."
+   },
+   {
+    "sentence": "For dismissal because of a TUPE transfer, you must have worked for your employer for 2 years.",
+    "support": "partly",
+    "why": "Omits that the two-year requirement applies to making an unfair dismissal claim."
+   },
+   {
+    "sentence": "Phone your manager at least one hour before your shift begins.",
+    "support": "full",
+    "why": "Source says to call the manager at least one hour before the shift."
+   },
+   {
+    "sentence": "Someone must keep watch over the area for 60 minutes after the hot work finishes.",
+    "support": "full",
+    "why": "Hot work section requires watching the area 60 minutes after work ends."
+   },
+   {
+    "sentence": "Yes, all employees can take two paid days a year for volunteering.",
+    "support": "full",
+    "why": "Source says every employee can take two paid volunteering days yearly."
+   },
+   {
+    "sentence": "PPN 11/23 lists a threshold of £139,688 for central government bodies.",
+    "support": "partly",
+    "why": "Omits that it covers supplies and services, excluding subsidised services contracts."
+   },
+   {
+    "sentence": "Procurement Policy Note 10/21 lists £138,760 for central government supplies and services, excluding subsidised services contracts.",
+    "support": "full",
+    "why": "Source lists £138,760 for central government supplies and services, with that exclusion."
+   },
+   {
+    "sentence": "The proposed Supplier Payment Policy has not been approved, and nobody should follow it yet.",
+    "support": "full",
+    "why": "Source says the draft is not approved and should not be followed."
+   },
+   {
+    "sentence": "Finance needs to confirm the impact on cash before the proposal goes to the board.",
+    "support": "full",
+    "why": "Source states Finance must confirm cash effect before board."
+   },
+   {
+    "sentence": "For the purposes of the Act and the guidance on devolved contracting authorities, ‘wholly or mainly’ can mean 50% or more.",
+    "support": "full",
+    "why": "Source states this interpretation for the Act and this guidance."
+   },
+   {
+    "sentence": "The Museum roofs framework bid summary specifies PPN 10/23 because the framework follows the 2015 regulations, with an average payment limit of 55 days.",
+    "support": "full",
+    "why": "Source states PPN 10/23, the 2015 regulations reason, and 55-day average limit."
+   },
+   {
+    "sentence": "The Museum roofs framework was advertised on 13 January 2025 under the Public Contracts Regulations 2015.",
+    "support": "full",
+    "why": "Source gives the same advertising date and regulations."
+   },
+   {
+    "sentence": "PPN 018 says the PPN 015 threshold applies throughout frameworks advertised before 1 October 2025, even for contracts awarded after 1 October 2025.",
+    "support": "full",
+    "why": "Source says PPN 015 threshold applies throughout, including later contract awards."
+   },
+   {
+    "sentence": "Every worker must undergo an enhanced background check before their first visit to Eastgate College.",
+    "support": "full",
+    "why": "Source requires an enhanced check before the first visit; title names Eastgate College."
+   },
+   {
+    "sentence": "The company pays up to £165 a night for a hotel in London.",
+    "support": "full",
+    "why": "Source states £165 a night is the most paid for London hotels."
+   },
+   {
+    "sentence": "For July to December 2025, we paid 88% of invoices within 60 days.",
+    "support": "full",
+    "why": "Period matches and 88% of invoices were paid within 60 days."
+   },
+   {
+    "sentence": "The court estates maintenance contract is estimated at £6.2 million a year including VAT.",
+    "support": "full",
+    "why": "Source gives £6.2 million yearly including VAT for court maintenance."
+   },
+   {
+    "sentence": "You do not pay tax on statutory redundancy pay under £30,000.",
+    "support": "full",
+    "why": "Source says statutory redundancy pay under £30,000 is not taxable."
+   },
+   {
+    "sentence": "Tax and National Insurance on your termination payment depend on what it includes.",
+    "support": "full",
+    "why": "Source states tax and National Insurance depend on what the payment includes."
+   },
+   {
+    "sentence": "At Eastgate College, attend urgent repairs within 2 hours between 7am and 7pm on term days and within 4 hours at other times.",
+    "support": "full",
+    "why": "Both time limits and their conditions match clause 2.1."
+   },
+   {
+    "sentence": "Riverside Hospital recorded 54 urgent calls in June 2026.",
+    "support": "full",
+    "why": "The report states 54 urgent calls in June 2026 at Riverside Hospital."
+   },
+   {
+    "sentence": "The Bristol depot takes over calls within 30 minutes if the main control room in Leeds cannot be used.",
+    "support": "full",
+    "why": "Same condition, depot and 30-minute limit as clause 2.1."
+   },
+   {
+    "sentence": "Your password must contain at least 14 characters.",
+    "support": "full",
+    "why": "Source states a password must have at least 14 characters."
+   },
+   {
+    "sentence": "The board agreed that the Doncaster depot would close in June 2027 if we lose the rail depot bid.",
+    "support": "full",
+    "why": "Source states board agreed closure in June 2027 if rail depot bid lost."
+   },
+   {
+    "sentence": "The budget includes £450,000 for redundancy costs at Doncaster if we lose the rail bid.",
+    "support": "full",
+    "why": "Budget lists £450,000 redundancy costs for Doncaster if rail bid lost."
+   },
+   {
+    "sentence": "Staff have not been informed.",
+    "support": "full",
+    "why": "Source states staff have not been told."
+   },
+   {
+    "sentence": "We lost seven points on social value in the school kitchens bid because our commitments included no figures.",
+    "support": "full",
+    "why": "Seven points lost on social value because promises had no numbers."
+   },
+   {
+    "sentence": "PPN 007 says local authorities may not consider a supplier’s location when awarding new contracts.",
+    "support": "partly",
+    "why": "Omits exception allowing Russian or Belarusian origin to be considered in England."
+   },
+   {
+    "sentence": "The below-threshold contracts guidance describes flexibility to reserve competitions for suppliers based in a local area.",
+    "support": "full",
+    "why": "Passage states below-threshold competitions can be reserved to suppliers in a local area."
+   },
+   {
+    "sentence": "PPN 005 covers central government departments, their executive agencies and non-departmental bodies reserving below-threshold competitions for suppliers in a single county or London borough.",
+    "support": "full",
+    "why": "Matches PPN 005 bodies and county or borough option; omitting UK option is harmless."
+   },
+   {
+    "sentence": "Northfield Airport said we carried out repairs quickly but were slow to provide updates in the April to June 2026 review.",
+    "support": "full",
+    "why": "Northfield's April to June review says repairs quick, updates slow."
+   },
+   {
+    "sentence": "Northfield Airport scored us 8 out of 10 for April to June 2026.",
+    "support": "full",
+    "why": "Source states the same score for the same period, from Northfield Airport's review."
+   },
+   {
+    "sentence": "You may not use the company van at weekends without your manager’s written approval.",
+    "support": "full",
+    "why": "Source says weekend use requires manager's written approval."
+   },
+   {
+    "sentence": "Report the loss of your work phone to the service desk within one hour.",
+    "support": "full",
+    "why": "A work phone is a device; reporting deadline and service desk match."
+   },
+   {
+    "sentence": "If you discover a possible data breach, tell the Data Protection Lead within 24 hours of finding it.",
+    "support": "full",
+    "why": "Source states the same recipient, 24-hour limit and trigger of a possible breach."
+   },
+   {
+    "sentence": "The exclusion period for grave professional misconduct is 3 years.",
+    "support": "partly",
+    "why": "Omits that exclusion does not apply with sufficient evidence of self-cleaning."
+   },
+   {
+    "sentence": "Exclusion will not apply if the bidder supplies sufficient evidence of self-cleaning.",
+    "support": "partly",
+    "why": "Source says this about grave professional misconduct; sentence drops that limit."
+   },
+   {
+    "sentence": "We completed 26 supplier audits in the year to March 2026.",
+    "support": "full",
+    "why": "Source states 26 supplier audits in the year to March 2026."
+   },
+   {
+    "sentence": "Employees can take up to one week of unpaid carer’s leave every 12 months.",
+    "support": "full",
+    "why": "Sources confirm unpaid leave, one week every 12 months; \"carer's leave\" conveys purpose."
+   },
+   {
+    "sentence": "A week means the time the employee normally works over 7 days.",
+    "support": "full",
+    "why": "Source defines a week as usual working time over 7 days."
+   },
+   {
+    "sentence": "Employees can take the whole week together or split it into individual days or half days.",
+    "support": "full",
+    "why": "Source says whole week off, or individual days or half days."
+   },
+   {
+    "sentence": "Employees caring for more than one dependant can share the same week of leave between them.",
+    "support": "full",
+    "why": "Source says one week only, usable on more than one dependant."
+   },
+   {
+    "sentence": "The board chose not to purchase Pennine Window Cleaning.",
+    "support": "full",
+    "why": "Source states the board decided not to buy that company."
+   },
+   {
+    "sentence": "Our professional indemnity limit is £2 million in total for the period from 1 April 2026 to 31 March 2027.",
+    "support": "full",
+    "why": "Certificate states the same limit, total basis and period of cover."
+   },
+   {
+    "sentence": "The buyer must publish a contract performance notice within 30 days of section 71(5) first applying to the breach.",
+    "support": "partly",
+    "why": "Mentions only breach, omitting failure to perform; passage doesn't name who publishes."
+   },
+   {
+    "sentence": "For a breach, the period starts when the contract is partially terminated, damages are awarded or the buyer and supplier reach a settlement.",
+    "support": "full",
+    "why": "Passage lists partial termination, damages award and settlement as triggers for breach."
+   },
+   {
+    "sentence": "If the breach leads to contract termination, the buyer must publish a termination notice within 30 days beginning with the termination date.",
+    "support": "full",
+    "why": "Passage requires publication within 30 days beginning with termination day, including breach terminations."
+   },
+   {
+    "sentence": "Private utilities are exempt from the termination notice requirement.",
+    "support": "full",
+    "why": "Passage states private utilities are exempt from publishing the termination notice."
+   },
+   {
+    "sentence": "A cartel in the supply chain can push prices 30% or more above competitive levels.",
+    "support": "full",
+    "why": "Passage says a supply chain cartel can raise prices 30% or more."
+   },
+   {
+    "sentence": "We send the customer a full response within 10 working days.",
+    "support": "full",
+    "why": "Source states a full reply to complaints within 10 working days."
+   },
+   {
+    "sentence": "Harbour Offices and Eastgate College have given permission to be named as references until December 2027.",
+    "support": "full",
+    "why": "Both named customers agreed to be named until December 2027, under References."
+   },
+   {
+    "sentence": "Choose contracts from the last three years and ask customers for permission before naming them.",
+    "support": "full",
+    "why": "Source says use last three years' contracts and ask customers before naming."
+   },
+   {
+    "sentence": "Your employer must not refuse reasonable time off to deal with an emergency involving a dependant.",
+    "support": "full",
+    "why": "Sources state employer must not refuse reasonable time off for dependant emergencies."
+   },
+   {
+    "sentence": "There is no fixed amount of emergency leave because it depends on the circumstances.",
+    "support": "full",
+    "why": "Source says no set amount of time; it depends on the situation."
+   },
+   {
+    "sentence": "You cannot take emergency time off for a situation you knew about in advance.",
+    "support": "full",
+    "why": "Source says no time off if you knew about the situation beforehand."
+   },
+   {
+    "sentence": "Employees requesting unpaid carer’s leave need to give their employer advance notice.",
+    "support": "full",
+    "why": "Notice is required; the emergency line concerns time off outside a carer's leave request."
+   },
+   {
+    "sentence": "Submit your expenses claim and receipts within 30 days of your trip.",
+    "support": "full",
+    "why": "Source says to send claim with receipts within 30 days of the trip."
+   },
+   {
+    "sentence": "Closing the Doncaster depot would put 46 people at risk of redundancy.",
+    "support": "full",
+    "why": "Title and passage say depot closure would put 46 people at redundancy risk."
+   },
+   {
+    "sentence": "Caldrow Roofing has standard payment terms of 60 days.",
+    "support": "full",
+    "why": "Record states 60-day payment terms and that standard terms apply."
+   },
+   {
+    "sentence": "Our minimum margin is 6% for public sector jobs and 9% for private jobs.",
+    "support": "full",
+    "why": "Both margins and sectors match the source, with no stated exceptions."
+   },
+   {
+    "sentence": "You can claim lunch only if you stay away overnight.",
+    "support": "full",
+    "why": "Source says lunch can be claimed only when away overnight."
+   },
+   {
+    "sentence": "Your employment contract sets how many unused holiday days you can carry over into next year.",
+    "support": "partly",
+    "why": "Omits the limit: workers with 28 days can carry over at most 8."
+   },
+   {
+    "sentence": "If you receive 28 days’ leave, you can carry over a maximum of 8 days.",
+    "support": "full",
+    "why": "Source states the same 8-day maximum for 28 days' leave."
+   },
+   {
+    "sentence": "If you receive more than 28 days’ leave, your employer may allow you to carry over any unused additional leave.",
+    "support": "full",
+    "why": "Source says employer may allow carrying over additional untaken leave."
+   },
+   {
+    "sentence": "If family-related leave prevents you from taking your holiday, you can carry over the unused leave into next year.",
+    "support": "full",
+    "why": "The source states this carry-over for family-related leave."
+   },
+   {
+    "sentence": "If sickness meant you could not take leave, you can carry over up to 28 days if you work irregular hours or for part of the year.",
+    "support": "full",
+    "why": "Source gives up to 28 days for irregular or part-year workers after sickness."
+   },
+   {
+    "sentence": "The supplier must demonstrate an average payment time of 45 days or fewer across all invoices in at least one of the two previous six month periods.",
+    "support": "partly",
+    "why": "Omits \"subject to paragraph 10\" and the simultaneous 60-day payment requirement."
+   },
+   {
+    "sentence": "For the court estates bid, an action plan covers the proportion of invoices paid within 60 days and does not replace the average.",
+    "support": "full",
+    "why": "The answer states both points, and the title identifies court estates."
+   },
+   {
+    "sentence": "Generally, the direct award for similar works must be made within 5 years of the original competitive contract award.",
+    "support": "full",
+    "why": "Passage gives the five-year limit from the original competitive award, broadly speaking."
+   },
+   {
+    "sentence": "The original tender notice or tender documents must have stated the intention to award similar works directly later.",
+    "support": "full",
+    "why": "Passage requires the notice or documents to state the intended later direct award."
+   }
+  ]
+ }
+}

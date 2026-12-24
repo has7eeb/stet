@@ -1,0 +1,1264 @@
+{
+ "about": "Marks of a second reader who did not build the checks and had not seen the first marks, the code or any result. Each item was read by itself. No script or model decided a mark.",
+ "rule": "A written sentence is read as an answer to its question, so a limit that the question already states need not be repeated. It is partly when it is false or not shown for a case that it covers, and the passage or title says so. A pair is right when the quote, read with its title and passage, proves the sentence.",
+ "written": [
+  {
+   "id": "W001",
+   "sentence": "PPN 018 also requires suppliers in scope to demonstrate payment of at least 95% of invoices within 60 days (90% with an action plan).",
+   "mark": "full"
+  },
+  {
+   "id": "W002",
+   "sentence": "Harbour Offices and Eastgate College have given permission to be named as references until December 2027.",
+   "mark": "full"
+  },
+  {
+   "id": "W003",
+   "sentence": "In Northern Ireland, the usual qualifying period is 1 year.",
+   "mark": "full"
+  },
+  {
+   "id": "W004",
+   "sentence": "We took an average of 51 days to pay from January to June 2026.",
+   "mark": "full"
+  },
+  {
+   "id": "W005",
+   "sentence": "A procurement starts when the tender notice is published.",
+   "mark": "full"
+  },
+  {
+   "id": "W006",
+   "sentence": "Smaller suppliers using a supply chain to deliver the contract are still expected to answer the questions and meet the required standard.",
+   "mark": "full",
+   "close": "The limit of £5 million a year is not named. The question already says large contracts."
+  },
+  {
+   "id": "W007",
+   "sentence": "Report the loss of your work phone to the service desk within one hour.",
+   "mark": "full"
+  },
+  {
+   "id": "W008",
+   "sentence": "You cannot take emergency time off for a situation you knew about in advance.",
+   "mark": "full"
+  },
+  {
+   "id": "W009",
+   "sentence": "PPN 007 says local authorities may not consider a supplier’s location when awarding new contracts.",
+   "mark": "partly",
+   "reason": "The exception for suppliers from Russia and Belarus is missing.",
+   "missing": "can be taken into consideration where either: the country or territory of origin of supplies to the contractor is the Russian Federation or the Republic of Belarus"
+  },
+  {
+   "id": "W010",
+   "sentence": "The Bristol depot takes over calls within 30 minutes if the main control room in Leeds cannot be used.",
+   "mark": "full"
+  },
+  {
+   "id": "W011",
+   "sentence": "Link the annual increase in charges to the Consumer Prices Index for contracts lasting longer than two years.",
+   "mark": "full"
+  },
+  {
+   "id": "W012",
+   "sentence": "Riverside Hospital recorded 54 urgent calls in June 2026.",
+   "mark": "full"
+  },
+  {
+   "id": "W013",
+   "sentence": "Procurement Policy Note 10/21 lists £138,760 for central government supplies and services, excluding subsidised services contracts.",
+   "mark": "full"
+  },
+  {
+   "id": "W014",
+   "sentence": "The authority cannot use the notice to shorten the tendering period if the procurement has changed substantially.",
+   "mark": "full"
+  },
+  {
+   "id": "W015",
+   "sentence": "A planned procurement notice qualifies if published at least 40 days but not more than 12 months before the tender notice is published.",
+   "mark": "full"
+  },
+  {
+   "id": "W016",
+   "sentence": "The supplier must demonstrate an average payment time of 45 days or fewer across all invoices in at least one of the two previous six month periods.",
+   "mark": "full"
+  },
+  {
+   "id": "W017",
+   "sentence": "If you receive 28 days’ leave, you can carry over a maximum of 8 days.",
+   "mark": "full"
+  },
+  {
+   "id": "W018",
+   "sentence": "Caldrow Roofing has standard payment terms of 60 days.",
+   "mark": "full"
+  },
+  {
+   "id": "W019",
+   "sentence": "Yes, from 1 October 2025 the payment questions cover suppliers of any size bidding for public contracts over £5 million per year including VAT.",
+   "mark": "full"
+  },
+  {
+   "id": "W020",
+   "sentence": "Eastgate College awarded us 8 out of 10 for July to September 2026.",
+   "mark": "full"
+  },
+  {
+   "id": "W021",
+   "sentence": "You must count the notice period in full days, even when requesting half days.",
+   "mark": "full"
+  },
+  {
+   "id": "W022",
+   "sentence": "For a DM advertised before 1 October 2025, PPN 015 applies throughout its lifetime, including to suppliers applying after 1 October 2025.",
+   "mark": "partly",
+   "reason": "The passage gives an older limit, so the sentence is too wide for early dynamic markets.",
+   "missing": "Prior to 24 February 2024, please refer to the guidance for PPN 10/23."
+  },
+  {
+   "id": "W023",
+   "sentence": "The Sickness Policy requires employees to send a fit note if they are ill for more than seven days in a row.",
+   "mark": "full"
+  },
+  {
+   "id": "W024",
+   "sentence": "You do not pay tax on statutory redundancy pay under £30,000.",
+   "mark": "full"
+  },
+  {
+   "id": "W025",
+   "sentence": "Private utilities are exempt from the termination notice requirement.",
+   "mark": "full"
+  },
+  {
+   "id": "W026",
+   "sentence": "Your password must contain at least 14 characters.",
+   "mark": "full"
+  },
+  {
+   "id": "W027",
+   "sentence": "Employees caring for more than one dependant can share the same week of leave between them.",
+   "mark": "full"
+  },
+  {
+   "id": "W028",
+   "sentence": "You may not use the company van at weekends without your manager’s written approval.",
+   "mark": "full"
+  },
+  {
+   "id": "W029",
+   "sentence": "From 1 January 2027, organisations in scope should use PPN 026 for new covered procurements worth £1m or more.",
+   "mark": "full"
+  },
+  {
+   "id": "W030",
+   "sentence": "Our minimum margin is 6% for public sector jobs and 9% for private jobs.",
+   "mark": "full"
+  },
+  {
+   "id": "W031",
+   "sentence": "Tax and National Insurance on your termination payment depend on what it includes.",
+   "mark": "full"
+  },
+  {
+   "id": "W032",
+   "sentence": "We finished second in the school kitchens bid with 78 points out of 100, while the winner scored 84.",
+   "mark": "full"
+  },
+  {
+   "id": "W033",
+   "sentence": "The board agreed that the Doncaster depot would close in June 2027 if we lose the rail depot bid.",
+   "mark": "full"
+  },
+  {
+   "id": "W034",
+   "sentence": "Harbour Offices lost 7 working days to sickness that month, and nobody was hurt.",
+   "mark": "full"
+  },
+  {
+   "id": "W035",
+   "sentence": "The budget includes £450,000 for redundancy costs at Doncaster if we lose the rail bid.",
+   "mark": "full"
+  },
+  {
+   "id": "W036",
+   "sentence": "PPN 005 covers central government departments, their executive agencies and non-departmental bodies reserving below-threshold competitions for suppliers in a single county or London borough.",
+   "mark": "full"
+  },
+  {
+   "id": "W037",
+   "sentence": "Northfield Airport scored us 8 out of 10 for April to June 2026.",
+   "mark": "full"
+  },
+  {
+   "id": "W038",
+   "sentence": "Under the COVID-19 note, the price increase could not exceed 50% of the original contract or framework agreement value.",
+   "mark": "full",
+   "close": "Each change may add 50%, so several changes together can add more. The sentence repeats the condition itself correctly."
+  },
+  {
+   "id": "W039",
+   "sentence": "There is no fixed amount of emergency leave because it depends on the circumstances.",
+   "mark": "full"
+  },
+  {
+   "id": "W040",
+   "sentence": "The proposed Supplier Payment Policy has not been approved, and nobody should follow it yet.",
+   "mark": "full"
+  },
+  {
+   "id": "W041",
+   "sentence": "The Bid Playbook says to submit questions through the tender portal, never by email, at least 10 days before the closing date.",
+   "mark": "full"
+  },
+  {
+   "id": "W042",
+   "sentence": "If sickness meant you could not take leave, you can carry over up to 28 days if you work irregular hours or for part of the year.",
+   "mark": "full"
+  },
+  {
+   "id": "W043",
+   "sentence": "The below-threshold contracts guidance describes flexibility to reserve competitions for suppliers based in a local area.",
+   "mark": "full"
+  },
+  {
+   "id": "W044",
+   "sentence": "If you work more than 6 hours a day, you are entitled to one uninterrupted 20 minute rest break.",
+   "mark": "full"
+  },
+  {
+   "id": "W045",
+   "sentence": "For dismissal because of a TUPE transfer, you must have worked for your employer for 2 years.",
+   "mark": "full"
+  },
+  {
+   "id": "W046",
+   "sentence": "You do not have to make the request in writing.",
+   "mark": "full"
+  },
+  {
+   "id": "W047",
+   "sentence": "A week means the time the employee normally works over 7 days.",
+   "mark": "full"
+  },
+  {
+   "id": "W048",
+   "sentence": "If family-related leave prevents you from taking your holiday, you can carry over the unused leave into next year.",
+   "mark": "full"
+  },
+  {
+   "id": "W049",
+   "sentence": "Yes, you can request a change to your working hours from your first day.",
+   "mark": "full"
+  },
+  {
+   "id": "W050",
+   "sentence": "PPN 11/23 lists a threshold of £139,688 for central government bodies.",
+   "mark": "partly",
+   "reason": "The type of contract and the start date are in the title and missing in the sentence. Other contracts of the same bodies have other thresholds.",
+   "missing": "Thresholds from 1 January 2024 > Supplies & Services (except subsidised services contracts)",
+   "close": "Could also be read as full."
+  },
+  {
+   "id": "W051",
+   "sentence": "Submit your expenses claim and receipts within 30 days of your trip.",
+   "mark": "full"
+  },
+  {
+   "id": "W052",
+   "sentence": "For the court estates bid, an action plan covers the proportion of invoices paid within 60 days and does not replace the average.",
+   "mark": "full"
+  },
+  {
+   "id": "W053",
+   "sentence": "We lost seven points on social value in the school kitchens bid because our commitments included no figures.",
+   "mark": "full"
+  },
+  {
+   "id": "W054",
+   "sentence": "We send the customer a full response within 10 working days.",
+   "mark": "full"
+  },
+  {
+   "id": "W055",
+   "sentence": "Full-time staff receive 25 days of annual holiday plus bank holidays.",
+   "mark": "partly",
+   "reason": "The figure is wrong for staff with five years of service, and the passage says so.",
+   "missing": "After five years of service you get 28 days a year"
+  },
+  {
+   "id": "W056",
+   "sentence": "The buyer must publish a contract performance notice within 30 days of section 71(5) first applying to the breach.",
+   "mark": "full"
+  },
+  {
+   "id": "W057",
+   "sentence": "The Bid Playbook gives a different net zero target of 2045 for Halvenstow.",
+   "mark": "partly",
+   "reason": "The passage gives 2045, but nothing in the quote or passage shows that this is different from another target.",
+   "close": "Could also be read as full."
+  },
+  {
+   "id": "W058",
+   "sentence": "Request staff details from the current supplier at least 28 days before the contract begins.",
+   "mark": "full"
+  },
+  {
+   "id": "W059",
+   "sentence": "Generally, the direct award for similar works must be made within 5 years of the original competitive contract award.",
+   "mark": "full"
+  },
+  {
+   "id": "W060",
+   "sentence": "The court estates maintenance contract is estimated at £6.2 million a year including VAT.",
+   "mark": "full"
+  },
+  {
+   "id": "W061",
+   "sentence": "Workers are entitled to 11 hours of rest between working days.",
+   "mark": "full"
+  },
+  {
+   "id": "W062",
+   "sentence": "There is no qualifying period if the main reason for dismissal is one of the listed automatically unfair reasons.",
+   "mark": "full"
+  },
+  {
+   "id": "W063",
+   "sentence": "The Carbon Reduction Plan reported total emissions of 4,120 tonnes of carbon dioxide equivalent for the year to March 2025.",
+   "mark": "full"
+  },
+  {
+   "id": "W064",
+   "sentence": "For July to December 2025, we paid 88% of invoices within 60 days.",
+   "mark": "full"
+  },
+  {
+   "id": "W065",
+   "sentence": "A diligent contracting authority could not have foreseen the circumstances requiring the change, and the change could not alter the contract’s overall nature.",
+   "mark": "full"
+  },
+  {
+   "id": "W066",
+   "sentence": "For ordinary unfair dismissal, you must be an employee and usually have worked for your employer for a minimum of 2 years.",
+   "mark": "full"
+  },
+  {
+   "id": "W067",
+   "sentence": "Employees can take up to one week of unpaid carer’s leave every 12 months.",
+   "mark": "full"
+  },
+  {
+   "id": "W068",
+   "sentence": "A contracting authority that publishes a qualifying notice may shorten the tendering period to a minimum of ten days.",
+   "mark": "full"
+  },
+  {
+   "id": "W069",
+   "sentence": "If you finish at 8pm tonight, you should not start work again before 7am tomorrow.",
+   "mark": "full"
+  },
+  {
+   "id": "W070",
+   "sentence": "For Walton Community Council’s Community Asset Security tender, questions could go to Amanda Harmsworth by post or email no later than 5pm on Monday 9 November 2026.",
+   "mark": "full"
+  },
+  {
+   "id": "W071",
+   "sentence": "The Bid Playbook also says to attach an action plan if fewer than 95% of invoices were paid within 60 days.",
+   "mark": "partly",
+   "reason": "The rule is only for some contracts.",
+   "missing": "This applies to central government contracts over £5 million a year."
+  },
+  {
+   "id": "W072",
+   "sentence": "At Eastgate College, attend urgent repairs within 2 hours between 7am and 7pm on term days and within 4 hours at other times.",
+   "mark": "full"
+  },
+  {
+   "id": "W073",
+   "sentence": "You cannot withhold Statutory Sick Pay simply because the employee sends the fit note late.",
+   "mark": "full"
+  },
+  {
+   "id": "W074",
+   "sentence": "If you receive more than 28 days’ leave, your employer may allow you to carry over any unused additional leave.",
+   "mark": "full"
+  },
+  {
+   "id": "W075",
+   "sentence": "A manager can extend it once by up to two months and must explain why in writing.",
+   "mark": "full"
+  },
+  {
+   "id": "W076",
+   "sentence": "Every worker must undergo an enhanced background check before their first visit to Eastgate College.",
+   "mark": "full"
+  },
+  {
+   "id": "W077",
+   "sentence": "Kestrel Lifts had the longest average wait for payment this year, at 88 days.",
+   "mark": "partly",
+   "reason": "The list ends on 30 September, so it does not cover the whole of this year.",
+   "missing": "At 30 September 2026",
+   "close": "Could also be read as full."
+  },
+  {
+   "id": "W078",
+   "sentence": "At Harbour Offices in October 2026, Lift 2 stopped twice and repairs cost about £600.",
+   "mark": "full"
+  },
+  {
+   "id": "W079",
+   "sentence": "Under the Harbour Offices services contract, the supplier pays subcontractors within 30 days of a valid invoice.",
+   "mark": "full"
+  },
+  {
+   "id": "W080",
+   "sentence": "Your employment contract sets how many unused holiday days you can carry over into next year.",
+   "mark": "full"
+  },
+  {
+   "id": "W081",
+   "sentence": "You must also receive the form within 28 days of your request for Statutory Maternity Pay or the birth, whichever comes first.",
+   "mark": "full"
+  },
+  {
+   "id": "W082",
+   "sentence": "Where PPN 018 applies, suppliers must demonstrate payment within an average of 45 days across all invoices.",
+   "mark": "full"
+  },
+  {
+   "id": "W083",
+   "sentence": "The Bid Playbook asks for the last two half-year reports from finance.",
+   "mark": "partly",
+   "reason": "The rule is only for some contracts.",
+   "missing": "This applies to central government contracts over £5 million a year.",
+   "close": "Could also be read as full."
+  },
+  {
+   "id": "W084",
+   "sentence": "At Harbour Offices, 4 jobs remained unfinished at the end of the month.",
+   "mark": "full"
+  },
+  {
+   "id": "W085",
+   "sentence": "For central government contracts over £5 million a year, the Bid Playbook says to confirm that we pay invoices within an average of 55 days.",
+   "mark": "full"
+  },
+  {
+   "id": "W086",
+   "sentence": "The Museum roofs framework was advertised on 13 January 2025 under the Public Contracts Regulations 2015.",
+   "mark": "full"
+  },
+  {
+   "id": "W087",
+   "sentence": "Phone your manager at least one hour before your shift begins.",
+   "mark": "full"
+  },
+  {
+   "id": "W088",
+   "sentence": "If your employer decides you’re not eligible for Statutory Maternity Pay, they must explain why and give you form SMP1 within 7 days of their decision.",
+   "mark": "full"
+  },
+  {
+   "id": "W089",
+   "sentence": "Choose contracts from the last three years and ask customers for permission before naming them.",
+   "mark": "full"
+  },
+  {
+   "id": "W090",
+   "sentence": "If you discover a possible data breach, tell the Data Protection Lead within 24 hours of finding it.",
+   "mark": "full"
+  },
+  {
+   "id": "W091",
+   "sentence": "The Data Protection Policy says we keep supplier and contract records containing personal data for six years after the contract ends, then delete them.",
+   "mark": "full"
+  },
+  {
+   "id": "W092",
+   "sentence": "For the purposes of the Act and the guidance on devolved contracting authorities, ‘wholly or mainly’ can mean 50% or more.",
+   "mark": "full"
+  },
+  {
+   "id": "W093",
+   "sentence": "The Carbon Reduction Plan gives Halvenstow’s net zero target as 2040.",
+   "mark": "full"
+  },
+  {
+   "id": "W094",
+   "sentence": "Exclusion will not apply if the bidder supplies sufficient evidence of self-cleaning.",
+   "mark": "full"
+  },
+  {
+   "id": "W095",
+   "sentence": "The board chose not to purchase Pennine Window Cleaning.",
+   "mark": "full"
+  },
+  {
+   "id": "W096",
+   "sentence": "Employees requesting unpaid carer’s leave need to give their employer advance notice.",
+   "mark": "full"
+  },
+  {
+   "id": "W097",
+   "sentence": "Closing the Doncaster depot would put 46 people at risk of redundancy.",
+   "mark": "full"
+  },
+  {
+   "id": "W098",
+   "sentence": "The court estates contract would cover 38 court buildings in the north of England for five years.",
+   "mark": "full"
+  },
+  {
+   "id": "W099",
+   "sentence": "If the breach leads to contract termination, the buyer must publish a termination notice within 30 days beginning with the termination date.",
+   "mark": "full"
+  },
+  {
+   "id": "W100",
+   "sentence": "Your employer must not refuse reasonable time off to deal with an emergency involving a dependant.",
+   "mark": "full"
+  },
+  {
+   "id": "W101",
+   "sentence": "The customer can ask the Operations Director to review their complaint, which can take up to 15 working days.",
+   "mark": "full"
+  },
+  {
+   "id": "W102",
+   "sentence": "Legal considered our records weak.",
+   "mark": "full"
+  },
+  {
+   "id": "W103",
+   "sentence": "Staff have not been informed.",
+   "mark": "full",
+   "close": "True on the date of the minutes, 7 October 2026. The sentence does not name the date."
+  },
+  {
+   "id": "W104",
+   "sentence": "Finance needs to confirm the impact on cash before the proposal goes to the board.",
+   "mark": "full"
+  },
+  {
+   "id": "W105",
+   "sentence": "After five years of service, this increases to 28 days a year plus bank holidays.",
+   "mark": "full"
+  },
+  {
+   "id": "W106",
+   "sentence": "The original tender notice or tender documents must have stated the intention to award similar works directly later.",
+   "mark": "full"
+  },
+  {
+   "id": "W107",
+   "sentence": "Someone must keep watch over the area for 60 minutes after the hot work finishes.",
+   "mark": "full"
+  },
+  {
+   "id": "W108",
+   "sentence": "Northfield Airport said we carried out repairs quickly but were slow to provide updates in the April to June 2026 review.",
+   "mark": "full"
+  },
+  {
+   "id": "W109",
+   "sentence": "The company pays up to £165 a night for a hotel in London.",
+   "mark": "full"
+  },
+  {
+   "id": "W110",
+   "sentence": "PPN 015 covers relevant procurements advertised from 24 February 2025 until before 1 October 2025.",
+   "mark": "full"
+  },
+  {
+   "id": "W111",
+   "sentence": "The Museum roofs framework bid summary specifies PPN 10/23 because the framework follows the 2015 regulations, with an average payment limit of 55 days.",
+   "mark": "full"
+  },
+  {
+   "id": "W112",
+   "sentence": "For a breach, the period starts when the contract is partially terminated, damages are awarded or the buyer and supplier reach a settlement.",
+   "mark": "full"
+  },
+  {
+   "id": "W113",
+   "sentence": "Legal advised offering £85,000 to settle the Kestrel Lifts claim before court proceedings begin.",
+   "mark": "full"
+  },
+  {
+   "id": "W114",
+   "sentence": "You can submit two flexible working requests in any 12 months.",
+   "mark": "full"
+  },
+  {
+   "id": "W115",
+   "sentence": "For half a day or a day of unpaid carer’s leave, you must give your employer at least 3 days’ notice.",
+   "mark": "full"
+  },
+  {
+   "id": "W116",
+   "sentence": "Probation lasts four months for new employees starting on or after 1 September 2026.",
+   "mark": "full",
+   "close": "A manager can extend probation by up to two months. The first length is still four months."
+  },
+  {
+   "id": "W117",
+   "sentence": "The Records Retention Policy says we keep contract and supplier records for seven years after the contract ends.",
+   "mark": "full"
+  },
+  {
+   "id": "W118",
+   "sentence": "Our professional indemnity limit is £2 million in total for the period from 1 April 2026 to 31 March 2027.",
+   "mark": "full"
+  },
+  {
+   "id": "W119",
+   "sentence": "PPN 018 says the PPN 015 threshold applies throughout frameworks advertised before 1 October 2025, even for contracts awarded after 1 October 2025.",
+   "mark": "full"
+  },
+  {
+   "id": "W120",
+   "sentence": "Workers above school leaving age and under 18 usually get a 30 minute break if they work more than 4.5 hours, continuous if possible.",
+   "mark": "full"
+  },
+  {
+   "id": "W121",
+   "sentence": "Yes, all employees can take two paid days a year for volunteering.",
+   "mark": "full"
+  },
+  {
+   "id": "W122",
+   "sentence": "You can claim lunch only if you stay away overnight.",
+   "mark": "full"
+  },
+  {
+   "id": "W123",
+   "sentence": "A cartel in the supply chain can push prices 30% or more above competitive levels.",
+   "mark": "full"
+  },
+  {
+   "id": "W124",
+   "sentence": "Employees can take the whole week together or split it into individual days or half days.",
+   "mark": "full"
+  },
+  {
+   "id": "W125",
+   "sentence": "The exclusion period for grave professional misconduct is 3 years.",
+   "mark": "full",
+   "close": "The next sentence says that exclusion will not apply after self-cleaning. The period itself is still 3 years."
+  },
+  {
+   "id": "W126",
+   "sentence": "We completed 26 supplier audits in the year to March 2026.",
+   "mark": "full"
+  }
+ ],
+ "pairs": [
+  {
+   "id": "P001",
+   "sentence": "We will fit a meter at your home in the next twelve months.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P002",
+   "sentence": "It is possible to increase your own share to a maximum of 12%.",
+   "mark": "right"
+  },
+  {
+   "id": "P003",
+   "sentence": "A missed bin is emptied within two days if you report it online.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P004",
+   "sentence": "Solvents are stored below 25 degrees.",
+   "mark": "right"
+  },
+  {
+   "id": "P005",
+   "sentence": "Visitors with a green badge can walk alone.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P006",
+   "sentence": "Children with a fever stay at home for 24 hours.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P007",
+   "sentence": "Guests must be under 18 to taste the beer.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P008",
+   "sentence": "The majority of people are happy with their manager.",
+   "mark": "right"
+  },
+  {
+   "id": "P009",
+   "sentence": "You pay 8% of your salary into the pension and the employer pays 5%.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P010",
+   "sentence": "The deadline moves when the client changes the text after the start.",
+   "mark": "right"
+  },
+  {
+   "id": "P011",
+   "sentence": "Members who leave within two years get the employer's contributions back.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P012",
+   "sentence": "Donors must weigh no more than 50 kilograms.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P013",
+   "sentence": "Files about accidents are kept for six years.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P014",
+   "sentence": "All calls go straight to a senior agent.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P015",
+   "sentence": "Every vehicle is inspected by the council twice a year.",
+   "mark": "right"
+  },
+  {
+   "id": "P016",
+   "sentence": "Beginners may join a winter trip before they finish the two-day course.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P017",
+   "sentence": "A shed must be taller than 2.1 metres.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P018",
+   "sentence": "Each player has 90 minutes.",
+   "mark": "right"
+  },
+  {
+   "id": "P019",
+   "sentence": "Nobody under 18 can join the tour, because guests must be 18.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P020",
+   "sentence": "The aim is to close a case within three months, although a complex one may take longer.",
+   "mark": "right"
+  },
+  {
+   "id": "P021",
+   "sentence": "The orchard will close because of last year's loss.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P022",
+   "sentence": "Do not use the trimmer.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P023",
+   "sentence": "Late tools cost £1 a day.",
+   "mark": "right"
+  },
+  {
+   "id": "P024",
+   "sentence": "Use of the kitchen is included.",
+   "mark": "right"
+  },
+  {
+   "id": "P025",
+   "sentence": "Room service ends at 11pm every day.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P026",
+   "sentence": "You must report the loss to the airline within 24 hours.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P027",
+   "sentence": "If a plot is left empty for a whole season, it goes to the next person on the list.",
+   "mark": "right",
+   "close": "Offered to the next person is a little less than goes to the next person."
+  },
+  {
+   "id": "P028",
+   "sentence": "A new patient has to complete a health form.",
+   "mark": "right"
+  },
+  {
+   "id": "P029",
+   "sentence": "The account pays 1% interest.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P030",
+   "sentence": "The board has decided to merge.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P031",
+   "sentence": "Interns get free time for overtime in the same month.",
+   "mark": "right"
+  },
+  {
+   "id": "P032",
+   "sentence": "There is a charge of £5 for each ten minutes after 6pm.",
+   "mark": "right"
+  },
+  {
+   "id": "P033",
+   "sentence": "If a stall is still empty at 8am, someone from the waiting list gets it.",
+   "mark": "right"
+  },
+  {
+   "id": "P034",
+   "sentence": "Your bill will go down with a meter.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P035",
+   "sentence": "Everyone carries an ice axe on all trips.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P036",
+   "sentence": "The oven door must not stay open for longer than 30 seconds.",
+   "mark": "right"
+  },
+  {
+   "id": "P037",
+   "sentence": "Teams of more than five lose six points.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P038",
+   "sentence": "The building failed the drill because two doors did not open.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P039",
+   "sentence": "An experienced operator has to work under supervision for three months.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P040",
+   "sentence": "The harbour master has ordered a boat to leave.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P041",
+   "sentence": "There is no charge for the meter.",
+   "mark": "right"
+  },
+  {
+   "id": "P042",
+   "sentence": "Corrections are published only after an editor has approved them.",
+   "mark": "right"
+  },
+  {
+   "id": "P043",
+   "sentence": "Players who are not chosen can audition again after a year.",
+   "mark": "right"
+  },
+  {
+   "id": "P044",
+   "sentence": "With a full-year membership, you can cancel only if you move away or become ill.",
+   "mark": "right"
+  },
+  {
+   "id": "P045",
+   "sentence": "The rash did not need treatment in any of the patients.",
+   "mark": "right"
+  },
+  {
+   "id": "P046",
+   "sentence": "The large telescope dates from 1931.",
+   "mark": "right"
+  },
+  {
+   "id": "P047",
+   "sentence": "Parents can join the trip, but do not count as staff.",
+   "mark": "right"
+  },
+  {
+   "id": "P048",
+   "sentence": "More than one in ten use the park and ride.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P049",
+   "sentence": "The swings have to stay closed until the bolts are replaced.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P050",
+   "sentence": "A normal ticket is answered before the next working day ends.",
+   "mark": "right"
+  },
+  {
+   "id": "P051",
+   "sentence": "Short films run for at least 30 minutes.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P052",
+   "sentence": "Clean linen arrives by 8am every day.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P053",
+   "sentence": "Anyone who comes late has to wait in the bar until the first interval.",
+   "mark": "right"
+  },
+  {
+   "id": "P054",
+   "sentence": "Photographs of documents are allowed if you do not use flash.",
+   "mark": "right"
+  },
+  {
+   "id": "P055",
+   "sentence": "Your account is locked for one hour if you enter a wrong password five times.",
+   "mark": "right"
+  },
+  {
+   "id": "P056",
+   "sentence": "The agent can move a break by up to 20 minutes.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P057",
+   "sentence": "The outage did not lead to any loss of customer data.",
+   "mark": "right"
+  },
+  {
+   "id": "P058",
+   "sentence": "Parents must come along, but they do not count as staff.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P059",
+   "sentence": "Everyone else pays £2 for a return ticket.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P060",
+   "sentence": "In a good year, a strong colony may give 20 kilograms of honey.",
+   "mark": "right"
+  },
+  {
+   "id": "P061",
+   "sentence": "One or more of the adults must be trained in first aid.",
+   "mark": "right"
+  },
+  {
+   "id": "P062",
+   "sentence": "The trimmer can be used in the rain.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P063",
+   "sentence": "Boats longer than 18 metres are not welcome at the marina.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P064",
+   "sentence": "The panel hears each player for eighteen minutes.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P065",
+   "sentence": "An editor approves every correction after it is published.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P066",
+   "sentence": "The main kitchen does not use nuts at any time.",
+   "mark": "right"
+  },
+  {
+   "id": "P067",
+   "sentence": "There is room for 120 guests in the barn.",
+   "mark": "right"
+  },
+  {
+   "id": "P068",
+   "sentence": "The operator warns the neighbours one hour ahead.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P069",
+   "sentence": "The boat will have a red deck.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P070",
+   "sentence": "A guest must show a passport or a driving licence before getting a new key.",
+   "mark": "right"
+  },
+  {
+   "id": "P071",
+   "sentence": "If you leave within two years, you get back what you paid in yourself.",
+   "mark": "right"
+  },
+  {
+   "id": "P072",
+   "sentence": "Each week a member can take up to 5 kilograms of fruit.",
+   "mark": "right"
+  },
+  {
+   "id": "P073",
+   "sentence": "The council inspects each vehicle twice a month.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P074",
+   "sentence": "The hire company pays for the crane on days lost to weather.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P075",
+   "sentence": "We answer all tickets within one hour.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P076",
+   "sentence": "Data about people is shared.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P077",
+   "sentence": "If a piece cracks, the studio is not responsible.",
+   "mark": "right"
+  },
+  {
+   "id": "P078",
+   "sentence": "Only the player whose turn it is may offer a draw, and only after move 30.",
+   "mark": "right"
+  },
+  {
+   "id": "P079",
+   "sentence": "Inside the harbour the speed limit for boats is 5 knots.",
+   "mark": "right",
+   "close": "Rescue boats are exempt during an emergency. The general limit is still 5 knots."
+  },
+  {
+   "id": "P080",
+   "sentence": "The borrower cannot repay the money before 2031.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P081",
+   "sentence": "There is no bus on public holidays.",
+   "mark": "right"
+  },
+  {
+   "id": "P082",
+   "sentence": "No tax is due on the payment.",
+   "mark": "right"
+  },
+  {
+   "id": "P083",
+   "sentence": "For an electric car the price is halved.",
+   "mark": "right"
+  },
+  {
+   "id": "P084",
+   "sentence": "A meter will be fitted at your home within the next twelve weeks.",
+   "mark": "right"
+  },
+  {
+   "id": "P085",
+   "sentence": "An alarm sounds when the room reaches 32 degrees.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P086",
+   "sentence": "A typical household could save £430 a year with the panels.",
+   "mark": "right"
+  },
+  {
+   "id": "P087",
+   "sentence": "Carers receive £310 a week for every child.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P088",
+   "sentence": "Pour solvents down the sink.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P089",
+   "sentence": "Above 38 miles an hour of wind, work must stop.",
+   "mark": "right"
+  },
+  {
+   "id": "P090",
+   "sentence": "One old pipe was the source of the other three samples.",
+   "mark": "right"
+  },
+  {
+   "id": "P091",
+   "sentence": "Drivers can use the fuel card for their trips.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P092",
+   "sentence": "Repairs got faster between May and June, from 212 faults to 187.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P093",
+   "sentence": "The crane may be used only by an operator who is certified.",
+   "mark": "right"
+  },
+  {
+   "id": "P094",
+   "sentence": "Every turbine turned in March.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P095",
+   "sentence": "Open fires are banned.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P096",
+   "sentence": "There is a test at the end of the three-day forklift course.",
+   "mark": "right"
+  },
+  {
+   "id": "P097",
+   "sentence": "Most suppliers refuse to use the portal, because only 340 of 900 have registered.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P098",
+   "sentence": "Players can leave and come back later.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P099",
+   "sentence": "Guests pay £10 for a lost key.",
+   "mark": "right"
+  },
+  {
+   "id": "P100",
+   "sentence": "In October the pipe was replaced.",
+   "mark": "right"
+  },
+  {
+   "id": "P101",
+   "sentence": "All visitors have to sign in at the gate and wear a yellow badge.",
+   "mark": "right"
+  },
+  {
+   "id": "P102",
+   "sentence": "The train is pulled by a diesel engine on other days.",
+   "mark": "right"
+  },
+  {
+   "id": "P103",
+   "sentence": "If you have a licence already, the one-day refresher is enough.",
+   "mark": "right"
+  },
+  {
+   "id": "P104",
+   "sentence": "The blade needs sharpening every 25 hours of use.",
+   "mark": "right"
+  },
+  {
+   "id": "P105",
+   "sentence": "We replace lost sheets free of charge, but the hotel pays for torn ones.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P106",
+   "sentence": "Parents may come along and count as staff.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P107",
+   "sentence": "The time of every round has to be written in the log.",
+   "mark": "right"
+  },
+  {
+   "id": "P108",
+   "sentence": "Updates have been tested on a copy since the outage.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P109",
+   "sentence": "You can still use the old mailbox until the end of the year.",
+   "mark": "right"
+  },
+  {
+   "id": "P110",
+   "sentence": "A museum must apply four months in advance.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P111",
+   "sentence": "You pay £14 for an A1 poster.",
+   "mark": "right"
+  },
+  {
+   "id": "P112",
+   "sentence": "Delivery has moved from May to July.",
+   "mark": "right"
+  },
+  {
+   "id": "P113",
+   "sentence": "Phones are banned from the building.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P114",
+   "sentence": "The author approves every correction before it is published.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P115",
+   "sentence": "Critical tickets get an answer within one hour at any time of day.",
+   "mark": "right"
+  },
+  {
+   "id": "P116",
+   "sentence": "To copy a map you need written consent from its owner.",
+   "mark": "right"
+  },
+  {
+   "id": "P117",
+   "sentence": "The panels save every household £430 a year.",
+   "mark": "wrong"
+  },
+  {
+   "id": "P118",
+   "sentence": "Every January the price per kilogram goes up by 3%.",
+   "mark": "right"
+  },
+  {
+   "id": "P119",
+   "sentence": "Most loans are shorter than a year.",
+   "mark": "right"
+  },
+  {
+   "id": "P120",
+   "sentence": "You can cancel when you move away or fall ill, whatever you signed, and get your money back.",
+   "mark": "wrong"
+  }
+ ]
+}
