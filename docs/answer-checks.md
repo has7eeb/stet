@@ -11,8 +11,10 @@ A language model writes a draft. Nobody ever sees the draft. Code takes it apart
 | 3. Hard rules | Code | Numbers with their units, dates, names, and verdicts such as "you comply" must be in the source. One sentence at a time, without strange letters or links. |
 | 4. Soft rules | Code | "Not", conditions, order, "all" and "only", plans told as done, and words with the opposite meaning. They decide only when there is no second check. |
 | 5. The second check | A model, when switched on | Reads each sentence that is left beside its source, and can only remove it. |
-| 6. The limits | Code | Looks in the same document for lines that limit the sentence, and puts them beside it, word for word. It removes nothing. |
-| 7. The page | Code | Shows the sentence, its source beside it, and how many sentences were removed and why. |
+| 6. The document's own words | Code | Where a sentence was removed and its quote was found, the full sentence of the document takes its place, marked as such. |
+| 7. Sums | Code | Works out a sum from two figures that stand in the documents, or refuses it. The model never writes the result. |
+| 8. The limits | Code | Looks in the same document for lines that limit the sentence, and puts them beside it, word for word. It removes nothing. |
+| 9. The page | Code | Shows the sentence, its source beside it, how many sentences were removed and why, and in fixed words when something is missing. |
 
 **No model can bring a sentence back.** The second check gets only what the rules in front of it let through. The set `HARD` in `check.py` names the rules that stay absolute whatever model is used later. The others are judgements about words, so a better judge may take their place.
 
@@ -23,6 +25,45 @@ A language model writes a draft. Nobody ever sees the draft. Code takes it apart
 **Code says whether a source applies, and the model does not.** The writing model states only the fact. Beside each sentence whose source is replaced, a draft, not yet in force or without a date, the page says so. An answer in which no source applies on the day is never called complete.
 
 **Words of a model are never shown as a reason.** Each reason comes from a fixed list.
+
+## Sums
+
+The model fills in one form for a sum: an operation, and two figures, each with its passage and the words around it. `work_out` in `sums.py` does the rest. It needs no model and no database.
+
+| The model names | The page shows |
+|---|---|
+| minus, "2,316 cars", "1,872 cars" | 2,316 cars − 1,872 cars = 444 cars |
+| before, "07:30", "20 minutes" | 20 minutes before 07:30 = 07:10 |
+| percent of, "half", "£43.00" | half of £43.00 = £21.50 |
+| less percent, "£6.00", "25%" | £6.00 less 25% = £4.50 |
+
+The other operations are plus, times and after. The numbers are exact, and nothing is rounded.
+
+**Code refuses a sum when**
+
+- the figure does not stand in the words, or the words do not stand in the passage;
+- it is a part of another number, a date, a year, a code or the number of a rule;
+- "up to", "at least", "about", "over" or a range is with it, also when the model cut those words off, because code reads the whole sentence;
+- the units do not fit, such as pounds and euros, or a price for one passenger and one for a booking;
+- both figures come from the question.
+
+A refused sum is counted and the page says so. **A sum can still be the wrong one.** Code knows that both figures stand in the documents, and it does not know that they answer the question. So the line shows both figures with their sources.
+
+## The document's own words
+
+A good quote used to be thrown away with the sentence that was removed. Now the reader sees the full sentence of the document in that place, with the line "A written sentence did not pass the check. This is what its source says, word for word".
+
+- Nothing is shown for a quote that was not found, and nothing twice.
+- When no written sentence is left, the answer is still no answer. The page says that these sentences may not answer the question.
+- The figures count these sentences apart. They never count as a sentence that Stet kept, and never as a complete answer.
+
+This was tried on the nine sealed questions of Phase 3 that had lost a right conclusion. They are open now, so these figures are "seen". Drafts were written by hand, because the removed text was not always saved. **Seven of the nine then hold every fact**, and none did before. The other two, H23 and H28, need a second document that the simple path did not find. The sealed run had found it and kept that sentence, so together they are complete too. The same goes for the question of the demonstration about a bid of £300,000. The drafts and the answers are in `docs/results/phase-3.1-hand-drafts.json`.
+
+**What a reader can misunderstand.** The sentence is right about the document, and it may say more or less than the question asks. H18 gives one long line with every threshold of 2020. H35 gives "six years" from one policy beside "seven years" from the other, without a conclusion. H26 says "you get full pay" and names no company, so the reader has to look at the source beside it.
+
+## What is missing
+
+Of the 22 sealed answers that were "answered in part", 16 did not name the open part. The page now always says one of these, in fixed words: that something did not pass the check and the main point may be missing, or that what is missing was not named and the reader has to compare. When the open part is known, it is named too.
 
 ## What the rules catch, and what they miss
 
