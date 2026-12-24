@@ -176,8 +176,8 @@ def main(*args: str) -> None:
         for label, (of_passages, of_questions) in sizes.items():
             lists[label], near[label] = {}, {}
             for key in questions:
-                close = np.where(allowed[key], of_passages @ of_questions[key], -2)
-                lists[label][key] = ids[(-close).argsort(kind="stable")[:50]].tolist()
+                close = of_passages @ of_questions[key]
+                lists[label][key] = nearest(ids, close, allowed[key], 50)
                 near[label][key] = dict(zip(ids.tolist(), close.tolist(), strict=True))
         print(name, flush=True)
     found = ways(lists, second_sort(questions, lists, text_of), near)
@@ -225,6 +225,11 @@ def second_sort(
             SCORES.write_text(json.dumps(known))
             print(f"  {n + 1} of {len(questions)}, {len(new)} new scores", flush=True)
     return {key: {int(p): s for p, s in have.items()} for key, have in known.items()}
+
+
+def nearest(ids: np.ndarray, close: Floats, may: np.ndarray, count: int) -> list[int]:
+    """Only passages that the asker may read, as the database gives them."""
+    return ids[may][(-close[may]).argsort(kind="stable")[:count]].tolist()
 
 
 def ways(lists: dict, score: dict[str, dict[int, float]], near: dict) -> dict[str, dict[str, list[int]]]:

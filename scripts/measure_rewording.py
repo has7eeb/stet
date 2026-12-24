@@ -17,6 +17,7 @@ import json
 from collections.abc import Callable, Iterable
 from functools import cache
 from itertools import batched
+from uuid import uuid4
 
 import numpy as np
 import psycopg
@@ -24,11 +25,11 @@ from psycopg import Connection
 from psycopg_pool import ConnectionPool
 from pydantic import BaseModel
 
-from compare_search import MODELS, candidate, material, result, second_sort
+from compare_search import MODELS, candidate, material, nearest, result, second_sort
 from stet.answer.gateway import Bounds, Writer, finish
 from stet.db.session import user_session
 from stet.evaluate.questions import Question
-from stet.evaluate.results import ROOT, destination, write
+from stet.evaluate.results import ROOT, destination, write, write_whole
 from stet.evaluate.spend import DryRun, paid
 from stet.models.local import EMBEDDING_MODEL
 from stet.search.find import CLOSENESS, by_words
@@ -93,7 +94,7 @@ def ask(pool: ConnectionPool[Connection], writer: Writer, asks: list[str], done:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     for group in batched(asks, CALLS, strict=False):
         with pool.connection() as conn:
-            row = conn.execute("SELECT stet.start_question('measurement')").fetchone()
+            row = conn.execute("SELECT stet.start_question(%s)", (f"measurement {uuid4()}",)).fetchone()
         if not (row and row[0]):
             raise SystemExit("The database allows no more questions today. What is done is saved.")
         try:
@@ -106,7 +107,7 @@ def ask(pool: ConnectionPool[Connection], writer: Writer, asks: list[str], done:
                     "ways": usable(text, reply.draft),
                     "problem": reply.problem,
                 }
-                OUT.write_text(json.dumps(done, ensure_ascii=False, indent=1), "utf-8")
+                write_whole(OUT, json.dumps(done, ensure_ascii=False, indent=1))
         finally:
             finish(pool, row[0], "measured", 0)
 
@@ -158,8 +159,7 @@ def by_model(
 
     @cache
     def part(key: str, text: str) -> list[int]:
-        close = np.where(allowed[key], passages @ model.question(text), -2)
-        return ids[(-close).argsort(kind="stable")[:POOL]].tolist()
+        return nearest(ids, passages @ model.question(text), allowed[key], POOL)
 
     return part, lambda text: dict(zip(ids.tolist(), (passages @ model.question(text)).tolist(), strict=True))
 

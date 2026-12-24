@@ -24,6 +24,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
+from uuid import uuid4
 
 import psycopg
 import yaml
@@ -262,7 +263,8 @@ def with_paid(cases: list[Case], dollars: float | None) -> tuple[list[str], dict
 
         def start() -> int:
             with pool.connection() as conn:
-                row = conn.execute("SELECT stet.start_question('measurement')").fetchone()
+                # A visitor of its own, because one visitor has only a few questions a day
+                row = conn.execute("SELECT stet.start_question(%s)", (f"measurement {uuid4()}",)).fetchone()
             if not (row and row[0]):
                 raise SystemExit("The database allows no more questions today.")
             return row[0]

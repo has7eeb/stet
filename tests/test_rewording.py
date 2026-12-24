@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 from pydantic import SecretStr
 
@@ -184,3 +185,17 @@ def test_a_reply_without_a_usable_rewording_gives_exactly_the_search_of_today(se
     now = {a: [h.passage_id for h in Search(fake, fake)(as_priya(), a, keep=40).kept] for a in asks}
     assert found["today"] == found["today + rewording"] == now
     assert all(now.values())
+
+
+def test_a_passage_that_the_asker_may_not_read_never_enters_the_comparison():
+    """Found by review: it got the worst place, and there was a place when somebody may read only a few."""
+    ids, close = np.array([7, 8, 9]), np.array([0.9, 0.5, 0.7])
+    assert compare_search.nearest(ids, close, np.array([False, True, True]), 3) == [9, 8]
+    assert compare_search.nearest(ids, close, np.array([False, False, False]), 3) == []
+
+
+def test_many_groups_of_questions_are_not_one_visitor(pool, owner):
+    """Found by review: one visitor has 20 questions a day, and the paid run needs 32."""
+    script.ask(pool, writer := Pretend(), [f"text {n}" for n in range(13)], {})
+    sql = "SELECT count(DISTINCT visitor) FROM stet.questions WHERE id = ANY(%s)"
+    assert owner.execute(sql, (list(set(writer.of)),)).fetchone() == (2,)
