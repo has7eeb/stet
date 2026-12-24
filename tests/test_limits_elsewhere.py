@@ -94,6 +94,39 @@ def test_a_numbered_section_limits_only_passages_that_name_it(pool, world):
     assert texts(pool, about_the_same) == []
 
 
+def test_the_number_of_a_section_is_not_any_number(pool, world):
+    """Found by review."""
+    line = "Section 54 of the Modern Slavery Act does not apply to charities."
+    other, _ = put(
+        world,
+        ("Guide > A", "Section 12 of the Modern Slavery Act gives you 54 days."),
+        ("Guide > C", line),
+    )
+    assert texts(pool, other) == []
+
+
+def test_one_policy_in_a_handbook_is_not_the_whole_handbook(pool, world):
+    """Found by review."""
+    sick, _ = put(
+        world,
+        ("Handbook > Sick pay", "Sick pay starts on the fourth day."),
+        ("Handbook > Travel", "This travel policy applies only to directors."),
+    )
+    assert texts(pool, sick) == []
+    world.execute("UPDATE stet.documents SET title = 'Travel policy' WHERE id = 1")
+    assert texts(pool, sick) == ["This travel policy applies only to directors."]
+
+
+def test_an_exception_that_names_another_rule_is_not_for_this_one(pool, world):
+    """Found by review."""
+    hotel, _ = put(
+        world,
+        ("Expenses", "A hotel may cost £120 a night."),
+        ("Expenses > Exceptions", "The limit on mileage claims does not apply to volunteers."),
+    )
+    assert texts(pool, hotel) == []
+
+
 @pytest.mark.parametrize(
     "line",
     [

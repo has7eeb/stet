@@ -34,6 +34,12 @@ UNDER = re.compile(r"\b(?:under|follows?) (?:the |our )?$", re.I)
 SORTS = {"certificate", "checklist", "guidance", "guide", "handbook", "letter", "memo", "minutes", "note", "notice", "paper",
          "performance", "plan", "playbook", "policy", "procedure", "record", "report", "review", "statement"}  # fmt: skip
 TAIL = re.compile(r"\s*\([^()]*\)$|,? v(?:ersion )?\d[\d.]*$", re.I)
+# "It replaces ABC 12 and ABC 13, but only for contractors" leaves the old notes in force for everybody else
+CONDITION = re.compile(
+    r"(?:(?:,|,? and|,? or) (?:[A-Z]+ ?)?\d+(?:/\d+)?)*,?(?: but)? "
+    r"(?:only|for|if|unless|except|until|when|where|in part|partly|subject to|to the extent|as far as)\b",
+    re.I,
+)
 ANY = re.compile(r"\ban? $", re.I)
 SHORT_END = re.compile(r"(?: (?:and|&|in|for|of))+$")
 WORDS = re.compile(r"\w+")
@@ -191,6 +197,11 @@ def _known(candidates: list, groups: set[int]) -> list[Mention]:
     return sorted(kept)
 
 
+def _says(words: re.Pattern[str], before: str) -> bool:
+    found = words.search(before)
+    return bool(found) and not denies(before[: found.start()][-20:])
+
+
 def _kind(
     text: str, own: int, m: Mention, mentions: list[Mention], one_series: bool
 ) -> tuple[LinkKind, bool]:
@@ -209,6 +220,7 @@ def _kind(
             or others
             or not whole
             or denies(subject[-20:])
+            or CONDITION.match(after)
             or len(between) > FARTHEST
             or STATEMENT.search(between)
         ):
@@ -216,9 +228,9 @@ def _kind(
         if passive or active:
             return "replaces", bool(passive)
     # A note that tells when another note of its own series applies is not a case to which that note applies
-    if not one_series and (APPLIES.match(after) or UNDER.search(before)):
+    if not one_series and (APPLIES.match(after) or _says(UNDER, before)):
         return "applies to", True
-    if APPLIES_TO.search(before):
+    if _says(APPLIES_TO, before):
         return "applies to", False
     return "refers to", False
 

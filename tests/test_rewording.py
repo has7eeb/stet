@@ -38,6 +38,7 @@ class Pretend:
 class Sorter(Fake):
     """The second sort, which writes down which questions it was asked."""
 
+    name = "sorter"
     asked: list[str]
 
     def score(self, question, passages):
@@ -199,3 +200,14 @@ def test_many_groups_of_questions_are_not_one_visitor(pool, owner):
     script.ask(pool, writer := Pretend(), [f"text {n}" for n in range(13)], {})
     sql = "SELECT count(DISTINCT visitor) FROM stet.questions WHERE id = ANY(%s)"
     assert owner.execute(sql, (list(set(writer.of)),)).fetchone() == (2,)
+
+
+def test_a_changed_question_gets_a_new_score(tmp_path, monkeypatch):
+    """Found by review: the scores were kept under the number of the question and of the passage."""
+    monkeypatch.setattr(compare_search, "SCORES", tmp_path / "scores.json")
+    sorter = Sorter()
+    sorter.asked = []
+    monkeypatch.setattr(compare_search, "Reranker", lambda: sorter)
+    for ask, text in (("one", "a"), ("one", "a"), ("two", "a"), ("two", "b")):
+        compare_search.second_sort({"Q": question(ask)}, {"way": {"Q": [5]}}, {5: text}, ("way",))
+    assert sorter.asked == ["one", "two", "two"]

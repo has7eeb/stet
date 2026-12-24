@@ -53,6 +53,8 @@ def test_the_same_figure_is_no_conflict(one, other):
         ("The adult fee is £40 and the child fee is £10.", "The adult fee is £10 and the child fee is £40."),
         ("The child fee is £40.", "The adult fee is £40 and the child fee is £10."),
         ("The deposit must be at least £500.", "The deposit must be at most £500."),
+        # Found by review: the same figure, and another price
+        ("The yearly fee is £100 including VAT.", "The yearly fee is £100 excluding VAT."),
     ],
 )
 def test_what_may_be_two_questions_is_unclear(one, other):
@@ -304,3 +306,11 @@ def test_a_conflict_with_a_source_that_gives_no_dates_does_not_say_that_both_app
 )
 def test_two_editions_of_one_paper(one, other, same):
     assert editions(one, other) == same
+
+
+def test_a_rule_for_another_case_is_no_old_copy():
+    """Found by review: the South depot has the figure that the North depot had last year."""
+    words = "The daily allowance of the depot is £{}."
+    a = statement(words.format(40), title="South depot: bid summary")
+    b = statement(words.format(60), title="North depot: bid summary", document=2)
+    assert label(a, b, 0.95, NAMES, lambda *_: True)[0] == "different scope"

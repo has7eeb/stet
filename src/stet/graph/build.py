@@ -59,25 +59,29 @@ def build(
     conn: Connection, workspace: str, embed: Callable[[list[str]], Floats], judge: Judge | None = None
 ) -> Built:
     check_owner(conn)
-    row = conn.execute("SELECT id FROM stet.workspaces WHERE key = %s", (workspace,)).fetchone()
-    if not row:
-        raise SystemExit(f"There is no workspace called {workspace}")
-    workspace_id: int = row[0]
-    passages = conn.execute(READ, (workspace_id,)).fetchall()
-    found = [(p, f) for p in passages for f in facts(p[6])]
-    statements = [
-        Statement(
-            passage, document, group, title, version, heading, body[f.start : f.end], f, start, draft, out
-        )
-        for (passage, document, group, title, version, heading, body, start, draft, out), f in found
-        if f.kind in MEASURES
-    ]
-    vectors = embed([without_numbers(s) for s in statements])
-    texts = defaultdict(list)
-    for p in passages:
-        texts[p[2]].append(f"{p[3]}\n{p[5]}\n{p[6]}")
-    made = list(links([Text(p[0], p[1], p[3], p[6], p[2], p[8], p[9] is not None) for p in passages]))
     with conn.transaction():
+        # The same lock as a load, from the first look at the documents to the end. Else a document that is made private in
+        # between would still shape what is written.
+        row = conn.execute(
+            "SELECT id FROM stet.workspaces WHERE key = %s FOR UPDATE", (workspace,)
+        ).fetchone()
+        if not row:
+            raise SystemExit(f"There is no workspace called {workspace}")
+        workspace_id: int = row[0]
+        passages = conn.execute(READ, (workspace_id,)).fetchall()
+        found = [(p, f) for p in passages for f in facts(p[6])]
+        statements = [
+            Statement(
+                passage, document, group, title, version, heading, body[f.start : f.end], f, start, draft, out
+            )
+            for (passage, document, group, title, version, heading, body, start, draft, out), f in found
+            if f.kind in MEASURES
+        ]
+        vectors = embed([without_numbers(s) for s in statements])
+        texts = defaultdict(list)
+        for p in passages:
+            texts[p[2]].append(f"{p[3]}\n{p[5]}\n{p[6]}")
+        made = list(links([Text(p[0], p[1], p[3], p[6], p[2], p[8], p[9] is not None) for p in passages]))
         for table in ("facts", "links", "findings"):
             conn.execute(
                 sql.SQL("DELETE FROM stet.{} WHERE workspace_id = %s").format(sql.Identifier(table)),
@@ -114,7 +118,7 @@ def build(
                 for f in pairs
             ],
         )
-    return Built(len(found), len(made) + len(repeats), len(pairs))
+        return Built(len(found), len(made) + len(repeats), len(pairs))
 
 
 def _place(s: Statement) -> tuple[int, int, int]:

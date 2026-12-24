@@ -49,7 +49,7 @@ def versions(world):
             " VALUES (%s, 1, 1, 0, '', %s)",
             (version, f"open words {label}"),
         )
-    axis = "[" + ",".join(["1"] + ["0"] * 383) + "]"
+    axis = "[" + ",".join(["1"] + ["0"] * 767) + "]"
     world.execute("UPDATE stet.passages SET embedding = %s::vector, embedding_model = 'fake'", (axis,))
     world.execute(
         "UPDATE stet.document_versions SET publisher_status = 'out of date', published_on = '2024-01-01' WHERE id = 3"
@@ -193,7 +193,7 @@ def new_document(world, number, *versions, group=1):
         " VALUES (%s, 1, 1, %s, %s, %s)",
         (number, group, f"doc-{number}", f"Title {number}"),
     )
-    axis = "[" + ",".join(["1"] + ["0"] * 383) + "]"
+    axis = "[" + ",".join(["1"] + ["0"] * 767) + "]"
     made = []
     for label, *dates, status in versions:
         [version] = world.execute(

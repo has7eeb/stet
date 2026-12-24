@@ -149,13 +149,13 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
     # A pair of the list about words and not about an amount is outside of what the rules compare
     amounts = [p for p in listed if p.measure != "text"]
     places = {p.id: (sentence_places(owner, p.a), sentence_places(owner, p.b)) for p in amounts}
-    by_places: dict[frozenset[Place], list[Reported]] = defaultdict(list)
+    by_places: dict[tuple[frozenset[Place], str], list[Reported]] = defaultdict(list)
     for f in found:
-        by_places[frozenset((f.one, f.other))].append(f)
+        by_places[frozenset((f.one, f.other)), f.kind].append(f)
     hit, shown, labelled, total = Counter(), 0, Counter(), Counter(p.label for p in amounts)
-    expected: dict[frozenset[Place], str] = {}
+    expected: dict[tuple[frozenset[Place], str], str] = {}
     for p in amounts:
-        both = [frozenset((a, b)) for a in places[p.id][0] for b in places[p.id][1]]
+        both = [(frozenset((a, b)), p.measure) for a in places[p.id][0] for b in places[p.id][1]]
         expected |= dict.fromkeys(both, p.label)
         labels = {f.label for pair in both for f in by_places.get(pair, [])}
         hit[p.label] += bool(labels)
@@ -164,10 +164,10 @@ def measure(owner: Connection, listed: list[Pair], found: list[Reported], *, sho
         labelled[p.label] += p.label in labels
         if show and p.label not in labels:
             print(f"{p.id}: {p.label}, reported as {sorted(labels) or 'nothing'}: {p.a.words} | {p.b.words}")
-    known = {place for pair in expected for place in pair}
+    known = {place for pair, _ in expected for place in pair}
     between = [f for f in found if f.one in known and f.other in known]
     warnings = [f for f in between if f.label not in NO_WARNING]
-    right = lambda pairs: sum(expected.get(frozenset((f.one, f.other))) == f.label for f in pairs)  # noqa: E731
+    right = lambda pairs: sum(expected.get((frozenset((f.one, f.other)), f.kind)) == f.label for f in pairs)  # noqa: E731
     return {
         "listed": len(amounts),
         "listed_about_words_only": len(listed) - len(amounts),

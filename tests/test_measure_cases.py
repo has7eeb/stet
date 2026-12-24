@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from measure_cases import documents
+from measure_cases import documents, same
 
 
 def side(key, version, text):
@@ -19,3 +19,9 @@ def test_two_sides_with_one_key_are_two_versions_of_one_document():
     [document] = documents({"a": one, "b": other})
     assert [v.label for v in document.versions] == ["1", "2"]
     assert [d.key for d in documents({"a": one, "b": other | {"key": "notice"}})] == ["prices", "notice"]
+
+
+def test_a_number_inside_another_number_is_not_the_expected_statement():
+    """Found by review."""
+    assert same(("30 days", "60 days"), ("Pay in 60 days.", "Pay in 30 days."))
+    assert not same(("30 days", "60 days"), ("Pay in 130 days.", "Pay in 160 days."))

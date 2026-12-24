@@ -78,6 +78,12 @@ def test_what_a_third_document_says_about_two_others_replaces_nothing(body):
         "Part 1 replaces ABC 015.",
         "This note replaces the relevant provisions of ABC 015.",
         "This note replaces the guidance on bonds in ABC 015.",
+        # Found by review: a condition behind the name
+        "This note replaces ABC 015 only for contractors.",
+        "This note replaces ABC 015 for contractors.",
+        "This note replaces ABC 015 and ABC 16, but only in schools.",
+        "This note replaces ABC 015 if the board approves it.",
+        "ABC 015 is replaced by this note until the new law starts.",
         "This note replaces our old letter and reflects changes to the law since 2016, including the start of a new body"
         " that looks at large projects, as ABC 015 explains.",
     ],
@@ -143,6 +149,9 @@ def test_a_note_that_tells_when_another_note_of_its_series_applies_is_not_a_case
 
 def test_a_rule_that_does_not_apply_is_only_a_reference():
     assert made(4, "ABC 018 does not apply to this bid.") == [("refers to", 4, 2, None)]
+    # Found by review
+    assert made(4, "This bid does not apply to ABC 018.") == [("refers to", 4, 2, None)]
+    assert made(4, "We do not bid under ABC 018.") == [("refers to", 4, 2, None)]
 
 
 @pytest.mark.parametrize(

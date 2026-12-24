@@ -12,6 +12,7 @@ for each code that stands in one title only: "What does ABC 012 ask us to do?" I
 with the code in another form, "ABC 12", are counted apart too.
 """
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,7 +24,7 @@ from psycopg_pool import ConnectionPool
 
 from stet.db.session import user_session
 from stet.evaluate.questions import Question, read_questions
-from stet.evaluate.results import ROOT, destination, write
+from stet.evaluate.results import ROOT, destination, write, write_whole
 from stet.evaluate.run import answer_key, readable
 from stet.evaluate.scores import changes, first_right, spread
 from stet.graph.links import codes
@@ -189,7 +190,8 @@ def named_by_code(owner: Connection) -> tuple[dict[str, Question], dict[str, set
         "SELECT d.title, array_agg(p.id) FROM stet.documents d JOIN stet.document_versions v ON v.document_id = d.id"
         " JOIN stet.passages p ON p.version_id = v.id JOIN stet.workspaces w ON w.id = d.workspace_id"
         " JOIN stet.access_groups g ON g.id = p.access_group_id WHERE w.key = 'bids' AND g.key = 'everyone'"
-        " GROUP BY d.id, d.title"
+        " AND g.id = ANY(%s) GROUP BY d.id, d.title",
+        (list(readable(owner, "priya")),),
     ).fetchall()
     owners: dict[str, list[tuple[str, list[int]]]] = {}
     for title, passages in rows:
@@ -214,17 +216,22 @@ def second_sort(
 ) -> dict[str, dict[int, float]]:
     """The score of the slower model for each passage that any of the lists has for a question."""
     known = json.loads(SCORES.read_text()) if SCORES.exists() else {}
-    reranker = Reranker()
-    for n, (key, q) in enumerate(questions.items()):
-        have = known.setdefault(key, {})
+    reranker, out = Reranker(), {}
+    for n, (key, q) in enumerate(questions.items(), 1):
         asked_of = for_codes if q.kind == "code" else lists
-        new = sorted({p for name in asked_of for p in lists[name][key]} - {int(p) for p in have})
-        if new:
+        # Kept under the texts and not under their numbers, which another load gives to other texts
+        marks = {
+            p: hashlib.sha256(json.dumps([reranker.name, q.ask, text_of[p]]).encode()).hexdigest()
+            for p in sorted({p for name in asked_of for p in lists[name][key]})
+        }
+        if new := [p for p, mark in marks.items() if mark not in known]:
             scores = reranker.score(q.ask, [text_of[p] for p in new])
-            have |= {str(p): round(float(s), 5) for p, s in zip(new, scores, strict=True)}
-            SCORES.write_text(json.dumps(known))
-            print(f"  {n + 1} of {len(questions)}, {len(new)} new scores", flush=True)
-    return {key: {int(p): s for p, s in have.items()} for key, have in known.items()}
+            known |= {marks[p]: float(s) for p, s in zip(new, scores, strict=True)}
+            print(f"  {n} of {len(questions)}, {len(new)} new scores", flush=True)
+        if n % 25 == 0 or n == len(questions):
+            write_whole(SCORES, json.dumps(known))
+        out[key] = {p: known[mark] for p, mark in marks.items()}
+    return out
 
 
 def nearest(ids: np.ndarray, close: Floats, may: np.ndarray, count: int) -> list[int]:

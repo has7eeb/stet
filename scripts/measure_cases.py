@@ -9,6 +9,7 @@ totals only, so it can be used on a file that is put aside.
 import argparse
 import os
 from collections import Counter
+from collections.abc import Sequence
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from psycopg.conninfo import make_conninfo
 from measure_findings import reported, share
 from stet.answer.applies import NO_WARNING
 from stet.db.migrate import migrate
+from stet.evaluate.answers import stands_in
 from stet.evaluate.results import destination, write
 from stet.graph.build import build
 from stet.graph.compare import MODEL
@@ -53,6 +55,11 @@ def documents(case: dict) -> list[Document]:
     return [Document.model_validate(d) for d in made.values()]
 
 
+def same(words: Sequence[str], texts: Sequence[str]) -> bool:
+    """Whether the two sentences are the two statements of the case, in any order."""
+    return any(stands_in(one, words[0]) and stands_in(other, words[1]) for one, other in (texts, texts[::-1]))
+
+
 def label(conn: Connection, case: dict, today: date) -> str:
     """What a person would be told about the two statements, or "nothing" when they were not compared."""
     flat = lambda text: " ".join(text.split())  # noqa: E731
@@ -62,7 +69,7 @@ def label(conn: Connection, case: dict, today: date) -> str:
             row = conn.execute("SELECT body FROM stet.passages WHERE id = %s", (passage,)).fetchone()
             texts.append(flat(row[0][start:end]) if row else "")
         words = [flat(case[side]["words"]) for side in ("a", "b")]
-        if any(words[0] in one and words[1] in other for one, other in (texts, texts[::-1])):
+        if same(words, texts):
             return f.label
     return "nothing"
 

@@ -177,8 +177,9 @@ def test_vectors_from_another_model_stop_the_server(pool, searchable):
 def test_passages_that_lost_their_vectors_stop_the_server_too(pool, searchable):
     """A change of model empties the vectors. Until the next load a search by meaning would return anything."""
     searchable.execute("UPDATE stet.passages SET embedding = NULL")
-    with user_session(pool, user_id=1, workspace_id=1) as conn, pytest.raises(WrongModel):
-        check_model(conn, "another-model")
+    for name in ("another-model", "fake"):
+        with user_session(pool, user_id=1, workspace_id=1) as conn, pytest.raises(WrongModel):
+            check_model(conn, name)
 
 
 def test_an_empty_database_is_not_an_error(pool, world):

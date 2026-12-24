@@ -247,7 +247,11 @@ def label(
     least_and_most = sorted(limits) == [(False, True), (True, False)]
     if one == other:
         # "The adult fee is £40 and the child fee is £10" has the same figures as the other way round
-        if least_and_most or (len(one) > 1 and _words(a) != _words(b)):
+        if (
+            least_and_most
+            or {_vat(a), _vat(b)} == {"with", "without"}
+            or (len(one) > 1 and _words(a) != _words(b))
+        ):
             return "unclear", OPEN
         return "same meaning", "Both give the same figure."
     if bool(AVERAGE.search(a.sentence)) != bool(AVERAGE.search(b.sentence)):
@@ -259,12 +263,12 @@ def label(
         return "real conflict", "Two versions of one document give different figures."
     if replaced:
         return "real conflict", "One document replaces the other and they give different figures."
+    if _own_case(a, b):
+        return "different scope", "Each gives this for its own case."
     if repeats_old(a, b) or repeats_old(b, a):
         return "replaced", "One repeats a figure that the other document has replaced."
     if ONLY_HERE.search(a.sentence) or ONLY_HERE.search(b.sentence):
         return "different scope", "One of the two is about a single case only."
-    if _own_case(a, b):
-        return "different scope", "Each gives this for its own case."
     one_publisher = a.publisher is not None and a.publisher == b.publisher
     if not one_publisher and _names(a, names) != _names(b, names):
         return "different scope", "They name different customers, places or people."
@@ -282,6 +286,9 @@ def label(
     return "real conflict", BOTH
 
 
+ENDS = "One of the two figures counts only until a day that it names."
+
+
 def on_the_day(
     label: str, reason: str, one: Status, other: Status, *, one_line: bool, started: bool = True
 ) -> tuple[str, str]:
@@ -296,6 +303,12 @@ def on_the_day(
         return "not in force yet", "One of the two has not started yet."
     if "replaced" in states:
         return "replaced", "One of the two no longer applies."
+    if not started and reason == ENDS:
+        # Nothing says that the other figure starts only after that day
+        return (
+            "real conflict",
+            "They give different figures, and one of them names the last day on which it counts.",
+        )
     if not started and label in ("replaced", "real conflict"):
         return "not in force yet", "One of the two figures counts only from a later day."
     # Only the reason of the rules claims that both apply. The reason of a judge stays.
@@ -346,8 +359,9 @@ def compare(
             decision = label(a, b, close, names, repeats_old, replaced=not line.isdisjoint(replaced))
             by = "rules"
             if decision[0] == "real conflict" and (last := _day_of_one(a, b, UNTIL)):
-                reason = "One of the two figures counts only until a day that it names."
-                found.append(Finding("replaced", i, j, reason, by, last + timedelta(days=1)))
+                # The last day of the calendar has no day after it
+                ended = min(last, date.max - timedelta(days=1)) + timedelta(days=1)
+                found.append(Finding("replaced", i, j, ENDS, by, ended))
                 continue
             if judge and decision[0] in ("unclear", "real conflict"):
                 decision, by = judge(a, b), judge.name

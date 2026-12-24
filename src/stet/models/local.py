@@ -38,9 +38,9 @@ class _Model:
         self._padding = Padding(pad_id=self._tokenizer.token_to_id("[PAD]") or 0)
         options = ort.SessionOptions()
         options.intra_op_num_threads = int(os.environ.get("STET_THREADS", "0"))  # 0 lets the runtime choose
-        self._session = ort.InferenceSession(
-            str(next(folder.glob("*.onnx"))), options, providers=["CPUExecutionProvider"]
-        )
+        # A second file would mean that an older model is still there, and nothing says which one is meant
+        [file] = folder.glob("*.onnx")
+        self._session = ort.InferenceSession(str(file), options, providers=["CPUExecutionProvider"])
         # One question at a time. Together they would share one processor, so both would be slower and use more memory.
         self._turn = Lock()
         self._inputs = {i.name for i in self._session.get_inputs()}

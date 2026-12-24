@@ -54,7 +54,7 @@ class CachedEmbedder:
             np.savez(
                 self._path, keys=np.array(list(self._known)), vectors=np.stack(list(self._known.values()))
             )
-        return np.stack([self._known[k] for k in keys])
+        return np.stack([self._known[k] for k in keys]) if keys else self.model.passages([])
 
 
 def read(path: Path) -> list[Document]:

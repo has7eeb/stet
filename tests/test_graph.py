@@ -354,8 +354,29 @@ def test_a_sentence_that_says_until_which_day_it_counts_is_no_conflict_after_tha
     add(world, "new", 1, "Payment rules", "We pay each supplier within 30 days.")
     build(world, "bids", embed)
     assert labels(pool, date(2026, 12, 23)) == ["replaced"]
-    # The day named is the last one
-    assert labels(pool, date(2026, 6, 30)) == ["not in force yet"]
+    # The day named is the last one. Nothing says that the other figure starts after it, so on that day both count.
+    assert labels(pool, date(2026, 6, 30)) == ["real conflict"]
+
+
+def test_the_last_day_of_the_calendar_does_not_stop_the_build(world, pool):
+    """Found by review: a document can hold any date."""
+    add(world, "copy", 1, "Notes on paying", "Until 31 December 9999 we pay each supplier within 60 days.")
+    add(world, "new", 1, "Payment rules", "We pay each supplier within 30 days.")
+    build(world, "bids", embed)
+    assert labels(pool, date(2026, 12, 23)) == ["real conflict"]
+
+
+def test_a_load_waits_until_the_graph_is_built(world, owner_url):
+    """Found by review: what was read before a load could be written after it, and tell of a document that is private
+    by now."""
+
+    def meanwhile(texts):
+        with psycopg.connect(owner_url) as other, pytest.raises(psycopg.errors.LockNotAvailable):
+            other.execute("SELECT id FROM stet.workspaces WHERE id = 1 FOR UPDATE NOWAIT")
+        return embed(texts)
+
+    add(world, "new", 1, "Payment rules", "We pay each supplier within 30 days.")
+    assert build(world, "bids", meanwhile).facts == 1
 
 
 class Scripted:
