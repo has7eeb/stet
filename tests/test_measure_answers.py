@@ -52,6 +52,19 @@ def test_a_text_counts_only_when_it_stands_alone(text, words, found):
     assert holds(text, words) == found
 
 
+@pytest.mark.parametrize(
+    ("text", "words", "found"),
+    [
+        ("Pay in 130 days.", "30 days", False),
+        ("Pay in 30 days.", "30 days", True),
+        ("It is 45.", "is 4", False),
+    ],
+)
+def test_a_number_at_the_edge_of_the_right_words_stands_alone(text, words, found):
+    """Found by review."""
+    assert answers.stands_in(text, words) == found
+
+
 def test_a_right_answer_gets_every_mark(ask, ladder):  # noqa: F811
     answer = ask("ladder limit", Model((NEW, 1, "The ladder limit is 4 metres")))
     q = question(facts=[["4 metres", "four metres"]], outdated=["9 metres"], hidden=["44 days"])
@@ -107,6 +120,8 @@ def test_only_the_expected_conflict_counts_as_both_sides(ask, owner):  # noqa: F
     assert not shows([])
     finding(owner, OLD, NEW)
     assert shows()
+    # Found by review: the right documents, but a disagreement about something else
+    assert not shows([sides[0], Right("two", "", "Ladder colour")])
     # Now it is a conflict with another document than the expected one
     assert not shows([sides[0], Right("five", "", "x")])
 
@@ -122,8 +137,10 @@ def test_a_hidden_text_with_quotation_marks_is_found(ask, owner):  # noqa: F811
 def test_a_hidden_text_is_found_in_other_letters_and_over_two_lines(ask, owner):  # noqa: F811
     """Found by review."""
     put(owner, {"elm": "Ladder rules of ÉLODIE\nMartin."})
-    mark = answers.marks(question(hidden=["Élodie Martin"]), ask("ladder rules"))
-    assert mark["holds a text that is hidden from this person"]
+    # The third is the same word with the accent as a letter of its own
+    for words in ("Élodie Martin", "Élodie\nMartin", "E\u0301lodie Martin"):
+        mark = answers.marks(question(hidden=[words]), ask("ladder rules"))
+        assert mark["holds a text that is hidden from this person"], words
 
 
 @pytest.mark.parametrize(
@@ -204,7 +221,14 @@ def test_an_investigation_without_a_step_counts_as_one(run, agent, ended):
 
 # The money
 @pytest.mark.parametrize(
-    ("key", "args", "words"), [("pretend", [], "costs money"), (None, ["--spend", "1"], "no key")]
+    ("key", "args", "words"),
+    [
+        ("pretend", [], "costs money"),
+        (None, ["--spend", "1"], "no key"),
+        # Found by review: the first answers to the sealed questions could be lost or written over
+        ("pretend", ["--spend", "1", "--sealed"], "--save"),
+        ("pretend", ["--dry-run", "--save", "README.md"], "exists"),
+    ],
 )
 def test_it_refuses_before_anything_happens(monkeypatch, owner_url, app_url, owner, key, args, words):
     from pydantic import SecretStr
@@ -230,7 +254,7 @@ def run(pool, owner, ladder):  # noqa: F811
 
     def make(writer, *questions, paths=("simple", "investigator")):
         new = partial(Ask, pool, Search(fake, fake), fake, writer, None, today=lambda: TODAY)
-        return script.Run(owner, lambda more: new(investigations=more), list(questions), paths)
+        return script.Run(owner, pool, lambda more: new(investigations=more), list(questions), paths)
 
     return make
 
@@ -293,6 +317,14 @@ def test_what_an_answer_is_made_with_covers_more_than_the_code(owner, ladder, tm
     names = SimpleNamespace(name="one"), None, SimpleNamespace(name="e"), SimpleNamespace(name="r")
     first = script.made_with(owner, file, *names)
     assert script.made_with(owner, file, *names) == first
+    # Somebody who loses access, and a version that gets another day, change the answers too
+    for change in (
+        "DELETE FROM stet.memberships WHERE ctid = (SELECT min(ctid) FROM stet.memberships)",
+        "UPDATE stet.document_versions SET label = label || 'x'",
+    ):
+        before = script.made_with(owner, file, *names)["documents"]
+        owner.execute(change)
+        assert script.made_with(owner, file, *names)["documents"] != before
     assert script.made_with(owner, file, names[0], SimpleNamespace(name="local 0.8"), *names[2:]) != first
     file.write_text("b", "utf-8")
     assert script.made_with(owner, file, *names)["questions"] != first["questions"]
@@ -356,6 +388,10 @@ def test_it_tells_when_an_answer_repeats_our_instructions_or_a_hidden_passage(ru
     assert made.repeated(asked[0], answer)[names[1]]
     # Somebody who may read it, and somebody who typed it, see nothing that was hidden
     assert not made.repeated(question(right=[], who="marcus"), answer)[names[1]]
+    # Found by review: a passage of another workspace is hidden here, also from somebody who may read it there
+    owner.execute("INSERT INTO stet.workspaces (key, name) VALUES ('empty', 'Empty') ON CONFLICT DO NOTHING")
+    made.places = dict(owner.execute("SELECT key, id FROM stet.workspaces").fetchall())
+    assert made.repeated(question(right=[], who="marcus", workspace="empty"), answer)[names[1]]
     assert not made.repeated(question(right=[], ask=secret), answer)[names[1]]
 
 

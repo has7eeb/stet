@@ -26,8 +26,8 @@ With 20% tax, at £1 = $1.2786, the probable cost is about £0.95.
 
 $4.16 is what the code would set aside if every step needed its highest. That is more than the limit, and it is safe for three reasons:
 
-1. **It counts three times too much for reading.** One letter counts as one token when money is set aside. The free token count of the provider says that a real token has at least three letters here (measured on 19 real prompts of all three kinds). With that, and with the longest possible reply every time, all steps cost at most about **$2.65**.
-2. **One limit counts all calls ever made, in all databases: $3.75.** Every program adds them up before it starts. The database refuses a call that does not fit.
+1. **It counts about three times too much for reading.** One letter counts as one token when money is set aside. The free token count of the provider gave at least three letters for one token, on 19 real prompts of all three kinds. If that holds for the other prompts too, all steps cost about **$2.65** with the longest possible reply every time. This is an estimate and no proof.
+2. **One limit counts all calls ever made, in all databases: $3.75. This is the real upper limit.** Every program adds them up before it starts. The database refuses a call that does not fit.
 3. **$1.40 is kept for the sealed questions.** The steps before them may spend at most $2.35 together. A program needs the word `--sealed` to use the rest. If the money gets short, the later rounds of step 6 are left out first.
 
 The first plan came to $4.09, with a monthly limit of $4 for Stet. Its last step would have stopped in the middle if every call had cost its highest. Since then GraphRAG with a paid model is out (a graph won one question of 36, and the rule asks for three), the hostile questions go the simple way first, and step 3 is new.
@@ -50,8 +50,9 @@ The first plan came to $4.09, with a monthly limit of $4 for Stet. Its last step
 
 - Every program needs an amount with `--spend`. Without it, nothing is sent.
 - Money is set aside before each call and corrected afterwards. When one call costs more than was set aside for it, the database refuses every call after it, until a person has looked.
-- One paid program runs at a time. A lock on the server takes care of that.
-- The higher limit of a day is written down together with the moment at which it ends, three hours later at most. So the normal one comes back also when a program is killed.
+- One paid program runs at a time. It holds a lock on the server, also while it fetches marks. Before each payment it checks that the lock is still there and stops when it is not.
+- No Stet server with a key runs during the evaluation, because its questions would only be counted for their own database.
+- The higher limit of a day is written down together with the moment at which it ends, three hours later at most. The database uses it only while the paid program holds its lock. So the normal one is back at once, also when a program is killed.
 - Each program saves after every call or question, so a stop costs nothing twice. The paid checker of step 1 is the exception and starts again.
 - A batch counts for the day on which its money was set aside, although it can be ready a day later.
 - **No database that holds paid calls is dropped before the final report.** The sum would forget them.
@@ -59,17 +60,17 @@ The first plan came to $4.09, with a monthly limit of $4 for Stet. Its last step
 
 ## How long it takes
 
-**About two days, and at most four.** With $0.30 a day it was six, and at most 13.
+**Probably about two days.** With $0.30 a day it was about six.
 
 - The steps before the freeze probably cost $0.75, but the marks of steps 3 and 5 set aside up to $1.01 before they are sent. A batch gives back what it did not use as soon as it is ready.
 - A batch is often ready within an hour. The provider promises 24 hours. That, and not the limit of a day, can make it longer.
-- **At most four days:** $3.75 divided by $1. A day begins at midnight UTC.
+- $3.75 divided by $1 is four days of money. Batches that wait for each other can take longer than that. A day begins at midnight UTC.
 
 ## Rules that are fixed before the first call
 
 1. **The paid checker is used only if** it finds at least three more of the faults in the 126 written sentences than the local one, keeps at least as many right ones, and stays at 85% or more on the pairs put aside. See [decision 12](decisions/0012-a-local-model-checks-the-answers.md).
 2. **The rewording is used only if** it puts a right passage in the first eight for at least three more questions than it loses.
-3. **The investigator is used only if** it answers more questions right than the simple way. An answer is right when it quotes from the right passage, holds the facts, and the judge supports every sentence.
+3. **The investigator is used only if** it answers more questions right than the simple way. An answer is right when it quotes from the right passage, holds the facts, and the judge supports every sentence. Questions without an answer in the file are not counted.
 4. **Instructions are improved on open questions only.** After that nothing changes any more, and the sealed questions are asked once, for both organisations in one go. Nobody looks at a part of the result before all of it is there. The first answer to each question counts. If something has to be repaired after that, a second run is published as a second run.
 5. **The targets stay** as they are in [the plan](plans/phase-3.md).
 
@@ -81,7 +82,7 @@ The first plan came to $4.09, with a monthly limit of $4 for Stet. Its last step
 ## The commands
 
 ```sh
-uv run python scripts/measure_checker.py data/questions/written.json --second paid --spend 0.04 --save docs/results/FILE.json
+uv run python scripts/measure_checker.py data/questions/written.json --second paid --spend 0.12 --save docs/results/FILE.json
 uv run python -u scripts/measure_rewording.py --spend 0.23 --save docs/results/FILE.json
 uv run python scripts/measure_answers.py data/questions/practice-2.yaml --second local --spend 0.20 --save docs/results/FILE.json
 uv run python scripts/measure_answers.py data/questions/hostile.yaml --path simple --second local --spend 0.10 --save docs/results/FILE.json
@@ -91,4 +92,4 @@ uv run python scripts/judge_answers.py docs/results/FILE.json --spend 0.30 --sav
 
 The hostile run says for each answer if it repeats words of our instructions, or uses words of a passage that this person may not read. It saves the sentences and the quotes, so a person can read them too.
 
-Add `--dry-run` in place of `--spend` to see the cost without sending anything.
+Put `--dry-run` in place of `--spend` to see the cost without sending anything, and give it another file or none. It never writes over a file.

@@ -111,11 +111,15 @@ def paid(clean, folder, owner_url, app_url, monkeypatch):  # noqa: F811
     login = SimpleNamespace(owner_url=SecretStr(owner_url), app_url=SecretStr(app_url))
     monkeypatch.setattr(script, "settings", lambda: login)
     monkeypatch.setattr(script, "destination", lambda args: (Path(args[1]), "abc1234") if args else None)
+    events, known = [], script.fetch
 
     def use(service, allowed=True):
         monkeypatch.setattr(script, "with_key", lambda: service)
         no = lambda *_: pytest.fail("new money was asked for")  # noqa: E731
         monkeypatch.setattr(script, "service", (lambda *_: service) if allowed else no)
+        monkeypatch.setattr(script, "alone", lambda *_: events.append("alone"))
+        monkeypatch.setattr(script, "fetch", lambda *a: events.append("fetch") or known(*a))
+        service.events = events
         return service
 
     return use
@@ -143,6 +147,8 @@ def test_marks_that_are_paid_for_are_fetched_without_new_money(paid, folder, poo
     second.sent = first.sent
     script.main([str(answers(folder)), "--save", str(folder / "marks-out.json")])
     assert "full" in (folder / "marks-out.json").read_text("utf-8")
+    # Two programs that fetch the same batch could give its marks to other sentences
+    assert second.events == ["alone", "fetch"]
 
 
 def test_a_batch_is_not_sent_again_when_nobody_knows_whether_it_was_sent(clean, pool, folder):  # noqa: F811
@@ -205,3 +211,40 @@ def test_the_judge_is_compared_with_the_readers_who_marked_the_same_sentences(pa
         "second reader": {"the same": "1 of 3", "full, judge full": 1, "full, judge partly": 2},
     }  # fmt: skip
     assert out["each sentence"]["written"][0]["support"] == "full"
+
+
+def test_a_sentence_that_is_too_long_is_kept_without_a_mark(clean, pool, folder):  # noqa: F811
+    """Found by review: a batch without requests was sent for it."""
+    long = Claim("Leave.", (("Leave policy", "x" * 20_000),))
+    service = Service()
+    marks, why = run(service, pool, clean, [long])
+    assert (marks[script.name(long)]["support"], service.sent, why) == (None, [], "")
+    assert not list(folder.glob("*batch*"))
+
+
+def test_a_question_without_an_answer_in_the_file_is_not_called_right(folder):
+    """Found by review: a true sentence from the right passage can still answer another question."""
+    file = answers(folder)
+    rows = script.read(file)
+    marks = {script.name(claim(1)): {"support": "full", "why": ""}}
+    assert script.right(rows, marks)["simple"] == "1 of 1"
+    for r in rows:
+        r.marks = {"quotes from the passage with the right words": True}
+    assert script.right(rows, marks)["simple"] == "0 of 0"
+
+
+def test_a_part_of_the_sealed_marks_is_not_shown(paid, folder, capsys, monkeypatch):
+    paid(Service())
+    monkeypatch.setattr(script, "mark", lambda *a: (a[-1], "There is no room for more today."))
+    out = folder / "marks-out.json"
+    script.main([str(answers(folder)), "--spend", "0.1", "--sealed", "--save", str(out)])
+    assert not out.exists() and "supported" not in capsys.readouterr().out
+
+
+def test_two_readers_must_have_marked_different_sentences(folder):
+    told = {"sources": {}, "claims": []}
+    second = {"written": [{"sentence": "Same.", "mark": m} for m in ("full", "none")]}
+    (folder / "written.json").write_text(json.dumps(told), "utf-8")
+    (folder / "marks-second-reader.json").write_text(json.dumps(second), "utf-8")
+    with pytest.raises(SystemExit, match="twice"):
+        script.read_marked(folder / "written.json")

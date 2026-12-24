@@ -22,6 +22,7 @@ from pydantic import ValidationError
 from stet.answer.draft import Part
 from stet.answer.gateway import cost, finish, most, sent_schema
 from stet.answer.second import Claim, prompt
+from stet.evaluate.results import write_whole
 
 MODEL = "claude-sonnet-5-6"
 INSTRUCTIONS = files("stet.evaluate").joinpath("judge.txt").read_text("utf-8")
@@ -103,10 +104,10 @@ def send(
     ]
     places = {str(c): [q, a, g] for (q, c), (a, g) in zip(calls, asked, strict=True)}
     # Written first, so a program that ends in the middle never sends the same sentences twice
-    save.write_text(json.dumps({"batch": None, "calls": places}), "utf-8")
+    write_whole(save, json.dumps({"batch": None, "calls": places}))
     # If this fails without an answer, the money stays counted, because the batch may have started
     batch = client.with_options(max_retries=0).messages.batches.create(requests=requests)  # pyright: ignore[reportArgumentType]
-    save.write_text(json.dumps({"batch": batch.id, "calls": places}), "utf-8")
+    write_whole(save, json.dumps({"batch": batch.id, "calls": places}))
     return batch.id
 
 
@@ -122,8 +123,13 @@ def fetch(
         raise SystemExit(f"A batch may have been sent, and its number is not known. Look for it in the Console and write it in {save.name}.")  # fmt: skip
     while client.messages.batches.retrieve(saved["batch"]).processing_status != "ended":
         sleep(30)
+    results = list(client.messages.batches.results(saved["batch"]))
+    if sorted(r.custom_id for r in results) != sorted(saved["calls"]):
+        raise SystemExit(
+            "The results of the batch are not complete. Start the same command again to fetch them."
+        )
     marks, spent = {}, 0
-    for result in client.messages.batches.results(saved["batch"]):
+    for result in results:
         question, answer, group = saved["calls"][result.custom_id]
         tokens_in = tokens_out = real = 0
         if result.result.type == "succeeded":

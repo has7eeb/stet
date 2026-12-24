@@ -17,9 +17,10 @@ MICROS = 1_000_000
 WHOLE = 3_750_000
 # The part of it that only the sealed questions and their marks may use
 KEPT = 1_400_000
-# The owner allowed a higher limit of a day for the evaluation only. The normal one counts again when a program ends, and
-# after three hours in any case.
+# The owner allowed a higher limit of a day for the evaluation only. The database uses it while the program that asked for
+# it holds the lock, and for three hours at most.
 DAY = 1_000_000
+LOCK = 7382
 # Held open until the program ends, because the lock ends with its connection
 _locks: list[Connection] = []
 
@@ -36,6 +37,7 @@ class Purse:
     ) -> Reply[T]:
         if self.spent + most(self.name, instructions, prompt, shape, bounds.tokens) > self.limit:
             return Reply(None, "limit")
+        check_lock()
         reply = self._writer.write(question_id, instructions, prompt, shape, bounds)
         self.calls += 1
         self.spent += reply.micros
@@ -74,7 +76,7 @@ def room(owner_url: str, sealed: bool = False) -> int:
     with psycopg.connect(owner_url) as conn:
         # Calls in the databases of the tests are pretend
         names = conn.execute(
-            "SELECT datname FROM pg_database WHERE datallowconn AND datname NOT LIKE 'stet\\_test\\_%'"
+            "SELECT datname FROM pg_database WHERE datname <> 'template0' AND datname NOT LIKE 'stet\\_test\\_%'"
         ).fetchall()
     for (name,) in names:
         with psycopg.connect(make_conninfo(owner_url, dbname=name)) as conn:
@@ -110,13 +112,29 @@ def higher_day(owner_url: str) -> None:
     register(limit)
 
 
-def alone(owner_url: str) -> None:
+def alone(owner_url: str, pool: ConnectionPool[Connection]) -> None:
     """Two programs could both see the same money as free, also when each works in a database of its own."""
+    if _locks:
+        return
     conn = psycopg.connect(make_conninfo(owner_url, dbname="postgres"), autocommit=True)
-    if conn.execute("SELECT pg_try_advisory_lock(hashtext('stet-paid-measurement'))").fetchone() != (True,):
+    if conn.execute("SELECT pg_try_advisory_lock(%s)", (LOCK,)).fetchone() != (True,):
         conn.close()
         raise SystemExit("Another paid measurement is running. Wait until it ends.")
     _locks.append(conn)
+    # The one address counts the money and the other one spends it
+    with psycopg.connect(owner_url) as owner, pool.connection() as app:
+        name = owner.execute("SELECT current_database()").fetchone()
+        seen = (
+            "SELECT current_database() FROM pg_locks WHERE locktype = 'advisory' AND objid = %s AND pid = %s"
+        )
+        if app.execute(seen, (LOCK, conn.info.backend_pid)).fetchone() != name:
+            raise SystemExit("STET_OWNER_URL and STET_APP_URL must lead to the same database.")
+
+
+def check_lock() -> None:
+    """Fails when the connection is gone, because the lock went with it and another program may be spending by now."""
+    for conn in _locks:
+        conn.execute("SELECT 1")
 
 
 def with_key() -> anthropic.Anthropic:
@@ -127,14 +145,16 @@ def with_key() -> anthropic.Anthropic:
     return anthropic.Anthropic(api_key=key.get_secret_value(), auth_token=None)
 
 
-def service(dollars: float | None, sealed: bool = False) -> anthropic.Anthropic:
+def service(
+    pool: ConnectionPool[Connection], dollars: float | None, sealed: bool = False
+) -> anthropic.Anthropic:
     """Refuses to start without both the key and an amount, so nothing is spent by accident."""
     if not (dollars and dollars > 0):
         raise SystemExit("This costs money. Give the most it may spend in dollars, for example --spend 0.20.")
     client = with_key()
     if not (owner_url := settings().owner_url):
         raise SystemExit("Set STET_OWNER_URL first. See .env.example.")
-    alone(owner_url.get_secret_value())
+    alone(owner_url.get_secret_value(), pool)
     if dollars * MICROS > (left := room(owner_url.get_secret_value(), sealed)):
         raise SystemExit(f"Give at most ${max(left, 0) // 10_000 / 100:.2f}. The limit of today or of the evaluation ends there.")  # fmt: skip
     higher_day(owner_url.get_secret_value())
@@ -142,5 +162,5 @@ def service(dollars: float | None, sealed: bool = False) -> anthropic.Anthropic:
 
 
 def paid(pool: ConnectionPool[Connection], dollars: float | None, sealed: bool = False) -> Purse:
-    client = service(dollars, sealed)
+    client = service(pool, dollars, sealed)
     return Purse(Claude(client, pool), dollars or 0)

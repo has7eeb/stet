@@ -113,3 +113,14 @@ def test_two_marks_for_one_sentence_are_no_mark(clean, pool, tmp_path):
     service = Service(twice, said("full"))
     send(service, pool, ANSWERS, 1.0, tmp_path / "batch.json")
     assert set(fetch(service, pool, tmp_path / "batch.json", lambda _: None)[0]) == {(1, 0)}
+
+
+def test_results_that_are_not_complete_are_not_taken(clean, pool, tmp_path):
+    """Found by review: the missing marks were lost, and their money stayed set aside."""
+    service = Service(said("full", "none"), said("partly"))
+    send(service, pool, ANSWERS, 1.0, tmp_path / "batch.json")
+    whole = service.sent
+    service.sent, service.replies = whole[:1], service.replies[:1]
+    with pytest.raises(SystemExit, match="not complete"):
+        fetch(service, pool, tmp_path / "batch.json", lambda _: None)
+    assert clean.execute("SELECT count(*) FROM stet.calls WHERE settled_at IS NULL").fetchone() == (2,)

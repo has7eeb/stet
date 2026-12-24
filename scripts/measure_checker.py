@@ -166,7 +166,7 @@ def beside_sentence(told: list[dict], removed: list[str]) -> dict:
             "removed"
             if reason
             else "shown beside the sentence"
-            if any(limit in line or line in limit for line in lines)
+            if any(limit in line for line in lines)
             else "only in the source note"
             if limit in note
             else "not shown"

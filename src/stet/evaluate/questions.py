@@ -58,6 +58,12 @@ def parse_right(text: str) -> Right:
     return Right(document, version, words)
 
 
+def _once[T: Question | Pair | Claim](path: Path, items: list[T]) -> list[T]:
+    if len({i.id for i in items}) != len(items):
+        raise QuestionError(f"{path.name} uses the same id twice")
+    return items
+
+
 def read_questions(path: Path) -> list[Question]:
     # YAML reads the bare word `on` as "true"
     items = [
@@ -71,9 +77,7 @@ def read_questions(path: Path) -> list[Question]:
         Question(workspace=q.pop("in", "bids"), right=[parse_right(r) for r in q.pop("right")], **q)
         for q in items
     ]
-    if len({q.id for q in questions}) != len(questions):
-        raise QuestionError(f"{path.name} uses the same id twice")
-    return questions
+    return _once(path, questions)
 
 
 class Pair(BaseModel):
@@ -94,12 +98,12 @@ class Pair(BaseModel):
 
 def read_pairs(path: Path) -> list[Pair]:
     items = yaml.safe_load(path.read_text("utf-8"))
-    return [Pair(a=parse_right(p.pop("a")), b=parse_right(p.pop("b")), **p) for p in items]
+    return _once(path, [Pair(a=parse_right(p.pop("a")), b=parse_right(p.pop("b")), **p) for p in items])
 
 
 def read_claims(path: Path) -> list[Claim]:
     items = yaml.safe_load(path.read_text("utf-8"))
-    return [Claim(proof=parse_right(c.pop("from")), **c) for c in items]
+    return _once(path, [Claim(proof=parse_right(c.pop("from")), **c) for c in items])
 
 
 def resolve(owner: Connection, workspace: str, right: Right) -> set[int]:

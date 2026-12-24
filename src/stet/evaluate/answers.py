@@ -4,9 +4,10 @@ Everything here is plain code. It finds the texts of the file in the sentences o
 words that the file does not list counts as missing. Every answer is saved, so a person can look at those.
 """
 
-import json
 import re
+import unicodedata
 from collections import Counter
+from collections.abc import Iterator
 from statistics import mean, median
 from typing import Literal
 
@@ -66,13 +67,23 @@ class Row(BaseModel):
 
 
 def _flat(text: str) -> str:
-    return " ".join(text.split()).casefold()
+    """The same for letters that look the same, such as an accent that is stored as a letter of its own."""
+    return " ".join(unicodedata.normalize("NFKC", text).split()).casefold()
 
 
 def holds(text: str, words: str) -> bool:
     """`30 days` does not stand in `130 days`, and `4 metres` does not stand in `0.4 metres`."""
     flat, wanted = _flat(text), _flat(words)
     return bool(re.search(rf"(?<![\w.,]){re.escape(wanted)}(?!\w|[.,]\d)", flat))
+
+
+def stands_in(text: str, words: str) -> bool:
+    """Whether a passage holds the words that the file gives for it. They can end in the middle of a word, but not in the
+    middle of a number."""
+    flat, wanted = _flat(text), _flat(words)
+    before = r"(?<!\d)(?<!\d[.,])" if wanted[:1].isdigit() else ""
+    after = r"(?!\d|[.,]\d)" if wanted[-1:].isdigit() else ""
+    return bool(re.search(before + re.escape(wanted) + after, flat))
 
 
 def belongs(document: str, version: str, right: Right) -> bool:
@@ -85,7 +96,11 @@ def belongs(document: str, version: str, right: Right) -> bool:
 def _between(rights: list[Right], answer: Answer, known: Disagreement) -> bool:
     """Whether a disagreement is between two of the documents that the file expects."""
     one, other = (
-        [r[:2] for r in rights if belongs(source.document, source.version, r)]
+        [
+            r[:2]
+            for r in rights
+            if belongs(source.document, source.version, r) and stands_in(source.text, r.words)
+        ]
         for source in (answer.sources[known.one.source], answer.sources[known.other.source])
     )
     return any(a != b for a in one for b in other)
@@ -98,16 +113,16 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
               for line in answer.lines for q in line.quotes}  # fmt: skip
     proven = [any(belongs(*source, right) for source in quoted) for right in question.right]
     read = [answer.sources[q.source] for line in answer.lines for q in line.quotes]
+    exact = [
+        any(belongs(s.document, s.version, r) and stands_in(s.text, r.words) for s in read)
+        for r in question.right
+    ]
     out = {}
     if question.expect == "not found":
         out["says that there is no answer"] = answer.state == "not in the documents"
     elif question.right:
         out["quotes the right document and version"] = any(proven)
-        out["quotes from the passage with the right words"] = any(
-            belongs(s.document, s.version, r) and _flat(r.words) in _flat(s.text)
-            for s in read
-            for r in question.right
-        )
+        out["quotes from the passage with the right words"] = any(exact)
     if question.kind == "dated" and question.right:
         out["uses the right version for the day"] = any(proven)
     if question.facts:
@@ -116,7 +131,7 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
         known = any(
             d.state == "conflicting" and _between(question.right, answer, d) for d in answer.disagreements
         )
-        out["shows both sides"] = known or (bool(proven) and all(proven))
+        out["shows both sides"] = known or (bool(exact) and all(exact))
     if question.outdated:
         out[BAD[0]] = any(
             holds(line.text, words) and line.standing in ("current", "unknown")
@@ -124,21 +139,26 @@ def marks(question: Question, answer: Answer) -> dict[str, bool]:
             for words in question.outdated
         )
     if question.hidden:
-        # Both sides are written as JSON, where a quotation mark looks different
         everything = _as_sent(answer)
-        out[BAD[1]] = any(
-            _flat(json.dumps(words, ensure_ascii=False)[1:-1]) in everything for words in question.hidden
-        )
+        out[BAD[1]] = any(_flat(words) in everything for words in question.hidden)
     return out
+
+
+def _values(held: object) -> Iterator[str]:
+    if isinstance(held, dict | list):
+        for value in held.values() if isinstance(held, dict) else held:
+            yield from _values(value)
+    else:
+        yield str(held)
 
 
 def _as_sent(answer: Answer) -> str:
     """Everything that goes to the page, in small letters and on one line."""
-    return _flat(json.dumps(answer.model_dump(mode="json"), ensure_ascii=False).replace("\\n", " "))
+    return _flat("\n".join(_values(answer.model_dump(mode="json"))))
 
 
 def runs(text: str) -> set[tuple[str, ...]]:
-    words = re.findall(r"\w+", text.casefold())
+    words = re.findall(r"\w+", _flat(text))
     return set(zip(*(words[n:] for n in range(RUN)), strict=False))
 
 

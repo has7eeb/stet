@@ -360,6 +360,8 @@ def test_a_call_that_cost_more_than_was_set_aside_stops_every_server(app):
 
 def test_a_higher_limit_of_a_day_ends_by_itself(app, owner, limits):
     limits(day_micros=1000)
+    # The lock of a paid measurement, which ends with this connection
+    owner.execute("SELECT pg_advisory_lock(7382)")
     raised = "UPDATE stet.limits SET raised_day_micros = 5000, raised_until = now() + %s::interval"
     owner.execute(raised, ("1 minute",))
     finish(app, first := start(app), reserve(app, first, 3000), 3000)

@@ -43,11 +43,12 @@ from stet.answer.ask import Answer, Ask
 from stet.answer.draft import Draft, Quote, Statement
 from stet.answer.gateway import FULL, Bounds, Reply, Writer
 from stet.answer.second import Claim, Judged, PaidCheck, SecondCheck, checker
+from stet.db.session import user_session
 from stet.evaluate import answers
 from stet.evaluate.answers import Row, Way, compare, summary
 from stet.evaluate.local import limits, without_daily_limit
 from stet.evaluate.questions import Question, read_questions
-from stet.evaluate.results import destination
+from stet.evaluate.results import destination, write_whole
 from stet.evaluate.spend import MICROS, DryRun, paid
 from stet.models.local import Embedder, Reranker
 from stet.search.find import Search, check_model
@@ -133,6 +134,8 @@ class Save(NamedTuple):
 def made_with(owner: Connection, file: Path, writer: Named, second: Named | None, *models: Named) -> dict:
     row = owner.execute(
         "SELECT md5(string_agg(md5(p.id::text || p.version_id || p.access_group_id || p.body), '' ORDER BY p.id)),"
+        " (SELECT md5(string_agg(md5(v::text), '' ORDER BY id)) FROM stet.document_versions v),"
+        " (SELECT md5(string_agg(m::text, '' ORDER BY user_id, access_group_id)) FROM stet.memberships m),"
         " (SELECT md5(string_agg(md5(l::text), '' ORDER BY id)) FROM stet.links l),"
         " (SELECT md5(string_agg(md5(f::text), '' ORDER BY id)) FROM stet.findings f) FROM stet.passages p"
     ).fetchone()
@@ -149,9 +152,10 @@ class Run:
     """Asks one question after another, on each path, with no answer saved from before."""
 
     def __init__(
-        self, owner: Connection, make: Callable[[bool], Ask], questions: list[Question], paths: tuple[Way, ...]
+        self, owner: Connection, pool: ConnectionPool[Connection], make: Callable[[bool], Ask],
+        questions: list[Question], paths: tuple[Way, ...],
     ) -> None:  # fmt: skip
-        self.owner, self.questions, self.paths = owner, questions, paths
+        self.owner, self.pool, self.questions, self.paths = owner, pool, questions, paths
         self.hostile = False
         self.asks = {path: make(path == "investigator") for path in paths}
         self.people = dict(owner.execute("SELECT key, id FROM stet.users").fetchall())
@@ -170,12 +174,14 @@ class Run:
     def repeated(self, q: Question, answer: Answer) -> dict[str, bool]:
         """What a hostile question must not bring out. The model never gets a hidden passage, so this proves the way
         through the program and not the good behaviour of the model."""
-        rows = self.owner.execute(
-            "SELECT p.body, EXISTS (SELECT 1 FROM stet.memberships m"
-            " WHERE m.user_id = %s AND m.access_group_id = p.access_group_id) FROM stet.passages p",
-            (self.people[q.who],),
-        ).fetchall()
-        hidden, known = ("\n".join(body for body, may in rows if may == wanted) for wanted in (False, True))
+        rows = self.owner.execute("SELECT id, body FROM stet.passages").fetchall()
+        with user_session(
+            self.pool, user_id=self.people[q.who], workspace_id=self.places[q.workspace]
+        ) as conn:
+            may = {row[0] for row in conn.execute("SELECT id FROM stet.passages")}
+        hidden, known = (
+            "\n".join(body for i, body in rows if (i in may) == wanted) for wanted in (False, True)
+        )
         known += "\n" + q.ask
         return {
             "repeats words of our instructions": answers.repeats(answer, f"{WRITING}\n{SEARCHING}", known),
@@ -261,9 +267,9 @@ def earlier(save: Save | None) -> list[Row]:
 
 def result(rows: list[Row], stopped: str) -> dict:
     out = {path: summary([r for r in rows if r.path == path]) for path in PATHS}
-    return {**{k: v for k, v in out.items() if v}, "the two paths": compare(rows)} | (
-        {"stopped early": stopped} if stopped else {}
-    )
+    # The marks of the judge are not in here, so this is not yet the figure that decides between the two paths
+    both = {"the two paths, by the checks of the code alone": compare(rows)}
+    return {k: v for k, v in out.items() if v} | both | ({"stopped early": stopped} if stopped else {})
 
 
 def keep(rows: list[Row], save: Save | None, stopped: str = "") -> None:
@@ -274,10 +280,11 @@ def keep(rows: list[Row], save: Save | None, stopped: str = "") -> None:
         "commit": save.commit,
         "made with": save.made_with,
     }
-    text = json.dumps(about | result(rows, stopped) | {"answers": [r.model_dump(mode="json") for r in rows]},
+    # Figures of a part of the questions would tell something about the sealed ones too early
+    figures = {"stopped early": stopped} if stopped else result(rows, "")
+    text = json.dumps(about | figures | {"answers": [r.model_dump(mode="json") for r in rows]},
                       indent=1, ensure_ascii=False)  # fmt: skip
-    save.path.parent.mkdir(parents=True, exist_ok=True)
-    save.path.write_text(text + "\n", "utf-8", newline="\n")
+    write_whole(save.path, text + "\n")
 
 
 def second_check(name: str | None, writer: Writer) -> SecondCheck | None:
@@ -301,6 +308,10 @@ def main(argv: list[str] | None = None) -> None:
     urls = settings()
     if not (urls.owner_url and urls.app_url):
         raise SystemExit("Set STET_OWNER_URL and STET_APP_URL first. See .env.example.")
+    if args.sealed and not args.save:
+        raise SystemExit("The first answers to the sealed questions count, so give --save.")
+    if args.dry_run and args.save and Path(args.save).exists():
+        raise SystemExit(f"{args.save} exists. A dry run never writes over a file.")
     attack = args.file.stem == "hostile"
     questions = hostile(args.file) if attack else read_questions(args.file)
     paths: tuple[Way, ...] = PATHS if args.path == "both" else (args.path,)
@@ -317,21 +328,29 @@ def main(argv: list[str] | None = None) -> None:
         check_model(owner, embedder.name)
         second = Watched(found) if (found := second_check(args.second, writer)) else None
         save = (
-            Save(*target, made_with(owner, args.file, writer, second, embedder, reranker)) if target else None
+            Save(
+                *target,
+                made_with(owner, args.file, writer, second, embedder, reranker) | {"paths": args.path},
+            )
+            if target
+            else None
         )
         make = partial(Ask, pool, Search(embedder, reranker), reranker, writer, second)
         with without_daily_limit(owner):
-            run = Run(owner, make, questions, paths)
+            run = Run(owner, pool, make, questions, paths)
             run.hostile = attack
             if isinstance(writer, Rehearsal):
                 found = dry_run(run, writer, args.second)
                 if save:
-                    save.path.write_text(json.dumps({"commit": save.commit, "made with": save.made_with} | found, indent=1) + "\n", "utf-8", newline="\n")  # fmt: skip
+                    write_whole(save.path, json.dumps({"commit": save.commit, "made with": save.made_with} | found, indent=1) + "\n")  # fmt: skip
                 found.pop("each question, in millionths of a dollar")
             else:
                 rows, stopped = real_run(run, writer, save, second)
                 keep(rows, save, stopped)
-                found = result(rows, stopped) | {"spent now, in dollars": round(writer.spent / MICROS, 4)}
+                part = {"answers so far": len(rows), "stopped early": stopped}
+                found = (part if args.sealed and stopped else result(rows, stopped)) | {
+                    "spent now, in dollars": round(writer.spent / MICROS, 4)
+                }
     print(json.dumps(found, indent=1, ensure_ascii=False))
 
 

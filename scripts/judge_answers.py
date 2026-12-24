@@ -26,12 +26,14 @@ from stet.answer.second import Claim
 from stet.evaluate.answers import Row
 from stet.evaluate.judge import INSTRUCTIONS, MODEL, aside, fetch, groups, send
 from stet.evaluate.local import limits, without_daily_limit
-from stet.evaluate.results import ROOT, destination, write
-from stet.evaluate.spend import MICROS, service, with_key
+from stet.evaluate.results import ROOT, destination, write, write_whole
+from stet.evaluate.spend import MICROS, alone, check_lock, service, with_key
 from stet.settings import settings
 
 FOLDER = ROOT / "cache/judged"
 SUPPORT = ("full", "partly", "none")
+# With one of these marks the question file knows the answer. Without one, a true sentence can still answer another question.
+KEY = {"holds every fact", "says that there is no answer", "shows both sides"}
 
 
 def name(claim: Claim) -> str:
@@ -56,6 +58,10 @@ def read_marked(file: Path) -> tuple[list[Claim], dict[str, list[str]]]:
     held = json.loads(file.read_text("utf-8"))
     other = json.loads((file.parent / "marks-second-reader.json").read_text("utf-8"))["written"]
     second = {c["sentence"]: c["mark"] for c in other}
+    if len(second) != len(other):
+        raise SystemExit(
+            "The second reader marked the same sentence twice, so a mark could belong to either."
+        )
     claims = [
         Claim(c["sentence"], tuple(dict.fromkeys(tuple(held["sources"][key]) for key, _ in c["quotes"])))
         for c in held["claims"]
@@ -88,13 +94,15 @@ def sentences(rows: list[Row]) -> dict[str, list[Claim]]:
 
 
 def right(rows: list[Row], marks: dict[str, dict]) -> dict:
-    """An answer is right when the question file finds nothing wrong and the judge supports every sentence."""
-    good: dict[str, set[str]] = {}
-    all_of = Counter(r.path for r in rows)
-    for r in rows:
+    """An answer is right when the question file finds nothing wrong and the judge supports every sentence. Questions
+    without an answer in the file are not counted."""
+    good: dict[str, set[str]] = {r.path: set() for r in rows}
+    known = [r for r in rows if KEY & r.marks.keys()]
+    all_of = Counter(r.path for r in known)
+    for r in known:
         supported = all(marks.get(name(c), {}).get("support") == "full" for c in r.claims)
-        good.setdefault(r.path, set()).update([r.id] if r.good and supported else [])
-    of: dict = {path: f"{len(good[path])} of {n}" for path, n in all_of.items()}
+        good[r.path].update([r.id] if r.good and supported else [])
+    of: dict = {path: f"{len(right)} of {all_of[path]}" for path, right in good.items()}
     if len(good) == 2:
         for path, other in (("simple", "investigator"), ("investigator", "simple")):
             of[f"only {path}"] = sorted(good[path] - good[other])
@@ -103,11 +111,15 @@ def right(rows: list[Row], marks: dict[str, dict]) -> dict:
 
 def batch_of(owner: Connection) -> Path:
     """Where the batch is kept that was sent and not fetched yet. The numbers of its calls belong to one database."""
-    return FOLDER / f"batch-{owner.info.dbname}.json"
+    return FOLDER / f"batch-{owner.info.port}-{owner.info.dbname}.json"
 
 
 def cost(claims: list[Claim]) -> int:
     return sum(aside([claims[n] for n in group]) for group in groups(claims))
+
+
+def keep(marks: dict[str, dict]) -> None:
+    write_whole(FOLDER / "marks.json", json.dumps(marks, indent=1, ensure_ascii=False))
 
 
 def collect(
@@ -119,7 +131,7 @@ def collect(
     for n, key in enumerate(json.loads(sent.read_text("utf-8"))):
         mark = given.get((0, n))
         marks[key] = {"support": mark and mark.support, "why": mark.why if mark else "no usable mark"}
-    (FOLDER / "marks.json").write_text(json.dumps(marks, indent=1, ensure_ascii=False), "utf-8")
+    keep(marks)
     batch.unlink()
     sent.unlink()
     return spent
@@ -134,6 +146,11 @@ def mark(
     left, batch = int(dollars * MICROS), batch_of(owner)
     if batch.exists():
         left -= collect(client, pool, batch, marks)
+    if long := {
+        name(c): {"support": None, "why": "too long for one request"} for c in claims if not groups([c])
+    }:
+        marks |= long
+        keep(marks)
     while todo := [c for c in dict.fromkeys(claims) if name(c) not in marks]:
         room = limits(owner)[1]
         fit = len(todo)
@@ -142,7 +159,8 @@ def mark(
         if not fit:
             return marks, f"There is no room for more {'today' if room < left else 'in the amount'}."
         names = json.dumps([name(c) for c in todo[:fit]])
-        batch.with_suffix(".sentences").write_text(names, "utf-8")
+        check_lock()
+        write_whole(batch.with_suffix(".sentences"), names)
         send(client, pool, [todo[:fit]], left / MICROS, batch)
         left -= collect(client, pool, batch, marks)
     return marks, ""
@@ -195,13 +213,21 @@ def main(argv: list[str] | None = None) -> None:
         psycopg.connect(owner_url.get_secret_value(), autocommit=True) as owner,
         ConnectionPool[Connection](app_url.get_secret_value(), min_size=0, max_size=2, open=True) as pool,
     ):
-        # Marks that are paid for already need no new money
-        if batch_of(owner).exists():
-            collect(with_key(), pool, batch_of(owner), marks)
+        if todo or batch_of(owner).exists():
+            client = with_key()
+            alone(owner_url.get_secret_value(), pool)
+            # Another program can have changed them before this one was alone
+            marks = saved()
+            # Marks that are paid for already need no new money
+            if batch_of(owner).exists():
+                collect(client, pool, batch_of(owner), marks)
         if any(name(c) not in marks for c in todo):
-            client = service(args.spend, args.sealed)
+            client = service(pool, args.spend, args.sealed)
             with without_daily_limit(owner):
                 marks, why = mark(client, pool, owner, todo, args.spend or 0, marks)
+    if why and args.sealed:
+        print(json.dumps({"stopped early": why, "the marks so far": "are kept and not shown"}, indent=1))
+        return
     each = {path: [{"sentence": c.sentence, **marks.get(name(c), {})} for c in claims] for path, claims in of.items()}  # fmt: skip
     found = {
         "judge": MODEL,

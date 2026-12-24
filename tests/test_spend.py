@@ -107,12 +107,12 @@ def test_a_new_month_brings_no_new_money_for_the_evaluation(owner_url, other):
     assert room(owner_url, sealed=True) <= 500
 
 
-def test_it_refuses_more_than_what_is_left(monkeypatch, owner_url, other):
+def test_it_refuses_more_than_what_is_left(monkeypatch, owner_url, other, pool):
     call(other, DAY - 19_000)
     login = SimpleNamespace(anthropic_key=SecretStr("pretend"), owner_url=SecretStr(owner_url))
     monkeypatch.setattr(spend, "settings", lambda: login)
     with pytest.raises(SystemExit, match=r"at most \$0\.01\."):
-        paid(None, 0.02)
+        paid(pool, 0.02)
 
 
 def test_the_money_for_the_sealed_questions_is_kept_until_they_are_asked(owner_url, other):
@@ -144,16 +144,65 @@ def test_the_limit_of_a_day_is_never_raised_on_a_server_far_away():
         spend.only_local(Far())
 
 
-def test_two_paid_measurements_never_run_at_once(monkeypatch, owner_url):
+def test_two_paid_measurements_never_run_at_once(monkeypatch, owner_url, pool):
     login = SimpleNamespace(anthropic_key=SecretStr("pretend"), owner_url=SecretStr(owner_url))
     monkeypatch.setattr(spend, "settings", lambda: login)
     with psycopg.connect(make_conninfo(owner_url, dbname="postgres")) as other:
-        other.execute("SELECT pg_advisory_lock(hashtext('stet-paid-measurement'))")
+        other.execute("SELECT pg_advisory_lock(%s)", (spend.LOCK,))
         with pytest.raises(SystemExit, match="Another paid measurement"):
-            paid(None, 0.01)
+            paid(pool, 0.01)
 
 
 def test_nothing_is_paid_after_a_call_that_cost_more_than_was_set_aside(owner_url, other):
     call(other, 1_000, cost=1_001)
     with pytest.raises(SystemExit, match="cost more than"):
+        room(owner_url)
+
+
+def test_the_higher_limit_of_a_day_needs_a_program_that_still_runs(owner_url, owner, pool):
+    """Found by review: after a program was killed, anybody could use the higher limit for up to three hours."""
+    before = owner.execute("SELECT day_micros, month_micros FROM stet.limits").fetchone()
+    owner.execute("UPDATE stet.limits SET day_micros = 1000, month_micros = 4000000, raised_day_micros = 5000,"
+                  " raised_until = now() + interval '1 hour'")  # fmt: skip
+
+    def reserved():
+        with pool.connection() as conn:
+            [q] = conn.execute("SELECT stet.start_question('higher')").fetchone()
+            [call] = conn.execute("SELECT stet.reserve_money(%s, 2000, 'm')", (q,)).fetchone()
+            conn.rollback()
+        return call is not None
+
+    owner.execute("TRUNCATE stet.questions CASCADE")
+    try:
+        assert not reserved()
+        spend.alone(owner_url, pool)
+        assert reserved()
+        spend._locks.pop().close()
+        assert not reserved()
+    finally:
+        sql = "UPDATE stet.limits SET day_micros = %s, month_micros = %s, raised_day_micros = NULL, raised_until = NULL"
+        owner.execute(sql, before)
+
+
+def test_nothing_is_paid_after_the_lock_was_lost(owner_url, pool):
+    spend.alone(owner_url, pool)
+    model = Costly(1)
+    purse = Purse(model, 1.0)
+    assert ask(purse, 1) == [None]
+    spend._locks[0].close()
+    with pytest.raises(psycopg.OperationalError):
+        ask(purse, 1)
+    assert model.calls == 1
+
+
+def test_the_money_is_counted_in_the_database_that_spends_it(other, pool):
+    """Found by review: the two addresses in the settings could point to different databases."""
+    with pytest.raises(SystemExit, match="same database"):
+        spend.alone(other, pool)
+
+
+def test_a_database_that_cannot_be_read_stops_everything(owner_url, other, owner):
+    name = psycopg.conninfo.conninfo_to_dict(other)["dbname"]
+    owner.execute(f'ALTER DATABASE "{name}" ALLOW_CONNECTIONS false')
+    with pytest.raises(psycopg.OperationalError):
         room(owner_url)
