@@ -4,7 +4,7 @@ An Enterprise Knowledge Intelligence System. It answers a question for a given p
 
 "Stet" is a proofreader's mark. It means "let it stand".
 
-**Status:** Phase 3 of 5, in progress. Everything that needs no paid model is built and measured. Answers by the real writing model are not measured yet. There is no public demo.
+**Status:** Phase 3 of 5, in progress. Everything is built and measured on open questions, also with the real writing model. The sealed questions of Phase 3 come next. There is no public demo.
 
 ## The problem
 
@@ -41,7 +41,7 @@ It is weaker when people use everyday words that are not in the documents: 6 of 
 - [Facts, links and disagreements, and the GraphRAG experiment](docs/knowledge-graph.md)
 - [The investigator and its limits](docs/investigator.md)
 - [101 ways to search, compared](docs/search-phase-3.md)
-- [What the paid evaluation would cost](docs/paid-evaluation.md)
+- [What the paid evaluation cost, step by step](docs/paid-evaluation.md)
 - [Decisions and their reasons](docs/decisions)
 - [The documents and their licences](docs/data.md)
 - [Hosting and spending limits](docs/hosting.md)
@@ -51,7 +51,7 @@ It is weaker when people use everyday words that are not in the documents: 6 of 
 - The government documents are real and used under the Open Government Licence.
 - The company, Halvenstow, its people and its documents are invented.
 - Choosing a person is simulated. There is no sign-in. The access rules behind it are real.
-- The writing model is off until someone adds a paid key, so answers written by a model have not been measured yet. Without it the page shows the closest sentences. It then cannot say that the documents do not answer a question.
+- The writing model is off until someone adds a paid key. Without it the page shows the closest sentences. It then cannot say that the documents do not answer a question.
 - AI coding tools were used to build this project, with a person directing the design and approving each phase.
 
 ## Run it

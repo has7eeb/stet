@@ -16,3 +16,5 @@ Times are when work happened, from the clock on the machine. Costs are what was 
 | 2026-12-23 | 06:35 | 09:15 | Plan, held-back material, first versions of the graph, the investigator and the checks | £0.00 |
 | 2026-12-23 | 12:47 | 14:40 | Search comparison, second review and its fixes, local checker, GraphRAG, server test, cost plan | £0.00 |
 | 2026-12-23 | 17:40 | 18:03 | Last fixes, all tests and attacks again | £0.00 |
+| 2026-12-23 | 22:08 | 00:27 | Everyday words, warnings, limits in other sections, a second reader, two more reviews and their fixes | £0.00 |
+| 2026-12-24 | 03:41 | 05:36 | Put-aside tests, all attacks again, the paid evaluation on open questions, freeze of the code | $0.86 before tax |
