@@ -55,6 +55,7 @@ COUNTED = re.compile(
     r"(?:(?!and |or |to |of |in |for |the |is |are |was |has |months? |weeks? |days? |years? )[a-z][a-z-]* ){0,2}?"
     r"(?P<what>people|staff|children|[a-z]{3,}[^su\W\d_]s)\b(?!:)"
 )
+WEIGHT = re.compile(r"(?<![\w.,-])(\d+(?:\.\d+)?) ?(?:kg|kilos?|kilograms?)\b", re.I)
 # The words in front of a number that is a name: "section 12 tells suppliers"
 NAMED = re.compile(
     r"\b(?:sections?|regulations?|articles?|annex(?:es)?|parts?|paragraphs?|schedules?|clauses?|pages?|notes?|versions?"
@@ -159,8 +160,8 @@ def _kind(units: frozenset[str]) -> Kind | None:
 
 
 def _counts(text: str) -> set[str]:
-    found = set()
-    for m in COUNTED.finditer(text):
+    found = {f"{m[1]} kg" for m in WEIGHT.finditer(text)}
+    for m in COUNTED.finditer(text := WEIGHT.sub(" ", text)):
         what, value = m["what"], m["number"].replace(",", "")
         if what in VERB or NAMED.search(text[: m.start()]) or re.fullmatch(r"(?:19|20)\d\d", value):
             continue
