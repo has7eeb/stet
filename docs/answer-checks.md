@@ -47,9 +47,9 @@ The other operations are plus, times and after. The numbers are exact, and nothi
 - the units do not fit, such as pounds and euros, a price for one passenger and one for a booking, or a price per person and a number of vans;
 - a price is for several things, such as "£10 per 100 copies";
 - both figures come from the question;
-- **no checked sentence tells what the figures are.** The model has to write a sentence that names both figures and quotes both places, and that sentence has to pass every check. Without this rule the fare of an adult could answer a question about a child.
+- **no checked sentence tells what the figures are.** For each figure of a document, a sentence that names it and quotes its place has to pass every check. Without this rule the fare of an adult could answer a question about a child.
 
-A refused sum is counted and the page says so. The last rule costs right sums too: when a check removes the sentence, its sum goes as well. **A sum can still be the wrong one.** The checks know that the sentence is right about both figures, and not that these two figures answer the question. So the line shows both with their sources.
+A refused sum is counted and the page says so. The last rule costs right sums too: when a check removes the sentence, its sum goes as well. **A sum can still be the wrong one.** The checks know that the sentences are right about both figures, and not that these two figures answer the question. So the line shows both with their sources.
 
 ## The document's own words
 

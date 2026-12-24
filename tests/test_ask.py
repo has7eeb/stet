@@ -474,6 +474,20 @@ def test_a_sum_needs_a_checked_sentence_that_tells_what_both_figures_are(ask, sh
     assert (answer.removed, answer.state == "answered") == (reasons, False)
 
 
+@pytest.mark.parametrize(
+    ("small", "kinds"),
+    [("A small shed", ["written", "written", "sum"]), ("A shed in Leeds", ["written", "document"])],
+)
+def test_two_sentences_can_tell_what_the_two_figures_are_and_both_have_to_pass(ask, sheds, small, kinds):
+    _, fees = places(ask)
+    texts = ("A large shed has a fee of £20.00.", fees, LARGE), (f"{small} has a fee of £12.50.", fees, SMALL)
+    model = with_sum(Model(*texts), "minus", ("£20.00", fees, LARGE), ("£12.50", fees, SMALL), statement=1)
+    del model.reply.draft.statements[1].quotes[1:]
+    answer = ask("shed", model)
+    assert [line.kind for line in answer.lines] == kinds
+    assert answer.removed.get(SUM_REFUSED, 0) == ("sum" not in kinds)
+
+
 def test_a_figure_is_read_where_the_model_says_and_nowhere_else(ask, owner):
     ladders(owner, Version(blocks=[Block(text="The ladder base is £150 and the ladder fee is £50.")]))
     text = (

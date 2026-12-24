@@ -94,7 +94,7 @@ A warning is useful when it changes what a reader does. In a sample of 40 warnin
 
 | | Before | Now |
 |---|---|---|
-| Warnings in the example company, on 24 December 2026 | 1,211 | 57 |
+| Warnings in the example company, on 24 December 2026 | 1,211 | 77 |
 | Warnings at the ferry company (seen material) | 59 | 25 |
 | Useful, random 40 of all | 9 of 40, by a reader | 35 of 40, by the builder. Not independent |
 | Planted pairs with the label real conflict, replaced or not in force yet, shown with the right label | 17 of 23 | 16 of 23 |

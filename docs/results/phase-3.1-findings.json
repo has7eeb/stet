@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-24T09:16+00:00",
- "commit": "cf5abe1",
+ "measured_at": "2026-12-24T13:39+00:00",
+ "commit": "4cf8f35",
  "listed": 28,
  "listed_about_words_only": 0,
  "found": "24 of 28 (86%)",
@@ -19,10 +19,10 @@
   "real conflict": "2 of 3 (67%)",
   "replaced": "14 of 18 (78%)"
  },
- "warnings_between_listed_sentences_and_right": "15 of 16 (94%)",
+ "warnings_between_listed_sentences_and_right": "16 of 17 (94%)",
  "reported_in_all_documents": {
   "bids": {
-   "unclear": 1955,
+   "unclear": 1969,
    "same meaning": 1206,
    "different scope": 1088,
    "replaced": 110,
@@ -30,7 +30,7 @@
    "real conflict": 2
   },
   "hr": {
-   "unclear": 187,
+   "unclear": 188,
    "same meaning": 29,
    "different scope": 4,
    "real conflict": 2,
@@ -40,7 +40,7 @@
  },
  "shown_in_all_documents": {
   "bids": {
-   "replaced": 45,
+   "replaced": 65,
    "different scope": 5,
    "real conflict": 2,
    "not in force yet": 1

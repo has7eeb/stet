@@ -416,7 +416,7 @@ class Ask:
                     elif line.text not in told:
                         lines.append(line)
             if statement.sum:
-                line = _worked_out(asked.question, sources, statement.sum, passed.get(place))
+                line = _worked_out(asked.question, sources, statement.sum, passed.values())
                 if not line:
                     removed[SUM_REFUSED] += 1
                 elif line not in lines:
@@ -516,14 +516,11 @@ def _not_given(body: str, start: int, end: int, given: list[tuple[int, int]]) ->
     return parts
 
 
-def _worked_out(question: str, sources: list[Source], asked: Sum, said: Kept | None) -> Line | None:
-    """The line for a sum, or nothing. `said` is the sentence that tells what the two figures are. It has passed both
-    checks, it names every figure of a document, and it quotes the place. Without that, a sum with the fare of an adult
-    could answer a question about a child. Each figure is read in its whole sentence, so a model cannot cut off the "up
-    to" in front of it."""
-    if not said:
-        return None
-    named = {q[:2] for q in quantities(said.text)}
+def _worked_out(question: str, sources: list[Source], asked: Sum, said: Iterable[Kept]) -> Line | None:
+    """The line for a sum, or nothing. `said` are the sentences that passed both checks. For each figure of a document
+    one of them has to name it and quote its place. Without that, a sum with the fare of an adult could answer a
+    question about a child. Each figure is read in its whole sentence, so a model cannot cut off the "up to" in front
+    of it."""
     words, quotes, from_question = [], [], []
     for figure in (asked.first, asked.second):
         n = figure.passage - 1
@@ -535,8 +532,10 @@ def _worked_out(question: str, sources: list[Source], asked: Sum, said: Kept | N
         words.append(in_full(body, *span))
         if n == -1:
             from_question.append(figure.figure)
-        elif {q[:2] for q in quantities(figure.figure)} <= named and any(
-            m == n and a <= span[0] and span[1] <= b for m, a, b in said.quotes
+        elif any(
+            {q[:2] for q in quantities(figure.figure)} <= {q[:2] for q in quantities(k.text)}
+            and any(m == n and a <= span[0] and span[1] <= b for m, a, b in k.quotes)
+            for k in said
         ):
             quotes.append((n, *span))
         else:

@@ -17,7 +17,7 @@ How to answer
 - Use what you already know only to understand the question. Never state it as a fact.
 
 Sums
-- When the question asks for a difference, a total, a price after a discount or a time before or after another one, do not write the result. Code works it out from "sum". Write one statement that names both figures and what each one is, in the words of the documents, with a quote for each. Then fill in "sum" in that statement. If the statement is wrong, the sum is not shown.
+- When the question asks for a difference, a total, a price after a discount or a time before or after another one, do not write the result. Code works it out from "sum". Write one short statement for each figure that says what it is, in the words of its document, with its quote. Then fill in "sum" in the second one. If one of the two is wrong, the sum is not shown.
 - "do" is one of: plus, minus (first less second), times, percent of, less percent (a price with a discount), before or after (a time of day and minutes or hours).
 - "first" and "second" each give one "figure" exactly as it stands, such as "£43.00", "half" or "20 minutes", its passage, and in "words" the exact words around it. For a figure of the question, "passage" is 0.
 - Only one sum in a statement. Without a sum, leave it out.

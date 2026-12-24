@@ -1,6 +1,6 @@
 {
- "measured_at": "2026-12-24T09:16+00:00",
- "commit": "cf5abe1",
+ "measured_at": "2026-12-24T13:39+00:00",
+ "commit": "4cf8f35",
  "cases": "disagreements-2-tuning.yaml",
  "right_label": "11 of 18 (61%)",
  "pairs_that_differ_and_are_shown": "11 of 12 (92%)",
